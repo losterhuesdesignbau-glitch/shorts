@@ -1,0 +1,858 @@
+{
+ "title": "Thin Ice",
+ "music": "epic",
+ "tts": {
+  "voice": "kokoro:af_heart",
+  "room": 0.05
+ },
+ "viral": {
+  "hook": "YOU FELL\nTHROUGH THE ICE",
+  "series": "SURVIVAL",
+  "cta": "YES or NO? 👇",
+  "mid": "What would YOU do first? 👇",
+  "share": "Send this to someone who goes on frozen lakes ⛸️",
+  "loop": true
+ },
+ "meta": {
+  "title": "What If YOU Fell Through the ICE? 🧊😱 (How to Survive)",
+  "description": "One crack and you're in freezing water. Rescuers use the 1-10-1 rule – and there's one thing you must NOT do when you get out. Would YOU know what to do? 👇",
+  "hashtags": [
+   "survival",
+   "ice",
+   "whatif",
+   "miitown",
+   "safety"
+  ],
+  "keywords": [
+   "fall through ice",
+   "1-10-1 rule",
+   "ice safety"
+  ],
+  "question": "Would YOU know what to do? 👇",
+  "language": "en"
+ },
+ "cast": {
+  "kai": "@kai"
+ },
+ "shots": [
+  {
+   "say": "What if *you* broke through the ice?",
+   "set": "snow",
+   "time": "day",
+   "cam": "face:kai",
+   "actors": [
+    {
+     "id": "kai",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "idle",
+     "mood": "shock",
+     "face": 0,
+     "y": -2.0
+    }
+   ],
+   "props": [
+    {
+     "type": "icehole",
+     "at": [
+      0,
+      0,
+      1.2
+     ]
+    }
+   ],
+   "sfx": [
+    [
+     "splash",
+     0.05
+    ],
+    [
+     "bassboom",
+     0.05
+    ]
+   ],
+   "fx": [
+    {
+     "type": "snow",
+     "t": 0
+    }
+   ]
+  },
+  {
+   "say": "It happens in a second.",
+   "set": "snow",
+   "time": "day",
+   "cam": "track:kai",
+   "actors": [
+    {
+     "id": "kai",
+     "at": [
+      -4,
+      1.2
+     ],
+     "do": "walk",
+     "mood": "happy",
+     "face": 90,
+     "path": [
+      [
+       -4,
+       1.2
+      ],
+      [
+       0,
+       1.2
+      ]
+     ]
+    }
+   ],
+   "props": [
+    {
+     "type": "icehole",
+     "at": [
+      0,
+      0,
+      1.2
+     ],
+     "hole": false,
+     "cracks": 0
+    }
+   ],
+   "fx": [
+    {
+     "type": "snow",
+     "t": 0
+    }
+   ]
+  },
+  {
+   "say": "*Crack.*",
+   "set": "snow",
+   "time": "day",
+   "cam": "close:kai",
+   "actors": [
+    {
+     "id": "kai",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "idle",
+     "mood": "shock",
+     "face": 0
+    }
+   ],
+   "props": [
+    {
+     "type": "icehole",
+     "at": [
+      0,
+      0,
+      1.2
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "type": "shake",
+     "t": 0.1
+    },
+    {
+     "type": "snow",
+     "t": 0
+    }
+   ],
+   "sfx": [
+    [
+     "crash",
+     0.1
+    ]
+   ],
+   "noCheck": true
+  },
+  {
+   "say": "The water is close to freezing.",
+   "set": "snow",
+   "time": "day",
+   "cam": "medium:kai",
+   "actors": [
+    {
+     "id": "kai",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "wavearms",
+     "mood": "panic",
+     "face": 0,
+     "y": -2.0
+    }
+   ],
+   "props": [
+    {
+     "type": "icehole",
+     "at": [
+      0,
+      0,
+      1.2
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "type": "emojis",
+     "e": "🥶",
+     "n": 8,
+     "dur": 2.2,
+     "t": 0.1
+    }
+   ]
+  },
+  {
+   "say": "Your body gasps for air.",
+   "set": "snow",
+   "time": "day",
+   "cam": "close:kai",
+   "actors": [
+    {
+     "id": "kai",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "idle",
+     "mood": "panic",
+     "face": 0,
+     "y": -2.0
+    }
+   ],
+   "props": [
+    {
+     "type": "icehole",
+     "at": [
+      0,
+      0,
+      1.2
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "type": "snow",
+     "t": 0
+    }
+   ]
+  },
+  {
+   "say": "That gasp is the real danger.",
+   "set": "snow",
+   "time": "day",
+   "cam": "medium:kai",
+   "actors": [
+    {
+     "id": "kai",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "idle",
+     "mood": "scared",
+     "face": 0,
+     "y": -2.0
+    }
+   ],
+   "props": [
+    {
+     "type": "icehole",
+     "at": [
+      0,
+      0,
+      1.2
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "type": "snow",
+     "t": 0
+    }
+   ]
+  },
+  {
+   "say": "Rescuers use the 1-10-1 rule.",
+   "set": "snow",
+   "time": "day",
+   "cam": "medium:kai",
+   "actors": [
+    {
+     "id": "kai",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "idle",
+     "mood": "nervous",
+     "face": 0,
+     "y": -2.0
+    }
+   ],
+   "props": [
+    {
+     "type": "icehole",
+     "at": [
+      0,
+      0,
+      1.2
+     ]
+    }
+   ],
+   "speak": "Rescuers use the one, ten, one rule.",
+   "pops": [
+    {
+     "text": "1 · 10 · 1",
+     "x": 0.5,
+     "y": 0.27,
+     "t": 0.3,
+     "size": 130
+    }
+   ],
+   "fx": [
+    {
+     "type": "snow",
+     "t": 0
+    }
+   ]
+  },
+  {
+   "say": "One minute to get your breathing back.",
+   "set": "snow",
+   "time": "day",
+   "cam": "close:kai",
+   "actors": [
+    {
+     "id": "kai",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "idle",
+     "mood": "nervous",
+     "face": 0,
+     "y": -2.0
+    }
+   ],
+   "props": [
+    {
+     "type": "icehole",
+     "at": [
+      0,
+      0,
+      1.2
+     ]
+    }
+   ],
+   "counter": {
+    "label": "MINUTE",
+    "from": 1,
+    "to": 1,
+    "y": 0.32
+   },
+   "fx": [
+    {
+     "type": "snow",
+     "t": 0
+    }
+   ]
+  },
+  {
+   "say": "About ten minutes before your arms and legs stop working.",
+   "set": "snow",
+   "time": "day",
+   "cam": "medium:kai",
+   "actors": [
+    {
+     "id": "kai",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "wavearms",
+     "mood": "scared",
+     "face": 0,
+     "y": -2.0
+    }
+   ],
+   "props": [
+    {
+     "type": "icehole",
+     "at": [
+      0,
+      0,
+      1.2
+     ]
+    }
+   ],
+   "counter": {
+    "label": "MINUTES",
+    "from": 10,
+    "to": 10,
+    "y": 0.32
+   },
+   "fx": [
+    {
+     "type": "emojis",
+     "e": "🥶",
+     "n": 8,
+     "dur": 2.2,
+     "t": 0.1
+    }
+   ]
+  },
+  {
+   "say": "And about one hour before you pass out from the cold.",
+   "set": "snow",
+   "time": "day",
+   "cam": "close:kai",
+   "actors": [
+    {
+     "id": "kai",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "idle",
+     "mood": "sleepy",
+     "face": 0,
+     "y": -2.0
+    }
+   ],
+   "props": [
+    {
+     "type": "icehole",
+     "at": [
+      0,
+      0,
+      1.2
+     ]
+    }
+   ],
+   "counter": {
+    "label": "HOUR",
+    "from": 1,
+    "to": 1,
+    "y": 0.32
+   },
+   "fx": [
+    {
+     "type": "snow",
+     "t": 0
+    }
+   ]
+  },
+  {
+   "say": "So don't panic. Breathe.",
+   "set": "snow",
+   "time": "day",
+   "cam": "face:kai",
+   "actors": [
+    {
+     "id": "kai",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "idle",
+     "mood": "neutral",
+     "face": 0,
+     "y": -2.0
+    }
+   ],
+   "props": [
+    {
+     "type": "icehole",
+     "at": [
+      0,
+      0,
+      1.2
+     ]
+    }
+   ],
+   "pause": 0.2,
+   "fx": [
+    {
+     "type": "snow",
+     "t": 0
+    }
+   ]
+  },
+  {
+   "say": "Turn back the way you came. That ice held you.",
+   "set": "snow",
+   "time": "day",
+   "cam": "medium:kai",
+   "actors": [
+    {
+     "id": "kai",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "point",
+     "mood": "confident",
+     "face": 180,
+     "y": -2.0
+    }
+   ],
+   "props": [
+    {
+     "type": "icehole",
+     "at": [
+      0,
+      0,
+      1.2
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "type": "snow",
+     "t": 0
+    }
+   ]
+  },
+  {
+   "say": "Arms on the ice. Kick your legs behind you…",
+   "set": "snow",
+   "time": "day",
+   "cam": "medium:kai",
+   "actors": [
+    {
+     "id": "kai",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "kick",
+     "mood": "confident",
+     "face": 0,
+     "y": -1.6
+    }
+   ],
+   "props": [
+    {
+     "type": "icehole",
+     "at": [
+      0,
+      0,
+      1.2
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "type": "snow",
+     "t": 0
+    }
+   ]
+  },
+  {
+   "say": "and slide yourself out onto the ice.",
+   "set": "snow",
+   "time": "day",
+   "cam": "medium:kai",
+   "actors": [
+    {
+     "id": "kai",
+     "at": [
+      0,
+      3.2
+     ],
+     "do": "lie",
+     "mood": "nervous",
+     "face": 0
+    }
+   ],
+   "props": [
+    {
+     "type": "icehole",
+     "at": [
+      0,
+      0,
+      1.2
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "type": "snow",
+     "t": 0
+    }
+   ]
+  },
+  {
+   "say": "Don't stand up! Roll away from the hole.",
+   "set": "snow",
+   "time": "day",
+   "cam": "medium:kai",
+   "actors": [
+    {
+     "id": "kai",
+     "at": [
+      0,
+      5.2
+     ],
+     "do": "lie",
+     "mood": "scared",
+     "face": 0
+    }
+   ],
+   "props": [
+    {
+     "type": "icehole",
+     "at": [
+      0,
+      0,
+      1.2
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "type": "snow",
+     "t": 0
+    }
+   ]
+  },
+  {
+   "say": "Spread your weight until the ice is safe.",
+   "set": "snow",
+   "time": "day",
+   "cam": "wide",
+   "actors": [
+    {
+     "id": "kai",
+     "at": [
+      0,
+      7.0
+     ],
+     "do": "lie",
+     "mood": "nervous",
+     "face": 0
+    }
+   ],
+   "props": [
+    {
+     "type": "icehole",
+     "at": [
+      0,
+      0,
+      1.2
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "type": "snow",
+     "t": 0
+    }
+   ]
+  },
+  {
+   "say": "Then get warm and dry. Fast.",
+   "set": "room",
+   "time": "day",
+   "cam": "medium:kai",
+   "actors": [
+    {
+     "id": "kai",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "idle",
+     "mood": "sleepy",
+     "face": 0
+    }
+   ],
+   "fx": [],
+   "noCheck": true,
+   "pops": [
+    {
+     "text": "☕🔥",
+     "x": 0.5,
+     "y": 0.27,
+     "t": 0.3,
+     "size": 120
+    }
+   ]
+  },
+  {
+   "say": "And next time, check the ice first.",
+   "set": "snow",
+   "time": "day",
+   "cam": "medium:kai",
+   "actors": [
+    {
+     "id": "kai",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "point",
+     "mood": "confident",
+     "face": 0
+    }
+   ],
+   "props": [
+    {
+     "type": "icehole",
+     "at": [
+      0,
+      0,
+      1.2
+     ],
+     "hole": false,
+     "cracks": 0
+    }
+   ],
+   "fx": [
+    {
+     "type": "snow",
+     "t": 0
+    }
+   ]
+  },
+  {
+   "say": "At least 10 centimeters thick… for ONE person.",
+   "set": "snow",
+   "time": "day",
+   "cam": "close:kai",
+   "actors": [
+    {
+     "id": "kai",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "talk",
+     "mood": "confident",
+     "face": 0
+    }
+   ],
+   "props": [
+    {
+     "type": "icehole",
+     "at": [
+      0,
+      0,
+      1.2
+     ],
+     "hole": false,
+     "cracks": 0
+    }
+   ],
+   "speak": "At least ten centimeters thick… for one person.",
+   "pops": [
+    {
+     "text": "10 cm / 4 in",
+     "x": 0.5,
+     "y": 0.27,
+     "t": 0.3,
+     "size": 110
+    }
+   ],
+   "fx": [
+    {
+     "type": "snow",
+     "t": 0
+    }
+   ]
+  },
+  {
+   "say": "A whole group needs *much* thicker ice.",
+   "set": "snow",
+   "time": "day",
+   "cam": "wide",
+   "actors": [
+    {
+     "id": "kai",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "idle",
+     "mood": "shock",
+     "face": 0
+    }
+   ],
+   "props": [
+    {
+     "type": "icehole",
+     "at": [
+      0,
+      0,
+      1.2
+     ],
+     "hole": false,
+     "cracks": 0
+    }
+   ],
+   "crowd": {
+    "n": 10,
+    "area": [
+     -6,
+     -4,
+     6,
+     3
+    ],
+    "do": "idle",
+    "mood": "happy",
+    "face": 0,
+    "seed": 51
+   },
+   "fx": [
+    {
+     "type": "snow",
+     "t": 0
+    }
+   ]
+  },
+  {
+   "say": "Would YOU know what to do?",
+   "set": "snow",
+   "time": "day",
+   "cam": "close:kai",
+   "actors": [
+    {
+     "id": "kai",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "shrug",
+     "mood": "smile",
+     "face": 0
+    }
+   ],
+   "props": [
+    {
+     "type": "icehole",
+     "at": [
+      0,
+      0,
+      1.2
+     ],
+     "hole": false,
+     "cracks": 0
+    }
+   ],
+   "fx": [
+    {
+     "type": "snow",
+     "t": 0
+    }
+   ]
+  }
+ ]
+}

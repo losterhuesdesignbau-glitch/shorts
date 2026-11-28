@@ -358,5 +358,15 @@
   "plot": "big family to Paris, kid forgotten, burglars, traps: marbles, paint can, hot door handle",
   "twist": "reveal HOME ALONE",
   "file": "episodes/queue/movie_home_alone.json"
+ },
+ {
+  "date": "2026-11-28",
+  "series": "SURVIVAL",
+  "title": "What If YOU Fell Through the ICE? 🧊😱 (How to Survive)",
+  "topic": "falling through ice, 1-10-1 rule",
+  "hook": "YOU FELL THROUGH THE ICE",
+  "plot": "cold shock gasp, 1-10-1, turn back, kick and slide out, roll away, 10 cm ice for one person",
+  "twist": "don't stand up, roll away; groups need much thicker ice",
+  "file": "episodes/queue/survival_thin_ice.json"
  }
 ]
