@@ -348,5 +348,15 @@
   "plot": "clues wet paw prints + lavender smell; suspects Leo, Gus, Pearl",
   "twist": "Pearl's puppy Biscuit escaped from its lavender bubble bath and jumped into the fountain",
   "file": "episodes/queue/mystery_bubbles.json"
+ },
+ {
+  "date": "2026-11-28",
+  "series": "GUESS THE MII TOWN MOVIE",
+  "title": "Can YOU Guess This Movie? 🎬🎄 (Mii Town Edition) – Home Alone",
+  "topic": "Home Alone re-enacted by Miis",
+  "hook": "GUESS THE MOVIE",
+  "plot": "big family to Paris, kid forgotten, burglars, traps: marbles, paint can, hot door handle",
+  "twist": "reveal HOME ALONE",
+  "file": "episodes/queue/movie_home_alone.json"
  }
 ]

@@ -280,7 +280,7 @@
    "noCheck": true
   },
   {
-   "say": "but one kid is still *asleep* upstairs.",
+   "say": "but one kid is still *asleep* in bed.",
    "set": "room",
    "time": "dusk",
    "cam": {
