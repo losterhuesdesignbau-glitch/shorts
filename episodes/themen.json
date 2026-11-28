@@ -368,5 +368,15 @@
   "plot": "cold shock gasp, 1-10-1, turn back, kick and slide out, roll away, 10 cm ice for one person",
   "twist": "don't stand up, roll away; groups need much thicker ice",
   "file": "episodes/queue/survival_thin_ice.json"
+ },
+ {
+  "date": "2026-11-28",
+  "series": "DARK STORIES",
+  "title": "Every Morning, Footprints Lead to My Door… None Lead Away 👣😨",
+  "topic": "footprints in snow lead to door every morning",
+  "hook": "FOOTPRINTS TO MY DOOR",
+  "plot": "camera sees nobody, prints are her size, boots dry; at 3:13 footsteps up the stairs",
+  "twist": "next morning prints lead away from her door and her boots are soaking wet",
+  "file": "episodes/queue/dark_footprints.json"
  }
 ]

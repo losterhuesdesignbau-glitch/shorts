@@ -1,0 +1,766 @@
+{
+ "title": "Footprints",
+ "music": "dark",
+ "tts": {
+  "voice": "kokoro:af_heart",
+  "room": 0.05
+ },
+ "viral": {
+  "hook": "FOOTPRINTS\nTO MY DOOR 👣",
+  "series": "DARK STORIES #7",
+  "cta": "YES or NO? 👇",
+  "mid": "Who is walking there? 👇",
+  "share": "Send this to someone who lives alone 😨",
+  "loop": true
+ },
+ "meta": {
+  "title": "Every Morning, Footprints Lead to My Door… None Lead Away 👣😨",
+  "description": "Every morning there are fresh footprints in the snow – straight to my door. None lead away. The camera saw nobody. Then I measured them… Would YOU follow the footprints? 👇",
+  "hashtags": [
+   "darkstories",
+   "creepy",
+   "scary",
+   "storytime",
+   "miitown"
+  ],
+  "keywords": [
+   "creepy footprints story",
+   "scary story",
+   "dark story"
+  ],
+  "question": "Would YOU follow the footprints? 👇",
+  "language": "en"
+ },
+ "cast": {
+  "ivy": "@ivy",
+  "ghost": {
+   "char": "ivy",
+   "outfit": {
+    "glow": 0.5
+   }
+  },
+  "pearl": "@pearl"
+ },
+ "shots": [
+  {
+   "say": "Every morning: footprints in the snow…",
+   "set": "snowyard",
+   "time": "dusk",
+   "cam": "face:ivy",
+   "actors": [
+    {
+     "id": "ivy",
+     "at": [
+      7.4,
+      4.6
+     ],
+     "do": "look",
+     "mood": "scared",
+     "face": 200
+    }
+   ],
+   "props": [
+    {
+     "type": "footprints",
+     "at": [
+      9,
+      0,
+      4
+     ],
+     "n": 13
+    }
+   ],
+   "fx": [
+    {
+     "type": "snow",
+     "t": 0
+    }
+   ],
+   "sfx": [
+    [
+     "boom",
+     0.05
+    ]
+   ]
+  },
+  {
+   "say": "leading straight to my door.",
+   "set": "snowyard",
+   "time": "dusk",
+   "cam": {
+    "type": "free",
+    "eye": [
+     3.5,
+     6.5,
+     12
+    ],
+    "look": [
+     9,
+     1.5,
+     -6
+    ]
+   },
+   "actors": [],
+   "props": [
+    {
+     "type": "footprints",
+     "at": [
+      9,
+      0,
+      4
+     ],
+     "n": 13
+    }
+   ],
+   "fx": [
+    {
+     "type": "snow",
+     "t": 0
+    }
+   ],
+   "noActCheck": true
+  },
+  {
+   "say": "But none lead *away*.",
+   "set": "snowyard",
+   "time": "dusk",
+   "cam": "close:ivy",
+   "actors": [
+    {
+     "id": "ivy",
+     "at": [
+      7.4,
+      4.6
+     ],
+     "do": "idle",
+     "mood": "shock",
+     "face": 200
+    }
+   ],
+   "props": [
+    {
+     "type": "footprints",
+     "at": [
+      9,
+      0,
+      4
+     ],
+     "n": 13
+    }
+   ],
+   "pause": 0.3
+  },
+  {
+   "say": "Same size. Every day.",
+   "set": "snowyard",
+   "time": "dusk",
+   "cam": "medium:ivy",
+   "actors": [
+    {
+     "id": "ivy",
+     "at": [
+      7.4,
+      4.6
+     ],
+     "do": "hold",
+     "mood": "nervous",
+     "face": 200,
+     "hold": "phone"
+    }
+   ],
+   "props": [
+    {
+     "type": "footprints",
+     "at": [
+      9,
+      0,
+      4
+     ],
+     "n": 13
+    }
+   ]
+  },
+  {
+   "say": "My neighbor says it's the mailman.",
+   "set": "street",
+   "time": "day",
+   "cam": "medium:pearl",
+   "actors": [
+    {
+     "id": "pearl",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "talk",
+     "mood": "smile",
+     "face": 0
+    }
+   ]
+  },
+  {
+   "say": "But there's no mail on Sundays.",
+   "set": "street",
+   "time": "day",
+   "cam": "close:ivy",
+   "actors": [
+    {
+     "id": "ivy",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "think",
+     "mood": "nervous",
+     "face": 0
+    }
+   ]
+  },
+  {
+   "say": "So I set up a camera.",
+   "set": "snowyard",
+   "time": "dusk",
+   "cam": "medium:ivy",
+   "actors": [
+    {
+     "id": "ivy",
+     "at": [
+      7.4,
+      4.6
+     ],
+     "do": "point",
+     "mood": "confident",
+     "face": 200
+    }
+   ],
+   "props": [
+    {
+     "type": "footprints",
+     "at": [
+      9,
+      0,
+      4
+     ],
+     "n": 13
+    }
+   ],
+   "noCheck": true
+  },
+  {
+   "say": "Next morning: new footprints.",
+   "set": "snowyard",
+   "time": "dusk",
+   "cam": {
+    "type": "free",
+    "eye": [
+     3.5,
+     6.5,
+     12
+    ],
+    "look": [
+     9,
+     1.5,
+     -6
+    ]
+   },
+   "actors": [],
+   "props": [
+    {
+     "type": "footprints",
+     "at": [
+      9,
+      0,
+      4
+     ],
+     "n": 13
+    }
+   ],
+   "fx": [
+    {
+     "type": "snow",
+     "t": 0
+    }
+   ],
+   "counter": {
+    "label": "MORNING",
+    "from": 2,
+    "to": 2,
+    "y": 0.32
+   },
+   "noCheck": true
+  },
+  {
+   "say": "The camera saw *nobody*.",
+   "set": "snowyard",
+   "time": "dusk",
+   "cam": "close:ivy",
+   "actors": [
+    {
+     "id": "ivy",
+     "at": [
+      7.4,
+      4.6
+     ],
+     "do": "hold",
+     "mood": "panic",
+     "face": 200,
+     "hold": "phone"
+    }
+   ],
+   "props": [
+    {
+     "type": "footprints",
+     "at": [
+      9,
+      0,
+      4
+     ],
+     "n": 13
+    }
+   ],
+   "pops": [
+    {
+     "text": "📹 0 PEOPLE",
+     "x": 0.5,
+     "y": 0.27,
+     "t": 0.3,
+     "size": 100
+    }
+   ]
+  },
+  {
+   "say": "So I measured them.",
+   "set": "snowyard",
+   "time": "dusk",
+   "cam": "medium:ivy",
+   "actors": [
+    {
+     "id": "ivy",
+     "at": [
+      7.4,
+      4.6
+     ],
+     "do": "point",
+     "mood": "nervous",
+     "face": 200
+    }
+   ],
+   "props": [
+    {
+     "type": "footprints",
+     "at": [
+      9,
+      0,
+      4
+     ],
+     "n": 13
+    }
+   ],
+   "pops": [
+    {
+     "text": "📏",
+     "x": 0.5,
+     "y": 0.27,
+     "t": 0.3,
+     "size": 130
+    }
+   ]
+  },
+  {
+   "say": "Size six. *My* size.",
+   "set": "snowyard",
+   "time": "dusk",
+   "cam": "face:ivy",
+   "actors": [
+    {
+     "id": "ivy",
+     "at": [
+      7.4,
+      4.6
+     ],
+     "do": "idle",
+     "mood": "shock",
+     "face": 200
+    }
+   ],
+   "props": [
+    {
+     "type": "footprints",
+     "at": [
+      9,
+      0,
+      4
+     ],
+     "n": 13
+    }
+   ],
+   "sfx": [
+    [
+     "dun",
+     0.2
+    ]
+   ]
+  },
+  {
+   "say": "I checked my boots.",
+   "set": "room",
+   "time": "day",
+   "cam": "medium:ivy",
+   "actors": [
+    {
+     "id": "ivy",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "look",
+     "mood": "nervous",
+     "face": 0
+    }
+   ],
+   "noCheck": true,
+   "pops": [
+    {
+     "text": "🥾",
+     "x": 0.5,
+     "y": 0.27,
+     "t": 0.3,
+     "size": 140
+    }
+   ]
+  },
+  {
+   "say": "Bone *dry*.",
+   "set": "room",
+   "time": "day",
+   "cam": "close:ivy",
+   "actors": [
+    {
+     "id": "ivy",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "idle",
+     "mood": "confused",
+     "face": 0
+    }
+   ]
+  },
+  {
+   "say": "Last night, I stayed awake.",
+   "set": "room",
+   "time": "night",
+   "cam": "medium:ivy",
+   "actors": [
+    {
+     "id": "ivy",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "idle",
+     "mood": "nervous",
+     "face": 0
+    }
+   ]
+  },
+  {
+   "say": "At 3:13 a.m., I heard the front door open.",
+   "set": "room",
+   "time": "night",
+   "cam": "close:ivy",
+   "actors": [
+    {
+     "id": "ivy",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "idle",
+     "mood": "shock",
+     "face": 0
+    }
+   ],
+   "speak": "At three thirteen a.m., I heard the front door open.",
+   "props": [
+    {
+     "type": "door",
+     "at": [
+      -2.6,
+      0,
+      -1.0
+     ]
+    }
+   ],
+   "sfx": [
+    [
+     "creak",
+     0.6
+    ]
+   ]
+  },
+  {
+   "say": "Footsteps… walking up the stairs.",
+   "set": "room",
+   "time": "night",
+   "cam": "track:ghost",
+   "actors": [
+    {
+     "id": "ghost",
+     "at": [
+      0,
+      -6.2
+     ],
+     "do": "walk",
+     "mood": "neutral",
+     "face": 0,
+     "path": [
+      [
+       0,
+       0,
+       1.4
+      ],
+      [
+       0,
+       4.0,
+       -6.2
+      ]
+     ]
+    }
+   ],
+   "props": [
+    {
+     "type": "stairs",
+     "at": [
+      0,
+      0,
+      1.0
+     ]
+    }
+   ],
+   "pause": 0.2
+  },
+  {
+   "say": "They stopped right outside my room.",
+   "set": "room",
+   "time": "night",
+   "cam": "face:ivy",
+   "actors": [
+    {
+     "id": "ivy",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "idle",
+     "mood": "panic",
+     "face": 0
+    }
+   ],
+   "pause": 0.3
+  },
+  {
+   "say": "I didn't move. I didn't breathe.",
+   "set": "room",
+   "time": "night",
+   "cam": "close:ivy",
+   "actors": [
+    {
+     "id": "ivy",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "idle",
+     "mood": "scared",
+     "face": 0
+    }
+   ]
+  },
+  {
+   "say": "Then… silence.",
+   "set": "room",
+   "time": "night",
+   "cam": "medium:ivy",
+   "actors": [
+    {
+     "id": "ivy",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "idle",
+     "mood": "nervous",
+     "face": 0
+    }
+   ],
+   "pause": 0.4
+  },
+  {
+   "say": "This morning, there were new footprints.",
+   "set": "snowyard",
+   "time": "day",
+   "cam": {
+    "type": "free",
+    "eye": [
+     3.5,
+     6.5,
+     12
+    ],
+    "look": [
+     9,
+     1.5,
+     -6
+    ]
+   },
+   "actors": [],
+   "props": [
+    {
+     "type": "footprints",
+     "at": [
+      9,
+      0,
+      -7
+     ],
+     "n": 13,
+     "ry": 180
+    }
+   ],
+   "fx": [
+    {
+     "type": "snow",
+     "t": 0
+    }
+   ],
+   "noCheck": true
+  },
+  {
+   "say": "But this time… they lead *away*.",
+   "set": "snowyard",
+   "time": "day",
+   "cam": "medium:ivy",
+   "actors": [
+    {
+     "id": "ivy",
+     "at": [
+      7.4,
+      4.6
+     ],
+     "do": "look",
+     "mood": "shock",
+     "face": 200
+    }
+   ],
+   "props": [
+    {
+     "type": "footprints",
+     "at": [
+      9,
+      0,
+      -7
+     ],
+     "n": 13,
+     "ry": 180
+    }
+   ]
+  },
+  {
+   "say": "Away from *my* door.",
+   "set": "snowyard",
+   "time": "day",
+   "cam": {
+    "type": "free",
+    "eye": [
+     3.5,
+     6.5,
+     12
+    ],
+    "look": [
+     9,
+     1.5,
+     -6
+    ]
+   },
+   "actors": [],
+   "props": [
+    {
+     "type": "footprints",
+     "at": [
+      9,
+      0,
+      -7
+     ],
+     "n": 13,
+     "ry": 180
+    }
+   ],
+   "noActCheck": true,
+   "pause": 0.2
+  },
+  {
+   "say": "And my boots were soaking *wet*.",
+   "set": "room",
+   "time": "day",
+   "cam": "face:ivy",
+   "actors": [
+    {
+     "id": "ivy",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "idle",
+     "mood": "shock",
+     "face": 0
+    }
+   ],
+   "noCheck": true,
+   "pops": [
+    {
+     "text": "🥾💧",
+     "x": 0.5,
+     "y": 0.27,
+     "t": 0.3,
+     "size": 130
+    }
+   ],
+   "sfx": [
+    [
+     "boom",
+     0.2
+    ]
+   ]
+  },
+  {
+   "say": "Would YOU follow the footprints?",
+   "set": "snowyard",
+   "time": "day",
+   "cam": "close:ivy",
+   "actors": [
+    {
+     "id": "ivy",
+     "at": [
+      7.4,
+      4.6
+     ],
+     "do": "idle",
+     "mood": "scared",
+     "face": 200
+    }
+   ],
+   "props": [
+    {
+     "type": "footprints",
+     "at": [
+      9,
+      0,
+      -7
+     ],
+     "n": 13,
+     "ry": 180
+    }
+   ]
+  }
+ ]
+}
