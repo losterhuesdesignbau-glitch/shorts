@@ -12,7 +12,7 @@ Ablauf des Pakets:
 1. **Weiterplanen zuerst:** `send_later` für das Paket von MORGEN anlegen (`at` = `<morgen>T05:00:00[Europe/Berlin]`, `initiation` = `human_schedule`, Name/Text wie oben). Keine einzelnen `Short HH:MM`-Läufe mehr anlegen.
 2. Die 6 Folgen in Slot-Reihenfolge schreiben (Inhalte: Abschnitte 08:00 … 21:00 unten). In jede `meta` **`"slot": "HH:MM"`** eintragen – der Render-Job legt das Video damit fest auf diese Sendezeit (render_job.py → reschedule).
 3. Je Folge: themen.py check, `--stills` (EINE verkleinerte Vorschau ansehen, nur gezielt nachbessern), aussprache.py, alle ABLAUF-Prüfungen (Länge ≥ 45 s, Mii-Check, BILD≠TEXT = 0).
-4. **Reihenfolge Push:** 08:00 sofort pushen, sobald fertig (muss bis ~06:30 rendern), dann die übrigen nacheinander (jeweils eigener Commit, nicht gleichzeitig dieselbe Datei).
+4. (29.11.: Render-Workflow rendert pro Push nur die NEUEN Aufträge – vorher hat jeder Push alle wartenden neu gerendert und GitHub verstopft.) **Reihenfolge Push:** 08:00 sofort pushen, sobald fertig (muss bis ~06:30 rendern), dann die übrigen nacheinander (jeweils eigener Commit, nicht gleichzeitig dieselbe Datei).
 5. themen.py add für alle 6.
 6. Kontrollen wie bisher: pro Video ein `send_later` um SLOT+10 Min. (Render-Run-ID, Titel, Plattformen). Genau EINE Push je Video.
 7. Kurze Zusammenfassung an Lukas (6 Titel in 6 Zeilen).
