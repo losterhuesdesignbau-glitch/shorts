@@ -141,6 +141,15 @@ export async function rescheduleVideo(env, videoId, settings, { now = new Date()
                     WHERE video_id = ? AND status = 'cancelled' AND updated_at = ?`).bind(slot, iso, videoId, iso),
     env.DB.prepare('UPDATE videos SET slot_at = ?, updated_at = ? WHERE id = ?').bind(slot, iso, videoId),
   ]);
+  // 29.11.: Plattform-Takt auch beim Verschieben beachten (sonst ging z. B. ein 10:00-Video auch auf TikTok)
+  const hhmm = (String(formatLocal(slot, settings.timezone)).match(/(\d{1,2}:\d{2})\s*$/) || [])[1] || '';
+  const skipStmts = [];
+  for (const [pf, ps] of Object.entries(settings.platform_slots || {})) {
+    if (Array.isArray(ps) && ps.length && !ps.map((x) => String(x).padStart(5, '0')).includes(hhmm.padStart(5, '0')))
+      skipStmts.push(env.DB.prepare(`UPDATE publications SET status = 'cancelled', error = ?, updated_at = ? WHERE id = ? AND status = 'queued'`)
+        .bind(`Plattform-Takt: ${pf} nur ${ps.join(', ')}`, iso, `${videoId}:${pf}`));
+  }
+  if (skipStmts.length) await env.DB.batch(skipStmts);
   await logEvent(env, 'RESCHEDULED', { video_id: videoId, level: 'warn', message: `${reason} – neu geplant für ${formatLocal(slot, settings.timezone)}` });
   await refreshVideoStatus(env, videoId, settings);
   return slot;
