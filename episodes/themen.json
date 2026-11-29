@@ -388,5 +388,15 @@
   "plot": "Leo hides Pearl's glasses -> red 3h, gift, dance, cake -> yellow, glasses on her head -> green",
   "twist": "the light was never plugged in; town just obeys Pearl's face",
   "file": "episodes/queue/mii_traffic_light.json"
+ },
+ {
+  "date": "2026-11-29",
+  "series": "BUILD AN EMPIRE",
+  "title": "How a 17-Year-Old Built IKEA… Because a Table Didn't Fit in a Car 🔩🚗",
+  "topic": "IKEA origin: Ingvar Kamprad, flat pack",
+  "hook": "A TABLE THAT DIDN'T FIT",
+  "plot": "1943 age 17 pens, name I-K-E-A, 1948 furniture, 1956 table legs off, 1958 first store",
+  "twist": "started with money from dad for good grades; flat pack from a table that didn't fit in a car",
+  "file": "episodes/queue/empire_ikea.json"
  }
 ]

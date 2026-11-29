@@ -1,0 +1,717 @@
+{
+ "title": "IKEA",
+ "music": "epic",
+ "tts": {
+  "voice": "kokoro:af_heart",
+  "room": 0.05
+ },
+ "viral": {
+  "hook": "A TABLE THAT\nDIDN'T FIT 🚗",
+  "series": "BUILD AN EMPIRE #2",
+  "cta": "Which company next? 👇",
+  "mid": "Would YOU have thought of that? 👇",
+  "midAt": 0.85,
+  "share": "Send this to someone who loves flat-pack 🔩",
+  "loop": true
+ },
+ "meta": {
+  "title": "How a 17-Year-Old Built IKEA… Because a Table Didn't Fit in a Car 🔩🚗",
+  "slot": "10:00",
+  "description": "1943: a 17-year-old sells pens with money from his dad. 1956: a table doesn't fit in a car – and flat-pack furniture is born. Which company should we do next? 👇",
+  "hashtags": [
+   "buildanempire",
+   "business",
+   "ikea",
+   "history",
+   "miitown"
+  ],
+  "keywords": [
+   "ikea history",
+   "ingvar kamprad",
+   "flat pack furniture"
+  ],
+  "question": "Which company should we do next? 👇",
+  "language": "en"
+ },
+ "cast": {
+  "ingvar": "@finn",
+  "gillis": "@oscar",
+  "dad": "@hugo"
+ },
+ "shots": [
+  {
+   "say": "A teenager started by selling pens…",
+   "set": "street",
+   "time": "day",
+   "cam": "face:ingvar",
+   "actors": [
+    {
+     "id": "ingvar",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "hold",
+     "mood": "happy",
+     "face": 0,
+     "hold": "book"
+    }
+   ],
+   "sfx": [
+    [
+     "bassboom",
+     0.05
+    ]
+   ],
+   "noCheck": true
+  },
+  {
+   "say": "and built the biggest furniture store on Earth.",
+   "set": "street",
+   "time": "day",
+   "cam": "medium:ingvar",
+   "actors": [
+    {
+     "id": "ingvar",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "cheer",
+     "mood": "excited",
+     "face": 0
+    }
+   ],
+   "props": [
+    {
+     "type": "sign",
+     "at": [
+      2.4,
+      0,
+      -0.4
+     ],
+     "text": "IKEA"
+    }
+   ],
+   "fx": [
+    {
+     "type": "confetti",
+     "t": 0.3
+    }
+   ]
+  },
+  {
+   "say": "1943: Ingvar is just 17.",
+   "set": "street",
+   "time": "day",
+   "cam": "close:ingvar",
+   "actors": [
+    {
+     "id": "ingvar",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "idle",
+     "mood": "confident",
+     "face": 0
+    }
+   ],
+   "counter": {
+    "label": "YEAR",
+    "from": 1943,
+    "to": 1943,
+    "y": 0.32
+   },
+   "speak": "Nineteen forty-three: Ingvar is just seventeen."
+  },
+  {
+   "say": "His dad gave him some money for good grades.",
+   "set": "room",
+   "time": "day",
+   "cam": "group",
+   "actors": [
+    {
+     "id": "ingvar",
+     "at": [
+      -1.0,
+      1.2
+     ],
+     "do": "idle",
+     "mood": "happy",
+     "face": 0
+    },
+    {
+     "id": "dad",
+     "at": [
+      1.0,
+      1.2
+     ],
+     "do": "hold",
+     "mood": "smile",
+     "face": 300,
+     "hold": "coins"
+    }
+   ],
+   "noCheck": true
+  },
+  {
+   "say": "So he started selling pens, wallets and picture frames.",
+   "set": "room",
+   "time": "day",
+   "cam": "medium:ingvar",
+   "actors": [
+    {
+     "id": "ingvar",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "talk",
+     "mood": "excited",
+     "face": 0
+    }
+   ],
+   "pops": [
+    {
+     "text": "🖊️ 👛 🖼️",
+     "x": 0.5,
+     "y": 0.27,
+     "t": 0.25,
+     "size": 120
+    }
+   ],
+   "noCheck": true
+  },
+  {
+   "say": "He named his company after himself… and home.",
+   "set": "room",
+   "time": "day",
+   "cam": "close:ingvar",
+   "actors": [
+    {
+     "id": "ingvar",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "think",
+     "mood": "smug",
+     "face": 0
+    }
+   ],
+   "pops": [
+    {
+     "text": "I K E A",
+     "x": 0.5,
+     "y": 0.27,
+     "t": 0.25,
+     "size": 140
+    }
+   ]
+  },
+  {
+   "say": "I. K. for Ingvar Kamprad.",
+   "set": "room",
+   "time": "day",
+   "cam": "medium:ingvar",
+   "actors": [
+    {
+     "id": "ingvar",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "point",
+     "mood": "happy",
+     "face": 0
+    }
+   ],
+   "pops": [
+    {
+     "text": "I K = Ingvar Kamprad",
+     "x": 0.5,
+     "y": 0.27,
+     "t": 0.25,
+     "size": 80
+    }
+   ],
+   "speak": "I, K, for Ingvar Kamprad."
+  },
+  {
+   "say": "E for Elmtaryd, the family farm. A for Agunnaryd, his village.",
+   "set": "room",
+   "time": "day",
+   "cam": "medium:ingvar",
+   "actors": [
+    {
+     "id": "ingvar",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "talk",
+     "mood": "happy",
+     "face": 0
+    }
+   ],
+   "pops": [
+    {
+     "text": "E = Elmtaryd · A = Agunnaryd",
+     "x": 0.5,
+     "y": 0.27,
+     "t": 0.25,
+     "size": 70
+    }
+   ],
+   "speak": "E for Elmtaryd, the family farm. A for Agunnaryd, his village."
+  },
+  {
+   "say": "1948: he adds furniture.",
+   "set": "street",
+   "time": "day",
+   "cam": "medium:ingvar",
+   "actors": [
+    {
+     "id": "ingvar",
+     "at": [
+      0.8,
+      1.4
+     ],
+     "do": "point",
+     "mood": "excited",
+     "face": 0
+    }
+   ],
+   "props": [
+    {
+     "type": "table",
+     "at": [
+      -2.4,
+      0,
+      0.6
+     ]
+    },
+    {
+     "type": "chair",
+     "at": [
+      -0.6,
+      0,
+      0.4
+     ]
+    }
+   ],
+   "counter": {
+    "label": "YEAR",
+    "from": 1948,
+    "to": 1948,
+    "y": 0.32
+   },
+   "speak": "Nineteen forty-eight: he adds furniture."
+  },
+  {
+   "say": "But big furniture broke during shipping.",
+   "set": "street",
+   "time": "day",
+   "cam": "close:ingvar",
+   "actors": [
+    {
+     "id": "ingvar",
+     "at": [
+      0.8,
+      1.4
+     ],
+     "do": "facepalm",
+     "mood": "disappointed",
+     "face": 0
+    }
+   ],
+   "props": [
+    {
+     "type": "table",
+     "at": [
+      -2.4,
+      0,
+      0.6
+     ]
+    }
+   ],
+   "pops": [
+    {
+     "text": "📦💥",
+     "x": 0.5,
+     "y": 0.27,
+     "t": 0.25,
+     "size": 130
+    }
+   ]
+  },
+  {
+   "say": "1956: designer Gillis can't fit a table into his car.",
+   "set": "street",
+   "time": "day",
+   "cam": "group",
+   "actors": [
+    {
+     "id": "gillis",
+     "at": [
+      0.8,
+      1.8
+     ],
+     "do": "idle",
+     "mood": "confused",
+     "face": 300
+    }
+   ],
+   "props": [
+    {
+     "type": "table",
+     "at": [
+      -2.4,
+      0,
+      0.6
+     ]
+    },
+    {
+     "type": "car",
+     "at": [
+      -3.6,
+      0,
+      -1.0
+     ],
+     "ry": 90
+    }
+   ],
+   "counter": {
+    "label": "YEAR",
+    "from": 1956,
+    "to": 1956,
+    "y": 0.32
+   },
+   "speak": "Nineteen fifty-six: designer Gillis can't fit a table into his car."
+  },
+  {
+   "say": "So they take the legs off.",
+   "set": "street",
+   "time": "day",
+   "cam": "group",
+   "actors": [
+    {
+     "id": "gillis",
+     "at": [
+      0.8,
+      1.8
+     ],
+     "do": "idle",
+     "mood": "excited",
+     "face": 300
+    }
+   ],
+   "props": [
+    {
+     "type": "table",
+     "at": [
+      -2.4,
+      0,
+      0.6
+     ]
+    },
+    {
+     "type": "car",
+     "at": [
+      -3.6,
+      0,
+      -1.0
+     ],
+     "ry": 90
+    }
+   ],
+   "pops": [
+    {
+     "text": "🔧",
+     "x": 0.5,
+     "y": 0.27,
+     "t": 0.25,
+     "size": 130
+    }
+   ]
+  },
+  {
+   "say": "Flat-pack furniture is born.",
+   "set": "street",
+   "time": "day",
+   "cam": "group",
+   "actors": [
+    {
+     "id": "ingvar",
+     "at": [
+      -1.0,
+      1.2
+     ],
+     "do": "cheer",
+     "mood": "excited",
+     "face": 0
+    },
+    {
+     "id": "gillis",
+     "at": [
+      1.0,
+      1.2
+     ],
+     "do": "cheer",
+     "mood": "happy",
+     "face": 0
+    }
+   ],
+   "props": [
+    {
+     "type": "box",
+     "at": [
+      0,
+      0,
+      2.0
+     ]
+    }
+   ],
+   "sfx": [
+    [
+     "ding",
+     0.2
+    ]
+   ]
+  },
+  {
+   "say": "1958: the first store opens in Älmhult, Sweden.",
+   "set": "street",
+   "time": "day",
+   "cam": "wide",
+   "actors": [
+    {
+     "id": "ingvar",
+     "at": [
+      0,
+      1.4
+     ],
+     "do": "wave",
+     "mood": "happy",
+     "face": 0
+    }
+   ],
+   "props": [
+    {
+     "type": "sign",
+     "at": [
+      2.4,
+      0,
+      -0.4
+     ],
+     "text": "IKEA"
+    }
+   ],
+   "counter": {
+    "label": "YEAR",
+    "from": 1958,
+    "to": 1958,
+    "y": 0.32
+   },
+   "crowd": {
+    "n": 12,
+    "area": [
+     -8,
+     -9,
+     8,
+     -3
+    ],
+    "do": "idle",
+    "mood": "happy",
+    "face": 0,
+    "seed": 71
+   },
+   "speak": "Nineteen fifty-eight: the first store opens in Elmhult, Sweden."
+  },
+  {
+   "say": "Customers carry the boxes home…",
+   "set": "street",
+   "time": "day",
+   "cam": "track:dad",
+   "actors": [
+    {
+     "id": "dad",
+     "at": [
+      -3,
+      1.4
+     ],
+     "do": "walk",
+     "mood": "happy",
+     "face": 90,
+     "carry": "box",
+     "path": [
+      [
+       -3,
+       1.4
+      ],
+      [
+       2,
+       1.4
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "say": "and build the furniture themselves.",
+   "set": "room",
+   "time": "day",
+   "cam": "medium:dad",
+   "actors": [
+    {
+     "id": "dad",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "hold",
+     "mood": "confused",
+     "face": 0,
+     "hold": "book"
+    }
+   ],
+   "props": [
+    {
+     "type": "table",
+     "at": [
+      -2.4,
+      0,
+      0.6
+     ]
+    }
+   ],
+   "noCheck": true,
+   "pops": [
+    {
+     "text": "🔩🔩🔩",
+     "x": 0.5,
+     "y": 0.27,
+     "t": 0.25,
+     "size": 120
+    }
+   ]
+  },
+  {
+   "say": "It's cheaper for everyone.",
+   "set": "street",
+   "time": "day",
+   "cam": "close:ingvar",
+   "actors": [
+    {
+     "id": "ingvar",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "nod",
+     "mood": "smug",
+     "face": 0
+    }
+   ],
+   "props": [
+    {
+     "type": "sign",
+     "at": [
+      2.4,
+      0,
+      -0.4
+     ],
+     "text": "IKEA"
+    }
+   ]
+  },
+  {
+   "say": "Today? It's one of the biggest furniture sellers in the world.",
+   "set": "plaza",
+   "time": "day",
+   "cam": "wide",
+   "actors": [
+    {
+     "id": "ingvar",
+     "at": [
+      0,
+      1.4
+     ],
+     "do": "cheer",
+     "mood": "excited",
+     "face": 0
+    }
+   ],
+   "crowd": {
+    "n": 18,
+    "area": [
+     -10,
+     -11,
+     10,
+     -3
+    ],
+    "do": "cheer",
+    "mood": "happy",
+    "face": 0,
+    "seed": 72
+   },
+   "pops": [
+    {
+     "text": "🌍",
+     "x": 0.5,
+     "y": 0.27,
+     "t": 0.25,
+     "size": 140
+    }
+   ]
+  },
+  {
+   "say": "All because a table didn't fit in a car.",
+   "set": "street",
+   "time": "day",
+   "cam": "close:gillis",
+   "actors": [
+    {
+     "id": "gillis",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "shrug",
+     "mood": "laugh",
+     "face": 0
+    }
+   ],
+   "props": [
+    {
+     "type": "car",
+     "at": [
+      -3.6,
+      0,
+      -1.0
+     ],
+     "ry": 90
+    }
+   ]
+  },
+  {
+   "say": "Which company should we do next?",
+   "set": "street",
+   "time": "day",
+   "cam": "close:ingvar",
+   "actors": [
+    {
+     "id": "ingvar",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "shrug",
+     "mood": "smile",
+     "face": 0
+    }
+   ]
+  }
+ ]
+}
