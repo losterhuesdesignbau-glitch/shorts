@@ -33,9 +33,12 @@ jobs:
       parts: ${{ steps.p.outputs.parts }}
     steps:
       - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
       - id: m
         env:
           EVENT: ${{ github.event_name }}
+          BEFORE: ${{ github.event.before }}
+          SHA: ${{ github.sha }}
           EP_ID: ${{ github.event.client_payload.episode_id }}
           FILE: ${{ inputs.file }}
         run: |
@@ -45,8 +48,16 @@ jobs:
             python3 -c 'import json,os;print("matrix="+json.dumps({"include":[{"episode_id":"","file":os.environ["FILE"]}]}))' >> "$GITHUB_OUTPUT"
           else
             python3 - >> "$GITHUB_OUTPUT" <<'EOF'
-          import glob, json
+          import glob, json, os, subprocess
           files = sorted(glob.glob("episodes/queue/*.json"))
+          # 29.11.: bei Push NUR die in diesem Push neuen/geänderten Aufträge rendern (sonst rendert jeder Push alle wartenden Folgen erneut -> Stau)
+          before, sha = os.environ.get("BEFORE", ""), os.environ.get("SHA", "")
+          if os.environ.get("EVENT") == "push" and before and set(before) != {"0"}:
+              try:
+                  out = subprocess.run(["git", "diff", "--name-only", "--diff-filter=AMR", before, sha, "--", "episodes/queue/"], capture_output=True, text=True, check=True).stdout.split()
+                  files = sorted(f for f in out if f.endswith(".json") and os.path.exists(f))
+              except Exception as e:
+                  print("WARN diff:", e, flush=True)
           print("matrix=" + json.dumps({"include": [{"episode_id": "", "file": f} for f in files] or [{"episode_id": "", "file": ""}]}))
           EOF
           fi
