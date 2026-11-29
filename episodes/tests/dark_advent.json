@@ -1,0 +1,678 @@
+{
+ "title": "Door 25",
+ "music": "dark",
+ "tts": {
+  "voice": "kokoro:af_heart",
+  "room": 0.05
+ },
+ "viral": {
+  "hook": "DON'T OPEN\nDOOR 25 🚪",
+  "series": "DARK STORIES #8",
+  "cta": "YES or NO? 👇",
+  "mid": "What's behind door 25? 👇",
+  "share": "Send this to someone with an advent calendar 🎄",
+  "loop": true
+ },
+ "meta": {
+  "title": "My Advent Calendar Said: \"Don't Open Door 25\"… It Only Has 24 🚪😨",
+  "slot": "21:00",
+  "description": "Every morning my advent calendar gave me chocolate – and a note that came true. Then day 24 said: don't open door 25. Would YOU open it? 👇",
+  "hashtags": [
+   "darkstories",
+   "creepy",
+   "scary",
+   "christmas",
+   "miitown"
+  ],
+  "keywords": [
+   "creepy advent calendar",
+   "scary christmas story",
+   "dark story"
+  ],
+  "question": "Would YOU open door 25? 👇",
+  "language": "en"
+ },
+ "cast": {
+  "nora": "@nora",
+  "toby": "@toby"
+ },
+ "shots": [
+  {
+   "say": "My advent calendar has 24 little doors.",
+   "set": "room",
+   "time": "dusk",
+   "cam": "medium:nora",
+   "actors": [
+    {
+     "id": "nora",
+     "at": [
+      0.6,
+      1.2
+     ],
+     "do": "point",
+     "mood": "happy",
+     "face": 330
+    }
+   ],
+   "props": [
+    {
+     "type": "board",
+     "at": [
+      -1.8,
+      3.0,
+      -1.6
+     ],
+     "text": "1 2 3 4 5 6\n7 8 9 10 11 12\n13 14 15 16 17 18\n19 20 21 22 23 24"
+    }
+   ],
+   "sfx": [
+    [
+     "boom",
+     0.05
+    ]
+   ],
+   "speak": "My advent calendar has twenty-four little doors."
+  },
+  {
+   "say": "Every morning, I open one.",
+   "set": "room",
+   "time": "dusk",
+   "cam": "close:nora",
+   "actors": [
+    {
+     "id": "nora",
+     "at": [
+      0.6,
+      1.2
+     ],
+     "do": "idle",
+     "mood": "smile",
+     "face": 0
+    }
+   ],
+   "props": [
+    {
+     "type": "board",
+     "at": [
+      -1.8,
+      3.0,
+      -1.6
+     ],
+     "text": "1 2 3 4 5 6\n7 8 9 10 11 12\n13 14 15 16 17 18\n19 20 21 22 23 24"
+    }
+   ]
+  },
+  {
+   "say": "Inside: chocolate… and a tiny note.",
+   "set": "room",
+   "time": "dusk",
+   "cam": "medium:nora",
+   "actors": [
+    {
+     "id": "nora",
+     "at": [
+      0.6,
+      1.2
+     ],
+     "do": "hold",
+     "mood": "surprised",
+     "face": 0,
+     "hold": "paper"
+    }
+   ],
+   "props": [
+    {
+     "type": "board",
+     "at": [
+      -1.8,
+      3.0,
+      -1.6
+     ],
+     "text": "1 2 3 4 5 6\n7 8 9 10 11 12\n13 14 15 16 17 18\n19 20 21 22 23 24"
+    }
+   ],
+   "pops": [
+    {
+     "text": "🍫📝",
+     "x": 0.5,
+     "y": 0.27,
+     "t": 0.25,
+     "size": 120
+    }
+   ],
+   "noCheck": true
+  },
+  {
+   "say": "Day one: \"Wear the red scarf.\"",
+   "set": "room",
+   "time": "dusk",
+   "cam": "close:nora",
+   "actors": [
+    {
+     "id": "nora",
+     "at": [
+      0.6,
+      1.2
+     ],
+     "do": "hold",
+     "mood": "confused",
+     "face": 0,
+     "hold": "paper"
+    }
+   ],
+   "props": [
+    {
+     "type": "board",
+     "at": [
+      -1.8,
+      3.0,
+      -1.6
+     ],
+     "text": "1 2 3 4 5 6\n7 8 9 10 11 12\n13 14 15 16 17 18\n19 20 21 22 23 24"
+    }
+   ],
+   "pops": [
+    {
+     "text": "WEAR THE RED SCARF 📝",
+     "x": 0.5,
+     "y": 0.5,
+     "t": 0.15,
+     "size": 80,
+     "dur": 2.6,
+     "rise": 0
+    }
+   ]
+  },
+  {
+   "say": "That day, a snowstorm hit. Only I stayed warm.",
+   "set": "snowyard",
+   "time": "dusk",
+   "cam": "medium:nora",
+   "actors": [
+    {
+     "id": "nora",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "idle",
+     "mood": "happy",
+     "face": 0
+    }
+   ],
+   "fx": [
+    {
+     "type": "snow",
+     "t": 0
+    }
+   ]
+  },
+  {
+   "say": "Day nine: \"Don't take the bus.\"",
+   "set": "room",
+   "time": "dusk",
+   "cam": "close:nora",
+   "actors": [
+    {
+     "id": "nora",
+     "at": [
+      0.6,
+      1.2
+     ],
+     "do": "hold",
+     "mood": "think",
+     "face": 0,
+     "hold": "paper"
+    }
+   ],
+   "props": [
+    {
+     "type": "board",
+     "at": [
+      -1.8,
+      3.0,
+      -1.6
+     ],
+     "text": "1 2 3 4 5 6\n7 8 9 10 11 12\n13 14 15 16 17 18\n19 20 21 22 23 24"
+    }
+   ],
+   "pops": [
+    {
+     "text": "DON'T TAKE THE BUS 📝",
+     "x": 0.5,
+     "y": 0.5,
+     "t": 0.15,
+     "size": 80,
+     "dur": 2.6,
+     "rise": 0
+    }
+   ]
+  },
+  {
+   "say": "The bus broke down for three hours.",
+   "set": "street",
+   "time": "day",
+   "cam": "wide",
+   "actors": [
+    {
+     "id": "nora",
+     "at": [
+      0,
+      1.4
+     ],
+     "do": "idle",
+     "mood": "shock",
+     "face": 0
+    }
+   ],
+   "props": [
+    {
+     "type": "bus",
+     "at": [
+      -3,
+      0,
+      5.5
+     ],
+     "ry": 90
+    }
+   ],
+   "crowd": {
+    "n": 8,
+    "area": [
+     -8,
+     -4,
+     2,
+     3
+    ],
+    "do": "idle",
+    "mood": "angry",
+    "face": 0,
+    "seed": 101
+   }
+  },
+  {
+   "say": "Day fifteen: \"Hide your cookies.\"",
+   "set": "room",
+   "time": "dusk",
+   "cam": "close:nora",
+   "actors": [
+    {
+     "id": "nora",
+     "at": [
+      0.6,
+      1.2
+     ],
+     "do": "hold",
+     "mood": "smile",
+     "face": 0,
+     "hold": "paper"
+    }
+   ],
+   "props": [
+    {
+     "type": "board",
+     "at": [
+      -1.8,
+      3.0,
+      -1.6
+     ],
+     "text": "1 2 3 4 5 6\n7 8 9 10 11 12\n13 14 15 16 17 18\n19 20 21 22 23 24"
+    }
+   ],
+   "pops": [
+    {
+     "text": "HIDE YOUR COOKIES 📝",
+     "x": 0.5,
+     "y": 0.5,
+     "t": 0.15,
+     "size": 80,
+     "dur": 2.6,
+     "rise": 0
+    }
+   ]
+  },
+  {
+   "say": "My brother ate everyone's cookies but mine.",
+   "set": "kitchen",
+   "time": "day",
+   "cam": "group",
+   "actors": [
+    {
+     "id": "nora",
+     "at": [
+      -1.0,
+      1.2
+     ],
+     "do": "laugh",
+     "mood": "laugh",
+     "face": 0
+    },
+    {
+     "id": "toby",
+     "at": [
+      1.0,
+      1.2
+     ],
+     "do": "idle",
+     "mood": "nervous",
+     "face": 330
+    }
+   ],
+   "noCheck": true
+  },
+  {
+   "say": "Nobody else's calendar had notes.",
+   "set": "room",
+   "time": "dusk",
+   "cam": "medium:nora",
+   "actors": [
+    {
+     "id": "nora",
+     "at": [
+      0.6,
+      1.2
+     ],
+     "do": "think",
+     "mood": "nervous",
+     "face": 0
+    }
+   ],
+   "props": [
+    {
+     "type": "board",
+     "at": [
+      -1.8,
+      3.0,
+      -1.6
+     ],
+     "text": "1 2 3 4 5 6\n7 8 9 10 11 12\n13 14 15 16 17 18\n19 20 21 22 23 24"
+    }
+   ]
+  },
+  {
+   "say": "Day 24: \"Don't open door 25.\"",
+   "set": "room",
+   "time": "dusk",
+   "cam": "face:nora",
+   "actors": [
+    {
+     "id": "nora",
+     "at": [
+      0.6,
+      1.2
+     ],
+     "do": "hold",
+     "mood": "scared",
+     "face": 0,
+     "hold": "paper"
+    }
+   ],
+   "props": [
+    {
+     "type": "board",
+     "at": [
+      -1.8,
+      3.0,
+      -1.6
+     ],
+     "text": "1 2 3 4 5 6\n7 8 9 10 11 12\n13 14 15 16 17 18\n19 20 21 22 23 24"
+    }
+   ],
+   "pops": [
+    {
+     "text": "DON'T OPEN DOOR 25 📝",
+     "x": 0.5,
+     "y": 0.5,
+     "t": 0.15,
+     "size": 80,
+     "dur": 2.6,
+     "rise": 0
+    }
+   ],
+   "sfx": [
+    [
+     "dun",
+     0.3
+    ]
+   ],
+   "speak": "Day twenty-four: Don't open door twenty-five."
+  },
+  {
+   "say": "But the calendar only has 24 doors.",
+   "set": "room",
+   "time": "dusk",
+   "cam": "medium:nora",
+   "actors": [
+    {
+     "id": "nora",
+     "at": [
+      0.6,
+      1.2
+     ],
+     "do": "point",
+     "mood": "confused",
+     "face": 330
+    }
+   ],
+   "props": [
+    {
+     "type": "board",
+     "at": [
+      -1.8,
+      3.0,
+      -1.6
+     ],
+     "text": "1 2 3 4 5 6\n7 8 9 10 11 12\n13 14 15 16 17 18\n19 20 21 22 23 24"
+    }
+   ],
+   "speak": "But the calendar only has twenty-four doors."
+  },
+  {
+   "say": "On Christmas morning, I counted them again.",
+   "set": "room",
+   "time": "day",
+   "cam": "close:nora",
+   "actors": [
+    {
+     "id": "nora",
+     "at": [
+      0.6,
+      1.2
+     ],
+     "do": "look",
+     "mood": "nervous",
+     "face": 0
+    }
+   ],
+   "props": [
+    {
+     "type": "board",
+     "at": [
+      -1.8,
+      3.0,
+      -1.6
+     ],
+     "text": "1 2 3 4 5 6\n7 8 9 10 11 12\n13 14 15 16 17 18\n19 20 21 22 23 24 25"
+    }
+   ]
+  },
+  {
+   "say": "Twenty-five.",
+   "set": "room",
+   "time": "day",
+   "cam": "face:nora",
+   "actors": [
+    {
+     "id": "nora",
+     "at": [
+      0.6,
+      1.2
+     ],
+     "do": "idle",
+     "mood": "shock",
+     "face": 0
+    }
+   ],
+   "props": [
+    {
+     "type": "board",
+     "at": [
+      -1.8,
+      3.0,
+      -1.6
+     ],
+     "text": "1 2 3 4 5 6\n7 8 9 10 11 12\n13 14 15 16 17 18\n19 20 21 22 23 24 25"
+    }
+   ],
+   "pause": 0.4
+  },
+  {
+   "say": "Door 25 was already open.",
+   "set": "room",
+   "time": "day",
+   "cam": "medium:nora",
+   "actors": [
+    {
+     "id": "nora",
+     "at": [
+      0.6,
+      1.2
+     ],
+     "do": "idle",
+     "mood": "scared",
+     "face": 0
+    }
+   ],
+   "props": [
+    {
+     "type": "board",
+     "at": [
+      -1.8,
+      3.0,
+      -1.6
+     ],
+     "text": "1 2 3 4 5 6\n7 8 9 10 11 12\n13 14 15 16 17 18\n19 20 21 22 23 24 25"
+    }
+   ],
+   "speak": "Door twenty-five was already open.",
+   "noCheck": true
+  },
+  {
+   "say": "And it was *empty*.",
+   "set": "room",
+   "time": "day",
+   "cam": "close:nora",
+   "actors": [
+    {
+     "id": "nora",
+     "at": [
+      0.6,
+      1.2
+     ],
+     "do": "idle",
+     "mood": "panic",
+     "face": 0
+    }
+   ],
+   "props": [
+    {
+     "type": "board",
+     "at": [
+      -1.8,
+      3.0,
+      -1.6
+     ],
+     "text": "1 2 3 4 5 6\n7 8 9 10 11 12\n13 14 15 16 17 18\n19 20 21 22 23 24 25"
+    }
+   ],
+   "pause": 0.3
+  },
+  {
+   "say": "Then I found a note on my pillow.",
+   "set": "room",
+   "time": "day",
+   "cam": "medium:nora",
+   "actors": [
+    {
+     "id": "nora",
+     "at": [
+      -4.4,
+      -3.0
+     ],
+     "do": "hold",
+     "mood": "scared",
+     "face": 0,
+     "hold": "paper"
+    }
+   ]
+  },
+  {
+   "say": "\"Thank you for letting me out.\"",
+   "set": "room",
+   "time": "day",
+   "cam": "face:nora",
+   "actors": [
+    {
+     "id": "nora",
+     "at": [
+      -4.4,
+      -3.0
+     ],
+     "do": "hold",
+     "mood": "panic",
+     "face": 0,
+     "hold": "paper"
+    }
+   ],
+   "pops": [
+    {
+     "text": "THANK YOU FOR LETTING ME OUT 📝",
+     "x": 0.5,
+     "y": 0.5,
+     "t": 0.15,
+     "size": 54,
+     "dur": 2.6,
+     "rise": 0
+    }
+   ],
+   "sfx": [
+    [
+     "boom",
+     0.2
+    ]
+   ],
+   "pause": 0.3
+  },
+  {
+   "say": "Would YOU open door 25?",
+   "set": "room",
+   "time": "day",
+   "cam": "close:nora",
+   "actors": [
+    {
+     "id": "nora",
+     "at": [
+      0.6,
+      1.2
+     ],
+     "do": "idle",
+     "mood": "scared",
+     "face": 0
+    }
+   ],
+   "props": [
+    {
+     "type": "board",
+     "at": [
+      -1.8,
+      3.0,
+      -1.6
+     ],
+     "text": "1 2 3 4 5 6\n7 8 9 10 11 12\n13 14 15 16 17 18\n19 20 21 22 23 24 25"
+    }
+   ],
+   "speak": "Would you open door twenty-five?",
+   "noActCheck": true
+  }
+ ]
+}
