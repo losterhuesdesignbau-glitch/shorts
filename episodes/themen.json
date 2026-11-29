@@ -398,5 +398,15 @@
   "plot": "1943 age 17 pens, name I-K-E-A, 1948 furniture, 1956 table legs off, 1958 first store",
   "twist": "started with money from dad for good grades; flat pack from a table that didn't fit in a car",
   "file": "episodes/queue/empire_ikea.json"
+ },
+ {
+  "date": "2026-11-29",
+  "series": "MII TOWN MYSTERY",
+  "title": "Who Stole the Star From Mii Town's Christmas Tree? ⭐🕵️ (Can YOU Solve It?)",
+  "topic": "Christmas tree star stolen before lighting",
+  "hook": "WHO STOLE THE STAR",
+  "plot": "clues gold glitter + note sorry back by 6; suspects Leo, Zoe, Gus",
+  "twist": "Zoe took it to fix the broken light and glittered it, brought it back at 6",
+  "file": "episodes/queue/mystery_xmas_star.json"
  }
 ]

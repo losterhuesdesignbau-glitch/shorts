@@ -1,0 +1,744 @@
+{
+ "title": "Christmas Star",
+ "music": "mystery",
+ "tts": {
+  "voice": "kokoro:af_heart",
+  "room": 0.05
+ },
+ "viral": {
+  "hook": "WHO STOLE\nTHE STAR? ⭐",
+  "series": "MII TOWN MYSTERY #3",
+  "cta": "Did you guess it? 👇",
+  "mid": "Who did it? Comment 1, 2 or 3 👇",
+  "midAt": 0.62,
+  "share": "Send this to the best detective you know 🕵️",
+  "loop": true
+ },
+ "meta": {
+  "title": "Who Stole the Star From Mii Town's Christmas Tree? ⭐🕵️ (Can YOU Solve It?)",
+  "slot": "12:30",
+  "description": "The star is gone – and the tree lighting is tonight. Detective Noah found gold glitter and a strange note. Three suspects: Leo, Zoe and Gus. Who did it – 1, 2 or 3? 👇",
+  "hashtags": [
+   "miitownmystery",
+   "mystery",
+   "miitown",
+   "christmas",
+   "whodunit"
+  ],
+  "keywords": [
+   "mii town mystery",
+   "christmas mystery",
+   "can you solve it"
+  ],
+  "question": "Who did YOU suspect – 1, 2 or 3? 👇",
+  "language": "en"
+ },
+ "cast": {
+  "rex": "@rex",
+  "noah": "@noah",
+  "leo": "@leo",
+  "zoe": "@zoe",
+  "gus": "@gus"
+ },
+ "shots": [
+  {
+   "say": "Someone stole Mii Town's Christmas *star*.",
+   "set": "plaza",
+   "time": "day",
+   "cam": "face:rex",
+   "actors": [
+    {
+     "id": "rex",
+     "at": [
+      0.8,
+      1.4
+     ],
+     "do": "idle",
+     "mood": "shock",
+     "face": 330
+    }
+   ],
+   "props": [
+    {
+     "type": "xmastree",
+     "at": [
+      -2.8,
+      0,
+      -0.6
+     ],
+     "star": false,
+     "s": 1.3
+    }
+   ],
+   "sfx": [
+    [
+     "bassboom",
+     0.05
+    ]
+   ]
+  },
+  {
+   "say": "And the tree lighting is *tonight*.",
+   "set": "plaza",
+   "time": "day",
+   "cam": "medium:rex",
+   "actors": [
+    {
+     "id": "rex",
+     "at": [
+      0.8,
+      1.4
+     ],
+     "do": "wavearms",
+     "mood": "panic",
+     "face": 330
+    }
+   ],
+   "props": [
+    {
+     "type": "xmastree",
+     "at": [
+      -2.8,
+      0,
+      -0.6
+     ],
+     "star": false,
+     "s": 1.3
+    }
+   ]
+  },
+  {
+   "say": "Detective Noah found two clues.",
+   "set": "plaza",
+   "time": "day",
+   "cam": "medium:noah",
+   "actors": [
+    {
+     "id": "noah",
+     "at": [
+      0.8,
+      1.4
+     ],
+     "do": "think",
+     "mood": "think",
+     "face": 330
+    }
+   ],
+   "props": [
+    {
+     "type": "xmastree",
+     "at": [
+      -2.8,
+      0,
+      -0.6
+     ],
+     "star": false,
+     "s": 1.3
+    }
+   ]
+  },
+  {
+   "say": "Clue one: gold glitter all over the ground.",
+   "set": "plaza",
+   "time": "day",
+   "cam": "medium:noah",
+   "actors": [
+    {
+     "id": "noah",
+     "at": [
+      0.8,
+      1.4
+     ],
+     "do": "point",
+     "mood": "surprised",
+     "face": 300
+    }
+   ],
+   "props": [
+    {
+     "type": "xmastree",
+     "at": [
+      -2.8,
+      0,
+      -0.6
+     ],
+     "star": false,
+     "s": 1.3
+    }
+   ],
+   "fx": [
+    {
+     "type": "sparkle",
+     "t": 0.3
+    }
+   ],
+   "pops": [
+    {
+     "text": "✨✨✨",
+     "x": 0.5,
+     "y": 0.27,
+     "t": 0.25,
+     "size": 110
+    }
+   ]
+  },
+  {
+   "say": "Clue two: a little note.",
+   "set": "plaza",
+   "time": "day",
+   "cam": "close:noah",
+   "actors": [
+    {
+     "id": "noah",
+     "at": [
+      0.8,
+      1.4
+     ],
+     "do": "hold",
+     "mood": "confused",
+     "face": 0,
+     "hold": "paper"
+    }
+   ],
+   "props": [
+    {
+     "type": "xmastree",
+     "at": [
+      -2.8,
+      0,
+      -0.6
+     ],
+     "star": false,
+     "s": 1.3
+    }
+   ],
+   "noCheck": true
+  },
+  {
+   "say": "It says: \"Sorry! Back by 6 p.m.\"",
+   "set": "plaza",
+   "time": "day",
+   "cam": "close:noah",
+   "actors": [
+    {
+     "id": "noah",
+     "at": [
+      0.8,
+      1.4
+     ],
+     "do": "hold",
+     "mood": "think",
+     "face": 0,
+     "hold": "paper"
+    }
+   ],
+   "props": [
+    {
+     "type": "xmastree",
+     "at": [
+      -2.8,
+      0,
+      -0.6
+     ],
+     "star": false,
+     "s": 1.3
+    }
+   ],
+   "speak": "It says: Sorry! Back by six p.m.",
+   "pops": [
+    {
+     "text": "📝 SORRY! BACK BY 6",
+     "x": 0.5,
+     "y": 0.27,
+     "t": 0.25,
+     "size": 80
+    }
+   ],
+   "noCheck": true
+  },
+  {
+   "say": "Three suspects.",
+   "set": "plaza",
+   "time": "day",
+   "cam": "group",
+   "actors": [
+    {
+     "id": "leo",
+     "at": [
+      -1.7,
+      1.2
+     ],
+     "do": "idle",
+     "mood": "grin",
+     "face": 0
+    },
+    {
+     "id": "zoe",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "idle",
+     "mood": "nervous",
+     "face": 0
+    },
+    {
+     "id": "gus",
+     "at": [
+      1.7,
+      1.2
+     ],
+     "do": "idle",
+     "mood": "happy",
+     "face": 0
+    }
+   ],
+   "pause": 0.2
+  },
+  {
+   "say": "Number one: Prankster Leo.",
+   "set": "plaza",
+   "time": "day",
+   "cam": "medium:leo",
+   "actors": [
+    {
+     "id": "leo",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "wave",
+     "mood": "grin",
+     "face": 0
+    }
+   ],
+   "pops": [
+    {
+     "text": "1",
+     "x": 0.82,
+     "y": 0.2,
+     "t": 0.05,
+     "size": 170
+    }
+   ]
+  },
+  {
+   "say": "\"A star? Way too easy for me!\"",
+   "set": "plaza",
+   "time": "day",
+   "cam": "close:leo",
+   "actors": [
+    {
+     "id": "leo",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "laugh",
+     "mood": "laugh",
+     "face": 0
+    }
+   ]
+  },
+  {
+   "say": "Number two: Zoe.",
+   "set": "room",
+   "time": "day",
+   "cam": "medium:zoe",
+   "actors": [
+    {
+     "id": "zoe",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "wave",
+     "mood": "nervous",
+     "face": 0
+    }
+   ],
+   "pops": [
+    {
+     "text": "2",
+     "x": 0.82,
+     "y": 0.2,
+     "t": 0.05,
+     "size": 170
+    }
+   ]
+  },
+  {
+   "say": "She spent all week making glitter cards.",
+   "set": "room",
+   "time": "day",
+   "cam": "close:zoe",
+   "actors": [
+    {
+     "id": "zoe",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "hold",
+     "mood": "happy",
+     "face": 0,
+     "hold": "paper"
+    }
+   ],
+   "fx": [
+    {
+     "type": "sparkle",
+     "t": 0.3
+    }
+   ],
+   "noCheck": true
+  },
+  {
+   "say": "Number three: Gus the baker.",
+   "set": "street",
+   "time": "day",
+   "cam": "medium:gus",
+   "actors": [
+    {
+     "id": "gus",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "wave",
+     "mood": "happy",
+     "face": 0
+    }
+   ],
+   "pops": [
+    {
+     "text": "3",
+     "x": 0.82,
+     "y": 0.2,
+     "t": 0.05,
+     "size": 170
+    }
+   ]
+  },
+  {
+   "say": "He's baking a giant star cookie for tonight.",
+   "set": "street",
+   "time": "day",
+   "cam": "close:gus",
+   "actors": [
+    {
+     "id": "gus",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "talk",
+     "mood": "excited",
+     "face": 0
+    }
+   ],
+   "pops": [
+    {
+     "text": "🍪⭐",
+     "x": 0.5,
+     "y": 0.27,
+     "t": 0.25,
+     "size": 130
+    }
+   ],
+   "noCheck": true
+  },
+  {
+   "say": "Who did it? Comment 1, 2 or 3.",
+   "set": "plaza",
+   "time": "day",
+   "cam": "face:noah",
+   "actors": [
+    {
+     "id": "noah",
+     "at": [
+      0.8,
+      1.4
+     ],
+     "do": "think",
+     "mood": "think",
+     "face": 0
+    }
+   ],
+   "props": [
+    {
+     "type": "xmastree",
+     "at": [
+      -2.8,
+      0,
+      -0.6
+     ],
+     "star": false,
+     "s": 1.3
+    }
+   ],
+   "speak": "Who did it? Comment one, two, or three."
+  },
+  {
+   "say": "It was… *Zoe*!",
+   "set": "room",
+   "time": "day",
+   "cam": "face:zoe",
+   "actors": [
+    {
+     "id": "zoe",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "idle",
+     "mood": "nervous",
+     "face": 0
+    }
+   ],
+   "pause": 0.8,
+   "sfx": [
+    [
+     "dun",
+     0.3
+    ]
+   ]
+  },
+  {
+   "say": "The star's light was broken.",
+   "set": "room",
+   "time": "day",
+   "cam": "close:zoe",
+   "actors": [
+    {
+     "id": "zoe",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "idle",
+     "mood": "sad",
+     "face": 0
+    }
+   ],
+   "pops": [
+    {
+     "text": "⭐💡❌",
+     "x": 0.5,
+     "y": 0.27,
+     "t": 0.25,
+     "size": 120
+    }
+   ]
+  },
+  {
+   "say": "So she took it home to fix it…",
+   "set": "room",
+   "time": "day",
+   "cam": "medium:zoe",
+   "actors": [
+    {
+     "id": "zoe",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "think",
+     "mood": "confident",
+     "face": 0
+    }
+   ],
+   "noCheck": true
+  },
+  {
+   "say": "and covered it in glitter.",
+   "set": "room",
+   "time": "day",
+   "cam": "medium:zoe",
+   "actors": [
+    {
+     "id": "zoe",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "cheer",
+     "mood": "excited",
+     "face": 0
+    }
+   ],
+   "fx": [
+    {
+     "type": "sparkle",
+     "t": 0.2
+    }
+   ],
+   "pops": [
+    {
+     "text": "✨⭐✨",
+     "x": 0.5,
+     "y": 0.27,
+     "t": 0.25,
+     "size": 130
+    }
+   ]
+  },
+  {
+   "say": "At 6 p.m., she brought it back.",
+   "set": "plaza",
+   "time": "dusk",
+   "cam": "track:zoe",
+   "actors": [
+    {
+     "id": "zoe",
+     "at": [
+      -4,
+      1.4
+     ],
+     "do": "walk",
+     "mood": "happy",
+     "face": 90,
+     "path": [
+      [
+       -4,
+       1.4
+      ],
+      [
+       0.6,
+       1.4
+      ]
+     ]
+    }
+   ],
+   "props": [
+    {
+     "type": "xmastree",
+     "at": [
+      -2.8,
+      0,
+      -0.6
+     ],
+     "star": false,
+     "s": 1.3
+    }
+   ],
+   "speak": "At six p.m., she brought it back."
+  },
+  {
+   "say": "And the tree lit up brighter than ever.",
+   "set": "plaza",
+   "time": "night",
+   "cam": "wide",
+   "actors": [
+    {
+     "id": "zoe",
+     "at": [
+      0.8,
+      1.4
+     ],
+     "do": "cheer",
+     "mood": "excited",
+     "face": 0
+    }
+   ],
+   "props": [
+    {
+     "type": "xmastree",
+     "at": [
+      -2.8,
+      0,
+      -0.6
+     ],
+     "s": 1.3
+    }
+   ],
+   "crowd": {
+    "n": 14,
+    "area": [
+     -10,
+     -11,
+     10,
+     -3
+    ],
+    "do": "cheer",
+    "mood": "happy",
+    "face": 0,
+    "seed": 81
+   },
+   "fx": [
+    {
+     "type": "sparkle",
+     "t": 0.1
+    },
+    {
+     "type": "confetti",
+     "t": 0.3
+    }
+   ],
+   "sfx": [
+    [
+     "cheer",
+     0.2
+    ]
+   ]
+  },
+  {
+   "say": "Glitter on the ground. A note. Case closed.",
+   "set": "plaza",
+   "time": "night",
+   "cam": "medium:noah",
+   "actors": [
+    {
+     "id": "noah",
+     "at": [
+      0.8,
+      1.4
+     ],
+     "do": "nod",
+     "mood": "smug",
+     "face": 0
+    }
+   ],
+   "props": [
+    {
+     "type": "xmastree",
+     "at": [
+      -2.8,
+      0,
+      -0.6
+     ],
+     "s": 1.3
+    }
+   ]
+  },
+  {
+   "say": "Did you guess it?",
+   "set": "plaza",
+   "time": "night",
+   "cam": "close:noah",
+   "actors": [
+    {
+     "id": "noah",
+     "at": [
+      0.8,
+      1.4
+     ],
+     "do": "idle",
+     "mood": "wink",
+     "face": 0
+    }
+   ],
+   "props": [
+    {
+     "type": "xmastree",
+     "at": [
+      -2.8,
+      0,
+      -0.6
+     ],
+     "s": 1.3
+    }
+   ]
+  }
+ ]
+}
