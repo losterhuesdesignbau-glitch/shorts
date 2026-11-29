@@ -378,5 +378,15 @@
   "plot": "camera sees nobody, prints are her size, boots dry; at 3:13 footsteps up the stairs",
   "twist": "next morning prints lead away from her door and her boots are soaking wet",
   "file": "episodes/queue/dark_footprints.json"
+ },
+ {
+  "date": "2026-11-29",
+  "series": "IN MII TOWN",
+  "title": "In Mii Town, the Only Traffic Light Runs on Grandma's MOOD 🚦👵",
+  "topic": "traffic light controlled by grandma's mood",
+  "hook": "HER MOOD CONTROLS TRAFFIC",
+  "plot": "Leo hides Pearl's glasses -> red 3h, gift, dance, cake -> yellow, glasses on her head -> green",
+  "twist": "the light was never plugged in; town just obeys Pearl's face",
+  "file": "episodes/queue/mii_traffic_light.json"
  }
 ]

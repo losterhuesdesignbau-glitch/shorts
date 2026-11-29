@@ -1,0 +1,973 @@
+{
+ "title": "Traffic Light",
+ "music": "mystery",
+ "tts": {
+  "voice": "kokoro:af_heart",
+  "room": 0.05
+ },
+ "viral": {
+  "hook": "HER MOOD\nCONTROLS TRAFFIC 🚦",
+  "series": "IN MII TOWN #3",
+  "cta": "YES or NO? 👇",
+  "mid": "What would YOU do? 👇",
+  "share": "Send this to the grumpiest person you know 🚦",
+  "loop": true
+ },
+ "meta": {
+  "title": "In Mii Town, the Only Traffic Light Runs on Grandma's MOOD 🚦👵",
+  "slot": "08:00",
+  "description": "Happy Grandma Pearl = green. Grumpy Grandma Pearl = red. Then Prankster Leo hid her glasses… Would YOU stop for Grandma Pearl? 👇",
+  "hashtags": [
+   "miitown",
+   "weirdtowns",
+   "weirdrules",
+   "funny",
+   "animation"
+  ],
+  "keywords": [
+   "mii town",
+   "weird town rules",
+   "traffic light"
+  ],
+  "question": "Would YOU stop for Grandma Pearl? 👇",
+  "language": "en"
+ },
+ "cast": {
+  "pearl": "@pearl",
+  "leo": "@leo",
+  "rex": "@rex",
+  "lily": "@lily",
+  "noah": "@noah",
+  "gus": "@gus"
+ },
+ "shots": [
+  {
+   "say": "In Mii Town, one light rules *everything*.",
+   "set": "street",
+   "time": "day",
+   "cam": "medium:pearl",
+   "actors": [
+    {
+     "id": "pearl",
+     "at": [
+      0.4,
+      1.2
+     ],
+     "do": "idle",
+     "mood": "smile",
+     "face": 0
+    }
+   ],
+   "props": [
+    {
+     "type": "trafficlight",
+     "at": [
+      3.4,
+      0,
+      -0.8
+     ],
+     "on": "green"
+    }
+   ],
+   "sfx": [
+    [
+     "bassboom",
+     0.05
+    ]
+   ]
+  },
+  {
+   "say": "And it depends on Grandma Pearl's *mood*.",
+   "set": "street",
+   "time": "day",
+   "cam": "close:pearl",
+   "actors": [
+    {
+     "id": "pearl",
+     "at": [
+      0.4,
+      1.2
+     ],
+     "do": "idle",
+     "mood": "smug",
+     "face": 0
+    }
+   ],
+   "props": [
+    {
+     "type": "trafficlight",
+     "at": [
+      3.4,
+      0,
+      -0.8
+     ],
+     "on": "green"
+    }
+   ]
+  },
+  {
+   "say": "Happy Pearl? Green light.",
+   "set": "street",
+   "time": "day",
+   "cam": "medium:pearl",
+   "actors": [
+    {
+     "id": "pearl",
+     "at": [
+      0.4,
+      1.2
+     ],
+     "do": "laugh",
+     "mood": "laugh",
+     "face": 0
+    }
+   ],
+   "props": [
+    {
+     "type": "trafficlight",
+     "at": [
+      3.4,
+      0,
+      -0.8
+     ],
+     "on": "green"
+    }
+   ]
+  },
+  {
+   "say": "Grumpy Pearl? *Red*.",
+   "set": "street",
+   "time": "day",
+   "cam": "medium:pearl",
+   "actors": [
+    {
+     "id": "pearl",
+     "at": [
+      0.4,
+      1.2
+     ],
+     "do": "idle",
+     "mood": "angry",
+     "face": 0
+    }
+   ],
+   "props": [
+    {
+     "type": "trafficlight",
+     "at": [
+      3.4,
+      0,
+      -0.8
+     ],
+     "on": "red"
+    }
+   ],
+   "sfx": [
+    [
+     "dun",
+     0.2
+    ]
+   ]
+  },
+  {
+   "say": "On Monday, Prankster Leo hid her glasses.",
+   "set": "street",
+   "time": "day",
+   "cam": "track:leo",
+   "actors": [
+    {
+     "id": "leo",
+     "at": [
+      -3,
+      1.2
+     ],
+     "do": "sneak",
+     "mood": "evil",
+     "face": 90,
+     "path": [
+      [
+       -3,
+       1.2
+      ],
+      [
+       1.5,
+       1.2
+      ]
+     ]
+    }
+   ],
+   "props": [
+    {
+     "type": "trafficlight",
+     "at": [
+      3.4,
+      0,
+      -0.8
+     ],
+     "on": "green"
+    }
+   ],
+   "pops": [
+    {
+     "text": "👓",
+     "x": 0.5,
+     "y": 0.27,
+     "t": 0.3,
+     "size": 130
+    }
+   ]
+  },
+  {
+   "say": "Pearl couldn't find them anywhere.",
+   "set": "room",
+   "time": "day",
+   "cam": "medium:pearl",
+   "actors": [
+    {
+     "id": "pearl",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "look",
+     "mood": "confused",
+     "face": 0
+    }
+   ]
+  },
+  {
+   "say": "*Red light.* For three hours.",
+   "set": "street",
+   "time": "day",
+   "cam": "wide",
+   "actors": [
+    {
+     "id": "pearl",
+     "at": [
+      0.4,
+      1.2
+     ],
+     "do": "idle",
+     "mood": "angry",
+     "face": 0
+    }
+   ],
+   "props": [
+    {
+     "type": "trafficlight",
+     "at": [
+      3.4,
+      0,
+      -0.8
+     ],
+     "on": "red"
+    },
+    {
+     "type": "car",
+     "at": [
+      -9,
+      0,
+      7.2
+     ],
+     "ry": 90
+    },
+    {
+     "type": "car",
+     "at": [
+      -3.5,
+      0,
+      7.2
+     ],
+     "ry": 90
+    },
+    {
+     "type": "car",
+     "at": [
+      2.5,
+      0,
+      7.2
+     ],
+     "ry": 90
+    }
+   ],
+   "counter": {
+    "label": "HOURS",
+    "from": 0,
+    "to": 3,
+    "y": 0.32
+   }
+  },
+  {
+   "say": "Honking. Everywhere.",
+   "set": "street",
+   "time": "day",
+   "cam": "wide",
+   "actors": [
+    {
+     "id": "pearl",
+     "at": [
+      0.4,
+      1.2
+     ],
+     "do": "idle",
+     "mood": "angry",
+     "face": 0
+    }
+   ],
+   "props": [
+    {
+     "type": "trafficlight",
+     "at": [
+      3.4,
+      0,
+      -0.8
+     ],
+     "on": "red"
+    },
+    {
+     "type": "car",
+     "at": [
+      -9,
+      0,
+      7.2
+     ],
+     "ry": 90
+    },
+    {
+     "type": "car",
+     "at": [
+      -3.5,
+      0,
+      7.2
+     ],
+     "ry": 90
+    },
+    {
+     "type": "car",
+     "at": [
+      2.5,
+      0,
+      7.2
+     ],
+     "ry": 90
+    }
+   ],
+   "crowd": {
+    "n": 12,
+    "area": [
+     -10,
+     -4,
+     10,
+     3
+    ],
+    "do": "idle",
+    "mood": "angry",
+    "face": 0,
+    "seed": 61
+   },
+   "noCheck": true,
+   "pops": [
+    {
+     "text": "📢📢📢",
+     "x": 0.5,
+     "y": 0.27,
+     "t": 0.2,
+     "size": 120
+    }
+   ]
+  },
+  {
+   "say": "The whole town was stuck.",
+   "set": "street",
+   "time": "day",
+   "cam": "group",
+   "actors": [
+    {
+     "id": "rex",
+     "at": [
+      -1.6,
+      1.4
+     ],
+     "do": "facepalm",
+     "mood": "angry",
+     "face": 0
+    },
+    {
+     "id": "lily",
+     "at": [
+      0,
+      1.4
+     ],
+     "do": "idle",
+     "mood": "angry",
+     "face": 0
+    },
+    {
+     "id": "noah",
+     "at": [
+      1.6,
+      1.4
+     ],
+     "do": "idle",
+     "mood": "disappointed",
+     "face": 0
+    }
+   ],
+   "props": [
+    {
+     "type": "trafficlight",
+     "at": [
+      3.4,
+      0,
+      -0.8
+     ],
+     "on": "red"
+    }
+   ]
+  },
+  {
+   "say": "Gus couldn't deliver his bread.",
+   "set": "street",
+   "time": "day",
+   "cam": "medium:gus",
+   "actors": [
+    {
+     "id": "gus",
+     "at": [
+      -0.6,
+      1.2
+     ],
+     "do": "carry",
+     "mood": "sad",
+     "face": 0,
+     "carry": "box"
+    }
+   ],
+   "props": [
+    {
+     "type": "trafficlight",
+     "at": [
+      3.4,
+      0,
+      -0.8
+     ],
+     "on": "red"
+    }
+   ]
+  },
+  {
+   "say": "Mayor Rex tried to cheer her up.",
+   "set": "street",
+   "time": "day",
+   "cam": "group",
+   "actors": [
+    {
+     "id": "rex",
+     "at": [
+      -1.2,
+      1.2
+     ],
+     "do": "hold",
+     "mood": "nervous",
+     "face": 0,
+     "hold": "gift"
+    },
+    {
+     "id": "pearl",
+     "at": [
+      0.4,
+      1.2
+     ],
+     "do": "idle",
+     "mood": "angry",
+     "face": 300
+    }
+   ],
+   "props": [
+    {
+     "type": "trafficlight",
+     "at": [
+      3.4,
+      0,
+      -0.8
+     ],
+     "on": "red"
+    }
+   ]
+  },
+  {
+   "say": "A gift? Still red.",
+   "set": "street",
+   "time": "day",
+   "cam": "group",
+   "actors": [
+    {
+     "id": "rex",
+     "at": [
+      -1.2,
+      1.2
+     ],
+     "do": "hold",
+     "mood": "nervous",
+     "face": 0,
+     "hold": "gift"
+    },
+    {
+     "id": "pearl",
+     "at": [
+      0.4,
+      1.2
+     ],
+     "do": "idle",
+     "mood": "angry",
+     "face": 300
+    }
+   ],
+   "props": [
+    {
+     "type": "trafficlight",
+     "at": [
+      3.4,
+      0,
+      -0.8
+     ],
+     "on": "red"
+    }
+   ]
+  },
+  {
+   "say": "Rex even danced for her. *Still* red.",
+   "set": "street",
+   "time": "day",
+   "cam": "group",
+   "actors": [
+    {
+     "id": "rex",
+     "at": [
+      -1.2,
+      1.2
+     ],
+     "do": "dance",
+     "mood": "excited",
+     "face": 0
+    },
+    {
+     "id": "pearl",
+     "at": [
+      0.4,
+      1.2
+     ],
+     "do": "facepalm",
+     "mood": "angry",
+     "face": 300
+    }
+   ],
+   "props": [
+    {
+     "type": "trafficlight",
+     "at": [
+      3.4,
+      0,
+      -0.8
+     ],
+     "on": "red"
+    }
+   ]
+  },
+  {
+   "say": "Gus baked her a cake. Yellow!",
+   "set": "street",
+   "time": "day",
+   "cam": "group",
+   "actors": [
+    {
+     "id": "gus",
+     "at": [
+      -1.2,
+      1.2
+     ],
+     "do": "hold",
+     "mood": "happy",
+     "face": 0,
+     "hold": "cake"
+    },
+    {
+     "id": "pearl",
+     "at": [
+      0.4,
+      1.2
+     ],
+     "do": "idle",
+     "mood": "neutral",
+     "face": 300
+    }
+   ],
+   "props": [
+    {
+     "type": "trafficlight",
+     "at": [
+      3.4,
+      0,
+      -0.8
+     ],
+     "on": "yellow"
+    }
+   ],
+   "sfx": [
+    [
+     "ding",
+     0.6
+    ]
+   ]
+  },
+  {
+   "say": "Leo said sorry. Almost green…",
+   "set": "street",
+   "time": "day",
+   "cam": "group",
+   "actors": [
+    {
+     "id": "leo",
+     "at": [
+      -1.2,
+      1.2
+     ],
+     "do": "idle",
+     "mood": "nervous",
+     "face": 0
+    },
+    {
+     "id": "pearl",
+     "at": [
+      0.4,
+      1.2
+     ],
+     "do": "idle",
+     "mood": "neutral",
+     "face": 300
+    }
+   ],
+   "props": [
+    {
+     "type": "trafficlight",
+     "at": [
+      3.4,
+      0,
+      -0.8
+     ],
+     "on": "yellow"
+    }
+   ]
+  },
+  {
+   "say": "Then Lily spotted the glasses… on Pearl's own head.",
+   "set": "street",
+   "time": "day",
+   "cam": "group",
+   "actors": [
+    {
+     "id": "lily",
+     "at": [
+      -1.2,
+      1.2
+     ],
+     "do": "point",
+     "mood": "surprised",
+     "face": 0
+    },
+    {
+     "id": "pearl",
+     "at": [
+      0.4,
+      1.2
+     ],
+     "do": "idle",
+     "mood": "surprised",
+     "face": 300
+    }
+   ],
+   "props": [
+    {
+     "type": "trafficlight",
+     "at": [
+      3.4,
+      0,
+      -0.8
+     ],
+     "on": "yellow"
+    }
+   ],
+   "pops": [
+    {
+     "text": "👓",
+     "x": 0.5,
+     "y": 0.27,
+     "t": 0.3,
+     "size": 130
+    }
+   ]
+  },
+  {
+   "say": "*Green!*",
+   "set": "street",
+   "time": "day",
+   "cam": "wide",
+   "actors": [
+    {
+     "id": "pearl",
+     "at": [
+      0.4,
+      1.2
+     ],
+     "do": "cheer",
+     "mood": "excited",
+     "face": 0
+    }
+   ],
+   "props": [
+    {
+     "type": "trafficlight",
+     "at": [
+      3.4,
+      0,
+      -0.8
+     ],
+     "on": "green"
+    },
+    {
+     "type": "car",
+     "at": [
+      -9,
+      0,
+      7.2
+     ],
+     "ry": 90
+    },
+    {
+     "type": "car",
+     "at": [
+      -3.5,
+      0,
+      7.2
+     ],
+     "ry": 90
+    },
+    {
+     "type": "car",
+     "at": [
+      2.5,
+      0,
+      7.2
+     ],
+     "ry": 90
+    }
+   ],
+   "crowd": {
+    "n": 12,
+    "area": [
+     -10,
+     -4,
+     10,
+     3
+    ],
+    "do": "cheer",
+    "mood": "happy",
+    "face": 0,
+    "seed": 61
+   },
+   "fx": [
+    {
+     "type": "confetti",
+     "t": 0.1
+    }
+   ],
+   "sfx": [
+    [
+     "cheer",
+     0.1
+    ]
+   ],
+   "noCheck": true
+  },
+  {
+   "say": "But here's the weird part…",
+   "set": "street",
+   "time": "day",
+   "cam": "close:noah",
+   "actors": [
+    {
+     "id": "noah",
+     "at": [
+      1.2,
+      1.4
+     ],
+     "do": "think",
+     "mood": "think",
+     "face": 0
+    }
+   ],
+   "props": [
+    {
+     "type": "trafficlight",
+     "at": [
+      3.4,
+      0,
+      -0.8
+     ],
+     "on": "green"
+    }
+   ]
+  },
+  {
+   "say": "Noah checked the traffic light.",
+   "set": "street",
+   "time": "day",
+   "cam": "medium:noah",
+   "actors": [
+    {
+     "id": "noah",
+     "at": [
+      2.0,
+      0.6
+     ],
+     "do": "lookup",
+     "mood": "think",
+     "face": 40
+    }
+   ],
+   "props": [
+    {
+     "type": "trafficlight",
+     "at": [
+      3.4,
+      0,
+      -0.8
+     ],
+     "on": "green"
+    }
+   ]
+  },
+  {
+   "say": "It was never plugged in.",
+   "set": "street",
+   "time": "day",
+   "cam": "face:noah",
+   "actors": [
+    {
+     "id": "noah",
+     "at": [
+      2.0,
+      0.6
+     ],
+     "do": "idle",
+     "mood": "shock",
+     "face": 0
+    }
+   ],
+   "props": [
+    {
+     "type": "trafficlight",
+     "at": [
+      3.4,
+      0,
+      -0.8
+     ],
+     "on": "green"
+    }
+   ],
+   "pause": 0.3,
+   "sfx": [
+    [
+     "dun",
+     0.2
+    ]
+   ],
+   "pops": [
+    {
+     "text": "🔌❌",
+     "x": 0.5,
+     "y": 0.27,
+     "t": 0.3,
+     "size": 130
+    }
+   ]
+  },
+  {
+   "say": "Not for thirty years.",
+   "set": "street",
+   "time": "day",
+   "cam": "close:noah",
+   "actors": [
+    {
+     "id": "noah",
+     "at": [
+      2.0,
+      0.6
+     ],
+     "do": "idle",
+     "mood": "confused",
+     "face": 0
+    }
+   ],
+   "props": [
+    {
+     "type": "trafficlight",
+     "at": [
+      3.4,
+      0,
+      -0.8
+     ],
+     "on": "green"
+    }
+   ],
+   "speak": "Not for thirty years."
+  },
+  {
+   "say": "Mii Town just obeys Grandma Pearl's face.",
+   "set": "street",
+   "time": "day",
+   "cam": "medium:pearl",
+   "actors": [
+    {
+     "id": "pearl",
+     "at": [
+      0.4,
+      1.2
+     ],
+     "do": "idle",
+     "mood": "wink",
+     "face": 0
+    }
+   ],
+   "props": [
+    {
+     "type": "trafficlight",
+     "at": [
+      3.4,
+      0,
+      -0.8
+     ],
+     "on": "green"
+    }
+   ]
+  },
+  {
+   "say": "Would YOU stop for Grandma Pearl?",
+   "set": "street",
+   "time": "day",
+   "cam": "close:leo",
+   "actors": [
+    {
+     "id": "leo",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "shrug",
+     "mood": "grin",
+     "face": 0
+    }
+   ]
+  }
+ ]
+}
