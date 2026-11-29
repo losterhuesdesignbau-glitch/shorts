@@ -408,5 +408,15 @@
   "plot": "clues gold glitter + note sorry back by 6; suspects Leo, Zoe, Gus",
   "twist": "Zoe took it to fix the broken light and glittered it, brought it back at 6",
   "file": "episodes/queue/mystery_xmas_star.json"
+ },
+ {
+  "date": "2026-11-29",
+  "series": "GUESS THE MII TOWN MOVIE",
+  "title": "Guess the Movie #2: two royal sisters, ice powers (Frozen)",
+  "topic": "Frozen re-enacted by Miis",
+  "hook": "GUESS THE MOVIE ICE",
+  "plot": "sister with ice powers hides, party, runs to mountains, kingdom freezes, snowman, frozen heart",
+  "twist": "true love = her sister; reveal FROZEN",
+  "file": "episodes/queue/movie_frozen.json"
  }
 ]

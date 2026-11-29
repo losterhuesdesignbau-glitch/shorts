@@ -1,0 +1,745 @@
+{
+ "title": "Guess the Movie 2",
+ "music": "mystery",
+ "tts": {
+  "voice": "kokoro:af_heart",
+  "room": 0.05
+ },
+ "viral": {
+  "hook": "GUESS THE\nMOVIE ❄️",
+  "series": "GUESS THE MII TOWN MOVIE #2",
+  "cta": "Did you get it? 👇",
+  "mid": "Which movie is it? 👇",
+  "midAt": 0.85,
+  "share": "Send this to your movie buddy 🍿",
+  "loop": true
+ },
+ "meta": {
+  "title": "Can YOU Guess This Movie? ❄️🎬 (Mii Town Edition)",
+  "slot": "15:30",
+  "description": "The Miis of Mii Town re-enact a famous movie. Can YOU guess which one before the reveal? 👇",
+  "hashtags": [
+   "guessthemovie",
+   "miitown",
+   "movie",
+   "quiz",
+   "funny"
+  ],
+  "keywords": [
+   "guess the movie",
+   "mii town movie",
+   "movie quiz"
+  ],
+  "question": "Did you guess the movie? 👇",
+  "language": "en"
+ },
+ "cast": {
+  "elsa": "@ivy",
+  "anna": "@mia",
+  "kris": "@jake",
+  "prince": "@sam"
+ },
+ "shots": [
+  {
+   "say": "Can YOU guess this movie?",
+   "set": "snowyard",
+   "time": "day",
+   "cam": "face:anna",
+   "actors": [
+    {
+     "id": "anna",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "idle",
+     "mood": "surprised",
+     "face": 0
+    }
+   ],
+   "fx": [
+    {
+     "type": "snow",
+     "t": 0
+    }
+   ],
+   "sfx": [
+    [
+     "bassboom",
+     0.05
+    ]
+   ]
+  },
+  {
+   "say": "Two royal sisters.",
+   "set": "room",
+   "time": "day",
+   "cam": "group",
+   "actors": [
+    {
+     "id": "elsa",
+     "at": [
+      -1.0,
+      1.2
+     ],
+     "do": "idle",
+     "mood": "smile",
+     "face": 0
+    },
+    {
+     "id": "anna",
+     "at": [
+      1.0,
+      1.2
+     ],
+     "do": "wave",
+     "mood": "excited",
+     "face": 330
+    }
+   ]
+  },
+  {
+   "say": "The older one has a secret…",
+   "set": "room",
+   "time": "day",
+   "cam": "close:elsa",
+   "actors": [
+    {
+     "id": "elsa",
+     "at": [
+      -1.0,
+      1.2
+     ],
+     "do": "idle",
+     "mood": "nervous",
+     "face": 0
+    }
+   ]
+  },
+  {
+   "say": "everything she touches turns to *ice*.",
+   "set": "room",
+   "time": "day",
+   "cam": "medium:elsa",
+   "actors": [
+    {
+     "id": "elsa",
+     "at": [
+      -1.0,
+      1.2
+     ],
+     "do": "point",
+     "mood": "scared",
+     "face": 0
+    }
+   ],
+   "fx": [
+    {
+     "type": "emojis",
+     "e": "❄️",
+     "n": 14,
+     "dur": 2.4,
+     "t": 0.1
+    }
+   ],
+   "pops": [
+    {
+     "text": "❄️",
+     "x": 0.5,
+     "y": 0.27,
+     "t": 0.25,
+     "size": 120
+    }
+   ]
+  },
+  {
+   "say": "So she hides in her room for years.",
+   "set": "room",
+   "time": "day",
+   "cam": "medium:elsa",
+   "actors": [
+    {
+     "id": "elsa",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "idle",
+     "mood": "sad",
+     "face": 0
+    }
+   ],
+   "counter": {
+    "label": "YEARS",
+    "from": 1,
+    "to": 13,
+    "y": 0.32
+   }
+  },
+  {
+   "say": "Her sister knocks on her door every day.",
+   "set": "room",
+   "time": "day",
+   "cam": "medium:anna",
+   "actors": [
+    {
+     "id": "anna",
+     "at": [
+      0.6,
+      1.4
+     ],
+     "do": "idle",
+     "mood": "sad",
+     "face": 300
+    }
+   ],
+   "props": [
+    {
+     "type": "door",
+     "at": [
+      -1.2,
+      0,
+      0.4
+     ]
+    }
+   ]
+  },
+  {
+   "say": "Years later, the older sister becomes queen.",
+   "set": "plaza",
+   "time": "day",
+   "cam": "medium:elsa",
+   "actors": [
+    {
+     "id": "elsa",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "hold",
+     "mood": "nervous",
+     "face": 0,
+     "hold": "crown"
+    }
+   ]
+  },
+  {
+   "say": "Then comes the big party.",
+   "set": "plaza",
+   "time": "day",
+   "cam": "wide",
+   "actors": [
+    {
+     "id": "anna",
+     "at": [
+      0,
+      1.4
+     ],
+     "do": "dance",
+     "mood": "excited",
+     "face": 0
+    }
+   ],
+   "crowd": {
+    "n": 14,
+    "area": [
+     -10,
+     -11,
+     10,
+     -3
+    ],
+    "do": "dance",
+    "mood": "happy",
+    "face": 0,
+    "seed": 91
+   }
+  },
+  {
+   "say": "Her little sister wants to marry a prince… she met that same day.",
+   "set": "plaza",
+   "time": "day",
+   "cam": "group",
+   "actors": [
+    {
+     "id": "anna",
+     "at": [
+      -1.0,
+      1.2
+     ],
+     "do": "idle",
+     "mood": "love",
+     "face": 0
+    },
+    {
+     "id": "prince",
+     "at": [
+      1.0,
+      1.2
+     ],
+     "do": "idle",
+     "mood": "smug",
+     "face": 330
+    }
+   ],
+   "noCheck": true
+  },
+  {
+   "say": "The older sister freaks out… and everyone sees her secret.",
+   "set": "plaza",
+   "time": "day",
+   "cam": "medium:elsa",
+   "actors": [
+    {
+     "id": "elsa",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "wavearms",
+     "mood": "panic",
+     "face": 0
+    }
+   ],
+   "fx": [
+    {
+     "type": "emojis",
+     "e": "❄️",
+     "n": 14,
+     "dur": 2.4,
+     "t": 0.1
+    },
+    {
+     "type": "snow",
+     "t": 0
+    }
+   ],
+   "crowd": {
+    "n": 14,
+    "area": [
+     -10,
+     -11,
+     10,
+     -3
+    ],
+    "do": "idle",
+    "mood": "shock",
+    "face": 0,
+    "seed": 91
+   }
+  },
+  {
+   "say": "She runs away into the mountains.",
+   "set": "snow",
+   "time": "day",
+   "cam": "track:elsa",
+   "actors": [
+    {
+     "id": "elsa",
+     "at": [
+      -4,
+      1.2
+     ],
+     "do": "run",
+     "mood": "scared",
+     "face": 90,
+     "path": [
+      [
+       -4,
+       1.2
+      ],
+      [
+       3,
+       1.2
+      ]
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "type": "snow",
+     "t": 0
+    }
+   ]
+  },
+  {
+   "say": "And the whole kingdom freezes. In summer.",
+   "set": "plaza",
+   "time": "day",
+   "cam": "wide",
+   "actors": [
+    {
+     "id": "anna",
+     "at": [
+      0,
+      1.4
+     ],
+     "do": "idle",
+     "mood": "shock",
+     "face": 0
+    }
+   ],
+   "fx": [
+    {
+     "type": "snow",
+     "t": 0
+    }
+   ],
+   "crowd": {
+    "n": 14,
+    "area": [
+     -10,
+     -11,
+     10,
+     -3
+    ],
+    "do": "idle",
+    "mood": "shock",
+    "face": 0,
+    "seed": 91
+   }
+  },
+  {
+   "say": "So her sister goes after her…",
+   "set": "snow",
+   "time": "day",
+   "cam": "track:anna",
+   "actors": [
+    {
+     "id": "anna",
+     "at": [
+      -4,
+      1.2
+     ],
+     "do": "walk",
+     "mood": "confident",
+     "face": 90,
+     "path": [
+      [
+       -4,
+       1.2
+      ],
+      [
+       2,
+       1.2
+      ]
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "type": "snow",
+     "t": 0
+    }
+   ]
+  },
+  {
+   "say": "with an ice seller and his reindeer…",
+   "set": "snow",
+   "time": "day",
+   "cam": "group",
+   "actors": [
+    {
+     "id": "anna",
+     "at": [
+      -1.0,
+      1.2
+     ],
+     "do": "idle",
+     "mood": "happy",
+     "face": 0
+    },
+    {
+     "id": "kris",
+     "at": [
+      1.0,
+      1.2
+     ],
+     "do": "wave",
+     "mood": "smile",
+     "face": 330
+    }
+   ],
+   "fx": [
+    {
+     "type": "snow",
+     "t": 0
+    }
+   ],
+   "pops": [
+    {
+     "text": "🦌",
+     "x": 0.5,
+     "y": 0.27,
+     "t": 0.25,
+     "size": 120
+    }
+   ],
+   "noCheck": true
+  },
+  {
+   "say": "and a talking snowman who dreams of summer.",
+   "set": "snow",
+   "time": "day",
+   "cam": "medium:anna",
+   "actors": [
+    {
+     "id": "anna",
+     "at": [
+      -1.0,
+      1.2
+     ],
+     "do": "laugh",
+     "mood": "laugh",
+     "face": 0
+    }
+   ],
+   "fx": [
+    {
+     "type": "snow",
+     "t": 0
+    }
+   ],
+   "props": [
+    {
+     "type": "snowman",
+     "at": [
+      1.2,
+      0,
+      0.8
+     ]
+    }
+   ],
+   "pops": [
+    {
+     "text": "☀️💭",
+     "x": 0.5,
+     "y": 0.27,
+     "t": 0.25,
+     "size": 120
+    }
+   ]
+  },
+  {
+   "say": "Then her heart gets frozen.",
+   "set": "snow",
+   "time": "day",
+   "cam": "close:anna",
+   "actors": [
+    {
+     "id": "anna",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "idle",
+     "mood": "sad",
+     "face": 0
+    }
+   ],
+   "fx": [
+    {
+     "type": "emojis",
+     "e": "❄️",
+     "n": 14,
+     "dur": 2.4,
+     "t": 0.1
+    },
+    {
+     "type": "snow",
+     "t": 0
+    }
+   ]
+  },
+  {
+   "say": "Only true love can save her.",
+   "set": "snow",
+   "time": "day",
+   "cam": "medium:anna",
+   "actors": [
+    {
+     "id": "anna",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "idle",
+     "mood": "sleepy",
+     "face": 0
+    }
+   ],
+   "fx": [
+    {
+     "type": "snow",
+     "t": 0
+    }
+   ],
+   "pops": [
+    {
+     "text": "❤️",
+     "x": 0.5,
+     "y": 0.27,
+     "t": 0.25,
+     "size": 120
+    }
+   ]
+  },
+  {
+   "say": "Not the prince…",
+   "set": "snow",
+   "time": "day",
+   "cam": "close:prince",
+   "actors": [
+    {
+     "id": "prince",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "idle",
+     "mood": "evil",
+     "face": 0
+    }
+   ],
+   "fx": [
+    {
+     "type": "snow",
+     "t": 0
+    }
+   ],
+   "pause": 0.2
+  },
+  {
+   "say": "her *sister*.",
+   "set": "snow",
+   "time": "day",
+   "cam": "group",
+   "actors": [
+    {
+     "id": "elsa",
+     "at": [
+      -0.8,
+      1.2
+     ],
+     "do": "idle",
+     "mood": "cry",
+     "face": 0
+    },
+    {
+     "id": "anna",
+     "at": [
+      0.8,
+      1.2
+     ],
+     "do": "idle",
+     "mood": "happy",
+     "face": 330
+    }
+   ],
+   "fx": [
+    {
+     "type": "sparkle",
+     "t": 0.2
+    },
+    {
+     "type": "snow",
+     "t": 0
+    }
+   ]
+  },
+  {
+   "say": "Which movie is it?",
+   "set": "snowyard",
+   "time": "day",
+   "cam": "face:anna",
+   "actors": [
+    {
+     "id": "anna",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "think",
+     "mood": "think",
+     "face": 0
+    }
+   ],
+   "fx": [
+    {
+     "type": "snow",
+     "t": 0
+    }
+   ]
+  },
+  {
+   "say": "It's… *Frozen*!",
+   "set": "snowyard",
+   "time": "day",
+   "cam": "medium:elsa",
+   "actors": [
+    {
+     "id": "elsa",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "cheer",
+     "mood": "excited",
+     "face": 0
+    }
+   ],
+   "pause": 0.9,
+   "fx": [
+    {
+     "type": "emojis",
+     "e": "❄️",
+     "n": 14,
+     "dur": 2.4,
+     "t": 0.1
+    },
+    {
+     "type": "snow",
+     "t": 0
+    }
+   ],
+   "pops": [
+    {
+     "text": "FROZEN ❄️",
+     "x": 0.5,
+     "y": 0.3,
+     "t": 0.05,
+     "size": 130
+    }
+   ],
+   "sfx": [
+    [
+     "ding",
+     0.05
+    ]
+   ]
+  },
+  {
+   "say": "Did you get it? Which movie should we do next?",
+   "set": "snowyard",
+   "time": "day",
+   "cam": "close:anna",
+   "actors": [
+    {
+     "id": "anna",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "laugh",
+     "mood": "laugh",
+     "face": 0
+    }
+   ],
+   "fx": [
+    {
+     "type": "snow",
+     "t": 0
+    }
+   ]
+  }
+ ]
+}
