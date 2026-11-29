@@ -418,5 +418,15 @@
   "plot": "sister with ice powers hides, party, runs to mountains, kingdom freezes, snowman, frozen heart",
   "twist": "true love = her sister; reveal FROZEN",
   "file": "episodes/queue/movie_frozen.json"
+ },
+ {
+  "date": "2026-11-29",
+  "series": "SURVIVAL",
+  "title": "What If a Jellyfish Stung YOU? 🪼😱 (Don't Do THIS)",
+  "topic": "jellyfish sting first aid",
+  "hook": "STUNG BY A JELLYFISH",
+  "plot": "get out slowly, don't rub, remove tentacles with tweezers, seawater not fresh, vinegar, hot water 40-45 C 20 min",
+  "twist": "peeing on it is a myth that can make it worse",
+  "file": "episodes/queue/survival_jellyfish.json"
  }
 ]

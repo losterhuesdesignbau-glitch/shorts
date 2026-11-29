@@ -1,0 +1,558 @@
+{
+ "title": "Jellyfish",
+ "music": "epic",
+ "tts": {
+  "voice": "kokoro:af_heart",
+  "room": 0.05
+ },
+ "viral": {
+  "hook": "STUNG BY A\nJELLYFISH 🪼",
+  "series": "SURVIVAL",
+  "cta": "YES or NO? 👇",
+  "mid": "Would YOU have peed on it? 👇",
+  "share": "Send this to someone going to the beach 🏖️",
+  "loop": true
+ },
+ "meta": {
+  "title": "What If a Jellyfish Stung YOU? 🪼😱 (Don't Do THIS)",
+  "slot": "18:30",
+  "description": "It burns instantly. Don't rub it, don't use fresh water – and that famous pee trick? A myth that can make it worse. Did YOU know? 👇",
+  "hashtags": [
+   "survival",
+   "jellyfish",
+   "whatif",
+   "miitown",
+   "facts"
+  ],
+  "keywords": [
+   "jellyfish sting",
+   "first aid",
+   "pee on jellyfish sting myth"
+  ],
+  "question": "Did YOU know the pee trick was a myth? 👇",
+  "language": "en"
+ },
+ "cast": {
+  "kai": "@kai"
+ },
+ "shots": [
+  {
+   "say": "What if a jellyfish stung *you*?",
+   "set": "beach",
+   "time": "day",
+   "cam": "face:kai",
+   "actors": [
+    {
+     "id": "kai",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "idle",
+     "mood": "shock",
+     "face": 0,
+     "y": -2.1
+    }
+   ],
+   "props": [
+    {
+     "type": "water",
+     "at": [
+      0,
+      0,
+      0.5
+     ],
+     "r": 14
+    },
+    {
+     "type": "jellyfish",
+     "at": [
+      1.5,
+      -0.4,
+      0.6
+     ]
+    }
+   ],
+   "sfx": [
+    [
+     "splash",
+     0.05
+    ],
+    [
+     "bassboom",
+     0.05
+    ]
+   ]
+  },
+  {
+   "say": "It burns. Instantly.",
+   "set": "beach",
+   "time": "day",
+   "cam": "close:kai",
+   "actors": [
+    {
+     "id": "kai",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "wavearms",
+     "mood": "panic",
+     "face": 0,
+     "y": -2.1
+    }
+   ],
+   "props": [
+    {
+     "type": "water",
+     "at": [
+      0,
+      0,
+      0.5
+     ],
+     "r": 14
+    },
+    {
+     "type": "jellyfish",
+     "at": [
+      1.5,
+      -0.4,
+      0.6
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "type": "shake",
+     "t": 0.1
+    }
+   ]
+  },
+  {
+   "say": "First: get out of the water. Slowly.",
+   "set": "beach",
+   "time": "day",
+   "cam": "track:kai",
+   "actors": [
+    {
+     "id": "kai",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "walk",
+     "mood": "scared",
+     "face": 90,
+     "y": -1.2,
+     "path": [
+      [
+       0,
+       1.2
+      ],
+      [
+       5,
+       1.2
+      ]
+     ]
+    }
+   ],
+   "props": [
+    {
+     "type": "water",
+     "at": [
+      0,
+      0,
+      0.5
+     ],
+     "r": 14
+    }
+   ],
+   "noActCheck": false
+  },
+  {
+   "say": "Don't rub it! Rubbing spreads the venom.",
+   "set": "beach",
+   "time": "day",
+   "cam": "medium:kai",
+   "actors": [
+    {
+     "id": "kai",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "facepalm",
+     "mood": "panic",
+     "face": 0
+    }
+   ],
+   "pops": [
+    {
+     "text": "🚫✋",
+     "x": 0.5,
+     "y": 0.27,
+     "t": 0.25,
+     "size": 120
+    }
+   ]
+  },
+  {
+   "say": "Tentacles still stuck on your skin?",
+   "set": "beach",
+   "time": "day",
+   "cam": "close:kai",
+   "actors": [
+    {
+     "id": "kai",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "look",
+     "mood": "scared",
+     "face": 0
+    }
+   ]
+  },
+  {
+   "say": "Never touch them with bare hands.",
+   "set": "beach",
+   "time": "day",
+   "cam": "medium:kai",
+   "actors": [
+    {
+     "id": "kai",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "point",
+     "mood": "confident",
+     "face": 0
+    }
+   ],
+   "pops": [
+    {
+     "text": "🚫🖐️",
+     "x": 0.5,
+     "y": 0.27,
+     "t": 0.25,
+     "size": 120
+    }
+   ]
+  },
+  {
+   "say": "Use tweezers, gloves, or even a stick.",
+   "set": "beach",
+   "time": "day",
+   "cam": "close:kai",
+   "actors": [
+    {
+     "id": "kai",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "talk",
+     "mood": "confident",
+     "face": 0
+    }
+   ],
+   "pops": [
+    {
+     "text": "🧤 🥢",
+     "x": 0.5,
+     "y": 0.27,
+     "t": 0.25,
+     "size": 120
+    }
+   ]
+  },
+  {
+   "say": "Then rinse it… with *seawater*.",
+   "set": "beach",
+   "time": "day",
+   "cam": "medium:kai",
+   "actors": [
+    {
+     "id": "kai",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "point",
+     "mood": "happy",
+     "face": 0
+    }
+   ],
+   "pops": [
+    {
+     "text": "🌊",
+     "x": 0.5,
+     "y": 0.27,
+     "t": 0.25,
+     "size": 120
+    }
+   ]
+  },
+  {
+   "say": "Not fresh water from a bottle!",
+   "set": "beach",
+   "time": "day",
+   "cam": "close:kai",
+   "actors": [
+    {
+     "id": "kai",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "idle",
+     "mood": "shock",
+     "face": 0
+    }
+   ],
+   "pops": [
+    {
+     "text": "🚫💧",
+     "x": 0.5,
+     "y": 0.27,
+     "t": 0.25,
+     "size": 120
+    }
+   ]
+  },
+  {
+   "say": "Fresh water can make the stingers fire even *more* venom.",
+   "set": "beach",
+   "time": "day",
+   "cam": "medium:kai",
+   "actors": [
+    {
+     "id": "kai",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "talk",
+     "mood": "scared",
+     "face": 0
+    }
+   ]
+  },
+  {
+   "say": "Vinegar also helps with many jellyfish.",
+   "set": "beach",
+   "time": "day",
+   "cam": "close:kai",
+   "actors": [
+    {
+     "id": "kai",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "nod",
+     "mood": "confident",
+     "face": 0
+    }
+   ],
+   "pops": [
+    {
+     "text": "🧴",
+     "x": 0.5,
+     "y": 0.27,
+     "t": 0.25,
+     "size": 120
+    }
+   ]
+  },
+  {
+   "say": "And the famous trick… peeing on it?",
+   "set": "beach",
+   "time": "day",
+   "cam": "face:kai",
+   "actors": [
+    {
+     "id": "kai",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "idle",
+     "mood": "shock",
+     "face": 0
+    }
+   ],
+   "pause": 0.3
+  },
+  {
+   "say": "A myth. It can make it *worse*.",
+   "set": "beach",
+   "time": "day",
+   "cam": "medium:kai",
+   "actors": [
+    {
+     "id": "kai",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "facepalm",
+     "mood": "disgusted",
+     "face": 0
+    }
+   ],
+   "sfx": [
+    [
+     "dun",
+     0.2
+    ]
+   ]
+  },
+  {
+   "say": "Back home: hot water, about 40 to 45 degrees.",
+   "set": "room",
+   "time": "day",
+   "cam": "medium:kai",
+   "actors": [
+    {
+     "id": "kai",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "idle",
+     "mood": "happy",
+     "face": 0
+    }
+   ],
+   "speak": "Back home: hot water, about forty to forty-five degrees.",
+   "pops": [
+    {
+     "text": "40-45 DEGREES",
+     "x": 0.5,
+     "y": 0.27,
+     "t": 0.25,
+     "size": 90
+    }
+   ]
+  },
+  {
+   "say": "For about 20 minutes.",
+   "set": "room",
+   "time": "day",
+   "cam": "close:kai",
+   "actors": [
+    {
+     "id": "kai",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "nod",
+     "mood": "happy",
+     "face": 0
+    }
+   ],
+   "counter": {
+    "label": "MINUTES",
+    "from": 0,
+    "to": 20,
+    "y": 0.32
+   },
+   "speak": "For about twenty minutes."
+  },
+  {
+   "say": "Trouble breathing? Get help immediately.",
+   "set": "room",
+   "time": "day",
+   "cam": "medium:kai",
+   "actors": [
+    {
+     "id": "kai",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "idle",
+     "mood": "panic",
+     "face": 0
+    }
+   ],
+   "pops": [
+    {
+     "text": "🚑",
+     "x": 0.5,
+     "y": 0.27,
+     "t": 0.25,
+     "size": 120
+    }
+   ]
+  },
+  {
+   "say": "Pain still there after a day? See a doctor.",
+   "set": "room",
+   "time": "day",
+   "cam": "close:kai",
+   "actors": [
+    {
+     "id": "kai",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "talk",
+     "mood": "confident",
+     "face": 0
+    }
+   ]
+  },
+  {
+   "say": "And next time, check the beach warning flags.",
+   "set": "beach",
+   "time": "day",
+   "cam": "medium:kai",
+   "actors": [
+    {
+     "id": "kai",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "point",
+     "mood": "confident",
+     "face": 330
+    }
+   ],
+   "props": [
+    {
+     "type": "flag",
+     "at": [
+      2.0,
+      0,
+      0.2
+     ]
+    }
+   ]
+  },
+  {
+   "say": "Did YOU know the pee trick was a myth?",
+   "set": "beach",
+   "time": "day",
+   "cam": "close:kai",
+   "actors": [
+    {
+     "id": "kai",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "shrug",
+     "mood": "smile",
+     "face": 0
+    }
+   ]
+  }
+ ]
+}
