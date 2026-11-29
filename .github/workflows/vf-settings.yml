@@ -4,8 +4,13 @@ on:
   workflow_dispatch:
     inputs:
       slots:
-        description: "Uhrzeiten, Komma-getrennt (z. B. 08:00,14:00,16:00,19:00)"
-        required: true
+        description: "Uhrzeiten, Komma-getrennt (z. B. 08:00,14:00,16:00,19:00) – leer = unverändert"
+        required: false
+        default: ""
+      tiktok:
+        description: "TikTok nur zu diesen Zeiten (z. B. 08:00,12:30,15:30,21:00) – leer = unverändert"
+        required: false
+        default: ""
 permissions:
   contents: read
 jobs:
@@ -16,6 +21,7 @@ jobs:
       VF_WEBHOOK_SECRET: ${{ secrets.VF_WEBHOOK_SECRET }}
       PYTHONPATH: ${{ github.workspace }}/viralflow
       SLOTS: ${{ inputs.slots }}
+      TIKTOK: ${{ inputs.tiktok }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -24,4 +30,4 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install -q requests
-      - run: python -m vf.settings --slots "$SLOTS"
+      - run: python -m vf.settings --slots "$SLOTS" --tiktok "$TIKTOK"

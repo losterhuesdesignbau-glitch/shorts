@@ -23,7 +23,7 @@ export const DEFAULT_SETTINGS = {
   notify_success: true,
   notify_failure: true,
   // Plattform-Takt (Lukas 22.11.2026): TikTok nur 3x täglich mit den stärksten Serien – YouTube/Instagram weiter alle Termine.
-  platform_slots: { tiktok: ['08:00', '12:30', '21:00'] },
+  platform_slots: { tiktok: ['08:00', '12:30', '15:30', '21:00'] },   // 29.11.: Guess the Movie (15:30) auch auf TikTok
 };
 
 const BOOL_KEYS = ['engine1_paused', 'engine2_paused', 'notify_success', 'notify_failure'];

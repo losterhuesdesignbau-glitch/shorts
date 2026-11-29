@@ -183,10 +183,13 @@ async function engineApi(env, method, path, data) {
 
   // Termine (Sendezeiten) setzen, z. B. aus GitHub Actions
   if (path === '/api/engine/settings/slots' && method === 'POST') {
-    await saveSettings(env, { slots: data.slots });
+    const upd = {};
+    if (Array.isArray(data.slots) && data.slots.length) upd.slots = data.slots;
+    if (data.platform_slots && typeof data.platform_slots === 'object') upd.platform_slots = data.platform_slots;   // z. B. { tiktok: ['08:00','12:30'] }
+    if (Object.keys(upd).length) await saveSettings(env, upd);
     const s = await getSettings(env);
-    await logEvent(env, 'SETTINGS', { message: `Sendezeiten: ${s.slots.join(', ')}` });
-    return json({ ok: true, slots: s.slots });
+    await logEvent(env, 'SETTINGS', { message: `Sendezeiten: ${s.slots.join(', ')} · Plattform-Takt: ${JSON.stringify(s.platform_slots || {})}` });
+    return json({ ok: true, slots: s.slots, platform_slots: s.platform_slots });
   }
   // Abgebrochene/fehlgeschlagene Veröffentlichung sofort neu einreihen (nie bereits veröffentlichte)
   const rq = path.match(/^\/api\/engine\/publications\/([^/]+)\/requeue$/);
