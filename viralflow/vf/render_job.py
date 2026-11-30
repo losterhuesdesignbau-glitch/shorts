@@ -105,7 +105,11 @@ def main():
     cmd = [sys.executable, str(STUDIO), str(ep_path), '-o', str(out)] + (['--rs', str(a.rs)] if a.rs else []) + a.extra.split()
     print('Engine 1:', ' '.join(cmd), flush=True)
     try:
-        p = subprocess.run(cmd, cwd=STUDIO.parent, capture_output=False)
+        p = subprocess.Popen(cmd, cwd=STUDIO.parent, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, bufsize=1)
+        log_lines = []
+        for line in p.stdout:   # live ausgeben + für den Analysebericht (Engine 2.0 Lern-System) mitschreiben
+            sys.stdout.write(line); sys.stdout.flush(); log_lines.append(line)
+        p.wait()
         if p.returncode != 0 or not out.exists():
             raise RuntimeError(f'studio.py beendet mit Code {p.returncode}')
         # Qualitätskontrolle nach dem Rendern (Bild, Ton, Hook) – kaputte Videos werden nicht hochgeladen
@@ -117,6 +121,13 @@ def main():
             api.log('QA_WARNING', w, video_id=vid, level='warn')
         if not q['ok']:
             raise RuntimeError('Qualitätskontrolle: ' + '; '.join(q['errors']))
+        try:  # Engine 2.0: Analysebericht für das Lern-System (nur Ausgabe im Log, blockiert nie)
+            from learning import analyse as LA
+            r = LA.analyse(out, ep, ''.join(log_lines))
+            r['video_id'] = vid; r['datei'] = src_name
+            print('LEARN_JSON ' + json.dumps(r, ensure_ascii=False, separators=(',', ':')), flush=True)
+        except Exception as e:
+            print('Analysebericht übersprungen:', e, flush=True)
         try:  # Aussprache der Stimme per Spracherkennung prüfen (nur Hinweise)
             from tools import aussprache as AS
             r = AS.check(ep)

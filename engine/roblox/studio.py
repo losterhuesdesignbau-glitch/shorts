@@ -131,6 +131,75 @@ def auto_sfx(ep, shots, outs, events, fps):
 # TikTok Creator Rewards: nur Videos ab 1 Minute. YouTube Shorts: bis 3 Minuten.
 LENGTH = {'min': 40.0, 'goal': 61.0, 'max': 175.0, 'hold': 4.0}
 
+# ---------------- Engine v2: exakte Länge (Lukas 30.11.: „exakt 61 s“, TikTok zahlt erst über 1 min) ----------------
+def engine_v2(src):
+    return str(src.get('engine') or os.environ.get('VF_ENGINE') or '').lower() == 'v2'
+
+LEARN_DIR = Path(__file__).resolve().parent / 'learning'
+
+def load_learning():
+    try: return json.loads((LEARN_DIR / 'erkenntnisse.json').read_text(encoding='utf-8'))
+    except Exception: return {}
+
+def apply_learning(src):
+    """Engine 2.0 (Lukas 30.11.): jedes Video profitiert von allen vorherigen.
+    1) A/B-Tests (z. B. Stimme): Gewinner nehmen, sonst Varianten abwechseln (fest je Titel).
+    2) Intro-Satz: Gewichte nach Aufrufen (in Mii_intro).  3) Hinweise: zuletzt benutzte Sets der Serie, Zielwerte."""
+    K = load_learning(); src['_learn'] = K; title = str((src.get('meta') or {}).get('title') or src.get('title') or '')
+    h = int(hashlib.sha1(title.encode()).hexdigest(), 16)
+    tts = src.setdefault('tts', {}) if isinstance(src.get('tts', {}), dict) else {}
+    try: ab = json.loads((LEARN_DIR / 'ab_tests.json').read_text(encoding='utf-8'))
+    except Exception: ab = {}
+    if 'stimme' in ab and not tts.get('lock'):
+        t = (K.get('ab_tests') or {}).get('stimme') or {}
+        v = t.get('gewinner') or ab['stimme']['varianten'][h % len(ab['stimme']['varianten'])]
+        tts['voice'] = v; print(f"Lernen: Stimme {v} ({'Gewinner' if t.get('gewinner') else 'A/B-Test'})", flush=True)
+    ser = re.sub(r'\s*#\s*\d+.*$', '', ((src.get('viral') or {}).get('series') or '').upper()).strip()
+    R = K.get('regeln') or {}
+    used = set((R.get('sets_zuletzt') or {}).get(ser) or [])
+    mine = {sh.get('set') for sh in src.get('shots', []) if sh.get('set')}
+    if used and mine and mine <= used: print(f'⚠ Lernen: alle Sets ({", ".join(sorted(mine))}) liefen schon in den letzten 3 Folgen von {ser} – Abwechslung bringt laut Archiv mehr Aufrufe', flush=True)
+    sets_k = ((K.get('merkmale') or {}).get('sets') or {})
+    if len(mine) < 3 and sets_k.get('3+', {}).get('belastbar'): print(f"⚠ Lernen: nur {len(mine)} Set(s) – Videos mit 3+ Sets haben Index {sets_k['3+']['index']} statt {sets_k.get(str(len(mine)), {}).get('index', '?')}", flush=True)
+
+def exact_length(src):
+    v = src.get('exactLength')
+    if v is False: return None
+    if isinstance(v, (int, float)): return float(v)
+    return 61.0 if engine_v2(src) else None
+
+def _last_word_end(ep):
+    t = 0.0
+    for s in ep['shots']:
+        if s['words']: t = max(t, s['tg0'] + s['words'][-1]['t1'])
+    return t
+
+def fit_exact(src, a, tts, EX, ep, events, voice, total, fps):
+    """Bringt das Video auf genau EX Sekunden (auf Frames genau). Zu kurz: Schluss-Einstellung länger (max. 6 s Halten,
+    sonst Abbruch mit Hinweis zum Verlängern). Zu lang: Sprechtempo in kleinen Schritten anheben (max. +12 %)."""
+    for _ in range(4):
+        speech = _last_word_end(ep)
+        if speech + 0.6 > EX and tts is not None and float(src.get('speed', 1.0)) < 1.12:
+            k = min(1.12, float(src.get('speed', 1.0)) * (speech + 0.6) / EX + 0.01)
+            src['speed'] = round(k, 3); print(f'Länge exakt: Sprache {speech:.1f}s zu lang -> Tempo {k:.2f}', flush=True)
+            ep, events, voice, total, fps = compile_episode(src, a.voice, tts=tts); continue
+        break
+    speech = _last_word_end(ep)
+    hold = EX - speech
+    if hold < 0.5: print(f'❌ Länge: gesprochener Text {speech:.1f}s passt nicht in {EX:.0f}s – Skript kürzen.', flush=True)
+    if hold > 6.5: print(f'❌ Länge: Text nur {speech:.1f}s – für exakt {EX:.0f}s ca. {int((hold - 3.0) * 2.6)} Wörter mehr schreiben.', flush=True)
+    if voice is not None and len(voice) / AU.SR + 0.3 > EX: voice = voice[:int((EX - 0.3) * AU.SR)]
+    src['tail'] = max(0.3, hold)
+    ep, events, voice, total, fps = compile_episode(src, a.voice, tts=tts)
+    nf = int(round(EX * fps)); cur = sum(s['nf'] for s in ep['shots'])
+    if cur != nf:   # auf Frames genau: letzte Einstellung anpassen
+        last = ep['shots'][-1]; last['nf'] = max(1, last['nf'] + nf - cur); last['dur'] = last['nf'] / fps
+    total = sum(s['nf'] for s in ep['shots']) / fps
+    ok = abs(total - EX) < 0.5 / fps and 0.5 <= hold <= 6.5
+    print(('✓' if ok else '❌') + f' Länge exakt {total:.2f}s (Sprache bis {speech:.1f}s, Schluss hält {max(0.3, hold):.1f}s)', flush=True)
+    if not ok and not (a.force or a.stimme or a.stills or a.frames): sys.exit('Abbruch: exakte Länge nicht erreichbar (Skript anpassen).')
+    return ep, events, voice, total, fps
+
 def length_rule(src):
     v = src.get('length', {})
     if v is False: return None
@@ -294,6 +363,7 @@ def quality_check(path, total):
         if not aus: probs.append('keine Tonspur')
         dur = float(info.get('format', {}).get('duration', 0))
         if abs(dur - total) > 1.0: probs.append(f'Länge {dur:.1f}s statt {total:.1f}s')
+        if os.environ.get('VF_EXACT') and abs(dur - float(os.environ['VF_EXACT'])) > 0.05: probs.append(f'Export {dur:.2f}s statt exakt {os.environ["VF_EXACT"]}s')
         lg = subprocess.run(['ffmpeg', '-v', 'info', '-i', str(path), '-vf', 'blackdetect=d=0.4:pix_th=0.06,freezedetect=n=0.002:d=1.6', '-an', '-f', 'null', '-'], capture_output=True, text=True).stderr
         for m in re.finditer(r'black_start:([\d.]+) black_end:([\d.]+)', lg): probs.append(f'schwarzes Bild {float(m.group(1)):.1f}–{float(m.group(2)):.1f}s')
         for m in re.finditer(r'freeze_start: ([\d.]+)', lg):
@@ -478,7 +548,12 @@ def mii_intro(src):
     s0 = shots[0]; t0 = re.sub(r'[*_]', '', s0.get('say') or '')
     hv = MII_HOOKS.get(cat)
     if hv:
-        k = int(hashlib.sha1(str(src.get('title') or (src.get('meta') or {}).get('title') or t0).encode()).hexdigest(), 16) % len(hv)
+        hs = int(hashlib.sha1(str(src.get('title') or (src.get('meta') or {}).get('title') or t0).encode()).hexdigest(), 16)
+        k = hs % len(hv)
+        W = ((src.get('_learn') or {}).get('regeln') or {}).get('intro_gewichte') or {}
+        known = [(W.get(v[0], W.get(v[1])), i) for i, v in enumerate(hv) if (W.get(v[0]) or W.get(v[1]))]
+        if known and hs % 4:   # Engine 2.0: in 3 von 4 Fällen den Intro-Satz mit den besten Aufrufen, sonst weiter ausprobieren
+            k = max(known)[1]
         line = hv[k][1] if re.search(r'mii town', t0[:60], re.I) else hv[k][0]
     elif re.search(r'mii town', t0[:60], re.I): line = MII_SHORT.get(cat, line)
     s0['pause'] = max(float(s0.get('pause') or 0), 0.6)
@@ -740,6 +815,7 @@ def main():
         if _miss: print('Neue Figuren automatisch erzeugt (noch nicht in episodes/figuren.json – zum Festschreiben: python tools/figuren.py auto <episode>): ' + ', '.join(_miss), flush=True)
     except Exception as _e: print('Figuren-Datenbank nicht geladen:', _e, flush=True)
     src['miiTown'] = any(isinstance(v, dict) and v.get('style') == 'mii' for v in (src.get('cast') or {}).values()) or bool(src.get('miiTown'))   # Statisten im Mii-Stil
+    if engine_v2(src): apply_learning(src)   # Engine 2.0: Erkenntnisse aus learning/erkenntnisse.json anwenden
     mii_intro(src)
     if src['miiTown']: snap_beds(src)
     expand_crowd(src)
@@ -753,6 +829,10 @@ def main():
     tts = {'voice': a.tts_voice, 'speed': a.tts_speed} if use_tts else None
     ep, events, voice, total, fps = compile_episode(src, a.voice, tts=tts)
     L = length_rule(src)
+    EX = exact_length(src)
+    if EX:   # Engine v2 (Lukas 30.11.): jedes Video EXAKT 61,0 s – Schluss-Einstellung füllt auf, zu lang -> Sprechtempo leicht anheben
+        ep, events, voice, total, fps = fit_exact(src, a, tts, EX, ep, events, voice, total, fps)
+        L = None
     if L:
         short = L['goal'] - total
         if 0 < short <= L['hold']:  # knapp zu kurz: Schluss-Einstellung (Frage an Zuschauer) länger halten
@@ -857,6 +937,7 @@ def main():
     tmp = str(out) + '.part.mp4'
     subprocess.run(['ffmpeg', '-y', '-v', 'error', '-i', str(vid), '-i', str(wav), '-map', '0:v', '-map', '1:a', '-c:v', 'copy', '-af', 'loudnorm=I=-15:TP=-1.5:LRA=11', '-ar', '44100', '-c:a', 'aac', '-b:a', '192k', '-shortest', '-movflags', '+faststart', tmp], check=True)
     os.replace(tmp, out)
+    if exact_length(src): os.environ['VF_EXACT'] = f'{exact_length(src):.2f}'
     write_report(out, src, quality_check(out, total), total)
     if src.get('thumbnail', True) is not False: make_thumbnail(out, src, ep, locals().get('thumb_clean'))
     print('Fertig:', out)
