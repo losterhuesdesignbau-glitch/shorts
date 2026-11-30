@@ -232,7 +232,23 @@ vec3 matC(float id,vec3 c,vec3 p,vec3 on){vec3 a=abs(on);vec2 uv=a.y>a.x&&a.y>a.
 void main(){vec3 n=normalize(vN);
  float mid=floor(vC.r*0.5+0.0001);vec3 vc=vec3(vC.r-2.0*mid,vC.g,vC.b);
 #ifdef HQ
+ vec3 vc0=vc;
  if(mid>0.5&&uEmi<0.5)vc=matC(mid,vc,vO,normalize(vON));
+#ifdef V2
+ // Engine 2.0 (Lukas 30.11.): Oberflächen mit echter Struktur – Relief (Bump) aus dem Material-Muster,
+ // Fugen/Maserung reagieren aufs Licht; Verwitterung unten an Wänden; Asphalt mit Rissen + Körnung.
+ if(mid>0.5&&uEmi<0.5){
+  float hk=dot(vc,vec3(0.333))/max(dot(vc0,vec3(0.333)),0.02);
+  float bs=(mid<1.5)?0.9:(mid<3.5)?2.2:(mid<4.5)?1.2:(mid<7.5)?0.6:(mid<8.5)?2.4:(mid<9.5)?1.4:(mid<12.5)?1.0:0.5;
+  vec3 dpx=dFdx(vW),dpy=dFdy(vW);float hx=dFdx(hk),hy=dFdy(hk);
+  vec3 r1=cross(dpy,n),r2=cross(n,dpx);float det=dot(dpx,r1);
+  vec3 gr=sign(det)*(hx*r1+hy*r2);float fd=1.0/(1.0+0.05*length(vW-uEye));n=normalize(abs(det)*n-gr*bs*0.35*fd);
+  vec3 on=normalize(vON);
+  if(on.y<0.6&&mid!=9.0&&mid!=14.0){float gw=tn(vW.xz*0.35+vW.y*0.2);vc*=mix(0.8+0.1*gw,1.0,smoothstep(0.0,1.4,vW.y));vc*=0.94+0.1*tn(vW.xy*0.18+vW.zy*0.13);}
+  if(mid>3.5&&mid<4.5&&on.y>0.8){vec2 q=vW.xz;float cr=abs(tn(q*0.22)-0.5);vc*=mix(0.62,1.0,smoothstep(0.004,0.02,cr));
+   vc*=0.9+0.2*hh(floor(vec3(q*9.0,1.0)));vc*=0.96+0.06*tg(q*2.3);}
+ }
+#endif
 #endif
  vec4 tx=uHT>0.5?texture(uTex,vT):vec4(0.0);vec3 base=uTA>0.5?vc*uTint:vc*uTint*(1.0-tx.a)+tx.rgb;
  vec3 V=normalize(uEye-vW);
@@ -282,7 +298,7 @@ void main(){vec3 n=normalize(vN);
  vec3 e=max(c-0.82,0.0);c=c-e+e/(1.0+e*5.5);float l=dot(c,vec3(0.299,0.587,0.114));c=mix(vec3(l),c,1.12);
 #endif
  o=vec4(c,uTA>0.5?uAlpha*tx.a:uAlpha);}`;
-const HQD = () => (typeof window !== 'undefined' && window._hq) ? '#define HQ\n' : '';
+const HQD = () => (typeof window !== 'undefined' && window._hq) ? '#define HQ\n' + (window._v2 ? '#define V2\n' : '') : '';
 const FS = () => '#version 300 es\n' + HQD() + FS_SRC, FSG = () => '#version 300 es\n#define GRAIN\n' + HQD() + FS_SRC, FSW = () => '#version 300 es\n#define WATER\n' + HQD() + FS_SRC;
 const DVS = `#version 300 es
 layout(location=0) in vec3 aP;uniform mat4 uM,uLVP;uniform float uTime,uSway;

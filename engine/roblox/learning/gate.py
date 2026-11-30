@@ -1,7 +1,7 @@
 """Engine 2.0 – Qualitäts-Tor, Versionen, Rollback (Lukas 30.11.: „keine ungetesteten Änderungen am produktiven System“).
 
   python learning/gate.py pruefen      # Testbilder der Referenz-Folgen rendern, mit letzter stabiler Version vergleichen
-  python learning/gate.py freigeben    # nur wenn pruefen bestanden: neue Basis + Git-Tag engine-stable-…
+  python learning/gate.py freigeben    # nur wenn pruefen bestanden: neue Basis + Eintrag in versionen.jsonl
   python learning/gate.py rollback     # Engine-Dateien auf den letzten stabilen Tag zurücksetzen
   python learning/gate.py versionen    # stabile Versionen auflisten
 
@@ -54,7 +54,7 @@ def render_bench():
     WORK.mkdir(parents=True, exist_ok=True); res = {}
     for ep, frames in BENCH:
         name = Path(ep).stem; out = WORK / f'{name}.mp4'
-        for f in WORK.glob(f'{name}_shot*'): f.unlink()
+        for f in WORK.glob(f'{name}_shot*.jpg'): f.unlink()
         t = time.time()
         p = subprocess.run([sys.executable, str(ROOT / 'studio.py'), str(REPO / ep), '-o', str(out), '--no-tts', '--frames', frames],
                            cwd=REPO, capture_output=True, text=True, env={**__import__('os').environ, 'VF_ENGINE': 'v2'})

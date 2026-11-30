@@ -68,7 +68,7 @@ def compile_episode(ep, voice_path=None, speed=1.0, tts=None):
     end = max((allw[-1]['t1'] if allw else 0) + float(ep.get('tail', 1.0)), prev_end, starts[-1] + 0.5)
     if voice is not None: end = max(end, len(voice) / AU.SR + 0.3)
     fps = ep.get('fps', 30)
-    out = {'cast': ep.get('cast', {}), 'miiTown': bool(ep.get('miiTown')), 'miiScale': ep.get('miiScale', 0.8), 'capY': ep.get('capY', 0.64), 'capSize': ep.get('capSize', 104), 'shots': []}
+    out = {'engine': 'v2' if engine_v2(ep) else 'v1', 'cast': ep.get('cast', {}), 'miiTown': bool(ep.get('miiTown')), 'miiScale': ep.get('miiScale', 0.8), 'capY': ep.get('capY', 0.64), 'capSize': ep.get('capSize', 104), 'shots': []}
     events = []
     for si, sh in enumerate(shots):
         t0 = starts[si]; t1 = starts[si + 1] if si + 1 < len(shots) else end
@@ -264,6 +264,7 @@ class Engine:
         self.pg.on('console', lambda m: self.errs.append(m.text) if m.type == 'error' else None)
         self.pg.goto(ENGINE)
         if hq: self.pg.evaluate('window._hq = true')
+        if ep.get('engine') == 'v2': self.pg.evaluate('window._v2 = true')   # Engine 2.0: neue Material-Generation
         self.pg.evaluate(f'R.init({W},{H},{rs},{out})')
         self.pg.evaluate('ep => R.load(ep)', ep)
         if os.environ.get('VF_CLEAN'): self.pg.evaluate('R.clean = true')   # Bilder ohne Untertitel/Text (Vorschaubild-Tests)
