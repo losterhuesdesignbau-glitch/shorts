@@ -448,5 +448,15 @@
   "plot": "mayor bakes, baker makes laws, Leo teaches, Pearl firefighter",
   "twist": "puppy Biscuit becomes mayor and won't give it back",
   "file": "mii_job_swap.json"
+ },
+ {
+  "date": "2026-11-30",
+  "series": "BUILD AN EMPIRE",
+  "title": "He Got Told to Stick to Tractors So He Built Lamborghini",
+  "topic": "Lamborghini origin tractors Ferrari clutch",
+  "hook": "farmer's son insulted by supercar boss",
+  "plot": "tractors from army trucks, Ferrari clutch same as tractor clutch, Enzo: stick to tractors, 1963 own factory",
+  "twist": "Lamborghini tractors still made today",
+  "file": "empire_lamborghini.json"
  }
 ]

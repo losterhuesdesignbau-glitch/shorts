@@ -1,0 +1,809 @@
+{
+ "title": "Tractor to Supercar",
+ "music": "epic",
+ "tts": {
+  "voice": "kokoro:af_heart",
+  "room": 0.05
+ },
+ "viral": {
+  "hook": "FROM TRACTORS\nTO SUPERCARS 🚜",
+  "series": "BUILD AN EMPIRE #3",
+  "cta": "Which company next? 👇",
+  "mid": "Would YOU have done the same? 👇",
+  "midAt": 0.85,
+  "share": "Send this to a car fan 🏎️",
+  "loop": true
+ },
+ "meta": {
+  "title": "He Got Told to 'Stick to Tractors'… So He Built Lamborghini 🚜🏎️",
+  "slot": "10:00",
+  "description": "A farmer's son built tractors from old army trucks. His expensive sports car had the same clutch as his cheap tractors – and when he complained, he got told to stick to tractors. So in 1963 he built his own supercar. Which company should we do next? 👇",
+  "hashtags": [
+   "buildanempire",
+   "business",
+   "lamborghini",
+   "history",
+   "miitown"
+  ],
+  "keywords": [
+   "lamborghini history",
+   "ferruccio lamborghini",
+   "tractor to supercar"
+  ],
+  "question": "Which company should we do next? 👇",
+  "language": "en"
+ },
+ "cast": {
+  "ferruccio": "@kai",
+  "enzo": "@oscar",
+  "mechanic": "@hugo",
+  "cow": {
+   "animal": "cow"
+  }
+ },
+ "shots": [
+  {
+   "say": "A farmer's son got insulted by a supercar boss…",
+   "set": "street",
+   "time": "day",
+   "cam": "face:ferruccio",
+   "actors": [
+    {
+     "id": "ferruccio",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "idle",
+     "mood": "angry",
+     "face": 0
+    }
+   ],
+   "sfx": [
+    [
+     "bassboom",
+     0.05
+    ]
+   ]
+  },
+  {
+   "say": "so he built a supercar of his own.",
+   "set": "street",
+   "time": "day",
+   "cam": "medium:ferruccio",
+   "actors": [
+    {
+     "id": "ferruccio",
+     "at": [
+      1.6,
+      1.4
+     ],
+     "do": "point",
+     "mood": "smug",
+     "face": 340
+    }
+   ],
+   "props": [
+    {
+     "type": "sportscar",
+     "at": [
+      -2.0,
+      0,
+      -2.2
+     ],
+     "ry": 90
+    }
+   ],
+   "fx": [
+    {
+     "type": "sparkle",
+     "t": 0.3
+    }
+   ]
+  },
+  {
+   "say": "Ferruccio grew up on a farm in Italy.",
+   "set": "backyard",
+   "time": "day",
+   "cam": "group",
+   "actors": [
+    {
+     "id": "ferruccio",
+     "at": [
+      -1.3,
+      1.8
+     ],
+     "do": "idle",
+     "mood": "happy",
+     "face": 20
+    },
+    {
+     "id": "cow",
+     "at": [
+      2.0,
+      -0.8
+     ],
+     "do": "idle",
+     "mood": "happy",
+     "face": 300
+    }
+   ]
+  },
+  {
+   "say": "After the war, old army trucks were everywhere.",
+   "set": "backyard",
+   "time": "day",
+   "cam": "wide",
+   "actors": [
+    {
+     "id": "ferruccio",
+     "at": [
+      0,
+      1.4
+     ],
+     "do": "think",
+     "mood": "confused",
+     "face": 0
+    }
+   ],
+   "props": [
+    {
+     "type": "car",
+     "at": [
+      -3,
+      0,
+      -2
+     ],
+     "ry": 60,
+     "color": "#556b2f"
+    },
+    {
+     "type": "car",
+     "at": [
+      3,
+      0,
+      -3
+     ],
+     "ry": 110,
+     "color": "#556b2f"
+    }
+   ]
+  },
+  {
+   "say": "He turned them into tractors.",
+   "set": "backyard",
+   "time": "day",
+   "cam": "medium:ferruccio",
+   "actors": [
+    {
+     "id": "ferruccio",
+     "at": [
+      1.6,
+      1.4
+     ],
+     "do": "hold",
+     "mood": "excited",
+     "face": 340,
+     "hold": "pen"
+    }
+   ],
+   "props": [
+    {
+     "type": "tractor",
+     "at": [
+      -2.0,
+      0,
+      -2.6
+     ],
+     "ry": 90
+    }
+   ],
+   "pops": [
+    {
+     "text": "🔧🔧",
+     "x": 0.5,
+     "y": 0.27,
+     "t": 0.25,
+     "size": 120
+    }
+   ],
+   "noCheck": true
+  },
+  {
+   "say": "1948: farmers order more than ten on the very first day.",
+   "set": "backyard",
+   "time": "day",
+   "cam": "wide",
+   "actors": [
+    {
+     "id": "ferruccio",
+     "at": [
+      1.6,
+      1.4
+     ],
+     "do": "cheer",
+     "mood": "excited",
+     "face": 340
+    }
+   ],
+   "props": [
+    {
+     "type": "tractor",
+     "at": [
+      -2.0,
+      0,
+      -2.6
+     ],
+     "ry": 90
+    }
+   ],
+   "crowd": {
+    "n": 8,
+    "area": [
+     -7,
+     -8,
+     7,
+     -3
+    ],
+    "do": "cheer",
+    "mood": "happy",
+    "face": 0,
+    "seed": 31
+   },
+   "counter": {
+    "label": "YEAR",
+    "from": 1948,
+    "to": 1948,
+    "y": 0.32
+   },
+   "speak": "Nineteen forty-eight: farmers order more than ten on the very first day."
+  },
+  {
+   "say": "Soon he had tractors everywhere… and he got rich.",
+   "set": "backyard",
+   "time": "day",
+   "cam": "aerial",
+   "actors": [
+    {
+     "id": "ferruccio",
+     "at": [
+      0,
+      1.4
+     ],
+     "do": "cheer",
+     "mood": "happy",
+     "face": 0
+    }
+   ],
+   "props": [
+    {
+     "type": "tractor",
+     "at": [
+      -5,
+      0,
+      -2
+     ],
+     "ry": 90,
+     "color": "#2e9e44"
+    },
+    {
+     "type": "tractor",
+     "at": [
+      0,
+      0,
+      -4
+     ],
+     "ry": 90,
+     "color": "#2e9e44"
+    },
+    {
+     "type": "tractor",
+     "at": [
+      5,
+      0,
+      -2
+     ],
+     "ry": 90,
+     "color": "#2e9e44"
+    },
+    {
+     "type": "tractor",
+     "at": [
+      -3,
+      0,
+      3
+     ],
+     "ry": 90,
+     "color": "#2e9e44"
+    },
+    {
+     "type": "tractor",
+     "at": [
+      4,
+      0,
+      3
+     ],
+     "ry": 90,
+     "color": "#2e9e44"
+    }
+   ],
+   "fx": [
+    {
+     "type": "coins",
+     "t": 0.4
+    }
+   ],
+   "sfx": [
+    [
+     "coin",
+     0.4
+    ]
+   ]
+  },
+  {
+   "say": "1958: he buys a red Italian sports car.",
+   "set": "street",
+   "time": "day",
+   "cam": "medium:ferruccio",
+   "actors": [
+    {
+     "id": "ferruccio",
+     "at": [
+      1.6,
+      1.4
+     ],
+     "do": "cheer",
+     "mood": "excited",
+     "face": 340
+    }
+   ],
+   "props": [
+    {
+     "type": "car",
+     "at": [
+      -2.0,
+      0,
+      -2.4
+     ],
+     "ry": 90,
+     "color": "#d62828"
+    }
+   ],
+   "counter": {
+    "label": "YEAR",
+    "from": 1958,
+    "to": 1958,
+    "y": 0.32
+   },
+   "speak": "Nineteen fifty-eight: he buys a red Italian sports car."
+  },
+  {
+   "say": "But the clutch keeps breaking.",
+   "set": "street",
+   "time": "day",
+   "cam": "close:ferruccio",
+   "actors": [
+    {
+     "id": "ferruccio",
+     "at": [
+      1.6,
+      1.4
+     ],
+     "do": "facepalm",
+     "mood": "angry",
+     "face": 340
+    }
+   ],
+   "props": [
+    {
+     "type": "car",
+     "at": [
+      -2.0,
+      0,
+      -2.4
+     ],
+     "ry": 90,
+     "color": "#d62828"
+    }
+   ],
+   "fx": [
+    {
+     "type": "poof",
+     "t": 0.25
+    }
+   ],
+   "pops": [
+    {
+     "text": "💥⚙️",
+     "x": 0.5,
+     "y": 0.27,
+     "t": 0.25,
+     "size": 120
+    }
+   ]
+  },
+  {
+   "say": "His mechanics open it up…",
+   "set": "street",
+   "time": "day",
+   "cam": "medium:mechanic",
+   "actors": [
+    {
+     "id": "mechanic",
+     "at": [
+      1.6,
+      1.4
+     ],
+     "do": "think",
+     "mood": "confused",
+     "face": 340
+    }
+   ],
+   "props": [
+    {
+     "type": "car",
+     "at": [
+      -2.0,
+      0,
+      -2.4
+     ],
+     "ry": 90,
+     "color": "#d62828"
+    }
+   ],
+   "noCheck": true
+  },
+  {
+   "say": "It's the SAME clutch as in his cheap tractors!",
+   "set": "street",
+   "time": "day",
+   "cam": "close:ferruccio",
+   "actors": [
+    {
+     "id": "ferruccio",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "idle",
+     "mood": "surprised",
+     "face": 0
+    }
+   ],
+   "sfx": [
+    [
+     "dun",
+     0.15
+    ]
+   ],
+   "pops": [
+    {
+     "text": "🚜 = 🏎️",
+     "x": 0.5,
+     "y": 0.27,
+     "t": 0.25,
+     "size": 130
+    }
+   ]
+  },
+  {
+   "say": "So he goes to see the boss, Enzo Ferrari.",
+   "set": "street",
+   "time": "day",
+   "cam": "group",
+   "actors": [
+    {
+     "id": "ferruccio",
+     "at": [
+      -1.1,
+      1.2
+     ],
+     "do": "point",
+     "mood": "angry",
+     "face": 40
+    },
+    {
+     "id": "enzo",
+     "at": [
+      1.1,
+      1.2
+     ],
+     "do": "idle",
+     "mood": "smug",
+     "face": 320
+    }
+   ]
+  },
+  {
+   "say": "Enzo just tells him to stick to tractors.",
+   "set": "street",
+   "time": "day",
+   "cam": "close:enzo",
+   "actors": [
+    {
+     "id": "enzo",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "shrug",
+     "mood": "smug",
+     "face": 0
+    }
+   ],
+   "pops": [
+    {
+     "text": "🚜😏",
+     "x": 0.5,
+     "y": 0.27,
+     "t": 0.25,
+     "size": 120
+    }
+   ]
+  },
+  {
+   "say": "Big mistake.",
+   "set": "street",
+   "time": "day",
+   "cam": "face:ferruccio",
+   "actors": [
+    {
+     "id": "ferruccio",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "idle",
+     "mood": "evil",
+     "face": 0
+    }
+   ],
+   "pause": 0.3,
+   "sfx": [
+    [
+     "bassboom",
+     0.1
+    ]
+   ]
+  },
+  {
+   "say": "1963: Ferruccio opens his own car factory…",
+   "set": "street",
+   "time": "day",
+   "cam": "wide",
+   "actors": [
+    {
+     "id": "ferruccio",
+     "at": [
+      0,
+      1.4
+     ],
+     "do": "point",
+     "mood": "confident",
+     "face": 0
+    }
+   ],
+   "props": [
+    {
+     "type": "sportscar",
+     "at": [
+      -2.0,
+      0,
+      -2.2
+     ],
+     "ry": 90
+    }
+   ],
+   "counter": {
+    "label": "YEAR",
+    "from": 1963,
+    "to": 1963,
+    "y": 0.32
+   },
+   "speak": "Nineteen sixty-three: Ferruccio opens his own car factory…"
+  },
+  {
+   "say": "just a few miles from Ferrari.",
+   "set": "street",
+   "time": "day",
+   "cam": "close:ferruccio",
+   "actors": [
+    {
+     "id": "ferruccio",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "laugh",
+     "mood": "smug",
+     "face": 0
+    }
+   ],
+   "pops": [
+    {
+     "text": "📍😈",
+     "x": 0.5,
+     "y": 0.27,
+     "t": 0.25,
+     "size": 120
+    }
+   ]
+  },
+  {
+   "say": "His logo? A bull, because his star sign was Taurus.",
+   "set": "street",
+   "time": "day",
+   "cam": "medium:ferruccio",
+   "actors": [
+    {
+     "id": "ferruccio",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "talk",
+     "mood": "happy",
+     "face": 0
+    }
+   ],
+   "pops": [
+    {
+     "text": "♉ 🐂",
+     "x": 0.5,
+     "y": 0.27,
+     "t": 0.25,
+     "size": 130
+    }
+   ],
+   "noCheck": true
+  },
+  {
+   "say": "The name on the car: Lamborghini.",
+   "set": "street",
+   "time": "day",
+   "cam": "medium:ferruccio",
+   "actors": [
+    {
+     "id": "ferruccio",
+     "at": [
+      1.6,
+      1.4
+     ],
+     "do": "cheer",
+     "mood": "excited",
+     "face": 340
+    }
+   ],
+   "props": [
+    {
+     "type": "sportscar",
+     "at": [
+      -2.0,
+      0,
+      -2.2
+     ],
+     "ry": 90
+    }
+   ],
+   "fx": [
+    {
+     "type": "confetti",
+     "t": 0.3
+    }
+   ],
+   "sfx": [
+    [
+     "tada",
+     0.3
+    ]
+   ],
+   "speak": "The name on the car: Lambor-gini."
+  },
+  {
+   "say": "Today, it's one of the most famous supercars on Earth.",
+   "set": "plaza",
+   "time": "day",
+   "cam": "wide",
+   "actors": [
+    {
+     "id": "ferruccio",
+     "at": [
+      0,
+      1.4
+     ],
+     "do": "cheer",
+     "mood": "happy",
+     "face": 0
+    }
+   ],
+   "props": [
+    {
+     "type": "sportscar",
+     "at": [
+      0,
+      0,
+      -2.4
+     ],
+     "ry": 90
+    }
+   ],
+   "crowd": {
+    "n": 16,
+    "area": [
+     -10,
+     -11,
+     10,
+     -4
+    ],
+    "do": "cheer",
+    "mood": "happy",
+    "face": 0,
+    "seed": 32
+   },
+   "pops": [
+    {
+     "text": "🌍🏎️",
+     "x": 0.5,
+     "y": 0.27,
+     "t": 0.25,
+     "size": 130
+    }
+   ]
+  },
+  {
+   "say": "And the twist? Lamborghini tractors are still made today.",
+   "set": "backyard",
+   "time": "day",
+   "cam": "medium:ferruccio",
+   "actors": [
+    {
+     "id": "ferruccio",
+     "at": [
+      1.6,
+      1.4
+     ],
+     "do": "laugh",
+     "mood": "laugh",
+     "face": 340
+    }
+   ],
+   "props": [
+    {
+     "type": "tractor",
+     "at": [
+      -2.0,
+      0,
+      -2.6
+     ],
+     "ry": 90
+    }
+   ],
+   "pause": 0.2,
+   "sfx": [
+    [
+     "ding",
+     0.3
+    ]
+   ],
+   "speak": "And the twist? Lambor-gini tractors are still made today."
+  },
+  {
+   "say": "Which company should we do next?",
+   "set": "backyard",
+   "time": "day",
+   "cam": "close:ferruccio",
+   "actors": [
+    {
+     "id": "ferruccio",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "shrug",
+     "mood": "smile",
+     "face": 0
+    }
+   ]
+  }
+ ]
+}
