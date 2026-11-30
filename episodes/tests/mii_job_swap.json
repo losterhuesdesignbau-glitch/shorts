@@ -1,0 +1,640 @@
+{
+ "title": "Job Swap",
+ "music": "mystery",
+ "tts": {
+  "voice": "kokoro:af_heart",
+  "room": 0.05
+ },
+ "viral": {
+  "hook": "EVERYONE SWAPS\nJOBS?! 🎩",
+  "series": "IN MII TOWN #4",
+  "cta": "Comment your job 👇",
+  "mid": "Which job would YOU pull? 👇",
+  "share": "Send this to your boss 😂",
+  "loop": true
+ },
+ "meta": {
+  "title": "In Mii Town, Everyone Swaps JOBS Every Monday 🎩😂",
+  "slot": "08:00",
+  "description": "Every Monday in Mii Town, everyone pulls a new job out of a hat. The mayor bakes, the baker makes laws, the prankster teaches… and then the puppy pulled a name. Which job would YOU want? 👇",
+  "hashtags": [
+   "miitown",
+   "weirdtowns",
+   "weirdrules",
+   "funny",
+   "animation"
+  ],
+  "keywords": [
+   "mii town",
+   "weird town rules",
+   "job swap"
+  ],
+  "question": "Which job would YOU want to swap? 👇",
+  "language": "en"
+ },
+ "cast": {
+  "rex": "@rex",
+  "gus": "@gus",
+  "leo": "@leo",
+  "pearl": "@pearl",
+  "noah": "@noah",
+  "biscuit": {
+   "animal": "dog"
+  }
+ },
+ "shots": [
+  {
+   "say": "In Mii Town, every Monday… everyone swaps *jobs*.",
+   "set": "plaza",
+   "time": "day",
+   "cam": "group",
+   "actors": [
+    {
+     "id": "rex",
+     "at": [
+      -1.6,
+      1.2
+     ],
+     "do": "point",
+     "mood": "excited",
+     "face": 0
+    },
+    {
+     "id": "gus",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "idle",
+     "mood": "surprised",
+     "face": 0
+    },
+    {
+     "id": "leo",
+     "at": [
+      1.6,
+      1.2
+     ],
+     "do": "idle",
+     "mood": "grin",
+     "face": 0
+    }
+   ],
+   "sfx": [
+    [
+     "bassboom",
+     0.05
+    ]
+   ]
+  },
+  {
+   "say": "You pull a name out of a hat.",
+   "set": "plaza",
+   "time": "day",
+   "cam": "medium:rex",
+   "actors": [
+    {
+     "id": "rex",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "hold",
+     "mood": "excited",
+     "face": 0,
+     "hold": "paper"
+    }
+   ],
+   "props": [
+    {
+     "type": "box",
+     "at": [
+      1.7,
+      0,
+      0.2
+     ],
+     "scale": 0.7
+    }
+   ],
+   "noCheck": true
+  },
+  {
+   "say": "This Monday, Mayor Rex became the baker.",
+   "set": "kitchen",
+   "time": "day",
+   "cam": "medium:rex",
+   "actors": [
+    {
+     "id": "rex",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "idle",
+     "mood": "nervous",
+     "face": 0
+    }
+   ]
+  },
+  {
+   "say": "He burned every single loaf.",
+   "set": "kitchen",
+   "time": "day",
+   "cam": "close:rex",
+   "actors": [
+    {
+     "id": "rex",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "facepalm",
+     "mood": "panic",
+     "face": 0
+    }
+   ],
+   "fx": [
+    {
+     "type": "poof",
+     "t": 0.2
+    }
+   ],
+   "sfx": [
+    [
+     "poof",
+     0.2
+    ]
+   ],
+   "pops": [
+    {
+     "text": "🍞🔥🔥",
+     "x": 0.5,
+     "y": 0.27,
+     "t": 0.25,
+     "size": 120
+    }
+   ]
+  },
+  {
+   "say": "Gus the baker became the mayor.",
+   "set": "plaza",
+   "time": "day",
+   "cam": "medium:gus",
+   "actors": [
+    {
+     "id": "gus",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "point",
+     "mood": "smug",
+     "face": 0
+    }
+   ],
+   "props": [
+    {
+     "type": "sign",
+     "at": [
+      1.8,
+      0,
+      -0.6
+     ],
+     "text": "NEW LAW"
+    }
+   ]
+  },
+  {
+   "say": "His first law: free cake on Mondays.",
+   "set": "plaza",
+   "time": "day",
+   "cam": "wide",
+   "actors": [
+    {
+     "id": "gus",
+     "at": [
+      0,
+      1.4
+     ],
+     "do": "cheer",
+     "mood": "excited",
+     "face": 0
+    }
+   ],
+   "props": [
+    {
+     "type": "cake",
+     "at": [
+      1.6,
+      0,
+      2.2
+     ]
+    }
+   ],
+   "crowd": {
+    "n": 14,
+    "area": [
+     -10,
+     -11,
+     10,
+     -3
+    ],
+    "do": "cheer",
+    "mood": "happy",
+    "face": 0,
+    "seed": 111
+   },
+   "pops": [
+    {
+     "text": "🎂 FREE",
+     "x": 0.5,
+     "y": 0.27,
+     "t": 0.25,
+     "size": 120
+    }
+   ]
+  },
+  {
+   "say": "Prankster Leo became the teacher.",
+   "set": "classroom",
+   "time": "day",
+   "cam": "medium:leo",
+   "actors": [
+    {
+     "id": "leo",
+     "at": [
+      0.5,
+      -3.1
+     ],
+     "do": "point",
+     "mood": "evil",
+     "face": 0
+    }
+   ]
+  },
+  {
+   "say": "Homework: prank your parents.",
+   "set": "classroom",
+   "time": "day",
+   "cam": "close:leo",
+   "actors": [
+    {
+     "id": "leo",
+     "at": [
+      0.5,
+      -3.1
+     ],
+     "do": "laugh",
+     "mood": "laugh",
+     "face": 0
+    }
+   ],
+   "pops": [
+    {
+     "text": "📝😈",
+     "x": 0.5,
+     "y": 0.27,
+     "t": 0.25,
+     "size": 120
+    }
+   ]
+  },
+  {
+   "say": "For once, every kid did the homework.",
+   "set": "classroom",
+   "time": "day",
+   "cam": "medium:leo",
+   "actors": [
+    {
+     "id": "leo",
+     "at": [
+      0.5,
+      -3.1
+     ],
+     "do": "cheer",
+     "mood": "excited",
+     "face": 0
+    }
+   ],
+   "pops": [
+    {
+     "text": "✅✅✅",
+     "x": 0.5,
+     "y": 0.27,
+     "t": 0.25,
+     "size": 120
+    }
+   ]
+  },
+  {
+   "say": "Grandma Pearl became the firefighter.",
+   "set": "street",
+   "time": "day",
+   "cam": "medium:pearl",
+   "actors": [
+    {
+     "id": "pearl",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "idle",
+     "mood": "confident",
+     "face": 0
+    }
+   ]
+  },
+  {
+   "say": "Good thing… because of Rex's bread.",
+   "set": "street",
+   "time": "day",
+   "cam": "close:pearl",
+   "actors": [
+    {
+     "id": "pearl",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "point",
+     "mood": "smug",
+     "face": 0
+    }
+   ],
+   "pops": [
+    {
+     "text": "💨🍞",
+     "x": 0.5,
+     "y": 0.27,
+     "t": 0.25,
+     "size": 120
+    }
+   ]
+  },
+  {
+   "say": "Noah became the dentist.",
+   "set": "room",
+   "time": "day",
+   "cam": "medium:noah",
+   "actors": [
+    {
+     "id": "noah",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "idle",
+     "mood": "nervous",
+     "face": 0
+    }
+   ]
+  },
+  {
+   "say": "Nobody went to the dentist that day.",
+   "set": "room",
+   "time": "day",
+   "cam": "close:noah",
+   "actors": [
+    {
+     "id": "noah",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "shrug",
+     "mood": "sad",
+     "face": 0
+    }
+   ]
+  },
+  {
+   "say": "And Biscuit the puppy pulled a name too.",
+   "set": "plaza",
+   "time": "day",
+   "cam": "face:biscuit",
+   "actors": [
+    {
+     "id": "biscuit",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "idle",
+     "mood": "happy",
+     "face": 0,
+     "scale": 0.55
+    }
+   ],
+   "pause": 0.2
+  },
+  {
+   "say": "Biscuit became the *mayor*.",
+   "set": "plaza",
+   "time": "day",
+   "cam": "face:biscuit",
+   "actors": [
+    {
+     "id": "biscuit",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "idle",
+     "mood": "happy",
+     "face": 0,
+     "scale": 0.55
+    }
+   ],
+   "sfx": [
+    [
+     "ding",
+     0.3
+    ]
+   ],
+   "pops": [
+    {
+     "text": "👑🐶",
+     "x": 0.5,
+     "y": 0.13,
+     "t": 0.25,
+     "size": 120
+    }
+   ]
+  },
+  {
+   "say": "He napped all day. Ate a sandwich. Nothing broke.",
+   "set": "plaza",
+   "time": "day",
+   "cam": {
+    "type": "free",
+    "eye": [
+     0.6,
+     2.2,
+     5.6
+    ],
+    "look": [
+     0,
+     0.7,
+     1.2
+    ]
+   },
+   "actors": [
+    {
+     "id": "biscuit",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "lie",
+     "mood": "happy",
+     "face": 0,
+     "scale": 0.55
+    }
+   ],
+   "props": [
+    {
+     "type": "burger",
+     "at": [
+      1.2,
+      0,
+      0.6
+     ],
+     "scale": 0.6
+    }
+   ],
+   "pops": [
+    {
+     "text": "😴🥪",
+     "x": 0.5,
+     "y": 0.27,
+     "t": 0.25,
+     "size": 120
+    }
+   ],
+   "noCheck": true
+  },
+  {
+   "say": "Best Monday Mii Town ever had.",
+   "set": "plaza",
+   "time": "day",
+   "cam": "group",
+   "actors": [
+    {
+     "id": "rex",
+     "at": [
+      -1.8,
+      1.0
+     ],
+     "do": "cheer",
+     "mood": "happy",
+     "face": 0
+    },
+    {
+     "id": "biscuit",
+     "at": [
+      0,
+      1.8
+     ],
+     "do": "idle",
+     "mood": "happy",
+     "face": 0,
+     "scale": 0.55
+    },
+    {
+     "id": "pearl",
+     "at": [
+      1.8,
+      1.0
+     ],
+     "do": "cheer",
+     "mood": "happy",
+     "face": 0
+    }
+   ],
+   "fx": [
+    {
+     "type": "confetti",
+     "t": 0.2
+    }
+   ],
+   "sfx": [
+    [
+     "cheer",
+     0.2
+    ]
+   ]
+  },
+  {
+   "say": "Now the town has a problem.",
+   "set": "plaza",
+   "time": "day",
+   "cam": "close:rex",
+   "actors": [
+    {
+     "id": "rex",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "idle",
+     "mood": "nervous",
+     "face": 0
+    }
+   ],
+   "pause": 0.2
+  },
+  {
+   "say": "Biscuit won't give the job back.",
+   "set": "plaza",
+   "time": "day",
+   "cam": "group",
+   "actors": [
+    {
+     "id": "rex",
+     "at": [
+      -1.2,
+      1.2
+     ],
+     "do": "facepalm",
+     "mood": "sad",
+     "face": 0
+    },
+    {
+     "id": "biscuit",
+     "at": [
+      1.0,
+      1.2
+     ],
+     "do": "idle",
+     "mood": "happy",
+     "face": 300,
+     "scale": 0.55
+    }
+   ],
+   "sfx": [
+    [
+     "dun",
+     0.2
+    ]
+   ]
+  },
+  {
+   "say": "Which job would YOU want to swap?",
+   "set": "plaza",
+   "time": "day",
+   "cam": "close:leo",
+   "actors": [
+    {
+     "id": "leo",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "shrug",
+     "mood": "grin",
+     "face": 0
+    }
+   ]
+  }
+ ]
+}

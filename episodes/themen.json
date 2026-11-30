@@ -438,5 +438,15 @@
   "plot": "notes: red scarf, don't take bus, hide cookies; day 24 don't open door 25",
   "twist": "25th door appears already open and empty; note on pillow: thank you for letting me out",
   "file": "episodes/queue/dark_advent.json"
+ },
+ {
+  "date": "2026-11-30",
+  "series": "IN MII TOWN",
+  "title": "In Mii Town, Everyone Swaps JOBS Every Monday",
+  "topic": "job swap every Monday",
+  "hook": "everyone swaps jobs",
+  "plot": "mayor bakes, baker makes laws, Leo teaches, Pearl firefighter",
+  "twist": "puppy Biscuit becomes mayor and won't give it back",
+  "file": "mii_job_swap.json"
  }
 ]
