@@ -458,5 +458,15 @@
   "plot": "tractors from army trucks, Ferrari clutch same as tractor clutch, Enzo: stick to tractors, 1963 own factory",
   "twist": "Lamborghini tractors still made today",
   "file": "empire_lamborghini.json"
+ },
+ {
+  "date": "2026-11-30",
+  "series": "MII TOWN MYSTERY",
+  "title": "Who Broke Grandma Pearl's Window",
+  "topic": "broken window in winter",
+  "hook": "crash, Pearl's window broken",
+  "plot": "glass outside in snow, wet prints inside; suspects Leo snowballs, Kai football, Biscuit",
+  "twist": "Biscuit jumped from inside to catch Leo's snowball",
+  "file": "mystery_window.json"
  }
 ]

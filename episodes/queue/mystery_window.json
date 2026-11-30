@@ -1,0 +1,931 @@
+{
+ "title": "Broken Window",
+ "music": "mystery",
+ "tts": {
+  "voice": "kokoro:af_heart",
+  "room": 0.05
+ },
+ "viral": {
+  "hook": "WHO BROKE\nTHE WINDOW? 🪟",
+  "series": "MII TOWN MYSTERY #4",
+  "cta": "Did you guess it? 👇",
+  "mid": "Who did it? Comment 1, 2 or 3 👇",
+  "midAt": 0.62,
+  "share": "Send this to the best detective you know 🕵️",
+  "loop": true
+ },
+ "meta": {
+  "title": "Who Broke Grandma Pearl's Window? 🪟🕵️ (Can YOU Solve It?)",
+  "slot": "12:30",
+  "description": "CRASH – Grandma Pearl's window is broken. The glass is lying outside in the snow, and there are wet prints on the carpet. Three suspects: Leo, Kai and Biscuit. Who did it – 1, 2 or 3? 👇",
+  "hashtags": [
+   "miitownmystery",
+   "mystery",
+   "miitown",
+   "whodunit",
+   "puzzle"
+  ],
+  "keywords": [
+   "mii town mystery",
+   "broken window mystery",
+   "can you solve it"
+  ],
+  "question": "Who did YOU suspect – 1, 2 or 3? 👇",
+  "language": "en"
+ },
+ "cast": {
+  "pearl": "@pearl",
+  "noah": "@noah",
+  "leo": "@leo",
+  "kai": "@kai",
+  "biscuit": {
+   "animal": "dog"
+  }
+ },
+ "shots": [
+  {
+   "say": "CRASH! Grandma Pearl's window is *broken*.",
+   "set": "snowyard",
+   "time": "day",
+   "cam": "face:pearl",
+   "actors": [
+    {
+     "id": "pearl",
+     "at": [
+      1.2,
+      1.4
+     ],
+     "do": "idle",
+     "mood": "surprised",
+     "face": 330
+    }
+   ],
+   "props": [
+    {
+     "type": "window",
+     "at": [
+      -1.6,
+      1.0,
+      -1.4
+     ],
+     "w": 2.4,
+     "h": 2.6,
+     "wall": "#e9a3a3",
+     "broken": true
+    },
+    {
+     "type": "shreds",
+     "at": [
+      -1.4,
+      0,
+      0.0
+     ],
+     "n": 90,
+     "r": 1.2,
+     "color": "#6ec6f5"
+    }
+   ],
+   "fx": [
+    {
+     "type": "snow",
+     "t": 0
+    },
+    {
+     "type": "shake",
+     "t": 0.05
+    }
+   ],
+   "sfx": [
+    [
+     "bassboom",
+     0.05
+    ]
+   ]
+  },
+  {
+   "say": "And it's freezing outside.",
+   "set": "snowyard",
+   "time": "day",
+   "cam": "medium:pearl",
+   "actors": [
+    {
+     "id": "pearl",
+     "at": [
+      1.2,
+      1.4
+     ],
+     "do": "wavearms",
+     "mood": "panic",
+     "face": 330
+    }
+   ],
+   "props": [
+    {
+     "type": "window",
+     "at": [
+      -1.6,
+      1.0,
+      -1.4
+     ],
+     "w": 2.4,
+     "h": 2.6,
+     "wall": "#e9a3a3",
+     "broken": true
+    },
+    {
+     "type": "shreds",
+     "at": [
+      -1.4,
+      0,
+      0.0
+     ],
+     "n": 90,
+     "r": 1.2,
+     "color": "#6ec6f5"
+    }
+   ],
+   "fx": [
+    {
+     "type": "snow",
+     "t": 0
+    }
+   ]
+  },
+  {
+   "say": "Detective Noah takes the case.",
+   "set": "snowyard",
+   "time": "day",
+   "cam": "medium:noah",
+   "actors": [
+    {
+     "id": "noah",
+     "at": [
+      1.2,
+      1.4
+     ],
+     "do": "think",
+     "mood": "think",
+     "face": 330
+    }
+   ],
+   "props": [
+    {
+     "type": "window",
+     "at": [
+      -1.6,
+      1.0,
+      -1.4
+     ],
+     "w": 2.4,
+     "h": 2.6,
+     "wall": "#e9a3a3",
+     "broken": true
+    },
+    {
+     "type": "shreds",
+     "at": [
+      -1.4,
+      0,
+      0.0
+     ],
+     "n": 90,
+     "r": 1.2,
+     "color": "#6ec6f5"
+    }
+   ],
+   "fx": [
+    {
+     "type": "snow",
+     "t": 0
+    }
+   ]
+  },
+  {
+   "say": "Clue one: the glass is lying *outside* in the snow.",
+   "set": "snowyard",
+   "time": "day",
+   "cam": "medium:noah",
+   "actors": [
+    {
+     "id": "noah",
+     "at": [
+      1.2,
+      1.4
+     ],
+     "do": "point",
+     "mood": "surprised",
+     "face": 300
+    }
+   ],
+   "props": [
+    {
+     "type": "window",
+     "at": [
+      -1.6,
+      1.0,
+      -1.4
+     ],
+     "w": 2.4,
+     "h": 2.6,
+     "wall": "#e9a3a3",
+     "broken": true
+    },
+    {
+     "type": "shreds",
+     "at": [
+      -1.4,
+      0,
+      0.0
+     ],
+     "n": 90,
+     "r": 1.2,
+     "color": "#6ec6f5"
+    }
+   ],
+   "fx": [
+    {
+     "type": "snow",
+     "t": 0
+    }
+   ],
+   "pops": [
+    {
+     "text": "🪟❄️",
+     "x": 0.5,
+     "y": 0.27,
+     "t": 0.25,
+     "size": 110
+    }
+   ]
+  },
+  {
+   "say": "Clue two: little wet prints inside, on the carpet.",
+   "set": "room",
+   "time": "day",
+   "cam": "medium:noah",
+   "actors": [
+    {
+     "id": "noah",
+     "at": [
+      -0.8,
+      1.2
+     ],
+     "do": "point",
+     "mood": "confused",
+     "face": 40
+    }
+   ],
+   "props": [
+    {
+     "type": "footprints",
+     "at": [
+      1.0,
+      0,
+      3.2
+     ],
+     "n": 6,
+     "ry": 200,
+     "color": "#8a6a48"
+    }
+   ],
+   "pops": [
+    {
+     "text": "🐾💧",
+     "x": 0.5,
+     "y": 0.27,
+     "t": 0.25,
+     "size": 110
+    }
+   ],
+   "noCheck": true
+  },
+  {
+   "say": "Three suspects.",
+   "set": "snowyard",
+   "time": "day",
+   "cam": "group",
+   "actors": [
+    {
+     "id": "leo",
+     "at": [
+      -1.7,
+      1.2
+     ],
+     "do": "idle",
+     "mood": "grin",
+     "face": 0
+    },
+    {
+     "id": "kai",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "idle",
+     "mood": "nervous",
+     "face": 0
+    },
+    {
+     "id": "biscuit",
+     "at": [
+      1.6,
+      1.4
+     ],
+     "do": "idle",
+     "mood": "happy",
+     "face": 0,
+     "scale": 0.55
+    }
+   ],
+   "fx": [
+    {
+     "type": "snow",
+     "t": 0
+    }
+   ],
+   "pause": 0.2
+  },
+  {
+   "say": "Number one: Leo.",
+   "set": "snowyard",
+   "time": "day",
+   "cam": "medium:leo",
+   "actors": [
+    {
+     "id": "leo",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "wave",
+     "mood": "grin",
+     "face": 0
+    }
+   ],
+   "fx": [
+    {
+     "type": "snow",
+     "t": 0
+    }
+   ],
+   "pops": [
+    {
+     "text": "1",
+     "x": 0.82,
+     "y": 0.2,
+     "t": 0.05,
+     "size": 170
+    }
+   ]
+  },
+  {
+   "say": "He had a snowball fight right outside all morning.",
+   "set": "snowyard",
+   "time": "day",
+   "cam": "medium:leo",
+   "actors": [
+    {
+     "id": "leo",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "throw",
+     "mood": "evil",
+     "face": 0
+    }
+   ],
+   "fx": [
+    {
+     "type": "snow",
+     "t": 0
+    }
+   ],
+   "props": [
+    {
+     "type": "snowman",
+     "at": [
+      2.4,
+      0,
+      -1.4
+     ]
+    }
+   ]
+  },
+  {
+   "say": "Number two: Kai.",
+   "set": "snowyard",
+   "time": "day",
+   "cam": "medium:kai",
+   "actors": [
+    {
+     "id": "kai",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "wave",
+     "mood": "nervous",
+     "face": 0
+    }
+   ],
+   "fx": [
+    {
+     "type": "snow",
+     "t": 0
+    }
+   ],
+   "pops": [
+    {
+     "text": "2",
+     "x": 0.82,
+     "y": 0.2,
+     "t": 0.05,
+     "size": 170
+    }
+   ]
+  },
+  {
+   "say": "He kicks his football against every wall in town.",
+   "set": "snowyard",
+   "time": "day",
+   "cam": "close:kai",
+   "actors": [
+    {
+     "id": "kai",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "kick",
+     "mood": "excited",
+     "face": 0
+    }
+   ],
+   "fx": [
+    {
+     "type": "snow",
+     "t": 0
+    }
+   ],
+   "props": [
+    {
+     "type": "ball",
+     "at": [
+      0.9,
+      0,
+      1.9
+     ]
+    }
+   ],
+   "noCheck": true
+  },
+  {
+   "say": "Number three: Biscuit, Pearl's puppy.",
+   "set": "room",
+   "time": "day",
+   "cam": "face:biscuit",
+   "actors": [
+    {
+     "id": "biscuit",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "idle",
+     "mood": "happy",
+     "face": 0,
+     "scale": 0.55
+    }
+   ],
+   "pops": [
+    {
+     "text": "3",
+     "x": 0.82,
+     "y": 0.2,
+     "t": 0.05,
+     "size": 170
+    }
+   ]
+  },
+  {
+   "say": "He was home alone… inside.",
+   "set": "room",
+   "time": "day",
+   "cam": {
+    "type": "free",
+    "eye": [
+     0.5,
+     1.9,
+     4.9
+    ],
+    "look": [
+     0,
+     0.8,
+     1.4
+    ]
+   },
+   "actors": [
+    {
+     "id": "biscuit",
+     "at": [
+      0,
+      1.4
+     ],
+     "do": "idle",
+     "mood": "happy",
+     "face": 20,
+     "scale": 0.55
+    }
+   ],
+   "noCheck": true
+  },
+  {
+   "say": "Who did it? Comment 1, 2 or 3.",
+   "set": "snowyard",
+   "time": "day",
+   "cam": "face:noah",
+   "actors": [
+    {
+     "id": "noah",
+     "at": [
+      1.2,
+      1.4
+     ],
+     "do": "think",
+     "mood": "think",
+     "face": 0
+    }
+   ],
+   "props": [
+    {
+     "type": "window",
+     "at": [
+      -1.6,
+      1.0,
+      -1.4
+     ],
+     "w": 2.4,
+     "h": 2.6,
+     "wall": "#e9a3a3",
+     "broken": true
+    },
+    {
+     "type": "shreds",
+     "at": [
+      -1.4,
+      0,
+      0.0
+     ],
+     "n": 90,
+     "r": 1.2,
+     "color": "#6ec6f5"
+    }
+   ],
+   "fx": [
+    {
+     "type": "snow",
+     "t": 0
+    }
+   ],
+   "speak": "Who did it? Comment one, two, or three."
+  },
+  {
+   "say": "It was… *Biscuit*!",
+   "set": "room",
+   "time": "day",
+   "cam": "face:biscuit",
+   "actors": [
+    {
+     "id": "biscuit",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "idle",
+     "mood": "happy",
+     "face": 0,
+     "scale": 0.55
+    }
+   ],
+   "pause": 0.8,
+   "sfx": [
+    [
+     "dun",
+     0.3
+    ]
+   ]
+  },
+  {
+   "say": "The glass is outside… so the window broke from the *inside*.",
+   "set": "snowyard",
+   "time": "day",
+   "cam": "medium:noah",
+   "actors": [
+    {
+     "id": "noah",
+     "at": [
+      1.2,
+      1.4
+     ],
+     "do": "point",
+     "mood": "smug",
+     "face": 300
+    }
+   ],
+   "props": [
+    {
+     "type": "window",
+     "at": [
+      -1.6,
+      1.0,
+      -1.4
+     ],
+     "w": 2.4,
+     "h": 2.6,
+     "wall": "#e9a3a3",
+     "broken": true
+    },
+    {
+     "type": "shreds",
+     "at": [
+      -1.4,
+      0,
+      0.0
+     ],
+     "n": 90,
+     "r": 1.2,
+     "color": "#6ec6f5"
+    }
+   ],
+   "fx": [
+    {
+     "type": "snow",
+     "t": 0
+    }
+   ]
+  },
+  {
+   "say": "And only Biscuit was inside.",
+   "set": "room",
+   "time": "day",
+   "cam": {
+    "type": "free",
+    "eye": [
+     0.8,
+     2.3,
+     6.2
+    ],
+    "look": [
+     0.3,
+     0.6,
+     2.0
+    ]
+   },
+   "actors": [
+    {
+     "id": "biscuit",
+     "at": [
+      0,
+      1.4
+     ],
+     "do": "idle",
+     "mood": "sad",
+     "face": 20,
+     "scale": 0.55
+    }
+   ],
+   "props": [
+    {
+     "type": "footprints",
+     "at": [
+      1.0,
+      0,
+      3.2
+     ],
+     "n": 6,
+     "ry": 200,
+     "color": "#8a6a48"
+    }
+   ]
+  },
+  {
+   "say": "He saw Leo's snowballs flying past…",
+   "set": "snowyard",
+   "time": "day",
+   "cam": "medium:leo",
+   "actors": [
+    {
+     "id": "leo",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "throw",
+     "mood": "laugh",
+     "face": 0
+    }
+   ],
+   "fx": [
+    {
+     "type": "snow",
+     "t": 0
+    }
+   ],
+   "noCheck": true
+  },
+  {
+   "say": "and jumped up to catch one.",
+   "set": "room",
+   "time": "day",
+   "cam": {
+    "type": "free",
+    "eye": [
+     0.5,
+     1.9,
+     4.9
+    ],
+    "look": [
+     0,
+     0.8,
+     1.4
+    ]
+   },
+   "actors": [
+    {
+     "id": "biscuit",
+     "at": [
+      0,
+      1.4
+     ],
+     "do": "jump",
+     "mood": "excited",
+     "face": 0,
+     "scale": 0.55
+    }
+   ],
+   "sfx": [
+    [
+     "boing",
+     0.2
+    ]
+   ]
+  },
+  {
+   "say": "Right through the window.",
+   "set": "snowyard",
+   "time": "day",
+   "cam": "face:pearl",
+   "actors": [
+    {
+     "id": "pearl",
+     "at": [
+      1.2,
+      1.4
+     ],
+     "do": "facepalm",
+     "mood": "surprised",
+     "face": 330
+    }
+   ],
+   "props": [
+    {
+     "type": "window",
+     "at": [
+      -1.6,
+      1.0,
+      -1.4
+     ],
+     "w": 2.4,
+     "h": 2.6,
+     "wall": "#e9a3a3",
+     "broken": true
+    },
+    {
+     "type": "shreds",
+     "at": [
+      -1.4,
+      0,
+      0.0
+     ],
+     "n": 90,
+     "r": 1.2,
+     "color": "#6ec6f5"
+    }
+   ],
+   "fx": [
+    {
+     "type": "snow",
+     "t": 0
+    }
+   ],
+   "pops": [
+    {
+     "text": "🐶💥🪟",
+     "x": 0.5,
+     "y": 0.27,
+     "t": 0.25,
+     "size": 120
+    }
+   ]
+  },
+  {
+   "say": "Glass outside. Wet paws inside. Case closed.",
+   "set": "snowyard",
+   "time": "day",
+   "cam": "medium:noah",
+   "actors": [
+    {
+     "id": "noah",
+     "at": [
+      1.2,
+      1.4
+     ],
+     "do": "nod",
+     "mood": "smug",
+     "face": 330
+    }
+   ],
+   "props": [
+    {
+     "type": "window",
+     "at": [
+      -1.6,
+      1.0,
+      -1.4
+     ],
+     "w": 2.4,
+     "h": 2.6,
+     "wall": "#e9a3a3",
+     "broken": true
+    },
+    {
+     "type": "shreds",
+     "at": [
+      -1.4,
+      0,
+      0.0
+     ],
+     "n": 90,
+     "r": 1.2,
+     "color": "#6ec6f5"
+    }
+   ],
+   "fx": [
+    {
+     "type": "snow",
+     "t": 0
+    }
+   ]
+  },
+  {
+   "say": "Did you guess it?",
+   "set": "snowyard",
+   "time": "day",
+   "cam": "close:noah",
+   "actors": [
+    {
+     "id": "noah",
+     "at": [
+      1.2,
+      1.4
+     ],
+     "do": "idle",
+     "mood": "wink",
+     "face": 330
+    }
+   ],
+   "props": [
+    {
+     "type": "window",
+     "at": [
+      -1.6,
+      1.0,
+      -1.4
+     ],
+     "w": 2.4,
+     "h": 2.6,
+     "wall": "#e9a3a3",
+     "broken": true
+    },
+    {
+     "type": "shreds",
+     "at": [
+      -1.4,
+      0,
+      0.0
+     ],
+     "n": 90,
+     "r": 1.2,
+     "color": "#6ec6f5"
+    }
+   ],
+   "fx": [
+    {
+     "type": "snow",
+     "t": 0
+    }
+   ]
+  }
+ ]
+}
