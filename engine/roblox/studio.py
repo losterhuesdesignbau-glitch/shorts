@@ -511,6 +511,10 @@ def mii_intro(src):
         if main: sh['actors'] = [A(main[0], [0, 1], 'look', 'scared', face=0)]
     elif cat in ('comedy', 'movie', 'empire') and main:
         sh.update(cam='medium:' + main[0], actors=[A(main[0], [0, 1], 'jump', 'laugh', face=0)], fx=[{'type': 'confetti', 't': 0.1}])
+    elif cat == 'howto' and main:   # 01.12.: Hauptfigur winkt in die Kamera (vorher leeres Luftbild)
+        sh.update(cam='medium:' + main[0], actors=[A(main[0], [0, 1], 'wave', 'happy', face=0)], fx=[{'type': 'sparkle', 't': 0.1}])
+    elif cat == 'whatif' and main:
+        sh.update(cam='medium:' + main[0], actors=[A(main[0], [0, 1], 'lookup', 'surprised', face=0)], fx=[{'type': 'shake', 't': 0.15}])
     elif cat == 'mystery':
         sh.update(time='dusk' if stime in ('day', 'morning') else stime, cam='reveal' if main else 'aerial')
         if main: sh['actors'] = [A(main[0], [0, 1], 'look', 'confused', face=15)]

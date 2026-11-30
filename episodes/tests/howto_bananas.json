@@ -1,0 +1,700 @@
+{
+ "title": "How to keep bananas fresh",
+ "music": "happy",
+ "tts": {
+  "voice": "kokoro:af_heart",
+  "room": 0.05
+ },
+ "viral": {
+  "hook": "YOUR BANANAS\nGO BROWN? 🍌",
+  "series": "MII TOWN HOW TO #1",
+  "cta": "Next how-to? 👇",
+  "mid": "Did you know this? 👇",
+  "midAt": 0.55,
+  "share": "Send this to someone with brown bananas 🍌",
+  "loop": true
+ },
+ "meta": {
+  "title": "How to Keep Bananas Fresh for Days Longer 🍌 (You've Been Doing It Wrong)",
+  "slot": "12:30",
+  "description": "Brown bananas after two days? Keep them away from apples, wrap the stems, split the bunch and put ripe ones in the fridge. Bonus: freeze brown ones for smoothies. What should we show next? 👇",
+  "hashtags": [
+   "howto",
+   "lifehacks",
+   "kitchenhacks",
+   "bananas",
+   "miitown"
+  ],
+  "keywords": [
+   "how to keep bananas fresh",
+   "banana hack",
+   "kitchen tips"
+  ],
+  "question": "What should we show next? 👇",
+  "language": "en"
+ },
+ "cast": {
+  "pearl": "@pearl",
+  "rex": "@rex"
+ },
+ "shots": [
+  {
+   "say": "Rex's bananas turn brown in two days.",
+   "set": "kitchen",
+   "time": "day",
+   "cam": "close:rex",
+   "actors": [
+    {
+     "id": "rex",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "hold",
+     "mood": "sad",
+     "face": 0,
+     "hold": "banana"
+    }
+   ],
+   "pops": [
+    {
+     "text": "🍌😩",
+     "x": 0.5,
+     "y": 0.27,
+     "t": 0.25,
+     "size": 110
+    }
+   ]
+  },
+  {
+   "say": "So Grandma Pearl shows him how to keep them fresh.",
+   "set": "kitchen",
+   "time": "day",
+   "cam": "group",
+   "actors": [
+    {
+     "id": "rex",
+     "at": [
+      -0.9,
+      1.4
+     ],
+     "do": "idle",
+     "mood": "sad",
+     "face": 30
+    },
+    {
+     "id": "pearl",
+     "at": [
+      0.9,
+      1.4
+     ],
+     "do": "point",
+     "mood": "confident",
+     "face": 330
+    }
+   ]
+  },
+  {
+   "say": "Step one: get them out of the fruit bowl.",
+   "set": "kitchen",
+   "time": "day",
+   "cam": "medium:pearl",
+   "actors": [
+    {
+     "id": "pearl",
+     "at": [
+      1.2,
+      1.4
+     ],
+     "do": "point",
+     "mood": "confident",
+     "face": 300
+    }
+   ],
+   "props": [
+    {
+     "type": "banana",
+     "at": [
+      -0.7,
+      2.43,
+      0.2
+     ]
+    },
+    {
+     "type": "banana",
+     "at": [
+      -0.4,
+      2.43,
+      0.3
+     ]
+    },
+    {
+     "type": "banana",
+     "at": [
+      -0.1,
+      2.43,
+      0.1
+     ]
+    },
+    {
+     "type": "apple",
+     "at": [
+      -1.0,
+      2.43,
+      0.5
+     ]
+    },
+    {
+     "type": "apple",
+     "at": [
+      0.2,
+      2.43,
+      0.5
+     ]
+    }
+   ],
+   "pops": [
+    {
+     "text": "STEP 1 🍎",
+     "x": 0.5,
+     "y": 0.25,
+     "t": 0.05,
+     "size": 110,
+     "dur": 3.2,
+     "rise": 0
+    }
+   ],
+   "noCheck": true
+  },
+  {
+   "say": "Apples and avocados give off a gas named *ethylene*.",
+   "set": "kitchen",
+   "time": "day",
+   "cam": "close:pearl",
+   "actors": [
+    {
+     "id": "pearl",
+     "at": [
+      0.8,
+      1.4
+     ],
+     "do": "talk",
+     "mood": "think",
+     "face": 320
+    }
+   ],
+   "props": [
+    {
+     "type": "banana",
+     "at": [
+      -0.7,
+      2.43,
+      0.2
+     ]
+    },
+    {
+     "type": "banana",
+     "at": [
+      -0.4,
+      2.43,
+      0.3
+     ]
+    },
+    {
+     "type": "banana",
+     "at": [
+      -0.1,
+      2.43,
+      0.1
+     ]
+    },
+    {
+     "type": "apple",
+     "at": [
+      -1.0,
+      2.43,
+      0.5
+     ]
+    },
+    {
+     "type": "apple",
+     "at": [
+      0.2,
+      2.43,
+      0.5
+     ]
+    }
+   ],
+   "pops": [
+    {
+     "text": "🍎💨",
+     "x": 0.5,
+     "y": 0.27,
+     "t": 0.25,
+     "size": 110
+    }
+   ]
+  },
+  {
+   "say": "It makes bananas ripen much faster.",
+   "set": "kitchen",
+   "time": "day",
+   "cam": "medium:pearl",
+   "actors": [
+    {
+     "id": "pearl",
+     "at": [
+      1.2,
+      1.4
+     ],
+     "do": "idle",
+     "mood": "surprised",
+     "face": 320
+    }
+   ],
+   "props": [
+    {
+     "type": "banana",
+     "at": [
+      -0.7,
+      2.43,
+      0.2
+     ]
+    },
+    {
+     "type": "banana",
+     "at": [
+      -0.4,
+      2.43,
+      0.3
+     ]
+    },
+    {
+     "type": "banana",
+     "at": [
+      -0.1,
+      2.43,
+      0.1
+     ]
+    },
+    {
+     "type": "apple",
+     "at": [
+      -1.0,
+      2.43,
+      0.5
+     ]
+    },
+    {
+     "type": "apple",
+     "at": [
+      0.2,
+      2.43,
+      0.5
+     ]
+    }
+   ],
+   "pops": [
+    {
+     "text": "⏩🍌",
+     "x": 0.5,
+     "y": 0.27,
+     "t": 0.25,
+     "size": 110
+    }
+   ]
+  },
+  {
+   "say": "And bananas make that gas too… mostly at the stem.",
+   "set": "kitchen",
+   "time": "day",
+   "cam": "close:pearl",
+   "actors": [
+    {
+     "id": "pearl",
+     "at": [
+      0.8,
+      1.4
+     ],
+     "do": "hold",
+     "mood": "think",
+     "face": 340,
+     "hold": "banana"
+    }
+   ],
+   "pops": [
+    {
+     "text": "🍌💨",
+     "x": 0.5,
+     "y": 0.27,
+     "t": 0.25,
+     "size": 110
+    }
+   ]
+  },
+  {
+   "say": "Step two: wrap the stem in plastic wrap or foil.",
+   "set": "kitchen",
+   "time": "day",
+   "cam": "medium:pearl",
+   "actors": [
+    {
+     "id": "pearl",
+     "at": [
+      0.8,
+      1.4
+     ],
+     "do": "hold",
+     "mood": "confident",
+     "face": 340,
+     "hold": "banana"
+    }
+   ],
+   "pops": [
+    {
+     "text": "STEP 2 🌯",
+     "x": 0.5,
+     "y": 0.25,
+     "t": 0.05,
+     "size": 110,
+     "dur": 3.2,
+     "rise": 0
+    }
+   ],
+   "noCheck": true
+  },
+  {
+   "say": "Step three: split the bunch and wrap every stem.",
+   "set": "kitchen",
+   "time": "day",
+   "cam": "medium:pearl",
+   "actors": [
+    {
+     "id": "pearl",
+     "at": [
+      1.2,
+      1.4
+     ],
+     "do": "point",
+     "mood": "happy",
+     "face": 300
+    }
+   ],
+   "props": [
+    {
+     "type": "banana",
+     "at": [
+      -1.1,
+      2.43,
+      0.2
+     ]
+    },
+    {
+     "type": "banana",
+     "at": [
+      -0.5,
+      2.43,
+      0.2
+     ]
+    },
+    {
+     "type": "banana",
+     "at": [
+      0.1,
+      2.43,
+      0.2
+     ]
+    }
+   ],
+   "pops": [
+    {
+     "text": "STEP 3 ✂️",
+     "x": 0.5,
+     "y": 0.25,
+     "t": 0.05,
+     "size": 110,
+     "dur": 3.2,
+     "rise": 0
+    }
+   ],
+   "noCheck": true
+  },
+  {
+   "say": "Step four: once they're perfectly yellow, put them in the fridge.",
+   "set": "kitchen",
+   "time": "day",
+   "cam": "medium:pearl",
+   "actors": [
+    {
+     "id": "pearl",
+     "at": [
+      0.8,
+      1.4
+     ],
+     "do": "hold",
+     "mood": "happy",
+     "face": 340,
+     "hold": "banana"
+    }
+   ],
+   "pops": [
+    {
+     "text": "STEP 4 ❄️",
+     "x": 0.5,
+     "y": 0.25,
+     "t": 0.05,
+     "size": 110,
+     "dur": 3.2,
+     "rise": 0
+    }
+   ],
+   "noCheck": true
+  },
+  {
+   "say": "The peel turns dark…",
+   "set": "kitchen",
+   "time": "day",
+   "cam": "close:rex",
+   "actors": [
+    {
+     "id": "rex",
+     "at": [
+      0.8,
+      1.4
+     ],
+     "do": "idle",
+     "mood": "surprised",
+     "face": 340
+    }
+   ],
+   "pops": [
+    {
+     "text": "🍌⚫",
+     "x": 0.5,
+     "y": 0.27,
+     "t": 0.25,
+     "size": 110
+    }
+   ]
+  },
+  {
+   "say": "but the banana inside stays fresh.",
+   "set": "kitchen",
+   "time": "day",
+   "cam": "close:pearl",
+   "actors": [
+    {
+     "id": "pearl",
+     "at": [
+      0.8,
+      1.4
+     ],
+     "do": "nod",
+     "mood": "smug",
+     "face": 340,
+     "hold": "banana"
+    }
+   ],
+   "pops": [
+    {
+     "text": "✅🍌",
+     "x": 0.5,
+     "y": 0.27,
+     "t": 0.25,
+     "size": 110
+    }
+   ]
+  },
+  {
+   "say": "Rex tries it himself…",
+   "set": "kitchen",
+   "time": "day",
+   "cam": "medium:rex",
+   "actors": [
+    {
+     "id": "rex",
+     "at": [
+      0.8,
+      1.4
+     ],
+     "do": "hold",
+     "mood": "excited",
+     "face": 340,
+     "hold": "banana"
+    }
+   ],
+   "pause": 0.2
+  },
+  {
+   "say": "and wraps the WHOLE banana.",
+   "set": "kitchen",
+   "time": "day",
+   "cam": "close:rex",
+   "actors": [
+    {
+     "id": "rex",
+     "at": [
+      0.8,
+      1.4
+     ],
+     "do": "hold",
+     "mood": "happy",
+     "face": 340,
+     "hold": "banana"
+    }
+   ],
+   "pops": [
+    {
+     "text": "🌯🍌😂",
+     "x": 0.5,
+     "y": 0.27,
+     "t": 0.25,
+     "size": 110
+    }
+   ],
+   "sfx": [
+    [
+     "boing",
+     0.2
+    ]
+   ],
+   "noCheck": true
+  },
+  {
+   "say": "Just the stem, Rex.",
+   "set": "kitchen",
+   "time": "day",
+   "cam": "close:pearl",
+   "actors": [
+    {
+     "id": "pearl",
+     "at": [
+      0.8,
+      1.4
+     ],
+     "do": "facepalm",
+     "mood": "angry",
+     "face": 340
+    }
+   ],
+   "sfx": [
+    [
+     "dun",
+     0.1
+    ]
+   ]
+  },
+  {
+   "say": "With these tricks, bananas stay fresh for days longer.",
+   "set": "kitchen",
+   "time": "day",
+   "cam": "group",
+   "actors": [
+    {
+     "id": "rex",
+     "at": [
+      -0.9,
+      1.4
+     ],
+     "do": "cheer",
+     "mood": "happy",
+     "face": 30
+    },
+    {
+     "id": "pearl",
+     "at": [
+      0.9,
+      1.4
+     ],
+     "do": "cheer",
+     "mood": "happy",
+     "face": 330,
+     "hold": "banana"
+    }
+   ],
+   "fx": [
+    {
+     "type": "sparkle",
+     "t": 0.2
+    }
+   ]
+  },
+  {
+   "say": "Bonus tip: already too brown? Freeze them…",
+   "set": "kitchen",
+   "time": "day",
+   "cam": "medium:pearl",
+   "actors": [
+    {
+     "id": "pearl",
+     "at": [
+      0.8,
+      1.4
+     ],
+     "do": "hold",
+     "mood": "wink",
+     "face": 340,
+     "hold": "banana"
+    }
+   ],
+   "pops": [
+    {
+     "text": "BONUS 🧊",
+     "x": 0.5,
+     "y": 0.27,
+     "t": 0.25,
+     "size": 110
+    }
+   ],
+   "noCheck": true
+  },
+  {
+   "say": "perfect for smoothies and banana bread.",
+   "set": "kitchen",
+   "time": "day",
+   "cam": "close:rex",
+   "actors": [
+    {
+     "id": "rex",
+     "at": [
+      0.8,
+      1.4
+     ],
+     "do": "hold",
+     "mood": "excited",
+     "face": 340,
+     "hold": "banana"
+    }
+   ],
+   "pops": [
+    {
+     "text": "🥤🍞",
+     "x": 0.5,
+     "y": 0.27,
+     "t": 0.25,
+     "size": 110
+    }
+   ]
+  },
+  {
+   "say": "What should we show you next?",
+   "set": "kitchen",
+   "time": "day",
+   "cam": "close:pearl",
+   "actors": [
+    {
+     "id": "pearl",
+     "at": [
+      0.8,
+      1.4
+     ],
+     "do": "shrug",
+     "mood": "smile",
+     "face": 340,
+     "hold": "banana"
+    }
+   ],
+   "noCheck": true
+  }
+ ]
+}
