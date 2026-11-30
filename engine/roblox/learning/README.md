@@ -11,7 +11,7 @@ Kreislauf je Video (echt, persistent, nachprüfbar – alles als Dateien in dies
 4. **Anwenden** (Engine v2, `studio.py → apply_learning`): A/B-Gewinner (z. B. Stimme), Intro-Satz mit den besten Aufrufen
    (3 von 4 Fällen, sonst weiter testen), Warnungen bei wiederholten Sets / zu wenig Abwechslung.
 5. **Engine-Verbesserungen** (Code) laufen nur durch das Qualitäts-Tor `gate.py`:
-   Referenz-Folgen rendern → mit letzter stabiler Version vergleichen → nur bei „BESTANDEN“ freigeben (Git-Tag `engine-stable-…`,
-   `baseline.json`, `versionen.jsonl`). `gate.py rollback` setzt die Engine auf die letzte stabile Version zurück.
+   Referenz-Folgen rendern → mit letzter stabiler Version vergleichen → nur bei „BESTANDEN“ freigeben (Eintrag `engine-stable-…` mit Commit in
+   `versionen.jsonl`, `baseline.json`). `gate.py rollback` setzt die Engine auf die letzte stabile Version zurück.
 
 A/B-Tests stehen in `ab_tests.json` (aktuell: Stimme Fenrir vs. Puck, Lukas 30.11.). Gewinner = je Variante ≥ 4 Videos und ≥ 15 % Vorsprung.

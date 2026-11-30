@@ -103,19 +103,23 @@ def cmd_freigeben():
     with hist.open('a', encoding='utf-8') as f:
         f.write(json.dumps({'tag': tag, 'commit': sha, 'zeit': time.strftime('%Y-%m-%d %H:%M'),
                             'bild_index': {n: r['bild_index'] for n, r in j['ergebnisse'].items()}}, ensure_ascii=False) + '\n')
-    print(git('tag', tag, sha).stderr or f'Tag {tag} -> {sha}')
-    print(git('push', '-q', 'origin', tag).stderr or 'Tag gepusht.')
-    print('Neue Basis gespeichert (baseline.json, versionen.jsonl) – bitte committen.')
+    print(f'Stabile Version {tag} = Commit {sha}. Neue Basis gespeichert (baseline.json, versionen.jsonl) – bitte committen + pushen.')
+
+
+def versions():
+    h = HERE / 'versionen.jsonl'
+    return [json.loads(l) for l in h.read_text(encoding='utf-8').splitlines() if l.strip()] if h.exists() else []
 
 
 def cmd_rollback():
-    tags = [t for t in git('tag', '--list', 'engine-stable-*', '--sort=-creatordate').stdout.split() if t]
-    if not tags: sys.exit('Keine stabile Version vorhanden.')
-    print(git('checkout', tags[0], '--', *ENGINE_PATHS).stderr or f'Engine-Dateien auf {tags[0]} zurückgesetzt – committen + pushen.')
+    v = versions()
+    if not v: sys.exit('Keine stabile Version vorhanden.')
+    last = v[-1]
+    print(git('checkout', last['commit'], '--', *ENGINE_PATHS).stderr or f"Engine-Dateien auf {last['tag']} (Commit {last['commit']}) zurückgesetzt – committen + pushen.")
 
 
 def cmd_versionen():
-    for t in git('tag', '--list', 'engine-stable-*', '--sort=-creatordate').stdout.split()[:20]: print(t)
+    for x in reversed(versions()[-20:]): print(x['tag'], x['commit'], x['zeit'])
 
 
 if __name__ == '__main__':
