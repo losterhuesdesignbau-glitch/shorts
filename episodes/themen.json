@@ -488,5 +488,15 @@
   "plot": "don't walk, stay with car, clear exhaust, crack window, engine 10 min per hour, bright cloth on antenna, keep moving, stay awake",
   "twist": "rescued because you stayed",
   "file": "survival_car_snowstorm.json"
+ },
+ {
+  "date": "2026-11-30",
+  "series": "DARK STORIES",
+  "title": "The New Owners Wrote Your Daughter Is Waiting in the Attic",
+  "topic": "christmas card from new owners of old house",
+  "hook": "your daughter is waiting in the attic",
+  "plot": "we never had a daughter, she sings every night, I heard singing too, new owners moved out",
+  "twist": "second card: she found your new address, singing in our attic",
+  "file": "dark_christmas_card.json"
  }
 ]

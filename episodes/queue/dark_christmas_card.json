@@ -1,0 +1,904 @@
+{
+ "title": "Christmas Card",
+ "music": "dark",
+ "tts": {
+  "voice": "kokoro:af_heart",
+  "room": 0.05
+ },
+ "viral": {
+  "hook": "WE NEVER HAD\nA DAUGHTER ✉️",
+  "series": "DARK STORIES #9",
+  "cta": "YES or NO? 👇",
+  "mid": "Who is in the attic? 👇",
+  "share": "Send this to someone who just moved 🏠",
+  "loop": true
+ },
+ "meta": {
+  "title": "The New Owners Wrote: \"Your Daughter Is Waiting in the Attic\"… We Never Had One ✉️😨",
+  "slot": "21:00",
+  "description": "We sold our old house. At Christmas the new owners sent a card: your daughter is still waiting in the attic. We never had a daughter. Would YOU go up and check? 👇",
+  "hashtags": [
+   "darkstories",
+   "creepy",
+   "scary",
+   "christmas",
+   "miitown"
+  ],
+  "keywords": [
+   "creepy christmas card",
+   "scary story attic",
+   "dark story"
+  ],
+  "question": "Would YOU go up and check? 👇",
+  "language": "en"
+ },
+ "cast": {
+  "milo": "@milo",
+  "mom": "@olivia"
+ },
+ "shots": [
+  {
+   "say": "In summer, we sold our old house.",
+   "set": "house",
+   "time": "day",
+   "cam": "close:milo",
+   "actors": [
+    {
+     "id": "milo",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "idle",
+     "mood": "sad",
+     "face": 0
+    }
+   ],
+   "props": [
+    {
+     "type": "sign",
+     "at": [
+      -1.8,
+      0,
+      0.2
+     ],
+     "text": "SOLD"
+    }
+   ]
+  },
+  {
+   "say": "At Christmas, the new owners sent us a card.",
+   "set": "room",
+   "time": "night",
+   "cam": "medium:milo",
+   "actors": [
+    {
+     "id": "milo",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "hold",
+     "mood": "happy",
+     "face": 0,
+     "hold": "paper"
+    }
+   ],
+   "props": [
+    {
+     "type": "xmastree",
+     "at": [
+      -3.0,
+      0,
+      -1.2
+     ],
+     "s": 1.1
+    }
+   ],
+   "noCheck": true
+  },
+  {
+   "say": "\"Thank you for the lovely house.\"",
+   "set": "room",
+   "time": "night",
+   "cam": "close:milo",
+   "actors": [
+    {
+     "id": "milo",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "hold",
+     "mood": "smile",
+     "face": 0,
+     "hold": "paper"
+    }
+   ],
+   "props": [
+    {
+     "type": "xmastree",
+     "at": [
+      -3.0,
+      0,
+      -1.2
+     ],
+     "s": 1.1
+    }
+   ],
+   "pops": [
+    {
+     "text": "THANK YOU FOR THE LOVELY HOUSE ✉️",
+     "x": 0.5,
+     "y": 0.5,
+     "t": 0.15,
+     "size": 54,
+     "dur": 2.6,
+     "rise": 0
+    }
+   ],
+   "noCheck": true
+  },
+  {
+   "say": "Inside was a photo of our old house.",
+   "set": "room",
+   "time": "night",
+   "cam": "medium:milo",
+   "actors": [
+    {
+     "id": "milo",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "hold",
+     "mood": "smile",
+     "face": 0,
+     "hold": "paper"
+    }
+   ],
+   "props": [
+    {
+     "type": "xmastree",
+     "at": [
+      -3.0,
+      0,
+      -1.2
+     ],
+     "s": 1.1
+    }
+   ],
+   "pops": [
+    {
+     "text": "🏠📷",
+     "x": 0.5,
+     "y": 0.27,
+     "t": 0.25,
+     "size": 120
+    }
+   ],
+   "noCheck": true
+  },
+  {
+   "say": "With a tiny face in the attic window.",
+   "set": "room",
+   "time": "night",
+   "cam": "close:milo",
+   "actors": [
+    {
+     "id": "milo",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "hold",
+     "mood": "nervous",
+     "face": 0,
+     "hold": "paper"
+    }
+   ],
+   "props": [
+    {
+     "type": "xmastree",
+     "at": [
+      -3.0,
+      0,
+      -1.2
+     ],
+     "s": 1.1
+    }
+   ],
+   "pops": [
+    {
+     "text": "🪟👧",
+     "x": 0.5,
+     "y": 0.27,
+     "t": 0.25,
+     "size": 120
+    }
+   ],
+   "noCheck": true
+  },
+  {
+   "say": "\"Your daughter is so sweet.\"",
+   "set": "room",
+   "time": "night",
+   "cam": "close:milo",
+   "actors": [
+    {
+     "id": "milo",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "hold",
+     "mood": "confused",
+     "face": 0,
+     "hold": "paper"
+    }
+   ],
+   "props": [
+    {
+     "type": "xmastree",
+     "at": [
+      -3.0,
+      0,
+      -1.2
+     ],
+     "s": 1.1
+    }
+   ],
+   "pops": [
+    {
+     "text": "YOUR DAUGHTER IS SO SWEET ✉️",
+     "x": 0.5,
+     "y": 0.5,
+     "t": 0.15,
+     "size": 58,
+     "dur": 2.6,
+     "rise": 0
+    }
+   ],
+   "noCheck": true
+  },
+  {
+   "say": "\"She's still waiting for you in the attic.\"",
+   "set": "room",
+   "time": "night",
+   "cam": "face:milo",
+   "actors": [
+    {
+     "id": "milo",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "hold",
+     "mood": "scared",
+     "face": 0,
+     "hold": "paper"
+    }
+   ],
+   "props": [
+    {
+     "type": "xmastree",
+     "at": [
+      -3.0,
+      0,
+      -1.2
+     ],
+     "s": 1.1
+    }
+   ],
+   "pops": [
+    {
+     "text": "SHE'S WAITING IN THE ATTIC ✉️",
+     "x": 0.5,
+     "y": 0.5,
+     "t": 0.15,
+     "size": 56,
+     "dur": 2.6,
+     "rise": 0
+    }
+   ],
+   "sfx": [
+    [
+     "dun",
+     0.3
+    ]
+   ],
+   "noCheck": true
+  },
+  {
+   "say": "We don't have a daughter.",
+   "set": "room",
+   "time": "night",
+   "cam": "face:milo",
+   "actors": [
+    {
+     "id": "milo",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "idle",
+     "mood": "shock",
+     "face": 0
+    }
+   ],
+   "props": [
+    {
+     "type": "xmastree",
+     "at": [
+      -3.0,
+      0,
+      -1.2
+     ],
+     "s": 1.1
+    }
+   ],
+   "pause": 0.4
+  },
+  {
+   "say": "Mom laughed. Probably a joke.",
+   "set": "room",
+   "time": "night",
+   "cam": "group",
+   "actors": [
+    {
+     "id": "mom",
+     "at": [
+      -1.0,
+      1.2
+     ],
+     "do": "laugh",
+     "mood": "laugh",
+     "face": 30
+    },
+    {
+     "id": "milo",
+     "at": [
+      1.0,
+      1.2
+     ],
+     "do": "idle",
+     "mood": "nervous",
+     "face": 330
+    }
+   ],
+   "props": [
+    {
+     "type": "xmastree",
+     "at": [
+      -3.0,
+      0,
+      -1.2
+     ],
+     "s": 1.1
+    }
+   ]
+  },
+  {
+   "say": "But she called them anyway.",
+   "set": "room",
+   "time": "night",
+   "cam": "medium:mom",
+   "actors": [
+    {
+     "id": "mom",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "hold",
+     "mood": "nervous",
+     "face": 0,
+     "hold": "phone"
+    }
+   ],
+   "props": [
+    {
+     "type": "xmastree",
+     "at": [
+      -3.0,
+      0,
+      -1.2
+     ],
+     "s": 1.1
+    }
+   ]
+  },
+  {
+   "say": "They said: \"She sings every night.\"",
+   "set": "room",
+   "time": "night",
+   "cam": "close:mom",
+   "actors": [
+    {
+     "id": "mom",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "hold",
+     "mood": "scared",
+     "face": 0,
+     "hold": "phone"
+    }
+   ],
+   "props": [
+    {
+     "type": "xmastree",
+     "at": [
+      -3.0,
+      0,
+      -1.2
+     ],
+     "s": 1.1
+    }
+   ],
+   "pops": [
+    {
+     "text": "SHE SINGS EVERY NIGHT ✉️",
+     "x": 0.5,
+     "y": 0.5,
+     "t": 0.15,
+     "size": 60,
+     "dur": 2.6,
+     "rise": 0
+    }
+   ],
+   "noCheck": true
+  },
+  {
+   "say": "Then I remembered.",
+   "set": "room",
+   "time": "night",
+   "cam": "face:milo",
+   "actors": [
+    {
+     "id": "milo",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "idle",
+     "mood": "scared",
+     "face": 0
+    }
+   ],
+   "props": [
+    {
+     "type": "xmastree",
+     "at": [
+      -3.0,
+      0,
+      -1.2
+     ],
+     "s": 1.1
+    }
+   ],
+   "pause": 0.3
+  },
+  {
+   "say": "In the old house… I heard singing at night too.",
+   "set": "room",
+   "time": "night",
+   "cam": "medium:milo",
+   "actors": [
+    {
+     "id": "milo",
+     "at": [
+      -6.6,
+      -4.8
+     ],
+     "do": "lie",
+     "mood": "scared",
+     "face": 0
+    }
+   ],
+   "sfx": [
+    [
+     "drone",
+     0.1
+    ]
+   ],
+   "pops": [
+    {
+     "text": "🎵🎵",
+     "x": 0.5,
+     "y": 0.27,
+     "t": 0.25,
+     "size": 120
+    }
+   ]
+  },
+  {
+   "say": "Every night. Always the same song.",
+   "set": "room",
+   "time": "night",
+   "cam": "close:milo",
+   "actors": [
+    {
+     "id": "milo",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "idle",
+     "mood": "nervous",
+     "face": 0
+    }
+   ],
+   "props": [
+    {
+     "type": "xmastree",
+     "at": [
+      -3.0,
+      0,
+      -1.2
+     ],
+     "s": 1.1
+    }
+   ],
+   "pops": [
+    {
+     "text": "🎵",
+     "x": 0.5,
+     "y": 0.27,
+     "t": 0.25,
+     "size": 120
+    }
+   ]
+  },
+  {
+   "say": "I always thought it was Mom.",
+   "set": "room",
+   "time": "night",
+   "cam": "close:milo",
+   "actors": [
+    {
+     "id": "milo",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "idle",
+     "mood": "nervous",
+     "face": 0
+    }
+   ],
+   "props": [
+    {
+     "type": "xmastree",
+     "at": [
+      -3.0,
+      0,
+      -1.2
+     ],
+     "s": 1.1
+    }
+   ]
+  },
+  {
+   "say": "Mom says she never sang. Not once.",
+   "set": "room",
+   "time": "night",
+   "cam": "face:mom",
+   "actors": [
+    {
+     "id": "mom",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "no",
+     "mood": "scared",
+     "face": 0
+    }
+   ],
+   "props": [
+    {
+     "type": "xmastree",
+     "at": [
+      -3.0,
+      0,
+      -1.2
+     ],
+     "s": 1.1
+    }
+   ],
+   "noActCheck": true
+  },
+  {
+   "say": "The new owners moved out a week later.",
+   "set": "house",
+   "time": "night",
+   "cam": "wide",
+   "actors": [
+    {
+     "id": "milo",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "idle",
+     "mood": "nervous",
+     "face": 0
+    }
+   ],
+   "fx": [
+    {
+     "type": "snow",
+     "t": 0
+    }
+   ],
+   "props": [
+    {
+     "type": "sign",
+     "at": [
+      -1.8,
+      0,
+      0.2
+     ],
+     "text": "FOR SALE"
+    }
+   ]
+  },
+  {
+   "say": "Mom put the photo in a drawer and locked it.",
+   "set": "room",
+   "time": "night",
+   "cam": "medium:mom",
+   "actors": [
+    {
+     "id": "mom",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "hold",
+     "mood": "nervous",
+     "face": 0,
+     "hold": "paper"
+    }
+   ],
+   "props": [
+    {
+     "type": "xmastree",
+     "at": [
+      -3.0,
+      0,
+      -1.2
+     ],
+     "s": 1.1
+    }
+   ],
+   "noCheck": true
+  },
+  {
+   "say": "Yesterday, another card came.",
+   "set": "room",
+   "time": "night",
+   "cam": "medium:milo",
+   "actors": [
+    {
+     "id": "milo",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "hold",
+     "mood": "scared",
+     "face": 0,
+     "hold": "paper"
+    }
+   ],
+   "props": [
+    {
+     "type": "xmastree",
+     "at": [
+      -3.0,
+      0,
+      -1.2
+     ],
+     "s": 1.1
+    }
+   ],
+   "noCheck": true
+  },
+  {
+   "say": "No stamp. No name.",
+   "set": "room",
+   "time": "night",
+   "cam": "close:milo",
+   "actors": [
+    {
+     "id": "milo",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "hold",
+     "mood": "panic",
+     "face": 0,
+     "hold": "paper"
+    }
+   ],
+   "props": [
+    {
+     "type": "xmastree",
+     "at": [
+      -3.0,
+      0,
+      -1.2
+     ],
+     "s": 1.1
+    }
+   ]
+  },
+  {
+   "say": "Same photo. But this time it's OUR house.",
+   "set": "room",
+   "time": "night",
+   "cam": "face:milo",
+   "actors": [
+    {
+     "id": "milo",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "hold",
+     "mood": "scared",
+     "face": 0,
+     "hold": "paper"
+    }
+   ],
+   "props": [
+    {
+     "type": "xmastree",
+     "at": [
+      -3.0,
+      0,
+      -1.2
+     ],
+     "s": 1.1
+    }
+   ],
+   "pops": [
+    {
+     "text": "🏠👧",
+     "x": 0.5,
+     "y": 0.27,
+     "t": 0.25,
+     "size": 120
+    }
+   ],
+   "noCheck": true
+  },
+  {
+   "say": "\"She found your new address.\"",
+   "set": "room",
+   "time": "night",
+   "cam": "face:milo",
+   "actors": [
+    {
+     "id": "milo",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "hold",
+     "mood": "panic",
+     "face": 0,
+     "hold": "paper"
+    }
+   ],
+   "props": [
+    {
+     "type": "xmastree",
+     "at": [
+      -3.0,
+      0,
+      -1.2
+     ],
+     "s": 1.1
+    }
+   ],
+   "pops": [
+    {
+     "text": "SHE FOUND YOUR NEW ADDRESS ✉️",
+     "x": 0.5,
+     "y": 0.5,
+     "t": 0.15,
+     "size": 56,
+     "dur": 2.6,
+     "rise": 0
+    }
+   ],
+   "sfx": [
+    [
+     "boom",
+     0.2
+    ]
+   ],
+   "noCheck": true
+  },
+  {
+   "say": "And tonight… someone is singing in our attic.",
+   "set": "room",
+   "time": "night",
+   "cam": "face:milo",
+   "actors": [
+    {
+     "id": "milo",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "lookup",
+     "mood": "scared",
+     "face": 0
+    }
+   ],
+   "props": [
+    {
+     "type": "xmastree",
+     "at": [
+      -3.0,
+      0,
+      -1.2
+     ],
+     "s": 1.1
+    }
+   ],
+   "pause": 0.4,
+   "sfx": [
+    [
+     "heartbeat",
+     0.1
+    ]
+   ],
+   "pops": [
+    {
+     "text": "🎵",
+     "x": 0.5,
+     "y": 0.27,
+     "t": 0.25,
+     "size": 120
+    }
+   ]
+  },
+  {
+   "say": "Would YOU go up and check?",
+   "set": "room",
+   "time": "night",
+   "cam": "close:milo",
+   "actors": [
+    {
+     "id": "milo",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "idle",
+     "mood": "scared",
+     "face": 0
+    }
+   ],
+   "props": [
+    {
+     "type": "xmastree",
+     "at": [
+      -3.0,
+      0,
+      -1.2
+     ],
+     "s": 1.1
+    }
+   ],
+   "noActCheck": true
+  }
+ ]
+}
