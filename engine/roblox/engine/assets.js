@@ -35,7 +35,8 @@ const MOODS = {
 function faceTex(mood, closed, open, kind = 'human', o = {}) {
   const M = MOODS[mood] || MOODS.happy, gx = o.gx || 0, op = open === true ? 1 : (open || 0);
   const MF = o.mii || null;   // Mii-Town-Gesicht: {eye:'round|oval|almond|big|narrow', es, edx, ey, brow:'thin|thick|flat|arched|bushy', mouth, nose, cheeks}
-  return ctex(`face|${mood}|${closed ? 1 : 0}|${op}|${kind}|${gx}|${o.lashes ? 1 : 0}|${o.freckles ? 1 : 0}|${o.eye || ''}|${MF ? JSON.stringify(MF) : ''}`, 512, 512, (x) => {
+  const V2F = !!(MF && typeof window !== 'undefined' && window._v2);   // Engine 2.0: Mund etwas tiefer (Original-Mii-Proportion)
+  return ctex(`face|${V2F ? 'v2|' : ''}${mood}|${closed ? 1 : 0}|${op}|${kind}|${gx}|${o.lashes ? 1 : 0}|${o.freckles ? 1 : 0}|${o.eye || ''}|${MF ? JSON.stringify(MF) : ''}`, 512, 512, (x) => {
     x.scale(2, 2);
     const A = kind !== 'human', ink = '#1d1712', eyeC = o.eye || ink;
     x.lineCap = 'round'; x.lineJoin = 'round';
@@ -92,7 +93,7 @@ function faceTex(mood, closed, open, kind = 'human', o = {}) {
     if (MF && (MF.stache || MF.beard)) { x.fillStyle = MF.stache || MF.beard; for (const s of [-1, 1]) { x.save(); x.translate(128 + s * 13, 150); x.rotate(s * 0.22); ell(x, 0, 0, 15, 6); x.fill(); x.restore(); } }
     // Mund (op: 0 zu, 1 halb, 2 weit)
     let m = M.m; if (op) m = (m === 'grin' || m === 'yawn' || m === 'scream') ? m : (m === 'frown' || m === 'wavy' ? 'wavyopen' : 'open');
-    const my = kind === 'frog' ? 150 : (MF ? 160 + (+MF.my || 0) : 158); x.strokeStyle = ink; x.lineWidth = 7;
+    const my = kind === 'frog' ? 150 : (MF ? 160 + (+MF.my || 0) + (V2F ? 8 : 0) : 158); x.strokeStyle = ink; x.lineWidth = 7;
     const showMouth = kind === 'human' || kind === 'frog';
     x.save(); if (MF) { const mw = +MF.mw || 1; x.translate(128, my); x.scale(0.86 * mw, 0.86); x.translate(-128, -my); }
     if (showMouth) {
@@ -105,7 +106,8 @@ function faceTex(mood, closed, open, kind = 'human', o = {}) {
       else if (m === 'flat') { x.beginPath(); x.moveTo(112, my); x.quadraticCurveTo(128, my + 2, 144, my); x.stroke(); }
       else if (m === 'frown') { x.beginPath(); x.arc(128, my + 24, 24, 1.22 * Math.PI, 1.78 * Math.PI); x.stroke(); }
       else if (m === 'open' || m === 'wavyopen') { const w = op > 1 ? 21 : 15, h = op > 1 ? 18 : 10; ell(x, 128, my + 4, w, h); fillM(); ell(x, 128, my + 4 + h * 0.55, w * 0.58, h * 0.42); fillM('#ff8a8a'); x.lineWidth = 5; ell(x, 128, my + 4, w, h); x.stroke(); if (op > 1) { x.save(); ell(x, 128, my + 4, w, h); x.clip(); x.fillStyle = '#fff'; x.fillRect(100, my + 4 - h, 56, 6); x.restore(); } }
-      else if (m === 'grin') { x.beginPath(); x.moveTo(98, my - 10); x.quadraticCurveTo(128, my + (op ? 50 : 44), 158, my - 10); x.closePath(); fillM(); x.save(); x.clip(); x.fillStyle = '#fff'; x.fillRect(90, my - 12, 80, 11); ell(x, 128, my + 26, 16, 9); x.fillStyle = '#ff8a8a'; x.fill(); x.restore(); x.lineWidth = 5; x.stroke(); }
+      else if (m === 'grin') { const gp = () => { x.beginPath(); x.moveTo(98, my - 10); x.quadraticCurveTo(128, my + (op ? 50 : 44), 158, my - 10); x.closePath(); };   // 30.11.: Umriss um den MUND (vorher um die Zunge -> schwarzer Ring unterm Mund)
+        gp(); fillM(); x.save(); x.clip(); x.fillStyle = '#fff'; x.fillRect(90, my - 12, 80, 11); ell(x, 128, my + 13, 16, 8); x.fillStyle = '#ff8a8a'; x.fill(); x.restore(); gp(); x.lineWidth = 5; x.stroke(); }
       else if (m === 'scream') { const h = 24 + op * 4; ell(x, 128, my + 10, 20, h); fillM(); x.save(); ell(x, 128, my + 10, 20, h); x.clip(); x.fillStyle = '#fff'; x.fillRect(100, my + 10 - h, 56, 8); x.restore(); ell(x, 128, my + 10 + h * 0.6, 12, 7); fillM('#ff8a8a'); x.lineWidth = 5; ell(x, 128, my + 10, 20, h); x.stroke(); }
       else if (m === 'O') { ell(x, 128, my + 4, 10, 13); fillM(); x.lineWidth = 5; x.stroke(); }
       else if (m === 'o') { ell(x, 128, my + 2, 6, 7); fillM(); x.lineWidth = 4; x.stroke(); }
@@ -359,7 +361,8 @@ function avatarGeo(cfg) {
     g.head = cgeo('miihead3|' + sk + '|' + (cfg.face || 'egg'), mb => mb.sphere(1, 4, sk, { sx: HS.sx, sy: HS.sy, sz: HS.sz, uvFront: true, warp: HS.warp }));
     g.hs = HS;
     const NS = { button: [0.08, 0.065], round: [0.1, 0.085], long: [0.07, 0.12], wide: [0.12, 0.07], small: [0.06, 0.055], pointy: [0.065, 0.09], big: [0.13, 0.11] }[cfg.nose || 'button'] || [0.08, 0.065];
-    g.nose = cgeo('miinose3|' + sk + '|' + (cfg.nose || 'button'), mb => { mb.sphere(NS[0], 2, shade(sk, 0.93), { sy: NS[1] / NS[0] * 1.15, sz: 1.1 }); if (cfg.nose === 'pointy' || cfg.nose === 'long') T_(mb, 0, -NS[1] * 0.3, NS[0] * 0.6, () => mb.sphere(NS[0] * 0.7, 2, shade(sk, 0.93))); });
+    const V2N = (typeof window !== 'undefined' && window._v2) ? 0.7 : 1; NS[0] *= V2N; NS[1] *= V2N;   // Engine 2.0: kleinere Mii-Nase wie im Original (Mund bleibt sichtbar)
+    g.nose = cgeo('miinose3|' + sk + '|' + (cfg.nose || 'button') + '|' + V2N, mb => { mb.sphere(NS[0], 2, shade(sk, 0.93), { sy: NS[1] / NS[0] * 1.15, sz: 1.1 }); if (cfg.nose === 'pointy' || cfg.nose === 'long') T_(mb, 0, -NS[1] * 0.3, NS[0] * 0.6, () => mb.sphere(NS[0] * 0.7, 2, shade(sk, 0.93))); });
     const ER = { normal: 0.11, small: 0.085, big: 0.14 }[cfg.ears || 'normal'] || 0.11;
     g.ear = cgeo('miiear|' + sk + '|' + ER, mb => mb.sphere(ER, 1, shade(sk, 0.94), { sx: 0.55 }));
   } else g.head = cgeo('head2|' + sk, mb => mb.rbox(1.32, 1.32, 1.32, 0.38, sk, { uv: true }));
