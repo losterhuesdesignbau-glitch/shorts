@@ -1,0 +1,1103 @@
+{
+ "title": "How to wrap a gift like a pro",
+ "engine": "v2",
+ "music": "happy",
+ "tts": {
+  "voice": "kokoro:af_heart",
+  "room": 0.05
+ },
+ "viral": {
+  "hook": "WRAP GIFTS\nLIKE A PRO 🎁",
+  "series": "MII TOWN HOW TO #2",
+  "cta": "Next how-to? 👇",
+  "mid": "Did you know this? 👇",
+  "midAt": 0.6,
+  "share": "Send this to the worst gift wrapper you know 🎁",
+  "loop": true
+ },
+ "meta": {
+  "title": "How to Wrap a Gift Like a Pro 🎁 (No Tape Showing!)",
+  "slot": "12:30",
+  "description": "Put the gift upside down, use double-sided tape, fold the cut edge under, fold the ends into triangles – and if your paper is too short, turn the box diagonally. What should we show next? 👇",
+  "hashtags": [
+   "howto",
+   "giftwrapping",
+   "christmas",
+   "lifehacks",
+   "miitown"
+  ],
+  "keywords": [
+   "how to wrap a gift",
+   "gift wrapping hack",
+   "diagonal gift wrap"
+  ],
+  "question": "What should we show next? 👇",
+  "language": "en"
+ },
+ "cast": {
+  "pearl": "@pearl",
+  "gus": "@gus",
+  "rex": "@rex"
+ },
+ "shots": [
+  {
+   "say": "Gus bought the perfect gift…",
+   "set": "xmasmarket",
+   "time": "dusk",
+   "cam": "close:gus",
+   "actors": [
+    {
+     "id": "gus",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "hold",
+     "mood": "happy",
+     "face": 0,
+     "hold": "gift"
+    }
+   ],
+   "pops": [
+    {
+     "text": "🎁✨",
+     "x": 0.5,
+     "y": 0.27,
+     "t": 0.25,
+     "size": 110
+    }
+   ]
+  },
+  {
+   "say": "but his wrapping looks like a crumpled sandwich.",
+   "set": "room",
+   "time": "day",
+   "cam": "medium:gus",
+   "actors": [
+    {
+     "id": "gus",
+     "at": [
+      0.9,
+      1.6
+     ],
+     "do": "hold",
+     "mood": "sad",
+     "face": 330,
+     "hold": "gift"
+    }
+   ],
+   "props": [
+    {
+     "type": "xmastree",
+     "at": [
+      -3.4,
+      0,
+      -1.6
+     ],
+     "s": 1.0
+    }
+   ],
+   "pops": [
+    {
+     "text": "🥪😬",
+     "x": 0.5,
+     "y": 0.27,
+     "t": 0.25,
+     "size": 110
+    }
+   ]
+  },
+  {
+   "say": "Grandma Pearl wraps presents like a pro.",
+   "set": "room",
+   "time": "day",
+   "cam": "group",
+   "actors": [
+    {
+     "id": "gus",
+     "at": [
+      -1.0,
+      1.6
+     ],
+     "do": "idle",
+     "mood": "sad",
+     "face": 30
+    },
+    {
+     "id": "pearl",
+     "at": [
+      1.0,
+      1.6
+     ],
+     "do": "point",
+     "mood": "confident",
+     "face": 330
+    }
+   ],
+   "props": [
+    {
+     "type": "xmastree",
+     "at": [
+      -3.4,
+      0,
+      -1.6
+     ],
+     "s": 1.0
+    }
+   ]
+  },
+  {
+   "say": "Step one: put the gift upside down on the paper.",
+   "set": "room",
+   "time": "day",
+   "cam": "medium:pearl",
+   "actors": [
+    {
+     "id": "pearl",
+     "at": [
+      0.9,
+      1.6
+     ],
+     "do": "point",
+     "mood": "confident",
+     "face": 320
+    }
+   ],
+   "props": [
+    {
+     "type": "xmastree",
+     "at": [
+      -3.4,
+      0,
+      -1.6
+     ],
+     "s": 1.0
+    },
+    {
+     "type": "table",
+     "at": [
+      -1.2,
+      0,
+      0.4
+     ]
+    },
+    {
+     "type": "gift",
+     "at": [
+      -1.2,
+      2.43,
+      0.4
+     ]
+    },
+    {
+     "type": "paper",
+     "at": [
+      -0.6,
+      2.43,
+      0.6
+     ]
+    }
+   ],
+   "pops": [
+    {
+     "text": "STEP 1 🎁",
+     "x": 0.5,
+     "y": 0.25,
+     "t": 0.05,
+     "size": 110,
+     "dur": 3.2,
+     "rise": 0
+    }
+   ],
+   "noCheck": true
+  },
+  {
+   "say": "Put it right in the middle, so the paper covers every side.",
+   "set": "room",
+   "time": "day",
+   "cam": "close:pearl",
+   "actors": [
+    {
+     "id": "pearl",
+     "at": [
+      0.9,
+      1.6
+     ],
+     "do": "point",
+     "mood": "happy",
+     "face": 320
+    }
+   ],
+   "props": [
+    {
+     "type": "xmastree",
+     "at": [
+      -3.4,
+      0,
+      -1.6
+     ],
+     "s": 1.0
+    },
+    {
+     "type": "table",
+     "at": [
+      -1.2,
+      0,
+      0.4
+     ]
+    },
+    {
+     "type": "gift",
+     "at": [
+      -1.2,
+      2.43,
+      0.4
+     ]
+    },
+    {
+     "type": "paper",
+     "at": [
+      -0.6,
+      2.43,
+      0.6
+     ]
+    }
+   ],
+   "noCheck": true
+  },
+  {
+   "say": "That way, the seam ends up on the bottom, where nobody sees it.",
+   "set": "room",
+   "time": "day",
+   "cam": "close:pearl",
+   "actors": [
+    {
+     "id": "pearl",
+     "at": [
+      0.9,
+      1.6
+     ],
+     "do": "talk",
+     "mood": "smug",
+     "face": 320
+    }
+   ],
+   "props": [
+    {
+     "type": "xmastree",
+     "at": [
+      -3.4,
+      0,
+      -1.6
+     ],
+     "s": 1.0
+    },
+    {
+     "type": "table",
+     "at": [
+      -1.2,
+      0,
+      0.4
+     ]
+    },
+    {
+     "type": "gift",
+     "at": [
+      -1.2,
+      2.43,
+      0.4
+     ]
+    },
+    {
+     "type": "paper",
+     "at": [
+      -0.6,
+      2.43,
+      0.6
+     ]
+    }
+   ],
+   "pops": [
+    {
+     "text": "👀❌",
+     "x": 0.5,
+     "y": 0.27,
+     "t": 0.25,
+     "size": 110
+    }
+   ]
+  },
+  {
+   "say": "Step two: use *double-sided* tape.",
+   "set": "room",
+   "time": "day",
+   "cam": "medium:pearl",
+   "actors": [
+    {
+     "id": "pearl",
+     "at": [
+      0.9,
+      1.6
+     ],
+     "do": "hold",
+     "mood": "happy",
+     "face": 320,
+     "hold": "paper"
+    }
+   ],
+   "props": [
+    {
+     "type": "xmastree",
+     "at": [
+      -3.4,
+      0,
+      -1.6
+     ],
+     "s": 1.0
+    },
+    {
+     "type": "table",
+     "at": [
+      -1.2,
+      0,
+      0.4
+     ]
+    },
+    {
+     "type": "gift",
+     "at": [
+      -1.2,
+      2.43,
+      0.4
+     ]
+    },
+    {
+     "type": "paper",
+     "at": [
+      -0.6,
+      2.43,
+      0.6
+     ]
+    }
+   ],
+   "pops": [
+    {
+     "text": "STEP 2 📏",
+     "x": 0.5,
+     "y": 0.25,
+     "t": 0.05,
+     "size": 110,
+     "dur": 3.2,
+     "rise": 0
+    }
+   ],
+   "noCheck": true
+  },
+  {
+   "say": "It hides between the layers, so no tape shows on the outside.",
+   "set": "room",
+   "time": "day",
+   "cam": "close:pearl",
+   "actors": [
+    {
+     "id": "pearl",
+     "at": [
+      0.9,
+      1.6
+     ],
+     "do": "nod",
+     "mood": "happy",
+     "face": 320
+    }
+   ],
+   "props": [
+    {
+     "type": "xmastree",
+     "at": [
+      -3.4,
+      0,
+      -1.6
+     ],
+     "s": 1.0
+    },
+    {
+     "type": "table",
+     "at": [
+      -1.2,
+      0,
+      0.4
+     ]
+    },
+    {
+     "type": "gift",
+     "at": [
+      -1.2,
+      2.43,
+      0.4
+     ]
+    },
+    {
+     "type": "paper",
+     "at": [
+      -0.6,
+      2.43,
+      0.6
+     ]
+    }
+   ],
+   "pops": [
+    {
+     "text": "🙈✅",
+     "x": 0.5,
+     "y": 0.27,
+     "t": 0.25,
+     "size": 110
+    }
+   ]
+  },
+  {
+   "say": "Step three: fold the cut edge under before you tape it.",
+   "set": "room",
+   "time": "day",
+   "cam": "medium:pearl",
+   "actors": [
+    {
+     "id": "pearl",
+     "at": [
+      0.9,
+      1.6
+     ],
+     "do": "hold",
+     "mood": "think",
+     "face": 320,
+     "hold": "paper"
+    }
+   ],
+   "props": [
+    {
+     "type": "xmastree",
+     "at": [
+      -3.4,
+      0,
+      -1.6
+     ],
+     "s": 1.0
+    },
+    {
+     "type": "table",
+     "at": [
+      -1.2,
+      0,
+      0.4
+     ]
+    },
+    {
+     "type": "gift",
+     "at": [
+      -1.2,
+      2.43,
+      0.4
+     ]
+    },
+    {
+     "type": "paper",
+     "at": [
+      -0.6,
+      2.43,
+      0.6
+     ]
+    }
+   ],
+   "pops": [
+    {
+     "text": "STEP 3 ✂️",
+     "x": 0.5,
+     "y": 0.25,
+     "t": 0.05,
+     "size": 110,
+     "dur": 3.2,
+     "rise": 0
+    }
+   ],
+   "noCheck": true
+  },
+  {
+   "say": "No messy white edge. Just one clean line.",
+   "set": "room",
+   "time": "day",
+   "cam": "close:gus",
+   "actors": [
+    {
+     "id": "gus",
+     "at": [
+      0.9,
+      1.6
+     ],
+     "do": "idle",
+     "mood": "surprised",
+     "face": 330
+    }
+   ],
+   "props": [
+    {
+     "type": "xmastree",
+     "at": [
+      -3.4,
+      0,
+      -1.6
+     ],
+     "s": 1.0
+    },
+    {
+     "type": "table",
+     "at": [
+      -1.2,
+      0,
+      0.4
+     ]
+    },
+    {
+     "type": "gift",
+     "at": [
+      -1.2,
+      2.43,
+      0.4
+     ]
+    },
+    {
+     "type": "paper",
+     "at": [
+      -0.6,
+      2.43,
+      0.6
+     ]
+    }
+   ],
+   "pops": [
+    {
+     "text": "✨📐",
+     "x": 0.5,
+     "y": 0.27,
+     "t": 0.25,
+     "size": 110
+    }
+   ]
+  },
+  {
+   "say": "Step four: on the ends, fold the sides in to make two triangles.",
+   "set": "room",
+   "time": "day",
+   "cam": "medium:pearl",
+   "actors": [
+    {
+     "id": "pearl",
+     "at": [
+      0.9,
+      1.6
+     ],
+     "do": "point",
+     "mood": "confident",
+     "face": 320
+    }
+   ],
+   "props": [
+    {
+     "type": "xmastree",
+     "at": [
+      -3.4,
+      0,
+      -1.6
+     ],
+     "s": 1.0
+    },
+    {
+     "type": "table",
+     "at": [
+      -1.2,
+      0,
+      0.4
+     ]
+    },
+    {
+     "type": "gift",
+     "at": [
+      -1.2,
+      2.43,
+      0.4
+     ]
+    },
+    {
+     "type": "paper",
+     "at": [
+      -0.6,
+      2.43,
+      0.6
+     ]
+    }
+   ],
+   "pops": [
+    {
+     "text": "STEP 4 🔺",
+     "x": 0.5,
+     "y": 0.25,
+     "t": 0.05,
+     "size": 110,
+     "dur": 3.2,
+     "rise": 0
+    }
+   ],
+   "noCheck": true
+  },
+  {
+   "say": "Then fold the top down, the bottom up, and tape it underneath.",
+   "set": "room",
+   "time": "day",
+   "cam": "close:pearl",
+   "actors": [
+    {
+     "id": "pearl",
+     "at": [
+      0.9,
+      1.6
+     ],
+     "do": "nod",
+     "mood": "smug",
+     "face": 320
+    }
+   ],
+   "props": [
+    {
+     "type": "xmastree",
+     "at": [
+      -3.4,
+      0,
+      -1.6
+     ],
+     "s": 1.0
+    },
+    {
+     "type": "table",
+     "at": [
+      -1.2,
+      0,
+      0.4
+     ]
+    },
+    {
+     "type": "gift",
+     "at": [
+      -1.2,
+      2.43,
+      0.4
+     ]
+    },
+    {
+     "type": "paper",
+     "at": [
+      -0.6,
+      2.43,
+      0.6
+     ]
+    }
+   ],
+   "noCheck": true
+  },
+  {
+   "say": "Now Gus tries it… and cut his paper way too short.",
+   "set": "room",
+   "time": "day",
+   "cam": "medium:gus",
+   "actors": [
+    {
+     "id": "gus",
+     "at": [
+      0.9,
+      1.6
+     ],
+     "do": "hold",
+     "mood": "panic",
+     "face": 330,
+     "hold": "paper"
+    }
+   ],
+   "props": [
+    {
+     "type": "xmastree",
+     "at": [
+      -3.4,
+      0,
+      -1.6
+     ],
+     "s": 1.0
+    },
+    {
+     "type": "table",
+     "at": [
+      -1.2,
+      0,
+      0.4
+     ]
+    },
+    {
+     "type": "gift",
+     "at": [
+      -1.2,
+      2.43,
+      0.4
+     ]
+    },
+    {
+     "type": "paper",
+     "at": [
+      -0.6,
+      2.43,
+      0.6
+     ]
+    }
+   ],
+   "sfx": [
+    [
+     "dun",
+     0.3
+    ]
+   ],
+   "pops": [
+    {
+     "text": "📏😱",
+     "x": 0.5,
+     "y": 0.27,
+     "t": 0.25,
+     "size": 110
+    }
+   ],
+   "noCheck": true
+  },
+  {
+   "say": "No problem. Turn the box *diagonally* on the paper.",
+   "set": "room",
+   "time": "day",
+   "cam": "close:pearl",
+   "actors": [
+    {
+     "id": "pearl",
+     "at": [
+      0.9,
+      1.6
+     ],
+     "do": "point",
+     "mood": "wink",
+     "face": 320
+    }
+   ],
+   "props": [
+    {
+     "type": "xmastree",
+     "at": [
+      -3.4,
+      0,
+      -1.6
+     ],
+     "s": 1.0
+    },
+    {
+     "type": "table",
+     "at": [
+      -1.2,
+      0,
+      0.4
+     ]
+    },
+    {
+     "type": "gift",
+     "at": [
+      -1.2,
+      2.43,
+      0.4
+     ]
+    },
+    {
+     "type": "paper",
+     "at": [
+      -0.6,
+      2.43,
+      0.6
+     ]
+    }
+   ],
+   "pops": [
+    {
+     "text": "BONUS 🔄",
+     "x": 0.5,
+     "y": 0.27,
+     "t": 0.25,
+     "size": 110
+    }
+   ],
+   "noCheck": true
+  },
+  {
+   "say": "Pull up the four corners… and suddenly it fits.",
+   "set": "room",
+   "time": "day",
+   "cam": "medium:gus",
+   "actors": [
+    {
+     "id": "gus",
+     "at": [
+      0.9,
+      1.6
+     ],
+     "do": "cheer",
+     "mood": "excited",
+     "face": 330
+    }
+   ],
+   "props": [
+    {
+     "type": "xmastree",
+     "at": [
+      -3.4,
+      0,
+      -1.6
+     ],
+     "s": 1.0
+    },
+    {
+     "type": "table",
+     "at": [
+      -1.2,
+      0,
+      0.4
+     ]
+    },
+    {
+     "type": "gift",
+     "at": [
+      -1.2,
+      2.43,
+      0.4
+     ]
+    },
+    {
+     "type": "paper",
+     "at": [
+      -0.6,
+      2.43,
+      0.6
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "type": "sparkle",
+     "t": 0.3
+    }
+   ],
+   "pops": [
+    {
+     "text": "🎁✅",
+     "x": 0.5,
+     "y": 0.27,
+     "t": 0.25,
+     "size": 110
+    }
+   ],
+   "noCheck": true
+  },
+  {
+   "say": "The diagonal trick can save a lot of paper.",
+   "set": "room",
+   "time": "day",
+   "cam": "close:pearl",
+   "actors": [
+    {
+     "id": "pearl",
+     "at": [
+      0.9,
+      1.6
+     ],
+     "do": "nod",
+     "mood": "happy",
+     "face": 320
+    }
+   ],
+   "props": [
+    {
+     "type": "xmastree",
+     "at": [
+      -3.4,
+      0,
+      -1.6
+     ],
+     "s": 1.0
+    }
+   ],
+   "pops": [
+    {
+     "text": "♻️📜",
+     "x": 0.5,
+     "y": 0.27,
+     "t": 0.25,
+     "size": 110
+    }
+   ]
+  },
+  {
+   "say": "Gus brings his gift to Rex next door.",
+   "set": "snowyard",
+   "time": "day",
+   "cam": "medium:gus",
+   "actors": [
+    {
+     "id": "gus",
+     "at": [
+      -0.9,
+      1.6
+     ],
+     "do": "hold",
+     "mood": "happy",
+     "face": 30,
+     "hold": "gift"
+    },
+    {
+     "id": "rex",
+     "at": [
+      1.0,
+      1.4
+     ],
+     "do": "idle",
+     "mood": "surprised",
+     "face": 330
+    }
+   ],
+   "fx": [
+    {
+     "type": "snow",
+     "t": 0
+    }
+   ]
+  },
+  {
+   "say": "Rex loves it so much…",
+   "set": "snowyard",
+   "time": "day",
+   "cam": "close:rex",
+   "actors": [
+    {
+     "id": "rex",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "hold",
+     "mood": "love",
+     "face": 0,
+     "hold": "gift"
+    }
+   ],
+   "fx": [
+    {
+     "type": "snow",
+     "t": 0
+    }
+   ],
+   "pops": [
+    {
+     "text": "😍🎁",
+     "x": 0.5,
+     "y": 0.27,
+     "t": 0.25,
+     "size": 110
+    }
+   ]
+  },
+  {
+   "say": "he refuses to open it.",
+   "set": "snowyard",
+   "time": "day",
+   "cam": "face:rex",
+   "actors": [
+    {
+     "id": "rex",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "hold",
+     "mood": "smug",
+     "face": 0,
+     "hold": "gift"
+    }
+   ],
+   "fx": [
+    {
+     "type": "snow",
+     "t": 0
+    }
+   ],
+   "pause": 0.3,
+   "sfx": [
+    [
+     "boing",
+     0.2
+    ]
+   ],
+   "noCheck": true
+  },
+  {
+   "say": "It's simply too pretty to rip.",
+   "set": "snowyard",
+   "time": "day",
+   "cam": "close:rex",
+   "actors": [
+    {
+     "id": "rex",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "hold",
+     "mood": "happy",
+     "face": 0,
+     "hold": "gift"
+    }
+   ],
+   "fx": [
+    {
+     "type": "snow",
+     "t": 0
+    }
+   ],
+   "noCheck": true
+  },
+  {
+   "say": "What should we show you next?",
+   "set": "room",
+   "time": "day",
+   "cam": "close:pearl",
+   "actors": [
+    {
+     "id": "pearl",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "shrug",
+     "mood": "smile",
+     "face": 0
+    }
+   ],
+   "props": [
+    {
+     "type": "xmastree",
+     "at": [
+      -3.4,
+      0,
+      -1.6
+     ],
+     "s": 1.0
+    }
+   ]
+  }
+ ]
+}

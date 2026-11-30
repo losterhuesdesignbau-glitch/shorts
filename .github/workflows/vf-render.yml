@@ -24,6 +24,7 @@ env:
   VF_QUALITY: hq   # 4K-Look (freigegeben 20.11.2026); "classic" = alter Look
   VF_RS: '2.0'     # echtes 4K (21.11.2026): GL-Auflösung 2160x3840 …
   VF_OUT: '2'      # … Ausgabe 2160x3840 (YouTube); Instagram/TikTok bekommen 1080p aus dem 4K-Master
+  VF_ENGINE: 'v2'  # 01.12. (Lukas 30.11.: „ab morgen mit dieser Engine“): Engine 2.0 – exakt 61 s, Lern-System, männliche Stimme (A/B), neue Materialien
 
 jobs:
   plan:
