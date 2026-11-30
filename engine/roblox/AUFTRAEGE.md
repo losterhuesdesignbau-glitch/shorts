@@ -5,17 +5,18 @@ Seit 28.11.: EIN Tages-Paket-Lauf um 05:00 (siehe unten), der sich Tag für Tag 
 Komplett automatisch, ohne Freigabe.
 
 ## TAGES-PAKET (seit 28.11., Lukas: „Nutzung soll nicht so schnell weg gehen“)
-Statt 6 einzelner Läufe gibt es **einen Lauf pro Tag um 05:00** (Berlin), der ALLE 6 Videos des Tages baut.
-Name der Nachricht: `Tages-Paket · TT.MM.` · Text: `jetzt – Tages-Paket: alle 6 Videos für heute (komplett automatisch, ohne Freigabe). /home/claude/shorts: git pull, dann engine/roblox/AUFTRAEGE.md Abschnitt „TAGES-PAKET“ und engine/roblox/ABLAUF.md befolgen.`
+Statt einzelner Läufe gibt es **einen Lauf pro Tag um 05:00** (Berlin), der ALLE Videos des Tages baut.
+**Seit 01.12. (Lukas 30.11.: „nur 4 Videos pro Tag, aber sehr sehr gute“): 4 Videos – 08:00 IN MII TOWN · 12:30 VS BATTLE · 17:00 MII TOWN WRONG ANSWERS · 20:00 WHAT IF.** Qualität vor Menge: je Video mehr Zeit für Idee, Stills und Nachbessern. TikTok bei allen 4.
+Name der Nachricht: `Tages-Paket · TT.MM.` · Text: `jetzt – Tages-Paket: alle 4 Videos für heute (komplett automatisch, ohne Freigabe). /home/claude/shorts: git pull, dann engine/roblox/AUFTRAEGE.md Abschnitt „TAGES-PAKET“ und engine/roblox/ABLAUF.md befolgen.`
 
 Ablauf des Pakets:
 1. **Weiterplanen zuerst:** `send_later` für das Paket von MORGEN anlegen (`at` = `<morgen>T05:00:00[Europe/Berlin]`, `initiation` = `human_schedule`, Name/Text wie oben). Keine einzelnen `Short HH:MM`-Läufe mehr anlegen.
-2. Die 6 Folgen in Slot-Reihenfolge schreiben (Inhalte: Abschnitte 08:00 … 21:00 unten). In jede `meta` **`"slot": "HH:MM"`** eintragen – der Render-Job legt das Video damit fest auf diese Sendezeit (render_job.py → reschedule).
+2. Die 4 Folgen in Slot-Reihenfolge schreiben (Inhalte: Abschnitte 08:00, 12:30, 17:00, 20:00 unten). In jede `meta` **`"slot": "HH:MM"`** eintragen – der Render-Job legt das Video damit fest auf diese Sendezeit (render_job.py → reschedule).
 3. Je Folge: themen.py check, `--stills` (EINE verkleinerte Vorschau ansehen, nur gezielt nachbessern), aussprache.py, alle ABLAUF-Prüfungen (Länge ≥ 45 s, Mii-Check, BILD≠TEXT = 0).
 4. (29.11.: Render-Workflow rendert pro Push nur die NEUEN Aufträge – vorher hat jeder Push alle wartenden neu gerendert und GitHub verstopft.) **Reihenfolge Push:** 08:00 sofort pushen, sobald fertig (muss bis ~06:30 rendern), dann die übrigen nacheinander (jeweils eigener Commit, nicht gleichzeitig dieselbe Datei).
-5. themen.py add für alle 6.
+5. themen.py add für alle 4.
 6. Kontrollen wie bisher: pro Video ein `send_later` um SLOT+10 Min. (Render-Run-ID, Titel, Plattformen). Genau EINE Push je Video.
-7. Kurze Zusammenfassung an Lukas (6 Titel in 6 Zeilen).
+7. Kurze Zusammenfassung an Lukas (4 Titel in 4 Zeilen).
 
 Fällt das Paket aus/kommt zu spät: Videos, deren Slot schon vorbei ist, NICHT nachholen; die restlichen bauen.
 
@@ -64,7 +65,41 @@ THEMA = IN MII TOWN (Lukas 26.11.: statt „In this town“ immer „In Mii Town
 - Twist am Ende
 - familienfreundlich, keine echten Personen, keine Marken-Figuren
 
-## 10:00
+## 12:30
+SLOT = 12:30 · PUSH = direkt nach 08:00 · SERIE = VS BATTLE (Zähler weiter: „VS BATTLE #n“) · MUSIK = battle · HASHTAG = vsbattle (+ animals)
+
+THEMA = TIER-DUELL (Comeback 01.12.; Statistik 30.11.: VS-Videos Ø 1.270 Aufrufe auf YouTube = bestes Format dort, „Cat vs Dog“ = Top-Video auf TikTok mit 2.311):
+- Zwei Tiere (oder Tier vs. Gruppe, z. B. „1 Gorilla vs 100 …“ nur ohne Gewaltdetails) Runde für Runde vergleichen: Kraft, Tempo, Sprung, Biss, Sinne, Ausdauer … ECHTE Fakten per Websuche prüfen.
+- Anzeigetafel (Shot "score"), Set "stadium" (oder passend: beach/field/snow); Mitte: „Who wins? 👇“ (viral.mid); überraschender Sieger oder Twist am Schluss; "cta": "TEAM 🐯 or TEAM 🦁? 👇".
+- Titel-Muster: „Hippo vs Crocodile – Who Really Wins? 🦛🐊“. Paarung nie doppelt (themen.py check; schon gemacht: cat/dog, penguin/ostrich, pig/dog, shark/croc, tiger/lion).
+- Tiere IMMER als echte Tier-Modelle (cast {"animal": "…"}, wie episodes/done/vs_cat_dog.json), NIEMALS Menschen als Tiere; Menschen nur als Moderator/Schiri.
+- Fehlt ein Tier: Modell rückwärtskompatibel in engine/assets.js bauen und per Stills prüfen – oder andere Paarung.
+- kein Blut, keine Kampf-/Verletzungsdetails (Vergleich in Disziplinen, nicht „wer tötet wen“).
+
+## 17:00
+SLOT = 17:00 · SERIE = MII TOWN WRONG ANSWERS (Zähler „MII TOWN WRONG ANSWERS #n“, ab #1) · MUSIK = funny · HASHTAG = miitown (+ funny, comedy)
+
+THEMA = WRONG ANSWERS / „HOW HARD CAN IT BE?“ (Lukas 30.11.):
+- Ein Mii versucht etwas ganz Alltägliches (Pizza bestellen, Wäsche waschen, Fahrrad fahren lernen, Geschenk einpacken, Selfie machen, Weihnachtsbaum aufstellen) – und macht ALLES falsch, Schritt für Schritt, immer absurder.
+- Aufbau: Hook „Rex tries to ___. How hard can it be?“ → 5–7 Fehler-Schritte als Kettenreaktion (jeder Fehler führt zum nächsten) → Mitte „What would YOU do first? 👇“ → Twist am Schluss (z. B. am Ende klappt es aus Versehen perfekt, oder ein anderer macht es in 2 s richtig).
+- Reiner Slapstick: Mimik in jedem Shot, sfx/fx auf jeden Fehler (poof, shake, boing, splash), Pops mit Emoji AM ENDE.
+- Feste Gesichter: Rex, Gus, Leo, Pearl, Noah, Biscuit – jede Folge eine andere Hauptfigur.
+- HANDLUNG = BILD besonders wichtig: jeder Fehler muss genau so im Bild passieren (Requisit fehlt → bauen).
+- familienfreundlich, keine Marken.
+
+## 20:00
+SLOT = 20:00 · SERIE = WHAT IF (Zähler „WHAT IF #n“, ab #1) · MUSIK = epic · HASHTAG = whatif (+ science, facts)
+
+THEMA = WHAT IF … (Lukas 30.11., ersetzt Survival/Dark):
+- Große „Was wäre, wenn …?“-Fragen über Welt, Weltraum, Körper, Natur: „What if the Moon disappeared?“, „What if Earth stopped spinning?“, „What if you never slept?“, „What if all the ice melted?“, „What if a day lasted 1 hour?“
+- Mit Miis in Mii Town gezeigt: was in der ersten Sekunde, nach 1 Stunde, 1 Tag, 1 Jahr passiert (counter für Zeit), fx shake/flash/dark/snow, passende Sets/Tageszeiten.
+- ALLE Fakten per Websuche prüfen (NASA/Wissenschafts-Seiten), nichts erfinden; „scientists think“ wo unsicher.
+- Twist am Schluss (überraschender echter Fakt); Schluss-Frage „Which what-if should we do next? 👇“.
+- Gänsehaut erlaubt, aber kein Leid/Gore, keine echten Katastrophen mit Opfern.
+
+## ARCHIV (abgesetzt 30.11.: Empire, Mystery, Guess the Movie, Survival, Dark Stories – nur Referenz)
+
+### 10:00
 SLOT = 10:00 · START = 08:45 · PUSH = spätestens 09:20 · SERIE = BUILD AN EMPIRE (Zähler „BUILD AN EMPIRE #n“, ab 28.11. bei #1) · MUSIK = epic · HASHTAG = buildanempire (+ business)
 
 THEMA = BUILD AN EMPIRE – vom kleinen Geschäft zur Weltfirma (seit 27.11., ersetzt SCHOOL LIFE):
@@ -76,7 +111,7 @@ THEMA = BUILD AN EMPIRE – vom kleinen Geschäft zur Weltfirma (seit 27.11., er
 - Sets: street/plaza/room/kitchen/bakery …; Schluss-Frage z. B. „Which company should we do next? 👇“.
 - Wiederholungen: Firma nie doppelt (themen.py check).
 
-## 12:30
+### 12:30
 SLOT = 12:30 · START = 11:15 · PUSH = spätestens 11:50 · SERIE = MII TOWN MYSTERY · MUSIK = mystery · HASHTAG = miitownmystery (+ mystery)
 
 THEMA = MII TOWN MYSTERY (Lukas 26.11., ersetzt „X vs Y“): Krimi zum Mitraten
@@ -88,7 +123,7 @@ THEMA = MII TOWN MYSTERY (Lukas 26.11., ersetzt „X vs Y“): Krimi zum Mitrate
 - familienfreundlich, keine Gewalt; Tiere als echte Tier-Modelle
 - "cta": "Did you guess it? 👇", "meta.question": "Who did YOU suspect – 1, 2 or 3? 👇"
 
-## 15:30
+### 15:30
 SLOT = 15:30 · START = 14:15 · PUSH = spätestens 14:50 · SERIE = GUESS THE MII TOWN MOVIE (Zähler „GUESS THE MII TOWN MOVIE #n“, ab 28.11. bei #1) · MUSIK = mystery · HASHTAG = guessthemovie (+ miitown)
 
 THEMA = GUESS THE MII TOWN MOVIE (seit 27.11., ersetzt GENZ TRENDS):
@@ -101,7 +136,7 @@ THEMA = GUESS THE MII TOWN MOVIE (seit 27.11., ersetzt GENZ TRENDS):
 - Familienfreundliche, weltweit bekannte Filme/Serien; keine Horror-/Ab-18-Titel. Film nie doppelt (themen.py check).
 - Im Video-Titel den Film NICHT verraten (z. B. „Can YOU Guess This Movie? 🎬 (Mii Town Edition)“).
 
-## 18:30
+### 18:30
 SLOT = 18:30 · START = 17:15 · PUSH = spätestens 17:50 · SERIE = SURVIVAL · MUSIK = epic · HASHTAG = survival
 
 THEMA = SURVIVAL & KATASTROPHEN:
@@ -111,7 +146,7 @@ THEMA = SURVIVAL & KATASTROPHEN:
 - wissenschaftliche Fakten per Websuche prüfen
 - ohne Gore, ohne Leid echter Menschen, keine echten aktuellen Katastrophen mit Opfern
 
-## 21:00
+### 21:00
 SLOT = 21:00 · START = 19:45 · PUSH = spätestens 20:20 · SERIE = DARK STORIES · MUSIK = dark · HASHTAG = darkstories
 
 THEMA = DARK STORIES:
