@@ -100,7 +100,9 @@ class MB {
   pop() { this.S.pop(); return this; }
   at(x, y, z, ry = 0, s = 1) { return this.push(M4.chain(M4.T(x, y, z), M4.RY(ry * DEG), M4.S(s))); }
   fixMat(C, f) { const sv = this.mat; if (sv === undefined && !MAT.map) this.mat = MAT.auto && !this.nomat ? autoMat(col(C), [1, 0, 0]) : 0; f(); this.mat = sv; return this; }  // runde Formen: ein Material für das ganze Teil
-  mid(C, fn) { return this.mat ?? (MAT.map ? (MAT.map.get(matKey(C)) || 0) : (MAT.auto && !this.nomat ? autoMat(C, V3.norm(M4.xd(this.m, fn))) : 0)); }  // eine Material-Kennung pro Dreieck (sonst Farbfehler)
+  mid(C, fn) { const r = this.mat ?? (MAT.map ? (MAT.map.get(matKey(C)) || 0) : (MAT.auto && !this.nomat ? autoMat(C, V3.norm(M4.xd(this.m, fn))) : 0));
+    if (r === 0 && this.facade && typeof window !== 'undefined' && window._v2) { const n = V3.norm(M4.xd(this.m, fn)); if (Math.abs(n[1]) < 0.3) return 15; if (n[1] > 0.3 && n[1] < 0.97) return 8; }   // Engine 2.0: Hausfassaden = Mauerwerk, Dachflächen = Ziegel
+    return r; }  // eine Material-Kennung pro Dreieck (sonst Farbfehler)
   v(p, n, c, t, id = 0) { const m = this.m, P = M4.xp(m, p), N = V3.norm(M4.xd(m, n)); this.a.push(P[0], P[1], P[2], N[0], N[1], N[2], c[0] + 2 * id, c[1], c[2], t ? t[0] : 0, t ? t[1] : 0); }
   tri(a, b, c, C, ta, tb, tc) { const n = V3.norm(V3.cross(V3.sub(b, a), V3.sub(c, a))), id = this.mid(C, n); this.v(a, n, C, ta, id); this.v(b, n, C, tb, id); this.v(c, n, C, tc, id); }
   triN(a, b, c, na, nb, nc, C, ta, tb, tc) { const id = this.mid(C, V3.norm(V3.add(V3.add(na, nb), nc))); this.v(a, na, C, ta, id); this.v(b, nb, C, tb, id); this.v(c, nc, C, tc, id); }
@@ -226,7 +228,11 @@ vec3 matC(float id,vec3 c,vec3 p,vec3 on){vec3 a=abs(on);vec2 uv=a.y>a.x&&a.y>a.
  else if(id<11.5){k=0.85+0.22*tn(vec2((p.x+p.z)*20.0,p.y*1.5));}
  else if(id<12.5){float y=fract(p.y*1.8);k=mix(0.8,1.04,smoothstep(0.0,0.12,y))*(0.96+0.06*tn(uv*2.0));}
  else if(id<13.5){k=0.97+0.05*tn(uv*0.8);if(hh(floor(p*22.0))>0.985)k=1.25;}
- else {k=0.75+0.45*tn(uv*1.2);}
+ else if(id<14.5){k=0.75+0.45*tn(uv*1.2);}
+ else {vec2 q=uv*vec2(2.3,4.6);q.x+=step(1.0,mod(q.y,2.0))*0.5;vec2 f=fract(q);   // 15: Mauerwerk (gestrichen), Fugen hell
+  float m=smoothstep(0.0,0.05,f.x)*smoothstep(1.0,0.95,f.x)*smoothstep(0.0,0.09,f.y)*smoothstep(1.0,0.91,f.y);
+  vec3 br=c*(0.84+0.2*hh(vec3(floor(q),7.0))+0.06*(tg(uv*5.0)-0.5));vec3 mo=mix(c,vec3(0.86,0.85,0.82),0.55);
+  return mix(mo*0.92,br,m);}
  return c*k;}
 #endif
 void main(){vec3 n=normalize(vN);
@@ -239,7 +245,7 @@ void main(){vec3 n=normalize(vN);
  // Fugen/Maserung reagieren aufs Licht; Verwitterung unten an Wänden; Asphalt mit Rissen + Körnung.
  if(mid>0.5&&uEmi<0.5){
   float hk=dot(vc,vec3(0.333))/max(dot(vc0,vec3(0.333)),0.02);
-  float bs=(mid<1.5)?0.9:(mid<3.5)?2.2:(mid<4.5)?1.2:(mid<7.5)?0.6:(mid<8.5)?2.4:(mid<9.5)?1.4:(mid<12.5)?1.0:0.5;
+  float bs=(mid<1.5)?0.9:(mid<3.5)?2.2:(mid<4.5)?1.2:(mid<7.5)?0.6:(mid<8.5)?2.4:(mid<9.5)?1.4:(mid<12.5)?1.0:(mid<14.5)?0.5:2.0;
   vec3 dpx=dFdx(vW),dpy=dFdy(vW);float hx=dFdx(hk),hy=dFdy(hk);
   vec3 r1=cross(dpy,n),r2=cross(n,dpx);float det=dot(dpx,r1);
   vec3 gr=sign(det)*(hx*r1+hy*r2);float fd=1.0/(1.0+0.05*length(vW-uEye));n=normalize(abs(det)*n-gr*bs*0.35*fd);

@@ -31,12 +31,13 @@ function winPane(S, x, y, z, ww, wh, trim = '#ffffff') {
 }
 function house(S, x, z, ry, o = {}) {
   const w = o.w || 10, h = o.h || 7, d = o.d || 8, wall = o.wall || '#f6d55c', roof = o.roof || '#d9483b', door = o.door || '#c0392b', trim = o.trim || '#ffffff', mb = S.mb, dx = o.doorX || 0;
-  S.at(x, 0, z, ry);
+  S.at(x, 0, z, ry); mb.facade = true;   // Engine 2.0: Wände/Dach mit Mauerwerk-/Ziegel-Struktur (nur v2)
   P_(mb, 0, h / 2, 0, () => mb.box(w, h, d, wall));
   P_(mb, 0, 0.25, 0, () => mb.box(w + 0.3, 0.5, d + 0.3, '#bfc5cc'));
   if (o.flat) { P_(mb, 0, h + 0.3, 0, () => mb.box(w + 0.8, 0.6, d + 0.8, roof)); }
   else { P_(mb, 0, h, 0, () => mb.prism(w + 1.4, Math.min(h * 0.42, 4.2), d + 1.6, roof, { gable: wall })); P_(mb, 0, h - 0.1, 0, () => mb.box(w + 0.5, 0.32, d + 0.5, trim)); }
   if (o.chimney) P_(mb, w * 0.28, h + 1.6, -d * 0.15, () => mb.box(1.0, 2.6, 1.0, '#b5523b'));
+  mb.facade = false;
   if (o.door !== false) {
     const dw = o.doorW || 1.8;
     P_(mb, dx, 1.95, d / 2 + 0.1, () => mb.box(dw + 0.5, 3.9 + 0.2, 0.2, trim));

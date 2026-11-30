@@ -64,7 +64,7 @@ jobs:
       - id: p
         env:
           MATRIX: ${{ steps.m.outputs.matrix }}
-          VF_PARTS: ${{ vars.VF_RENDER_PARTS || '16' }}  # 16 Teile: Luft für andere Workflows (Publish/Statistik) im Limit von 20 gleichzeitigen Jobs -> kein Warten
+          VF_PARTS: ${{ vars.VF_RENDER_PARTS || '19' }}  # 30.11. (Lukas: schneller rendern): 19 Teile = alle 20 GitHub-Plätze minus 1 (Free-Plan). Mit GitHub Pro (40 Plätze) Variable VF_RENDER_PARTS=38 setzen
         run: |
           python3 - >> "$GITHUB_OUTPUT" <<'EOF'
           import json, os
@@ -145,6 +145,12 @@ jobs:
         with:
           path: ~/.cache/block_studio
           key: voices-v1
+      - name: Cache Browser (Playwright)
+        if: matrix.file != ''
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: pw-${{ hashFiles('viralflow/requirements-render.txt') }}
       - name: ffmpeg installieren (ausfallsicher)
         if: matrix.file != ''
         uses: FedericoCarboni/setup-ffmpeg@v3
