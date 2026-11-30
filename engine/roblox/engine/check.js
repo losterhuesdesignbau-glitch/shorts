@@ -8,6 +8,7 @@ const CHK_AIR = new Set(['jump', 'hop', 'cheer', 'fall', 'faint', 'throw', 'spin
 function chkRadius(s) {
   const sc = s.scale * (s.cfg.scale || 1);
   if (s.cfg.animal) { const A = ANIMALS[s.cfg.animal] || {}; return (A.biped ? 0.9 : 1.15) * (A.s || 1) * sc; }
+  if (s.cfg.style === 'mii') return 0.88 * sc * Math.max(1, (s.cfg.headScale || 1.5) / 1.1);   // 30.11. (Lukas: „nicht ineinander“): Mii-Köpfe sind breiter als der Körper
   return 0.88 * sc;
 }
 
@@ -50,7 +51,8 @@ R.check = function (si) {
   for (const p of sh.props || []) { const sf = typeof surfOf === 'function' ? surfOf(p.type, p) : null; if (sf && !p.fly && !p.on) { const q = pt3(p.at); surfs.push({ x: q[0], z: q[2], ry: (p.ry || 0) * DEG, ...sf, top: sf.top + q[1] }); } }
   const seen = new Set(), add = (u, typ, id, info, fix) => { const k = typ + '|' + id; if (seen.has(k)) return; seen.add(k); out.push({ shot: si, u: +u.toFixed(2), typ, id, info, fix: fix || null }); };
   const c0 = parseCam(sh.cam, sh);
-  for (const u of [0.08, 0.5, 0.92]) {
+  const moving = (sh.actors || []).some(a => a.path && a.path.length > 1);   // 30.11.: Laufwege dichter prüfen (niemand läuft durch andere)
+  for (const u of moving ? [0.08, 0.2, 0.32, 0.44, 0.5, 0.56, 0.68, 0.8, 0.92] : [0.08, 0.5, 0.92]) {
     const tl = u * D;
     const list = (sh.actors || []).map((a, i) => actorState(a, tl, D, i, sh));
     const map = {}; for (const s of list) map[s.id] = s;
@@ -59,7 +61,7 @@ R.check = function (si) {
     const VP = chkVP(cam);
     // 1) Physik: Kollisionen Figur–Figur
     for (let i = 0; i < list.length; i++) for (let j = i + 1; j < list.length; j++) {
-      const A = list[i], B = list[j], d = Math.hypot(A.x - B.x, A.z - B.z), m = (chkRadius(A) + chkRadius(B)) * 0.78;
+      const A = list[i], B = list[j], d = Math.hypot(A.x - B.x, A.z - B.z), m = (chkRadius(A) + chkRadius(B)) * (A.cfg.style === 'mii' || B.cfg.style === 'mii' ? 0.92 : 0.78);
       if (d < m && Math.abs(A.y - B.y) < 1.5) add(u, 'kollision', A.id + '+' + B.id, `Figuren stecken ineinander (Abstand ${d.toFixed(2)} < ${m.toFixed(2)})`, { push: +((chkRadius(A) + chkRadius(B)) - d + 0.1).toFixed(2), a: A.id, b: B.id });
     }
     for (const s of list) {

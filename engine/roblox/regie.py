@@ -215,6 +215,25 @@ SEAT_PROPS = ('chair', 'bench', 'stool', 'box', 'sofa', 'couch', 'bed', 'lounger
 def _sits(a):
     d = a.get('do'); ds = [d] if isinstance(d, str) else [x[0] if isinstance(x, list) else x for x in (d or [])]
     return any(str(x).startswith('sit') for x in ds)
+def _cut_path(W, S, fx):
+    """Laufweg von W kürzen, sodass W kurz vor S anhält (Abstand = Summe der Radien). True, wenn gekürzt."""
+    pts = [list(p) for p in W['path']]; sx, sz = S['at'][0], S['at'][-1]
+    need = 1.95   # Abstand Mitte–Mitte: auch große Mii-Köpfe berühren sich nicht
+    out = [pts[0]]
+    if ((pts[0][0] - sx) ** 2 + (pts[0][-1] - sz) ** 2) ** 0.5 < need: return False   # startet schon in der Figur -> normal auseinanderstellen
+    for a, b in zip(pts, pts[1:]):
+        L = ((b[0] - a[0]) ** 2 + (b[-1] - a[-1]) ** 2) ** 0.5 or 1e-6; n = max(2, int(L / 0.05))
+        for k in range(1, n + 1):
+            t = k / n; x, z = a[0] + (b[0] - a[0]) * t, a[-1] + (b[-1] - a[-1]) * t
+            if ((x - sx) ** 2 + (z - sz) ** 2) ** 0.5 < need:
+                if k == 1 and len(out) == 1 and out[0] == a: return False
+                tp = max(0, k - 1) / n; out.append([round(a[0] + (b[0] - a[0]) * tp, 2), round(a[-1] + (b[-1] - a[-1]) * tp, 2)])
+                if len(out) < 2 or out[-1] == out[0]: return False
+                W['path'] = out; return True
+        out.append(b)
+    return False
+
+
 def _move(sh, a, new):
     """Figur umstellen; sitzt sie, wandert ihr Sitz (Stuhl/Bank/Kiste) mit – nie neben dem Stuhl in der Luft (Lukas 26.11.)."""
     old = a.get('at'); a['at'] = new
@@ -238,6 +257,9 @@ def physik(eng, ep, runden=4):
             label = f'Shot {b["shot"] + 1}: {b["info"]}' + (f' [{b["id"]}]' if b['id'] else '')
             if typ == 'kollision' and fx:
                 A, B = acts.get(fx['a']), acts.get(fx['b'])
+                W_, S_ = (A, B) if (A and A.get('path') and B and not B.get('path')) else ((B, A) if (B and B.get('path') and A and not A.get('path')) else (None, None))
+                if W_ and S_ and S_.get('at') and _cut_path(W_, S_, fx):   # 30.11.: wer läuft, bleibt VOR der stehenden Figur stehen (statt durch sie hindurch)
+                    fixes.append(label + ' -> Laufweg endet vor der Figur'); changed = True; continue
                 if A and B and A.get('at') and B.get('at') and not (A.get('path') and B.get('path')):
                     ax, az = A['at'][0], A['at'][-1]; bx, bz = B['at'][0], B['at'][-1]
                     dx, dz = bx - ax, bz - az; d = (dx * dx + dz * dz) ** 0.5

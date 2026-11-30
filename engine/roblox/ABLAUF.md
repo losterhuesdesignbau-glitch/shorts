@@ -63,3 +63,9 @@ AUSFALL-REGEL (Lukas' Wunsch): Scheitert etwas (Render-Fehler, Render > 60 min z
 - Nur teilweise: „⚠️ {SLOT}-Video: online auf <…>, fehlgeschlagen bei <…> (<kurzer Grund>)“.
 - Fällt ganz aus: „⚠️ {SLOT}-Video fällt heute aus: <kurzer Grund>“.
 Danach im Chat kurz: Titel, Links, Status.
+
+
+## KEINE FIGUREN INEINANDER (Lukas 30.11.)
+- Automatisch (regie.physik + check.js): Mii-Figuren brauchen wegen der großen Köpfe mehr Abstand (Radius × Kopfgröße); stehende Figuren werden auseinandergestellt.
+- Läuft eine Figur (path) auf/durch eine stehende zu, endet ihr Laufweg automatisch ~2 Einheiten davor (kein Durchlaufen).
+- Laufwege werden an 9 Zeitpunkten geprüft (vorher 3). Beim Schreiben trotzdem: Figuren ≥ 1,8 Einheiten auseinander, Laufwege nicht durch andere Figuren planen.
