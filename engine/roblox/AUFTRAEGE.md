@@ -6,7 +6,7 @@ Komplett automatisch, ohne Freigabe.
 
 ## TAGES-PAKET (seit 28.11., Lukas: „Nutzung soll nicht so schnell weg gehen“)
 Statt einzelner Läufe gibt es **einen Lauf pro Tag um 05:00** (Berlin), der ALLE Videos des Tages baut.
-**Seit 01.12. (Lukas 30.11.: „nur 4 Videos pro Tag, aber sehr sehr gute“): 4 Videos – 08:00 IN MII TOWN · 12:30 VS BATTLE · 17:00 MII TOWN WRONG ANSWERS · 20:00 WHAT IF.** Qualität vor Menge: je Video mehr Zeit für Idee, Stills und Nachbessern. TikTok bei allen 4.
+**Seit 01.12. (Lukas 30.11.: „nur 4 Videos pro Tag, aber sehr sehr gute“): 4 Videos – 08:00 IN MII TOWN · 12:30 MII TOWN HOW TO · 17:00 MII TOWN WRONG ANSWERS · 20:00 WHAT IF.** Qualität vor Menge: je Video mehr Zeit für Idee, Stills und Nachbessern. TikTok bei allen 4.
 Name der Nachricht: `Tages-Paket · TT.MM.` · Text: `jetzt – Tages-Paket: alle 4 Videos für heute (komplett automatisch, ohne Freigabe). /home/claude/shorts: git pull, dann engine/roblox/AUFTRAEGE.md Abschnitt „TAGES-PAKET“ und engine/roblox/ABLAUF.md befolgen.`
 
 Ablauf des Pakets:
@@ -66,15 +66,14 @@ THEMA = IN MII TOWN (Lukas 26.11.: statt „In this town“ immer „In Mii Town
 - familienfreundlich, keine echten Personen, keine Marken-Figuren
 
 ## 12:30
-SLOT = 12:30 · PUSH = direkt nach 08:00 · SERIE = VS BATTLE (Zähler weiter: „VS BATTLE #n“) · MUSIK = battle · HASHTAG = vsbattle (+ animals)
+SLOT = 12:30 · PUSH = direkt nach 08:00 · SERIE = MII TOWN HOW TO (Zähler „MII TOWN HOW TO #n“, ab #1) · MUSIK = happy · HASHTAG = howto (+ lifehacks, miitown)
 
-THEMA = TIER-DUELL (Comeback 01.12.; Statistik 30.11.: VS-Videos Ø 1.270 Aufrufe auf YouTube = bestes Format dort, „Cat vs Dog“ = Top-Video auf TikTok mit 2.311):
-- Zwei Tiere (oder Tier vs. Gruppe, z. B. „1 Gorilla vs 100 …“ nur ohne Gewaltdetails) Runde für Runde vergleichen: Kraft, Tempo, Sprung, Biss, Sinne, Ausdauer … ECHTE Fakten per Websuche prüfen.
-- Anzeigetafel (Shot "score"), Set "stadium" (oder passend: beach/field/snow); Mitte: „Who wins? 👇“ (viral.mid); überraschender Sieger oder Twist am Schluss; "cta": "TEAM 🐯 or TEAM 🦁? 👇".
-- Titel-Muster: „Hippo vs Crocodile – Who Really Wins? 🦛🐊“. Paarung nie doppelt (themen.py check; schon gemacht: cat/dog, penguin/ostrich, pig/dog, shark/croc, tiger/lion).
-- Tiere IMMER als echte Tier-Modelle (cast {"animal": "…"}, wie episodes/done/vs_cat_dog.json), NIEMALS Menschen als Tiere; Menschen nur als Moderator/Schiri.
-- Fehlt ein Tier: Modell rückwärtskompatibel in engine/assets.js bauen und per Stills prüfen – oder andere Paarung.
-- kein Blut, keine Kampf-/Verletzungsdetails (Vergleich in Disziplinen, nicht „wer tötet wen“).
+THEMA = HOW TO … (Lukas 30.11., ersetzt VS BATTLE): ein Mii zeigt Schritt für Schritt, wie man etwas RICHTIG macht.
+- Echte, nützliche Alltags-Anleitungen, die man sofort nachmachen kann: „How to fold a T-shirt in 2 seconds“, „How to peel an egg in 5 seconds“, „How to tie a tie“, „How to make the fluffiest pancakes“, „How to wake up without snoozing“, „How to wrap a gift perfectly“, „How to keep bananas fresh longer“, „How to make paper planes fly far“, „How to fall asleep fast“.
+- Aufbau: Hook „You've been doing ___ wrong your whole life“ → 4–6 klare Schritte („Step 1 …“ als Pop, Emoji am Ende) → jeder Schritt GENAU so im Bild (HANDLUNG = BILD) → Mitte „Did you know this? 👇“ (viral.mid) → Ergebnis/Vorher-Nachher → Bonus-Tipp als Twist → Schluss „What should we show next? 👇“.
+- ALLE Schritte und Fakten per Websuche prüfen (funktioniert der Trick wirklich?). Nichts Gefährliches (kein Feuer/Strom/Messer-Tricks, keine Medizin-Tipps), keine Marken.
+- Lustige Mii-Note erlaubt (Rex scheitert kurz, Pearl zeigt's richtig), aber die Anleitung selbst muss stimmen – Abgrenzung zu 17:00 (dort geht absichtlich alles schief).
+- Fehlt ein Requisit (T-Shirt, Krawatte, Pfanne …): rückwärtskompatibel in engine/assets.js bauen und per Stills prüfen.
 
 ## 17:00
 SLOT = 17:00 · SERIE = MII TOWN WRONG ANSWERS (Zähler „MII TOWN WRONG ANSWERS #n“, ab #1) · MUSIK = funny · HASHTAG = miitown (+ funny, comedy)
@@ -97,7 +96,19 @@ THEMA = WHAT IF … (Lukas 30.11., ersetzt Survival/Dark):
 - Twist am Schluss (überraschender echter Fakt); Schluss-Frage „Which what-if should we do next? 👇“.
 - Gänsehaut erlaubt, aber kein Leid/Gore, keine echten Katastrophen mit Opfern.
 
-## ARCHIV (abgesetzt 30.11.: Empire, Mystery, Guess the Movie, Survival, Dark Stories – nur Referenz)
+## ARCHIV (abgesetzt 30.11.: VS Battle, Empire, Mystery, Guess the Movie, Survival, Dark Stories – nur Referenz)
+
+### 12:30 (VS BATTLE, 30.11. kurz geplant, ersetzt durch HOW TO)
+SLOT = 12:30 · PUSH = direkt nach 08:00 · SERIE = VS BATTLE (Zähler weiter: „VS BATTLE #n“) · MUSIK = battle · HASHTAG = vsbattle (+ animals)
+
+THEMA = TIER-DUELL (Comeback 01.12.; Statistik 30.11.: VS-Videos Ø 1.270 Aufrufe auf YouTube = bestes Format dort, „Cat vs Dog“ = Top-Video auf TikTok mit 2.311):
+- Zwei Tiere (oder Tier vs. Gruppe, z. B. „1 Gorilla vs 100 …“ nur ohne Gewaltdetails) Runde für Runde vergleichen: Kraft, Tempo, Sprung, Biss, Sinne, Ausdauer … ECHTE Fakten per Websuche prüfen.
+- Anzeigetafel (Shot "score"), Set "stadium" (oder passend: beach/field/snow); Mitte: „Who wins? 👇“ (viral.mid); überraschender Sieger oder Twist am Schluss; "cta": "TEAM 🐯 or TEAM 🦁? 👇".
+- Titel-Muster: „Hippo vs Crocodile – Who Really Wins? 🦛🐊“. Paarung nie doppelt (themen.py check; schon gemacht: cat/dog, penguin/ostrich, pig/dog, shark/croc, tiger/lion).
+- Tiere IMMER als echte Tier-Modelle (cast {"animal": "…"}, wie episodes/done/vs_cat_dog.json), NIEMALS Menschen als Tiere; Menschen nur als Moderator/Schiri.
+- Fehlt ein Tier: Modell rückwärtskompatibel in engine/assets.js bauen und per Stills prüfen – oder andere Paarung.
+- kein Blut, keine Kampf-/Verletzungsdetails (Vergleich in Disziplinen, nicht „wer tötet wen“).
+
 
 ### 10:00
 SLOT = 10:00 · START = 08:45 · PUSH = spätestens 09:20 · SERIE = BUILD AN EMPIRE (Zähler „BUILD AN EMPIRE #n“, ab 28.11. bei #1) · MUSIK = epic · HASHTAG = buildanempire (+ business)

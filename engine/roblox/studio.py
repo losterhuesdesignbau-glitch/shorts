@@ -392,6 +392,7 @@ MII_CAT = {
     'movie':     ('Lights, camera… Mii Town!', '#ff5d8f'),
     'empire':    ('Big dreams in Mii Town…', '#ffd23f'),
     'whatif':    ('What if… in Mii Town?', '#3a86ff'),
+    'howto':     ('Mii Town Life Hacks…', '#06d6a0'),
 }
 # Neugier-Sätze fürs Intro (Lukas 28.11.: „an jedem Anfang so ein Satz wie ‚Something isn't right‘, damit die Leute bleiben“).
 # Je Kategorie mehrere Varianten (lang mit „Mii Town“, kurz ohne) – Auswahl fest je Titel, damit es nicht immer gleich klingt.
@@ -404,15 +405,16 @@ MII_HOOKS = {
     'empire':    [("Nobody believed in them…", "Nobody believed in them…"), ("It started with almost nothing…", "It started with almost nothing…"), ("They almost lost everything…", "They almost lost everything…")],
     'movie':     [("Only real fans get this one…", "Only real fans get this one…"), ("Bet you can't guess this movie…", "Bet you can't guess this movie…"), ("Can you guess it before the end?", "Can you guess it before the end?")],
     'battle':    [("Mii Town battle! Who will win?", "Battle time! Who will win?"), ("Only one of them wins this…", "Only one of them wins this…"), ("Most people pick the wrong winner…", "Most people pick the wrong winner…")],
+    'howto':     [("You've been doing this wrong your whole life…", "You've been doing this wrong…"), ("This trick changes everything…", "This trick changes everything…"), ("Nobody ever showed you this…", "Nobody ever showed you this…")],
     'whatif':    [("Scientists actually know what would happen…", "Scientists actually know…"), ("This would change everything…", "This would change everything…"), ("You won't believe what happens next…", "You won't believe what happens next…")],
     'challenge': [("One challenge. One winner. Mii Town.", "One challenge. One winner.")],
 }
 MII_SHORT = {   # Intro-Satz ohne „Mii Town“, wenn der erste Satz es schon sagt (Lukas 28.11.)
     'standard': 'Welcome back…', 'battle': 'Battle time! Who will win?', 'horror': "It's happening again…",
     'comedy': 'Another crazy day…', 'mystery': "Something isn't right…", 'survival': 'Can anyone survive this?',
-    'challenge': 'One challenge. One winner.', 'movie': 'Lights, camera…', 'empire': 'Big dreams…', 'whatif': 'What if…',
+    'challenge': 'One challenge. One winner.', 'movie': 'Lights, camera…', 'empire': 'Big dreams…', 'whatif': 'What if…', 'howto': 'Life hack time…',
 }
-MII_MOTIF = {'movie': 'comedy', 'empire': 'standard', 'whatif': 'survival'}   # neue Kategorien nutzen vorhandene Erkennungs-Sounds
+MII_MOTIF = {'movie': 'comedy', 'empire': 'standard', 'whatif': 'survival', 'howto': 'challenge'}   # neue Kategorien nutzen vorhandene Erkennungs-Sounds
 def mii_category(src):
     if src.get('category') in MII_CAT: return src['category']
     ser = ((src.get('viral') or {}).get('series') or '').upper(); mu = src.get('music', ''); title = ((src.get('meta') or {}).get('title') or src.get('title') or '').lower()
@@ -420,6 +422,7 @@ def mii_category(src):
     if 'IN MII TOWN' in ser or 'WEIRD' in ser: return 'standard'   # 08:00-Serie: seltsame Stadt-Regel
     if 'MYSTERY' in ser: return 'mystery'
     if 'EMPIRE' in ser: return 'empire'
+    if 'HOW TO' in ser: return 'howto'            # 12:30 MII TOWN HOW TO (seit 01.12.)
     if 'WHAT IF' in ser: return 'whatif'          # 20:00-Serie (seit 01.12.)
     if 'WRONG' in ser: return 'comedy'            # 17:00 MII TOWN WRONG ANSWERS (seit 01.12.)
     if 'challenge' in title: return 'challenge'
