@@ -1,0 +1,739 @@
+{
+ "title": "Guess the Movie 3",
+ "music": "mystery",
+ "tts": {
+  "voice": "kokoro:af_heart",
+  "room": 0.05
+ },
+ "viral": {
+  "hook": "GUESS THE\nMOVIE 🪄",
+  "series": "GUESS THE MII TOWN MOVIE #3",
+  "cta": "Did you get it? 👇",
+  "mid": "Which movie is it? 👇",
+  "midAt": 0.85,
+  "share": "Send this to your movie buddy 🍿",
+  "loop": true
+ },
+ "meta": {
+  "title": "Can YOU Guess This Movie? 🪄🎬 (Mii Town Edition)",
+  "slot": "15:30",
+  "description": "The Miis of Mii Town re-enact a famous movie. Can YOU guess which one before the reveal? 👇",
+  "hashtags": [
+   "guessthemovie",
+   "miitown",
+   "movie",
+   "quiz",
+   "funny"
+  ],
+  "keywords": [
+   "guess the movie",
+   "mii town movie",
+   "movie quiz"
+  ],
+  "question": "Did you guess the movie? 👇",
+  "language": "en"
+ },
+ "cast": {
+  "harry": "@noah",
+  "ron": "@leo",
+  "hermione": "@zoe",
+  "uncle": "@hugo",
+  "giant": "@gus"
+ },
+ "shots": [
+  {
+   "say": "Can YOU guess this movie?",
+   "set": "room",
+   "time": "day",
+   "cam": "face:harry",
+   "actors": [
+    {
+     "id": "harry",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "idle",
+     "mood": "surprised",
+     "face": 0
+    }
+   ],
+   "sfx": [
+    [
+     "bassboom",
+     0.05
+    ]
+   ]
+  },
+  {
+   "say": "A boy with round glasses…",
+   "set": "hallway",
+   "time": "day",
+   "cam": "close:harry",
+   "actors": [
+    {
+     "id": "harry",
+     "at": [
+      0.6,
+      1.4
+     ],
+     "do": "idle",
+     "mood": "sad",
+     "face": 0
+    }
+   ]
+  },
+  {
+   "say": "sleeps in a tiny room under the stairs.",
+   "set": "room",
+   "time": "day",
+   "cam": {
+    "type": "free",
+    "eye": [
+     1.4,
+     3.6,
+     10.5
+    ],
+    "look": [
+     -1.2,
+     1.9,
+     0.0
+    ]
+   },
+   "actors": [
+    {
+     "id": "harry",
+     "at": [
+      0.8,
+      1.6
+     ],
+     "do": "idle",
+     "mood": "sad",
+     "face": 330
+    }
+   ],
+   "props": [
+    {
+     "type": "stairs",
+     "at": [
+      -3.0,
+      0,
+      -0.6
+     ],
+     "ry": 270
+    },
+    {
+     "type": "door",
+     "at": [
+      -2.2,
+      0,
+      1.0
+     ],
+     "ry": 0,
+     "s": 0.6
+    }
+   ],
+   "noCheck": true
+  },
+  {
+   "say": "His aunt and uncle treat him badly.",
+   "set": "room",
+   "time": "day",
+   "cam": "group",
+   "actors": [
+    {
+     "id": "uncle",
+     "at": [
+      -1.0,
+      1.2
+     ],
+     "do": "angry",
+     "mood": "angry",
+     "face": 40
+    },
+    {
+     "id": "harry",
+     "at": [
+      1.0,
+      1.2
+     ],
+     "do": "idle",
+     "mood": "sad",
+     "face": 320
+    }
+   ]
+  },
+  {
+   "say": "Then mysterious letters arrive… just for him.",
+   "set": "room",
+   "time": "day",
+   "cam": "medium:harry",
+   "actors": [
+    {
+     "id": "harry",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "hold",
+     "mood": "surprised",
+     "face": 0,
+     "hold": "paper"
+    }
+   ],
+   "fx": [
+    {
+     "type": "emojis",
+     "e": "✉️",
+     "n": 5,
+     "dur": 2.4,
+     "t": 0.05
+    }
+   ],
+   "noCheck": true
+  },
+  {
+   "say": "His uncle rips them up.",
+   "set": "room",
+   "time": "day",
+   "cam": "medium:uncle",
+   "actors": [
+    {
+     "id": "uncle",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "angry",
+     "mood": "angry",
+     "face": 0
+    }
+   ],
+   "props": [
+    {
+     "type": "shreds",
+     "at": [
+      0.6,
+      0,
+      1.8
+     ],
+     "n": 60,
+     "r": 1.0,
+     "color": "#f3ead2"
+    }
+   ],
+   "noCheck": true
+  },
+  {
+   "say": "So hundreds more come flying through the house.",
+   "set": "room",
+   "time": "day",
+   "cam": "wide",
+   "actors": [
+    {
+     "id": "uncle",
+     "at": [
+      -1.0,
+      1.4
+     ],
+     "do": "wavearms",
+     "mood": "panic",
+     "face": 0
+    },
+    {
+     "id": "harry",
+     "at": [
+      1.0,
+      1.4
+     ],
+     "do": "cheer",
+     "mood": "excited",
+     "face": 0
+    }
+   ],
+   "fx": [
+    {
+     "type": "emojis",
+     "e": "✉️",
+     "n": 24,
+     "dur": 2.4,
+     "t": 0.05
+    }
+   ],
+   "sfx": [
+    [
+     "whoosh",
+     0.1
+    ]
+   ]
+  },
+  {
+   "say": "On his eleventh birthday, a giant man knocks on the door.",
+   "set": "hallway",
+   "time": "day",
+   "cam": "medium:giant",
+   "actors": [
+    {
+     "id": "giant",
+     "at": [
+      0.6,
+      1.6
+     ],
+     "do": "idle",
+     "mood": "happy",
+     "face": 330,
+     "scale": 1.3
+    }
+   ],
+   "props": [
+    {
+     "type": "door",
+     "at": [
+      -1.6,
+      0,
+      0.8
+     ],
+     "ry": 90
+    }
+   ],
+   "sfx": [
+    [
+     "bonk",
+     0.4
+    ],
+    [
+     "bonk",
+     0.6
+    ]
+   ]
+  },
+  {
+   "say": "He brings a squashed birthday cake…",
+   "set": "hallway",
+   "time": "day",
+   "cam": "close:giant",
+   "actors": [
+    {
+     "id": "giant",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "hold",
+     "mood": "smile",
+     "face": 0,
+     "scale": 1.3,
+     "hold": "cake"
+    }
+   ],
+   "noCheck": true
+  },
+  {
+   "say": "and tells him: you're a wizard.",
+   "set": "hallway",
+   "time": "day",
+   "cam": "face:harry",
+   "actors": [
+    {
+     "id": "harry",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "idle",
+     "mood": "surprised",
+     "face": 0
+    }
+   ],
+   "fx": [
+    {
+     "type": "sparkle",
+     "t": 0.3
+    }
+   ],
+   "pops": [
+    {
+     "text": "🪄✨",
+     "x": 0.5,
+     "y": 0.27,
+     "t": 0.25,
+     "size": 120
+    }
+   ]
+  },
+  {
+   "say": "He finds a hidden train platform…",
+   "set": "street",
+   "time": "day",
+   "cam": "medium:harry",
+   "actors": [
+    {
+     "id": "harry",
+     "at": [
+      1.4,
+      1.6
+     ],
+     "do": "point",
+     "mood": "excited",
+     "face": 330
+    }
+   ],
+   "props": [
+    {
+     "type": "train",
+     "at": [
+      -2.2,
+      0,
+      -2.6
+     ],
+     "ry": 90
+    }
+   ],
+   "noCheck": true
+  },
+  {
+   "say": "and rides a red steam train to a magic school.",
+   "set": "street",
+   "time": "day",
+   "cam": "wide",
+   "actors": [
+    {
+     "id": "harry",
+     "at": [
+      1.6,
+      1.6
+     ],
+     "do": "wave",
+     "mood": "happy",
+     "face": 330
+    }
+   ],
+   "props": [
+    {
+     "type": "train",
+     "at": [
+      -2.2,
+      0,
+      -2.6
+     ],
+     "ry": 90
+    }
+   ],
+   "sfx": [
+    [
+     "whoosh",
+     0.3
+    ]
+   ],
+   "noCheck": true
+  },
+  {
+   "say": "The school? A giant *castle*.",
+   "set": "park",
+   "time": "dusk",
+   "cam": "wide",
+   "actors": [
+    {
+     "id": "harry",
+     "at": [
+      0,
+      2.0
+     ],
+     "do": "lookup",
+     "mood": "surprised",
+     "face": 180
+    }
+   ],
+   "props": [
+    {
+     "type": "castle",
+     "at": [
+      0,
+      0,
+      -26
+     ]
+    }
+   ],
+   "noCheck": true
+  },
+  {
+   "say": "He makes two best friends.",
+   "set": "park",
+   "time": "dusk",
+   "cam": "group",
+   "actors": [
+    {
+     "id": "ron",
+     "at": [
+      -1.6,
+      1.2
+     ],
+     "do": "wave",
+     "mood": "happy",
+     "face": 20
+    },
+    {
+     "id": "harry",
+     "at": [
+      0,
+      1.4
+     ],
+     "do": "wave",
+     "mood": "happy",
+     "face": 0
+    },
+    {
+     "id": "hermione",
+     "at": [
+      1.6,
+      1.2
+     ],
+     "do": "wave",
+     "mood": "happy",
+     "face": 340
+    }
+   ],
+   "props": [
+    {
+     "type": "castle",
+     "at": [
+      0,
+      0,
+      -26
+     ]
+    }
+   ]
+  },
+  {
+   "say": "He learns to fly… on a broom.",
+   "set": "park",
+   "time": "day",
+   "cam": "medium:harry",
+   "actors": [
+    {
+     "id": "harry",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "float",
+     "mood": "excited",
+     "face": 0,
+     "y": 1.3
+    }
+   ],
+   "props": [
+    {
+     "type": "broom",
+     "at": [
+      0,
+      1.2
+     ],
+     "on": "harry"
+    }
+   ],
+   "noCheck": true
+  },
+  {
+   "say": "But a magic stone is hidden in the castle.",
+   "set": "hallway",
+   "time": "night",
+   "cam": "close:harry",
+   "actors": [
+    {
+     "id": "harry",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "think",
+     "mood": "think",
+     "face": 0
+    }
+   ],
+   "pops": [
+    {
+     "text": "💎",
+     "x": 0.5,
+     "y": 0.27,
+     "t": 0.25,
+     "size": 120
+    }
+   ]
+  },
+  {
+   "say": "And a dark wizard wants it.",
+   "set": "hallway",
+   "time": "night",
+   "cam": "close:harry",
+   "actors": [
+    {
+     "id": "harry",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "idle",
+     "mood": "scared",
+     "face": 0
+    }
+   ],
+   "pause": 0.2,
+   "sfx": [
+    [
+     "drone",
+     0.1
+    ]
+   ]
+  },
+  {
+   "say": "So the three friends go to stop him.",
+   "set": "hallway",
+   "time": "night",
+   "cam": "group",
+   "actors": [
+    {
+     "id": "ron",
+     "at": [
+      -1.6,
+      1.2
+     ],
+     "do": "walk",
+     "mood": "confident",
+     "face": 20
+    },
+    {
+     "id": "harry",
+     "at": [
+      0,
+      1.4
+     ],
+     "do": "walk",
+     "mood": "confident",
+     "face": 0
+    },
+    {
+     "id": "hermione",
+     "at": [
+      1.6,
+      1.2
+     ],
+     "do": "walk",
+     "mood": "confident",
+     "face": 340
+    }
+   ]
+  },
+  {
+   "say": "Which movie is it?",
+   "set": "park",
+   "time": "dusk",
+   "cam": "face:harry",
+   "actors": [
+    {
+     "id": "harry",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "think",
+     "mood": "think",
+     "face": 0
+    }
+   ],
+   "props": [
+    {
+     "type": "castle",
+     "at": [
+      0,
+      0,
+      -26
+     ]
+    }
+   ]
+  },
+  {
+   "say": "It's… *Harry Potter and the Sorcerer's Stone*!",
+   "set": "park",
+   "time": "dusk",
+   "cam": "medium:harry",
+   "actors": [
+    {
+     "id": "harry",
+     "at": [
+      0,
+      1.4
+     ],
+     "do": "cheer",
+     "mood": "excited",
+     "face": 0,
+     "hold": {
+      "type": "wand",
+      "dir": "arm"
+     }
+    }
+   ],
+   "props": [
+    {
+     "type": "castle",
+     "at": [
+      0,
+      0,
+      -26
+     ]
+    }
+   ],
+   "pause": 0.9,
+   "fx": [
+    {
+     "type": "sparkle",
+     "t": 0.1
+    }
+   ],
+   "pops": [
+    {
+     "text": "HARRY POTTER ⚡",
+     "x": 0.5,
+     "y": 0.3,
+     "t": 0.05,
+     "size": 110
+    }
+   ],
+   "sfx": [
+    [
+     "ding",
+     0.05
+    ]
+   ],
+   "noCheck": true
+  },
+  {
+   "say": "Did you get it? Which movie should we do next?",
+   "set": "park",
+   "time": "dusk",
+   "cam": "close:harry",
+   "actors": [
+    {
+     "id": "harry",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "laugh",
+     "mood": "laugh",
+     "face": 0
+    }
+   ],
+   "props": [
+    {
+     "type": "castle",
+     "at": [
+      0,
+      0,
+      -26
+     ]
+    }
+   ]
+  }
+ ]
+}

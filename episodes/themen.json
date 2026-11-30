@@ -468,5 +468,15 @@
   "plot": "glass outside in snow, wet prints inside; suspects Leo snowballs, Kai football, Biscuit",
   "twist": "Biscuit jumped from inside to catch Leo's snowball",
   "file": "mystery_window.json"
+ },
+ {
+  "date": "2026-11-30",
+  "series": "GUESS THE MII TOWN MOVIE",
+  "title": "Guess the Movie 3 Harry Potter",
+  "topic": "Harry Potter and the Sorcerer's Stone",
+  "hook": "boy with round glasses under the stairs",
+  "plot": "letters flood house, giant with cake, train, castle school, broom, hidden stone",
+  "twist": "reveal Harry Potter",
+  "file": "movie_harry_potter.json"
  }
 ]

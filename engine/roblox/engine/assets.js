@@ -732,6 +732,27 @@ const PROPS = {
     mb.push(M4.T(0, 1.9, -3.5)); mb.box(3.4, 0.12, 0.6, '#2b2b2b'); mb.pop();
     for (const s of [-1, 1]) { mb.push(M4.T(s * 1.25, 1.05, 3.72)); mb.rbox(0.8, 0.22, 0.08, 0.05, '#fff7c2'); mb.pop(); mb.push(M4.T(s * 1.2, 1.05, -3.72)); mb.rbox(0.9, 0.2, 0.08, 0.05, '#e63946'); mb.pop(); }
     for (const [x, z] of [[1.7, 2.4], [-1.7, 2.4], [1.7, -2.4], [-1.7, -2.4]]) { mb.push(M4.chain(M4.T(x - Math.sign(x) * 0.25, 0.65, z), M4.RZ(Math.PI / 2), M4.T(0, -0.25, 0))); mb.cyl(0.65, 0.65, 0.5, 14, '#222222', { flat: false }); mb.pop(); } }) }] }),
+  train: o => ({ parts: [{ g: cgeo('train|' + (o.color || '#b3202a'), mb => { const c = o.color || '#b3202a', k = '#1f1f1f';
+    mb.push(M4.T(0, 0.35, 0)); mb.box(2.6, 0.5, 9.6, k); mb.pop();
+    mb.push(M4.chain(M4.T(0, 2.0, 1.6), M4.RX(Math.PI / 2))); mb.cyl(1.25, 1.25, 5.2, 18, c); mb.pop();
+    mb.push(M4.T(0, 2.0, 4.25)); mb.cyl(1.0, 1.0, 0.1, 16, k); mb.pop();
+    mb.push(M4.T(0, 3.2, 3.4)); mb.cyl(0.38, 0.5, 1.4, 12, k); mb.pop();
+    mb.push(M4.T(0, 3.35, 1.4)); mb.sphere(0.5, 1, '#d4a017'); mb.pop();
+    mb.push(M4.T(0, 2.4, -2.6)); mb.rbox(2.7, 3.2, 3.2, 0.15, c); mb.pop();
+    mb.push(M4.T(0, 4.1, -2.6)); mb.rbox(3.1, 0.25, 3.6, 0.1, k); mb.pop();
+    for (const s of [-1, 1]) { mb.push(M4.T(s * 1.36, 2.9, -2.6)); mb.box(0.05, 1.1, 1.6, '#ffe9a8'); mb.pop(); }
+    mb.push(M4.T(0, 1.15, 4.6)); mb.box(2.4, 0.5, 0.4, '#d4a017'); mb.pop();
+    for (const z of [-3.4, -1.0, 1.6, 3.6]) for (const s of [-1, 1]) { mb.push(M4.chain(M4.T(s * 1.25, 0.75, z), M4.RZ(Math.PI / 2), M4.T(0, -0.12, 0))); mb.cyl(z > 0 && z < 3 ? 0.75 : 0.6, z > 0 && z < 3 ? 0.75 : 0.6, 0.24, 14, c === k ? '#444' : '#2b2b2b', { flat: false }); mb.pop(); } }) }] }),
+  broom: o => ({ parts: [{ g: cgeo('broom', mb => { mb.push(M4.chain(M4.RX(Math.PI / 2), M4.T(0, -0.6, 0))); mb.cyl(0.06, 0.07, 3.2, 8, '#7a4b25'); mb.pop();
+    mb.push(M4.chain(M4.T(0, 0, -2.3), M4.RX(Math.PI / 2))); mb.cyl(0.14, 0.42, 1.1, 12, '#c9a24a'); mb.pop();
+    mb.push(M4.T(0, 0, -1.75)); mb.cyl(0.16, 0.16, 0.14, 10, '#5a3a1a'); mb.pop(); }) }] }),
+  wand: o => ({ parts: [{ g: cgeo('wand', mb => { mb.cyl(0.035, 0.05, 1.1, 6, '#5b3a1e'); mb.push(M4.T(0, 0.02, 0)); mb.cyl(0.06, 0.06, 0.25, 6, '#3b2412'); mb.pop(); }) }] }),
+  castle: o => ({ parts: [{ g: cgeo('castle|' + (o.color || '#9aa1ab'), mb => { const c = o.color || '#9aa1ab', r = '#3b4a6b', d = shade(c, 0.8);
+    mb.push(M4.T(0, 4, 0)); mb.box(20, 8, 8, c); mb.pop();
+    for (let i = -9; i <= 9; i += 2) { mb.push(M4.T(i, 8.5, 3.6)); mb.box(1, 1, 0.8, c); mb.pop(); }
+    for (const [x, z, R, H] of [[-11, 3, 2.2, 14], [11, 3, 2.2, 14], [-6, -3, 1.8, 18], [5, -3, 2.4, 22], [0, 1, 1.6, 12]]) { mb.push(M4.T(x, 0, z)); mb.cyl(R, R, H, 16, c); mb.pop(); mb.push(M4.T(x, H, z)); mb.cyl(R + 0.4, 0.05, R * 2.2, 16, r); mb.pop(); for (let k = 0; k < 3; k++) { mb.push(M4.chain(M4.T(x, H * (0.45 + k * 0.17), z), M4.RY(0.6 + k), M4.T(0, 0, R - 0.02))); mb.box(0.5, 0.9, 0.08, '#ffe08a'); mb.pop(); } }
+    for (let i = -8; i <= 8; i += 2.6) for (const y of [2.5, 5.5]) { mb.push(M4.T(i, y, 4.02)); mb.box(0.7, 1.3, 0.06, '#ffe08a'); mb.pop(); }
+    mb.push(M4.T(0, 1.9, 4.03)); mb.box(2.6, 3.8, 0.06, d); mb.pop(); }) }] }),
   trafficlight: o => { const on = o.on || 'red'; const L = { red: '#ff3b30', yellow: '#ffcc00', green: '#34c759' }; return { parts: [{ g: cgeo('tlight', mb => { mb.cyl(0.16, 0.18, 5.2, 10, '#3a3f47'); mb.push(M4.T(0, 5.2, 0)); mb.rbox(0.95, 2.7, 0.8, 0.12, '#22262c'); mb.pop(); for (const [i, k] of [[0, 'red'], [1, 'yellow'], [2, 'green']]) { mb.push(M4.T(0, 7.15 - i * 0.82, 0.38)); mb.sphere(0.3, 1, '#2d3238', { sz: 0.5 }); mb.pop(); } }) }, { g: cgeo('tlight-on|' + on, mb => { const i = ['red', 'yellow', 'green'].indexOf(on); mb.push(M4.T(0, 7.15 - i * 0.82, 0.44)); mb.sphere(0.3, 1, L[on], { sz: 0.55 }); mb.pop(); }), e: 1 }] }; },
   footprints: o => ({ parts: [{ g: cgeo('footprints|' + (o.n || 10) + '|' + (o.color || '#9db4c6'), mb => { const n = o.n || 10, c = o.color || '#9db4c6'; for (let i = 0; i < n; i++) { const sx = (i % 2 ? 0.28 : -0.28); mb.push(M4.T(sx, 0.02, -i * 0.85)); mb.sphere(0.2, 1, c, { sy: 0.08, sz: 1.6 }); mb.pop(); mb.push(M4.T(sx, 0.02, -i * 0.85 - 0.42)); mb.sphere(0.15, 1, c, { sy: 0.08, sz: 1.1 }); mb.pop(); } }) }] }),
   icehole: o => ({ parts: [{ g: cgeo('icehole|' + (o.r || 14) + '|' + (o.h || 1.5) + '|' + (o.cracks ?? 1), mb => { const r = o.r || 14, h = o.h || 1.5, R = rng(17); mb.cyl(r, r, 0.08, 40, '#d4ecfa'); for (let i = 0; i < 9; i++) { mb.push(M4.chain(M4.T(0, 0.09, 0), M4.RY(R() * 6.28), M4.T(0, 0, (R() - 0.5) * r * 1.4))); mb.box(r * (0.6 + R()), 0.01, 0.06 + R() * 0.12, '#bfe0f3'); mb.pop(); } if (o.hole !== false) { mb.push(M4.T(0, 0.02, 0)); mb.cyl(h, h * 0.92, 0.1, 28, '#0d2f44'); mb.pop(); for (let i = 0; i < 10; i++) { const a = i / 10 * 6.28 + R() * 0.3; mb.push(M4.chain(M4.T(Math.cos(a) * (h + 0.1), 0.08, Math.sin(a) * (h + 0.1)), M4.RY(-a))); mb.box(0.35, 0.16, 0.5 + R() * 0.4, '#e9f6ff'); mb.pop(); } } if (o.cracks ?? 1) for (let i = 0; i < 14; i++) { const a = R() * 6.28, L = 1.2 + R() * 3.4, d0 = (o.hole === false ? 0 : h) + L / 2; mb.push(M4.chain(M4.T(Math.cos(a) * d0, 0.1, Math.sin(a) * d0), M4.RY(-a))); mb.box(L, 0.02, 0.06, '#5f8fae'); mb.pop(); } }) }] }),
@@ -919,9 +940,9 @@ function surfOf(type, o = {}) {
   const sc = o.s || 1, S = { table: [o.w || 4, o.d || 2.6, 2.43], desk: [3.2, 2.0, 2.43], bed: [3.6, 6.2, 1.62], chair: [1.8, 1.8, 1.12], bench: [4.4, 1.0, 1.1], box: [2, 2, 2.0], lounger: [1.8, 3.6, 0.85], trash: [1.6, 1.6, 2.12] }[type];
   return S ? { w: S[0] * sc, d: S[1] * sc, top: S[2] * sc, occ: ({ chair: 3.05, bench: 2.5, bed: 2.6, lounger: 1.6 }[type] || S[2]) * sc, type } : null;
 }
-const SMALLP = { egg: 1, housekeys: 1, coin: 1, coins: 1, apple: 1, banana: 1, carrot: 1, ball: 1, gift: 1, cake: 1, pizza: 1, burger: 1, icecream: 1, phone: 1, book: 1, cup: 1, trophy: 1, crown: 1, star: 1, alarm: 1, clock: 1, bell: 1, flashlight: 1, controller: 1, console: 1 };
-const NOJIT = { tractor: 1, sportscar: 1, sign: 1, board: 1, banner: 1, number: 1, bigtext: 1, door: 1, fence: 1, tv: 1, car: 1, bus: 1, bed: 1, pool: 1, flag: 1, blanket: 1, table: 1, desk: 1, lamp: 1, star: 1, balloon: 1 };
-const SEATP = { tractor: 1, sportscar: 1, chair: 1, bench: 1, bed: 1, lounger: 1, table: 1, desk: 1, pool: 1, blanket: 1, car: 1, bus: 1, door: 1, fence: 1, banner: 1, bigtext: 1 };
+const SMALLP = { wand: 1, egg: 1, housekeys: 1, coin: 1, coins: 1, apple: 1, banana: 1, carrot: 1, ball: 1, gift: 1, cake: 1, pizza: 1, burger: 1, icecream: 1, phone: 1, book: 1, cup: 1, trophy: 1, crown: 1, star: 1, alarm: 1, clock: 1, bell: 1, flashlight: 1, controller: 1, console: 1 };
+const NOJIT = { train: 1, castle: 1, broom: 1, tractor: 1, sportscar: 1, sign: 1, board: 1, banner: 1, number: 1, bigtext: 1, door: 1, fence: 1, tv: 1, car: 1, bus: 1, bed: 1, pool: 1, flag: 1, blanket: 1, table: 1, desk: 1, lamp: 1, star: 1, balloon: 1 };
+const SEATP = { train: 1, castle: 1, broom: 1, tractor: 1, sportscar: 1, chair: 1, bench: 1, bed: 1, lounger: 1, table: 1, desk: 1, pool: 1, blanket: 1, car: 1, bus: 1, door: 1, fence: 1, banner: 1, bigtext: 1 };
 const PROPR = { water: 0, jellyfish: 0.6, trafficlight: 0.4, footprints: 0, icehole: 0, stairs: 2.2, paintcan: 0.5, marbles: 1.3, xmastree: 2.2, gift: 1.0, cake: 1.1, pizza: 1.0, box: 1.5, chair: 1.3, table: 2.2, desk: 1.8, bench: 2.3, trash: 1.0, cone: 0.7, mailbox: 0.8, campfire: 1.3, sandcastle: 2.2, tree: 2.2, pine: 1.8, bush: 1.4, rock: 1.3, umbrella: 0.6, sign: 0.9, lamp: 0.6, tv: 2.2, trophy: 0.8, flag: 0.5, ball: 0.7 };
 const SWAYP = { tree: 1, pine: 1, palm: 1, bush: 1, flower: 1 };
 function propItems(items, type, o, M) {
