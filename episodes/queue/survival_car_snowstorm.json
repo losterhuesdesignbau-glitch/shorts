@@ -1,0 +1,965 @@
+{
+ "title": "Snowstorm Car",
+ "music": "epic",
+ "tts": {
+  "voice": "kokoro:af_heart",
+  "room": 0.05
+ },
+ "viral": {
+  "hook": "TRAPPED IN\nA SNOWSTORM 🚗❄️",
+  "series": "SURVIVAL",
+  "cta": "YES or NO? 👇",
+  "mid": "Would YOU have walked for help? 👇",
+  "share": "Send this to someone who drives in winter 🚗",
+  "loop": true
+ },
+ "meta": {
+  "title": "What If a Snowstorm Trapped YOU in Your Car? ❄️🚗 (Don't Do THIS)",
+  "slot": "18:30",
+  "description": "The road is gone and the snow won't stop. Don't walk for help – stay with your car, keep the exhaust pipe clear, crack a window, run the engine only about 10 minutes an hour and tie something bright to the antenna. Did YOU know? 👇",
+  "hashtags": [
+   "survival",
+   "winter",
+   "whatif",
+   "miitown",
+   "facts"
+  ],
+  "keywords": [
+   "stuck in car snowstorm",
+   "winter survival",
+   "carbon monoxide car snow"
+  ],
+  "question": "Would YOU have left the car? 👇",
+  "language": "en"
+ },
+ "cast": {
+  "jake": "@jake"
+ },
+ "shots": [
+  {
+   "say": "What if a snowstorm trapped *you* in your car?",
+   "set": "snow",
+   "time": "day",
+   "cam": "face:jake",
+   "actors": [
+    {
+     "id": "jake",
+     "at": [
+      1.2,
+      1.4
+     ],
+     "do": "idle",
+     "mood": "surprised",
+     "face": 340
+    }
+   ],
+   "props": [
+    {
+     "type": "car",
+     "at": [
+      -2.4,
+      0,
+      -1.6
+     ],
+     "ry": 90,
+     "color": "#2b6cb0"
+    }
+   ],
+   "fx": [
+    {
+     "type": "snow",
+     "t": 0
+    }
+   ],
+   "sfx": [
+    [
+     "bassboom",
+     0.05
+    ]
+   ]
+  },
+  {
+   "say": "The road is gone. Snow everywhere.",
+   "set": "snow",
+   "time": "day",
+   "cam": "wide",
+   "actors": [
+    {
+     "id": "jake",
+     "at": [
+      1.2,
+      1.4
+     ],
+     "do": "lookup",
+     "mood": "scared",
+     "face": 340
+    }
+   ],
+   "props": [
+    {
+     "type": "car",
+     "at": [
+      -2.4,
+      0,
+      -1.6
+     ],
+     "ry": 90,
+     "color": "#2b6cb0"
+    }
+   ],
+   "fx": [
+    {
+     "type": "snow",
+     "t": 0
+    },
+    {
+     "type": "shake",
+     "t": 0.1
+    }
+   ]
+  },
+  {
+   "say": "Your first idea: walk for help.",
+   "set": "snow",
+   "time": "day",
+   "cam": "track:jake",
+   "actors": [
+    {
+     "id": "jake",
+     "at": [
+      0,
+      1.4
+     ],
+     "do": "walk",
+     "mood": "confident",
+     "face": 90,
+     "path": [
+      [
+       0,
+       1.4
+      ],
+      [
+       4,
+       1.4
+      ]
+     ]
+    }
+   ],
+   "props": [
+    {
+     "type": "car",
+     "at": [
+      -2.4,
+      0,
+      -1.6
+     ],
+     "ry": 90,
+     "color": "#2b6cb0"
+    }
+   ],
+   "fx": [
+    {
+     "type": "snow",
+     "t": 0
+    }
+   ]
+  },
+  {
+   "say": "Don't. People get lost right next to their own car.",
+   "set": "snow",
+   "time": "day",
+   "cam": "close:jake",
+   "actors": [
+    {
+     "id": "jake",
+     "at": [
+      1.2,
+      1.4
+     ],
+     "do": "no",
+     "mood": "scared",
+     "face": 340
+    }
+   ],
+   "props": [
+    {
+     "type": "car",
+     "at": [
+      -2.4,
+      0,
+      -1.6
+     ],
+     "ry": 90,
+     "color": "#2b6cb0"
+    }
+   ],
+   "fx": [
+    {
+     "type": "snow",
+     "t": 0
+    }
+   ],
+   "pops": [
+    {
+     "text": "🚫🚶",
+     "x": 0.5,
+     "y": 0.27,
+     "t": 0.25,
+     "size": 120
+    }
+   ]
+  },
+  {
+   "say": "In blowing snow, you can't see a thing.",
+   "set": "snow",
+   "time": "dusk",
+   "cam": "wide",
+   "actors": [
+    {
+     "id": "jake",
+     "at": [
+      1.2,
+      1.4
+     ],
+     "do": "idle",
+     "mood": "scared",
+     "face": 340
+    }
+   ],
+   "props": [
+    {
+     "type": "car",
+     "at": [
+      -2.4,
+      0,
+      -1.6
+     ],
+     "ry": 90,
+     "color": "#2b6cb0"
+    }
+   ],
+   "fx": [
+    {
+     "type": "snow",
+     "t": 0
+    },
+    {
+     "type": "snow",
+     "t": 0
+    }
+   ]
+  },
+  {
+   "say": "Rule one: stay with your car.",
+   "set": "snow",
+   "time": "day",
+   "cam": "medium:jake",
+   "actors": [
+    {
+     "id": "jake",
+     "at": [
+      1.2,
+      1.4
+     ],
+     "do": "point",
+     "mood": "confident",
+     "face": 40
+    }
+   ],
+   "props": [
+    {
+     "type": "car",
+     "at": [
+      -2.4,
+      0,
+      -1.6
+     ],
+     "ry": 90,
+     "color": "#2b6cb0"
+    }
+   ],
+   "fx": [
+    {
+     "type": "snow",
+     "t": 0
+    }
+   ],
+   "pops": [
+    {
+     "text": "🚗✅",
+     "x": 0.5,
+     "y": 0.27,
+     "t": 0.25,
+     "size": 120
+    }
+   ]
+  },
+  {
+   "say": "It's freezing. You want heat from the engine.",
+   "set": "snow",
+   "time": "day",
+   "cam": "close:jake",
+   "actors": [
+    {
+     "id": "jake",
+     "at": [
+      1.2,
+      1.4
+     ],
+     "do": "idle",
+     "mood": "sad",
+     "face": 340
+    }
+   ],
+   "props": [
+    {
+     "type": "car",
+     "at": [
+      -2.4,
+      0,
+      -1.6
+     ],
+     "ry": 90,
+     "color": "#2b6cb0"
+    }
+   ],
+   "fx": [
+    {
+     "type": "snow",
+     "t": 0
+    }
+   ],
+   "pops": [
+    {
+     "text": "🥶🔥",
+     "x": 0.5,
+     "y": 0.27,
+     "t": 0.25,
+     "size": 120
+    }
+   ]
+  },
+  {
+   "say": "But first: check the exhaust pipe.",
+   "set": "snow",
+   "time": "day",
+   "cam": "medium:jake",
+   "actors": [
+    {
+     "id": "jake",
+     "at": [
+      1.2,
+      1.4
+     ],
+     "do": "point",
+     "mood": "think",
+     "face": 40
+    }
+   ],
+   "props": [
+    {
+     "type": "car",
+     "at": [
+      -2.4,
+      0,
+      -1.6
+     ],
+     "ry": 90,
+     "color": "#2b6cb0"
+    }
+   ],
+   "fx": [
+    {
+     "type": "snow",
+     "t": 0
+    }
+   ],
+   "noCheck": true
+  },
+  {
+   "say": "If snow blocks it, a deadly gas can fill the car.",
+   "set": "snow",
+   "time": "day",
+   "cam": "close:jake",
+   "actors": [
+    {
+     "id": "jake",
+     "at": [
+      1.2,
+      1.4
+     ],
+     "do": "idle",
+     "mood": "scared",
+     "face": 340
+    }
+   ],
+   "props": [
+    {
+     "type": "car",
+     "at": [
+      -2.4,
+      0,
+      -1.6
+     ],
+     "ry": 90,
+     "color": "#2b6cb0"
+    }
+   ],
+   "fx": [
+    {
+     "type": "snow",
+     "t": 0
+    }
+   ],
+   "sfx": [
+    [
+     "dun",
+     0.2
+    ]
+   ],
+   "pops": [
+    {
+     "text": "☠️💨",
+     "x": 0.5,
+     "y": 0.27,
+     "t": 0.25,
+     "size": 120
+    }
+   ]
+  },
+  {
+   "say": "You can't smell it. You can't see it.",
+   "set": "snow",
+   "time": "day",
+   "cam": "face:jake",
+   "actors": [
+    {
+     "id": "jake",
+     "at": [
+      1.2,
+      1.4
+     ],
+     "do": "idle",
+     "mood": "scared",
+     "face": 340
+    }
+   ],
+   "props": [
+    {
+     "type": "car",
+     "at": [
+      -2.4,
+      0,
+      -1.6
+     ],
+     "ry": 90,
+     "color": "#2b6cb0"
+    }
+   ],
+   "fx": [
+    {
+     "type": "snow",
+     "t": 0
+    }
+   ]
+  },
+  {
+   "say": "So clear the snow away.",
+   "set": "snow",
+   "time": "day",
+   "cam": "medium:jake",
+   "actors": [
+    {
+     "id": "jake",
+     "at": [
+      1.2,
+      1.4
+     ],
+     "do": "throw",
+     "mood": "confident",
+     "face": 40
+    }
+   ],
+   "props": [
+    {
+     "type": "car",
+     "at": [
+      -2.4,
+      0,
+      -1.6
+     ],
+     "ry": 90,
+     "color": "#2b6cb0"
+    }
+   ],
+   "fx": [
+    {
+     "type": "snow",
+     "t": 0
+    }
+   ],
+   "noCheck": true
+  },
+  {
+   "say": "Open a window just a crack.",
+   "set": "snow",
+   "time": "day",
+   "cam": "medium:jake",
+   "actors": [
+    {
+     "id": "jake",
+     "at": [
+      1.2,
+      1.4
+     ],
+     "do": "point",
+     "mood": "think",
+     "face": 40
+    }
+   ],
+   "props": [
+    {
+     "type": "car",
+     "at": [
+      -2.4,
+      0,
+      -1.6
+     ],
+     "ry": 90,
+     "color": "#2b6cb0"
+    }
+   ],
+   "fx": [
+    {
+     "type": "snow",
+     "t": 0
+    }
+   ],
+   "pops": [
+    {
+     "text": "🪟💨",
+     "x": 0.5,
+     "y": 0.27,
+     "t": 0.25,
+     "size": 120
+    }
+   ],
+   "noCheck": true
+  },
+  {
+   "say": "And start the engine only about ten minutes every hour.",
+   "set": "snow",
+   "time": "day",
+   "cam": "close:jake",
+   "actors": [
+    {
+     "id": "jake",
+     "at": [
+      1.2,
+      1.4
+     ],
+     "do": "nod",
+     "mood": "confident",
+     "face": 340
+    }
+   ],
+   "props": [
+    {
+     "type": "car",
+     "at": [
+      -2.4,
+      0,
+      -1.6
+     ],
+     "ry": 90,
+     "color": "#2b6cb0"
+    }
+   ],
+   "fx": [
+    {
+     "type": "snow",
+     "t": 0
+    }
+   ],
+   "pops": [
+    {
+     "text": "10 MIN ⏱️",
+     "x": 0.5,
+     "y": 0.27,
+     "t": 0.25,
+     "size": 100
+    }
+   ]
+  },
+  {
+   "say": "That saves fuel, too.",
+   "set": "snow",
+   "time": "day",
+   "cam": "medium:jake",
+   "actors": [
+    {
+     "id": "jake",
+     "at": [
+      1.2,
+      1.4
+     ],
+     "do": "idle",
+     "mood": "happy",
+     "face": 340
+    }
+   ],
+   "props": [
+    {
+     "type": "car",
+     "at": [
+      -2.4,
+      0,
+      -1.6
+     ],
+     "ry": 90,
+     "color": "#2b6cb0"
+    }
+   ],
+   "fx": [
+    {
+     "type": "snow",
+     "t": 0
+    }
+   ],
+   "pops": [
+    {
+     "text": "⛽👍",
+     "x": 0.5,
+     "y": 0.27,
+     "t": 0.25,
+     "size": 120
+    }
+   ]
+  },
+  {
+   "say": "Next: tie something bright to the antenna.",
+   "set": "snow",
+   "time": "day",
+   "cam": "medium:jake",
+   "actors": [
+    {
+     "id": "jake",
+     "at": [
+      1.2,
+      1.4
+     ],
+     "do": "hold",
+     "mood": "think",
+     "face": 40
+    }
+   ],
+   "props": [
+    {
+     "type": "car",
+     "at": [
+      -2.4,
+      0,
+      -1.6
+     ],
+     "ry": 90,
+     "color": "#2b6cb0"
+    },
+    {
+     "type": "flag",
+     "at": [
+      -3.6,
+      0,
+      -0.6
+     ],
+     "color": "#e63946"
+    }
+   ],
+   "fx": [
+    {
+     "type": "snow",
+     "t": 0
+    }
+   ],
+   "noCheck": true
+  },
+  {
+   "say": "So rescuers can spot you in all that white.",
+   "set": "snow",
+   "time": "day",
+   "cam": "aerial",
+   "actors": [
+    {
+     "id": "jake",
+     "at": [
+      1.2,
+      1.4
+     ],
+     "do": "wave",
+     "mood": "happy",
+     "face": 340
+    }
+   ],
+   "props": [
+    {
+     "type": "car",
+     "at": [
+      -2.4,
+      0,
+      -1.6
+     ],
+     "ry": 90,
+     "color": "#2b6cb0"
+    },
+    {
+     "type": "flag",
+     "at": [
+      -3.6,
+      0,
+      -0.6
+     ],
+     "color": "#e63946"
+    }
+   ],
+   "fx": [
+    {
+     "type": "snow",
+     "t": 0
+    }
+   ]
+  },
+  {
+   "say": "Keep moving your arms and legs to stay warm.",
+   "set": "snow",
+   "time": "day",
+   "cam": "medium:jake",
+   "actors": [
+    {
+     "id": "jake",
+     "at": [
+      1.2,
+      1.4
+     ],
+     "do": "wavearms",
+     "mood": "confident",
+     "face": 340
+    }
+   ],
+   "props": [
+    {
+     "type": "car",
+     "at": [
+      -2.4,
+      0,
+      -1.6
+     ],
+     "ry": 90,
+     "color": "#2b6cb0"
+    }
+   ],
+   "fx": [
+    {
+     "type": "snow",
+     "t": 0
+    }
+   ],
+   "pops": [
+    {
+     "text": "💪🦵",
+     "x": 0.5,
+     "y": 0.27,
+     "t": 0.25,
+     "size": 120
+    }
+   ]
+  },
+  {
+   "say": "And if you're alone, try to stay awake.",
+   "set": "snow",
+   "time": "dusk",
+   "cam": "close:jake",
+   "actors": [
+    {
+     "id": "jake",
+     "at": [
+      1.2,
+      1.4
+     ],
+     "do": "yawn",
+     "mood": "sleepy",
+     "face": 340
+    }
+   ],
+   "props": [
+    {
+     "type": "car",
+     "at": [
+      -2.4,
+      0,
+      -1.6
+     ],
+     "ry": 90,
+     "color": "#2b6cb0"
+    }
+   ],
+   "fx": [
+    {
+     "type": "snow",
+     "t": 0
+    }
+   ],
+   "noActCheck": true
+  },
+  {
+   "say": "Hours later… flashing lights.",
+   "set": "snow",
+   "time": "night",
+   "cam": "wide",
+   "actors": [
+    {
+     "id": "jake",
+     "at": [
+      1.2,
+      1.4
+     ],
+     "do": "lookup",
+     "mood": "surprised",
+     "face": 340
+    }
+   ],
+   "props": [
+    {
+     "type": "car",
+     "at": [
+      -2.4,
+      0,
+      -1.6
+     ],
+     "ry": 90,
+     "color": "#2b6cb0"
+    },
+    {
+     "type": "flag",
+     "at": [
+      -3.6,
+      0,
+      -0.6
+     ],
+     "color": "#e63946"
+    }
+   ],
+   "fx": [
+    {
+     "type": "snow",
+     "t": 0
+    }
+   ],
+   "pause": 0.3,
+   "pops": [
+    {
+     "text": "🚨🚨",
+     "x": 0.5,
+     "y": 0.27,
+     "t": 0.25,
+     "size": 120
+    }
+   ],
+   "sfx": [
+    [
+     "riser",
+     0.1
+    ]
+   ]
+  },
+  {
+   "say": "You're rescued. Because you stayed.",
+   "set": "snow",
+   "time": "night",
+   "cam": "medium:jake",
+   "actors": [
+    {
+     "id": "jake",
+     "at": [
+      1.2,
+      1.4
+     ],
+     "do": "cheer",
+     "mood": "excited",
+     "face": 340
+    }
+   ],
+   "props": [
+    {
+     "type": "car",
+     "at": [
+      -2.4,
+      0,
+      -1.6
+     ],
+     "ry": 90,
+     "color": "#2b6cb0"
+    },
+    {
+     "type": "flag",
+     "at": [
+      -3.6,
+      0,
+      -0.6
+     ],
+     "color": "#e63946"
+    }
+   ],
+   "fx": [
+    {
+     "type": "snow",
+     "t": 0
+    },
+    {
+     "type": "confetti",
+     "t": 0.3
+    }
+   ],
+   "sfx": [
+    [
+     "tada",
+     0.3
+    ]
+   ]
+  },
+  {
+   "say": "Would YOU have left the car? YES or NO?",
+   "set": "snow",
+   "time": "night",
+   "cam": "close:jake",
+   "actors": [
+    {
+     "id": "jake",
+     "at": [
+      1.2,
+      1.4
+     ],
+     "do": "shrug",
+     "mood": "think",
+     "face": 340
+    }
+   ],
+   "props": [
+    {
+     "type": "car",
+     "at": [
+      -2.4,
+      0,
+      -1.6
+     ],
+     "ry": 90,
+     "color": "#2b6cb0"
+    }
+   ],
+   "fx": [
+    {
+     "type": "snow",
+     "t": 0
+    }
+   ]
+  }
+ ]
+}

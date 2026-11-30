@@ -478,5 +478,15 @@
   "plot": "letters flood house, giant with cake, train, castle school, broom, hidden stone",
   "twist": "reveal Harry Potter",
   "file": "movie_harry_potter.json"
+ },
+ {
+  "date": "2026-11-30",
+  "series": "SURVIVAL",
+  "title": "What If a Snowstorm Trapped YOU in Your Car",
+  "topic": "stranded in car in snowstorm",
+  "hook": "snowstorm traps you in your car",
+  "plot": "don't walk, stay with car, clear exhaust, crack window, engine 10 min per hour, bright cloth on antenna, keep moving, stay awake",
+  "twist": "rescued because you stayed",
+  "file": "survival_car_snowstorm.json"
  }
 ]
