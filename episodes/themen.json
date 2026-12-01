@@ -528,5 +528,15 @@
   "plot": "biggest tree, stuck in door, cut from the top, lights around dog, street goes dark, waters with soda",
   "twist": "Pearl does it in 2 s, but Gus wins best tree",
   "file": "wrong_christmas_tree.json"
+ },
+ {
+  "date": "2026-12-01",
+  "series": "WHAT IF",
+  "title": "What If the Moon Disappeared Tonight",
+  "topic": "moon disappears",
+  "hook": "what if the moon disappeared tonight",
+  "plot": "darker nights, tides less than half, animals, no eclipses, tilt wobbles 10-45 degrees slowly",
+  "twist": "the moon is already drifting away about 4 cm per year",
+  "file": "whatif_moon.json"
  }
 ]

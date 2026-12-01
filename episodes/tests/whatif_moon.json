@@ -1,0 +1,628 @@
+{
+ "title": "What if the Moon disappeared",
+ "engine": "v2",
+ "music": "epic",
+ "tts": {
+  "voice": "kokoro:af_heart",
+  "room": 0.05
+ },
+ "viral": {
+  "hook": "WHAT IF THE\nMOON VANISHED? 🌙",
+  "series": "WHAT IF #1",
+  "cta": "Next what-if? 👇",
+  "mid": "Would YOU miss the Moon? 👇",
+  "midAt": 0.5,
+  "share": "Send this to someone who loves space 🌙",
+  "loop": true
+ },
+ "meta": {
+  "title": "What If the Moon Disappeared Tonight? 🌙😱",
+  "slot": "20:00",
+  "description": "Darker nights, tides less than half as big, no more eclipses – and over a very long time, wild seasons as Earth's tilt starts to wobble. And the twist: the Moon is already drifting away. Which what-if should we do next? 👇",
+  "hashtags": [
+   "whatif",
+   "science",
+   "space",
+   "moon",
+   "miitown"
+  ],
+  "keywords": [
+   "what if the moon disappeared",
+   "moon facts",
+   "space what if"
+  ],
+  "question": "Which what-if should we do next? 👇",
+  "language": "en"
+ },
+ "cast": {
+  "noah": "@noah",
+  "pearl": "@pearl",
+  "leo": "@leo",
+  "rex": "@rex"
+ },
+ "shots": [
+  {
+   "say": "What if the Moon just… disappeared tonight?",
+   "set": "plaza",
+   "time": "night",
+   "cam": "face:noah",
+   "actors": [
+    {
+     "id": "noah",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "lookup",
+     "mood": "surprised",
+     "face": 0
+    }
+   ],
+   "sfx": [
+    [
+     "bassboom",
+     0.05
+    ]
+   ],
+   "pops": [
+    {
+     "text": "🌙❓",
+     "x": 0.5,
+     "y": 0.27,
+     "t": 0.25,
+     "size": 110
+    }
+   ],
+   "noCheck": true
+  },
+  {
+   "say": "At first, most people wouldn't even notice.",
+   "set": "street",
+   "time": "night",
+   "cam": "wide",
+   "actors": [
+    {
+     "id": "rex",
+     "at": [
+      -1.4,
+      1.4
+     ],
+     "do": "walk",
+     "mood": "happy",
+     "face": 90,
+     "path": [
+      [
+       -2.4,
+       1.4
+      ],
+      [
+       -0.4,
+       1.4
+      ]
+     ]
+    },
+    {
+     "id": "pearl",
+     "at": [
+      1.6,
+      1.2
+     ],
+     "do": "idle",
+     "mood": "happy",
+     "face": 340
+    }
+   ],
+   "noCheck": true
+  },
+  {
+   "say": "But the nights would get much darker.",
+   "set": "street",
+   "time": "night",
+   "cam": "medium:pearl",
+   "actors": [
+    {
+     "id": "pearl",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "lookup",
+     "mood": "scared",
+     "face": 0
+    }
+   ],
+   "fx": [
+    {
+     "type": "dark",
+     "t": 0.2
+    }
+   ],
+   "pops": [
+    {
+     "text": "🌑",
+     "x": 0.5,
+     "y": 0.27,
+     "t": 0.25,
+     "size": 110
+    }
+   ]
+  },
+  {
+   "say": "No moonlight. Just the stars.",
+   "set": "park",
+   "time": "night",
+   "cam": "aerial",
+   "actors": [
+    {
+     "id": "noah",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "lookup",
+     "mood": "think",
+     "face": 0
+    }
+   ],
+   "fx": [
+    {
+     "type": "sparkle",
+     "t": 0.1
+    }
+   ],
+   "pops": [
+    {
+     "text": "✨✨✨",
+     "x": 0.5,
+     "y": 0.27,
+     "t": 0.25,
+     "size": 110
+    }
+   ],
+   "noCheck": true
+  },
+  {
+   "say": "Next morning, at the beach…",
+   "set": "beach",
+   "time": "day",
+   "cam": "wide",
+   "actors": [
+    {
+     "id": "leo",
+     "at": [
+      0,
+      1.6
+     ],
+     "do": "idle",
+     "mood": "confused",
+     "face": 0
+    }
+   ]
+  },
+  {
+   "say": "the tides would be less than half as big.",
+   "set": "beach",
+   "time": "day",
+   "cam": "medium:leo",
+   "actors": [
+    {
+     "id": "leo",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "point",
+     "mood": "surprised",
+     "face": 20
+    }
+   ],
+   "pops": [
+    {
+     "text": "🌊⬇️",
+     "x": 0.5,
+     "y": 0.27,
+     "t": 0.25,
+     "size": 110
+    }
+   ]
+  },
+  {
+   "say": "The Sun still pulls on the oceans, so they wouldn't stop completely.",
+   "set": "beach",
+   "time": "day",
+   "cam": "close:noah",
+   "actors": [
+    {
+     "id": "noah",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "talk",
+     "mood": "think",
+     "face": 0
+    }
+   ],
+   "pops": [
+    {
+     "text": "☀️🌊",
+     "x": 0.5,
+     "y": 0.27,
+     "t": 0.25,
+     "size": 110
+    }
+   ]
+  },
+  {
+   "say": "But crabs, snails and mussels that live with the tides would be in trouble.",
+   "set": "beach",
+   "time": "day",
+   "cam": "medium:leo",
+   "actors": [
+    {
+     "id": "leo",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "facepalm",
+     "mood": "sad",
+     "face": 0
+    }
+   ],
+   "pops": [
+    {
+     "text": "🦀🐌",
+     "x": 0.5,
+     "y": 0.27,
+     "t": 0.25,
+     "size": 110
+    }
+   ],
+   "noCheck": true
+  },
+  {
+   "say": "Many animals use moonlight to hunt, travel or find their way.",
+   "set": "park",
+   "time": "night",
+   "cam": "aerial",
+   "actors": [
+    {
+     "id": "noah",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "idle",
+     "mood": "think",
+     "face": 0
+    }
+   ],
+   "pops": [
+    {
+     "text": "🦉🐢🌙",
+     "x": 0.5,
+     "y": 0.27,
+     "t": 0.25,
+     "size": 110
+    }
+   ],
+   "noCheck": true
+  },
+  {
+   "say": "And eclipses? Gone. Forever.",
+   "set": "field",
+   "time": "day",
+   "cam": "face:noah",
+   "actors": [
+    {
+     "id": "noah",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "idle",
+     "mood": "sad",
+     "face": 0
+    }
+   ],
+   "pops": [
+    {
+     "text": "🌑❌",
+     "x": 0.5,
+     "y": 0.27,
+     "t": 0.25,
+     "size": 110
+    }
+   ],
+   "sfx": [
+    [
+     "dun",
+     0.2
+    ]
+   ]
+  },
+  {
+   "say": "Would YOU miss the Moon?",
+   "set": "street",
+   "time": "night",
+   "cam": "close:pearl",
+   "actors": [
+    {
+     "id": "pearl",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "shrug",
+     "mood": "sad",
+     "face": 0
+    }
+   ]
+  },
+  {
+   "say": "But the biggest change would come slowly.",
+   "set": "room",
+   "time": "day",
+   "cam": "medium:noah",
+   "actors": [
+    {
+     "id": "noah",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "idle",
+     "mood": "think",
+     "face": 0
+    }
+   ],
+   "pause": 0.3
+  },
+  {
+   "say": "The Moon keeps Earth's tilt steady, like a hand on a spinning top.",
+   "set": "room",
+   "time": "day",
+   "cam": "close:noah",
+   "actors": [
+    {
+     "id": "noah",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "point",
+     "mood": "confident",
+     "face": 0
+    }
+   ],
+   "pops": [
+    {
+     "text": "🌍🌀",
+     "x": 0.5,
+     "y": 0.27,
+     "t": 0.25,
+     "size": 110
+    }
+   ],
+   "noCheck": true
+  },
+  {
+   "say": "Without it, the tilt could swing between about ten and forty-five degrees.",
+   "set": "room",
+   "time": "day",
+   "cam": "medium:noah",
+   "actors": [
+    {
+     "id": "noah",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "wavearms",
+     "mood": "surprised",
+     "face": 0
+    }
+   ],
+   "fx": [
+    {
+     "type": "shake",
+     "t": 0.3
+    }
+   ],
+   "pops": [
+    {
+     "text": "10 ↔ 45",
+     "x": 0.5,
+     "y": 0.27,
+     "t": 0.25,
+     "size": 110
+    }
+   ],
+   "noActCheck": true
+  },
+  {
+   "say": "That means wild seasons. Endless winters…",
+   "set": "snow",
+   "time": "day",
+   "cam": "wide",
+   "actors": [
+    {
+     "id": "rex",
+     "at": [
+      0,
+      1.6
+     ],
+     "do": "idle",
+     "mood": "scared",
+     "face": 0
+    }
+   ],
+   "fx": [
+    {
+     "type": "snow",
+     "t": 0
+    },
+    {
+     "type": "snow",
+     "t": 0
+    }
+   ],
+   "pops": [
+    {
+     "text": "🥶❄️",
+     "x": 0.5,
+     "y": 0.27,
+     "t": 0.25,
+     "size": 110
+    }
+   ]
+  },
+  {
+   "say": "or almost no seasons at all.",
+   "set": "beach",
+   "time": "day",
+   "cam": "medium:leo",
+   "actors": [
+    {
+     "id": "leo",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "shrug",
+     "mood": "confused",
+     "face": 0
+    }
+   ],
+   "pops": [
+    {
+     "text": "🌡️😐",
+     "x": 0.5,
+     "y": 0.27,
+     "t": 0.25,
+     "size": 110
+    }
+   ]
+  },
+  {
+   "say": "Luckily, that would take a very, very long time.",
+   "set": "house",
+   "time": "day",
+   "cam": "close:pearl",
+   "actors": [
+    {
+     "id": "pearl",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "nod",
+     "mood": "happy",
+     "face": 0
+    }
+   ],
+   "pops": [
+    {
+     "text": "⏳⏳⏳",
+     "x": 0.5,
+     "y": 0.27,
+     "t": 0.25,
+     "size": 110
+    }
+   ]
+  },
+  {
+   "say": "And here's the twist: the Moon is already leaving.",
+   "set": "park",
+   "time": "night",
+   "cam": "face:noah",
+   "actors": [
+    {
+     "id": "noah",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "lookup",
+     "mood": "surprised",
+     "face": 0
+    }
+   ],
+   "pause": 0.3,
+   "sfx": [
+    [
+     "riser",
+     0.1
+    ]
+   ],
+   "noCheck": true
+  },
+  {
+   "say": "It drifts about four centimeters away from us every year.",
+   "set": "park",
+   "time": "night",
+   "cam": "close:noah",
+   "actors": [
+    {
+     "id": "noah",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "point",
+     "mood": "think",
+     "face": 0
+    }
+   ],
+   "pops": [
+    {
+     "text": "4 CM A YEAR 🌙",
+     "x": 0.5,
+     "y": 0.27,
+     "t": 0.25,
+     "size": 90
+    }
+   ],
+   "noCheck": true
+  },
+  {
+   "say": "Which what-if should we do next?",
+   "set": "plaza",
+   "time": "night",
+   "cam": "group",
+   "actors": [
+    {
+     "id": "pearl",
+     "at": [
+      -1.4,
+      1.2
+     ],
+     "do": "idle",
+     "mood": "happy",
+     "face": 20
+    },
+    {
+     "id": "noah",
+     "at": [
+      0,
+      1.4
+     ],
+     "do": "shrug",
+     "mood": "smile",
+     "face": 0
+    },
+    {
+     "id": "leo",
+     "at": [
+      1.4,
+      1.2
+     ],
+     "do": "idle",
+     "mood": "grin",
+     "face": 340
+    }
+   ]
+  }
+ ]
+}
