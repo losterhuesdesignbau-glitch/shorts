@@ -1,0 +1,726 @@
+{
+ "title": "How to keep your phone alive in the cold",
+ "engine": "v2",
+ "music": "happy",
+ "tts": {
+  "voice": "kokoro:af_heart",
+  "room": 0.05
+ },
+ "viral": {
+  "hook": "PHONE DIES\nIN THE COLD? 🥶",
+  "series": "MII TOWN HOW TO #3",
+  "cta": "Next how-to? 👇",
+  "mid": "Did you know this? 👇",
+  "midAt": 0.55,
+  "share": "Send this to someone whose phone always dies 📱",
+  "loop": true
+ },
+ "meta": {
+  "title": "Why Your Phone Dies in the Cold – and How to Stop It 🥶📱",
+  "slot": "12:30",
+  "description": "Inside pocket close to your body, low power mode, screen off, never leave it in a cold car – and if it dies, let it warm up before you charge it. Did you know this? 👇",
+  "hashtags": [
+   "howto",
+   "lifehacks",
+   "winter",
+   "phonetips",
+   "miitown"
+  ],
+  "keywords": [
+   "phone battery cold",
+   "phone dies in cold",
+   "winter phone tips"
+  ],
+  "question": "What should we show next? 👇",
+  "language": "en"
+ },
+ "cast": {
+  "noah": "@noah",
+  "pearl": "@pearl",
+  "kai": "@kai"
+ },
+ "shots": [
+  {
+   "say": "Noah's phone had forty percent…",
+   "set": "snow",
+   "time": "day",
+   "cam": "close:noah",
+   "actors": [
+    {
+     "id": "noah",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "hold",
+     "mood": "happy",
+     "face": 0,
+     "hold": "phone"
+    }
+   ],
+   "fx": [
+    {
+     "type": "snow",
+     "t": 0
+    }
+   ],
+   "speak": "Noah's phone had forty percent…"
+  },
+  {
+   "say": "and then it died. In the snow.",
+   "set": "snow",
+   "time": "day",
+   "cam": "face:noah",
+   "actors": [
+    {
+     "id": "noah",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "hold",
+     "mood": "surprised",
+     "face": 0,
+     "hold": "phone"
+    }
+   ],
+   "fx": [
+    {
+     "type": "snow",
+     "t": 0
+    }
+   ],
+   "sfx": [
+    [
+     "dun",
+     0.2
+    ]
+   ],
+   "pops": [
+    {
+     "text": "📱💀",
+     "x": 0.5,
+     "y": 0.27,
+     "t": 0.25,
+     "size": 110
+    }
+   ]
+  },
+  {
+   "say": "Cold slows the battery down, so it drains way faster.",
+   "set": "snowyard",
+   "time": "day",
+   "cam": "medium:pearl",
+   "actors": [
+    {
+     "id": "pearl",
+     "at": [
+      1.0,
+      1.4
+     ],
+     "do": "point",
+     "mood": "think",
+     "face": 330
+    }
+   ],
+   "fx": [
+    {
+     "type": "snow",
+     "t": 0
+    }
+   ],
+   "pops": [
+    {
+     "text": "🥶🔋",
+     "x": 0.5,
+     "y": 0.27,
+     "t": 0.25,
+     "size": 110
+    }
+   ]
+  },
+  {
+   "say": "Grandma Pearl knows the tricks.",
+   "set": "snowyard",
+   "time": "day",
+   "cam": "group",
+   "actors": [
+    {
+     "id": "noah",
+     "at": [
+      -1.0,
+      1.2
+     ],
+     "do": "idle",
+     "mood": "sad",
+     "face": 30
+    },
+    {
+     "id": "pearl",
+     "at": [
+      1.0,
+      1.2
+     ],
+     "do": "nod",
+     "mood": "confident",
+     "face": 330
+    }
+   ],
+   "fx": [
+    {
+     "type": "snow",
+     "t": 0
+    }
+   ]
+  },
+  {
+   "say": "Step one: keep it in an inside pocket, close to your body.",
+   "set": "snowyard",
+   "time": "day",
+   "cam": "medium:pearl",
+   "actors": [
+    {
+     "id": "pearl",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "point",
+     "mood": "confident",
+     "face": 0
+    }
+   ],
+   "fx": [
+    {
+     "type": "snow",
+     "t": 0
+    }
+   ],
+   "pops": [
+    {
+     "text": "STEP 1 🧥",
+     "x": 0.5,
+     "y": 0.25,
+     "t": 0.05,
+     "size": 110,
+     "dur": 3.2,
+     "rise": 0
+    }
+   ],
+   "noCheck": true
+  },
+  {
+   "say": "Your body heat keeps the battery warm.",
+   "set": "snowyard",
+   "time": "day",
+   "cam": "close:noah",
+   "actors": [
+    {
+     "id": "noah",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "idle",
+     "mood": "surprised",
+     "face": 0
+    }
+   ],
+   "fx": [
+    {
+     "type": "snow",
+     "t": 0
+    }
+   ],
+   "pops": [
+    {
+     "text": "🔥🔋",
+     "x": 0.5,
+     "y": 0.27,
+     "t": 0.25,
+     "size": 110
+    }
+   ]
+  },
+  {
+   "say": "Step two: turn on low power mode before you go outside.",
+   "set": "street",
+   "time": "day",
+   "cam": "medium:noah",
+   "actors": [
+    {
+     "id": "noah",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "hold",
+     "mood": "think",
+     "face": 0,
+     "hold": "phone"
+    }
+   ],
+   "fx": [
+    {
+     "type": "snow",
+     "t": 0
+    }
+   ],
+   "pops": [
+    {
+     "text": "STEP 2 🪫",
+     "x": 0.5,
+     "y": 0.25,
+     "t": 0.05,
+     "size": 110,
+     "dur": 3.2,
+     "rise": 0
+    }
+   ],
+   "noCheck": true
+  },
+  {
+   "say": "It dims the screen and pauses background apps.",
+   "set": "street",
+   "time": "day",
+   "cam": "close:noah",
+   "actors": [
+    {
+     "id": "noah",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "hold",
+     "mood": "happy",
+     "face": 0,
+     "hold": "phone"
+    }
+   ],
+   "fx": [
+    {
+     "type": "snow",
+     "t": 0
+    }
+   ],
+   "noCheck": true
+  },
+  {
+   "say": "Step three: don't leave the screen on just in case.",
+   "set": "street",
+   "time": "day",
+   "cam": "medium:pearl",
+   "actors": [
+    {
+     "id": "pearl",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "idle",
+     "mood": "smug",
+     "face": 0
+    }
+   ],
+   "fx": [
+    {
+     "type": "snow",
+     "t": 0
+    }
+   ],
+   "pops": [
+    {
+     "text": "STEP 3 📴",
+     "x": 0.5,
+     "y": 0.25,
+     "t": 0.05,
+     "size": 110,
+     "dur": 3.2,
+     "rise": 0
+    }
+   ],
+   "noCheck": true
+  },
+  {
+   "say": "Step four: never leave your phone in a cold car.",
+   "set": "street",
+   "time": "day",
+   "cam": "medium:kai",
+   "actors": [
+    {
+     "id": "kai",
+     "at": [
+      1.2,
+      1.6
+     ],
+     "do": "point",
+     "mood": "nervous",
+     "face": 330
+    }
+   ],
+   "props": [
+    {
+     "type": "car",
+     "at": [
+      -2.4,
+      0,
+      -1.6
+     ],
+     "ry": 90,
+     "color": "#2b6cb0"
+    }
+   ],
+   "fx": [
+    {
+     "type": "snow",
+     "t": 0
+    }
+   ],
+   "pops": [
+    {
+     "text": "STEP 4 🚗",
+     "x": 0.5,
+     "y": 0.25,
+     "t": 0.05,
+     "size": 110,
+     "dur": 3.2,
+     "rise": 0
+    }
+   ],
+   "noCheck": true
+  },
+  {
+   "say": "Cars get freezing fast once you get out.",
+   "set": "street",
+   "time": "day",
+   "cam": "close:kai",
+   "actors": [
+    {
+     "id": "kai",
+     "at": [
+      1.2,
+      1.6
+     ],
+     "do": "idle",
+     "mood": "surprised",
+     "face": 330
+    }
+   ],
+   "props": [
+    {
+     "type": "car",
+     "at": [
+      -2.4,
+      0,
+      -1.6
+     ],
+     "ry": 90,
+     "color": "#2b6cb0"
+    }
+   ],
+   "fx": [
+    {
+     "type": "snow",
+     "t": 0
+    }
+   ],
+   "pops": [
+    {
+     "text": "🚗🥶",
+     "x": 0.5,
+     "y": 0.27,
+     "t": 0.25,
+     "size": 110
+    }
+   ]
+  },
+  {
+   "say": "And if it dies anyway… don't charge it right away.",
+   "set": "room",
+   "time": "day",
+   "cam": "face:pearl",
+   "actors": [
+    {
+     "id": "pearl",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "no",
+     "mood": "confident",
+     "face": 0
+    }
+   ],
+   "noActCheck": true
+  },
+  {
+   "say": "Charging a frozen battery can damage it.",
+   "set": "room",
+   "time": "day",
+   "cam": "close:pearl",
+   "actors": [
+    {
+     "id": "pearl",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "point",
+     "mood": "think",
+     "face": 0
+    }
+   ],
+   "pops": [
+    {
+     "text": "⚠️🔌",
+     "x": 0.5,
+     "y": 0.27,
+     "t": 0.25,
+     "size": 110
+    }
+   ]
+  },
+  {
+   "say": "Let it warm up slowly first. No heater, no hair dryer.",
+   "set": "room",
+   "time": "day",
+   "cam": "medium:pearl",
+   "actors": [
+    {
+     "id": "pearl",
+     "at": [
+      0.8,
+      1.4
+     ],
+     "do": "no",
+     "mood": "smug",
+     "face": 330
+    }
+   ],
+   "pops": [
+    {
+     "text": "🚫🔥",
+     "x": 0.5,
+     "y": 0.27,
+     "t": 0.25,
+     "size": 110
+    }
+   ],
+   "noActCheck": true
+  },
+  {
+   "say": "Noah keeps it in his pocket for half an hour…",
+   "set": "room",
+   "time": "day",
+   "cam": "medium:noah",
+   "actors": [
+    {
+     "id": "noah",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "idle",
+     "mood": "nervous",
+     "face": 0
+    }
+   ],
+   "pops": [
+    {
+     "text": "30 MIN ⏳",
+     "x": 0.5,
+     "y": 0.27,
+     "t": 0.25,
+     "size": 100
+    }
+   ]
+  },
+  {
+   "say": "and it turns back on. Thirty-eight percent!",
+   "set": "room",
+   "time": "day",
+   "cam": "close:noah",
+   "actors": [
+    {
+     "id": "noah",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "hold",
+     "mood": "excited",
+     "face": 0,
+     "hold": "phone"
+    }
+   ],
+   "fx": [
+    {
+     "type": "sparkle",
+     "t": 0.2
+    }
+   ],
+   "sfx": [
+    [
+     "ding",
+     0.2
+    ]
+   ],
+   "pops": [
+    {
+     "text": "38% 🔋",
+     "x": 0.5,
+     "y": 0.27,
+     "t": 0.25,
+     "size": 110
+    }
+   ],
+   "speak": "and it turns back on. Thirty-eight percent!"
+  },
+  {
+   "say": "The charge was never gone. It was just too cold.",
+   "set": "room",
+   "time": "day",
+   "cam": "close:pearl",
+   "actors": [
+    {
+     "id": "pearl",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "nod",
+     "mood": "smug",
+     "face": 0
+    }
+   ],
+   "pops": [
+    {
+     "text": "🔋✅",
+     "x": 0.5,
+     "y": 0.27,
+     "t": 0.25,
+     "size": 110
+    }
+   ]
+  },
+  {
+   "say": "Then the phone buzzes. Twelve missed calls.",
+   "set": "room",
+   "time": "day",
+   "cam": "face:noah",
+   "actors": [
+    {
+     "id": "noah",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "hold",
+     "mood": "surprised",
+     "face": 0,
+     "hold": "phone"
+    }
+   ],
+   "pause": 0.3,
+   "sfx": [
+    [
+     "buzz",
+     0.1
+    ]
+   ],
+   "pops": [
+    {
+     "text": "12 CALLS 📞",
+     "x": 0.5,
+     "y": 0.27,
+     "t": 0.25,
+     "size": 100
+    }
+   ]
+  },
+  {
+   "say": "All from Grandma Pearl…",
+   "set": "room",
+   "time": "day",
+   "cam": "close:noah",
+   "actors": [
+    {
+     "id": "noah",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "hold",
+     "mood": "nervous",
+     "face": 0,
+     "hold": "phone"
+    }
+   ],
+   "noCheck": true
+  },
+  {
+   "say": "who was standing right next to him the whole time.",
+   "set": "room",
+   "time": "day",
+   "cam": "group",
+   "actors": [
+    {
+     "id": "noah",
+     "at": [
+      -0.9,
+      1.2
+     ],
+     "do": "hold",
+     "mood": "panic",
+     "face": 30,
+     "hold": "phone"
+    },
+    {
+     "id": "pearl",
+     "at": [
+      0.9,
+      1.2
+     ],
+     "do": "wave",
+     "mood": "smug",
+     "face": 330,
+     "hold": "phone"
+    }
+   ],
+   "sfx": [
+    [
+     "boing",
+     0.2
+    ]
+   ],
+   "pops": [
+    {
+     "text": "👵📱😂",
+     "x": 0.5,
+     "y": 0.27,
+     "t": 0.25,
+     "size": 110
+    }
+   ],
+   "noActCheck": true
+  },
+  {
+   "say": "What should we show you next?",
+   "set": "room",
+   "time": "day",
+   "cam": "close:pearl",
+   "actors": [
+    {
+     "id": "pearl",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "shrug",
+     "mood": "smile",
+     "face": 0
+    }
+   ]
+  }
+ ]
+}

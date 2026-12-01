@@ -508,5 +508,15 @@
   "plot": "green yes red no, cake day, snowball fight in mall, only yes when holding cake",
   "twist": "Biscuit lies on the light switch and rolls onto green when he smells cake",
   "file": "mii_tree_mayor.json"
+ },
+ {
+  "date": "2026-12-01",
+  "series": "MII TOWN HOW TO",
+  "title": "Why Your Phone Dies in the Cold and How to Stop It",
+  "topic": "phone battery in cold weather",
+  "hook": "phone had 40 percent and died in the snow",
+  "plot": "inside pocket, low power mode, screen off, not in cold car, don't charge frozen phone, warm up slowly",
+  "twist": "12 missed calls from Pearl who stood next to him",
+  "file": "howto_phone_cold.json"
  }
 ]
