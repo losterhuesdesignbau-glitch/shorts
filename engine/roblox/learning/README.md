@@ -14,4 +14,4 @@ Kreislauf je Video (echt, persistent, nachprüfbar – alles als Dateien in dies
    Referenz-Folgen rendern → mit letzter stabiler Version vergleichen → nur bei „BESTANDEN“ freigeben (Eintrag `engine-stable-…` mit Commit in
    `versionen.jsonl`, `baseline.json`). `gate.py rollback` setzt die Engine auf die letzte stabile Version zurück.
 
-A/B-Tests stehen in `ab_tests.json` (aktuell: Stimme Fenrir vs. Puck, Lukas 30.11.). Gewinner = je Variante ≥ 4 Videos und ≥ 15 % Vorsprung.
+A/B-Tests stehen in `ab_tests.json` (Stimmen-Test Fenrir/Puck am 01.12. beendet – Lukas: wieder Frauenstimme af_heart). Gewinner = je Variante ≥ 4 Videos und ≥ 15 % Vorsprung.
