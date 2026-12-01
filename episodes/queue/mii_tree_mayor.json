@@ -1,0 +1,1010 @@
+{
+ "title": "Christmas Tree Mayor",
+ "engine": "v2",
+ "music": "mystery",
+ "tts": {
+  "voice": "kokoro:af_heart",
+  "room": 0.05
+ },
+ "viral": {
+  "hook": "A TREE IS\nTHE MAYOR?! 🎄",
+  "series": "IN MII TOWN #5",
+  "cta": "YES or NO? 👇",
+  "mid": "Would YOU vote for it? 👇",
+  "share": "Send this to someone who loves Christmas 🎄",
+  "loop": true
+ },
+ "meta": {
+  "title": "In Mii Town, the New Mayor Is a TREE 🎄😂",
+  "slot": "08:00",
+  "description": "Every December, the Mii Town Christmas tree becomes mayor. It answers with its lights – green means yes, red means no. But why does it only say yes to people holding cake? 🎂 Would YOU vote for a Christmas tree? 👇",
+  "hashtags": [
+   "miitown",
+   "christmas",
+   "weirdrules",
+   "funny",
+   "animation"
+  ],
+  "keywords": [
+   "mii town",
+   "christmas tree mayor",
+   "weird town rules"
+  ],
+  "question": "Would YOU vote for a Christmas tree? 👇",
+  "language": "en"
+ },
+ "cast": {
+  "rex": "@rex",
+  "noah": "@noah",
+  "gus": "@gus",
+  "pearl": "@pearl",
+  "leo": "@leo",
+  "biscuit": {
+   "animal": "dog"
+  }
+ },
+ "shots": [
+  {
+   "say": "In Mii Town, a tree is the *mayor*.",
+   "set": "xmasmarket",
+   "time": "day",
+   "cam": "medium:rex",
+   "actors": [
+    {
+     "id": "rex",
+     "at": [
+      1.2,
+      1.6
+     ],
+     "do": "point",
+     "mood": "excited",
+     "face": 330
+    }
+   ],
+   "props": [
+    {
+     "type": "xmastree",
+     "at": [
+      -2.6,
+      0,
+      -2.8
+     ],
+     "s": 1.6
+    }
+   ],
+   "sfx": [
+    [
+     "bassboom",
+     0.05
+    ]
+   ]
+  },
+  {
+   "say": "Every single December.",
+   "set": "xmasmarket",
+   "time": "day",
+   "cam": "medium:rex",
+   "actors": [
+    {
+     "id": "rex",
+     "at": [
+      1.2,
+      1.6
+     ],
+     "do": "idle",
+     "mood": "happy",
+     "face": 320
+    }
+   ],
+   "props": [
+    {
+     "type": "xmastree",
+     "at": [
+      -2.6,
+      0,
+      -2.8
+     ],
+     "s": 1.6
+    }
+   ],
+   "fx": [
+    {
+     "type": "snow",
+     "t": 0
+    }
+   ]
+  },
+  {
+   "say": "Mayor Rex hands it the golden keys.",
+   "set": "xmasmarket",
+   "time": "day",
+   "cam": "close:rex",
+   "actors": [
+    {
+     "id": "rex",
+     "at": [
+      1.2,
+      1.6
+     ],
+     "do": "hold",
+     "mood": "happy",
+     "face": 300,
+     "hold": "keys"
+    }
+   ],
+   "props": [
+    {
+     "type": "xmastree",
+     "at": [
+      -2.6,
+      0,
+      -2.8
+     ],
+     "s": 1.6
+    }
+   ],
+   "noCheck": true
+  },
+  {
+   "say": "The tree can't talk. So it answers with its lights.",
+   "set": "xmasmarket",
+   "time": "day",
+   "cam": "medium:noah",
+   "actors": [
+    {
+     "id": "noah",
+     "at": [
+      1.2,
+      1.6
+     ],
+     "do": "think",
+     "mood": "think",
+     "face": 320
+    }
+   ],
+   "props": [
+    {
+     "type": "xmastree",
+     "at": [
+      -2.6,
+      0,
+      -2.8
+     ],
+     "s": 1.6
+    }
+   ],
+   "fx": [
+    {
+     "type": "sparkle",
+     "t": 0.2
+    }
+   ],
+   "pops": [
+    {
+     "text": "💡💡💡",
+     "x": 0.5,
+     "y": 0.27,
+     "t": 0.25,
+     "size": 120
+    }
+   ]
+  },
+  {
+   "say": "Green means yes. Red means no.",
+   "set": "xmasmarket",
+   "time": "day",
+   "cam": "close:noah",
+   "actors": [
+    {
+     "id": "noah",
+     "at": [
+      1.2,
+      1.6
+     ],
+     "do": "nod",
+     "mood": "smug",
+     "face": 320
+    }
+   ],
+   "props": [
+    {
+     "type": "xmastree",
+     "at": [
+      -2.6,
+      0,
+      -2.8
+     ],
+     "s": 1.6
+    }
+   ],
+   "pops": [
+    {
+     "text": "🟢 🔴",
+     "x": 0.5,
+     "y": 0.27,
+     "t": 0.25,
+     "size": 130
+    }
+   ]
+  },
+  {
+   "say": "Gus asks: can I close the bakery early?",
+   "set": "mall",
+   "time": "day",
+   "cam": "medium:gus",
+   "actors": [
+    {
+     "id": "gus",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "talk",
+     "mood": "happy",
+     "face": 0
+    }
+   ],
+   "pops": [
+    {
+     "text": "🥖😴",
+     "x": 0.5,
+     "y": 0.27,
+     "t": 0.25,
+     "size": 120
+    }
+   ]
+  },
+  {
+   "say": "Red. Gus bakes all night.",
+   "set": "mall",
+   "time": "day",
+   "cam": "close:gus",
+   "actors": [
+    {
+     "id": "gus",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "facepalm",
+     "mood": "sad",
+     "face": 0
+    }
+   ],
+   "sfx": [
+    [
+     "dun",
+     0.15
+    ]
+   ],
+   "pops": [
+    {
+     "text": "🔴 NO",
+     "x": 0.5,
+     "y": 0.27,
+     "t": 0.2,
+     "size": 130
+    }
+   ]
+  },
+  {
+   "say": "Grandma Pearl asks for a free cake day.",
+   "set": "snowyard",
+   "time": "day",
+   "cam": "medium:pearl",
+   "actors": [
+    {
+     "id": "pearl",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "hold",
+     "mood": "happy",
+     "face": 0,
+     "hold": "cake"
+    }
+   ],
+   "fx": [
+    {
+     "type": "snow",
+     "t": 0
+    }
+   ]
+  },
+  {
+   "say": "Green! The whole town gets cake.",
+   "set": "snowyard",
+   "time": "day",
+   "cam": "wide",
+   "actors": [
+    {
+     "id": "pearl",
+     "at": [
+      0,
+      1.6
+     ],
+     "do": "cheer",
+     "mood": "excited",
+     "face": 0
+    }
+   ],
+   "props": [
+    {
+     "type": "cake",
+     "at": [
+      1.4,
+      0,
+      2.2
+     ]
+    }
+   ],
+   "crowd": {
+    "n": 12,
+    "area": [
+     -9,
+     -10,
+     9,
+     -3
+    ],
+    "do": "cheer",
+    "mood": "happy",
+    "face": 0,
+    "seed": 5
+   },
+   "fx": [
+    {
+     "type": "snow",
+     "t": 0
+    },
+    {
+     "type": "confetti",
+     "t": 0.2
+    }
+   ],
+   "sfx": [
+    [
+     "tada",
+     0.2
+    ]
+   ],
+   "pops": [
+    {
+     "text": "🟢 YES",
+     "x": 0.5,
+     "y": 0.27,
+     "t": 0.2,
+     "size": 130
+    }
+   ]
+  },
+  {
+   "say": "Leo asks for a snowball fight… inside the mall.",
+   "set": "mall",
+   "time": "day",
+   "cam": "medium:leo",
+   "actors": [
+    {
+     "id": "leo",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "throw",
+     "mood": "evil",
+     "face": 0
+    }
+   ]
+  },
+  {
+   "say": "Green again.",
+   "set": "mall",
+   "time": "day",
+   "cam": "face:leo",
+   "actors": [
+    {
+     "id": "leo",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "laugh",
+     "mood": "laugh",
+     "face": 0
+    }
+   ],
+   "pops": [
+    {
+     "text": "🟢 YES",
+     "x": 0.5,
+     "y": 0.27,
+     "t": 0.2,
+     "size": 130
+    }
+   ]
+  },
+  {
+   "say": "Five minutes later, the mall looks like a blizzard.",
+   "set": "mall",
+   "time": "day",
+   "cam": "wide",
+   "actors": [
+    {
+     "id": "leo",
+     "at": [
+      -1.2,
+      1.4
+     ],
+     "do": "throw",
+     "mood": "laugh",
+     "face": 20
+    },
+    {
+     "id": "gus",
+     "at": [
+      1.4,
+      1.2
+     ],
+     "do": "wavearms",
+     "mood": "panic",
+     "face": 340
+    }
+   ],
+   "fx": [
+    {
+     "type": "snow",
+     "t": 0
+    },
+    {
+     "type": "snow",
+     "t": 0
+    },
+    {
+     "type": "shake",
+     "t": 0.3
+    }
+   ],
+   "sfx": [
+    [
+     "whoosh",
+     0.2
+    ]
+   ],
+   "noCheck": true
+  },
+  {
+   "say": "Noah writes everything down.",
+   "set": "house",
+   "time": "day",
+   "cam": "close:noah",
+   "actors": [
+    {
+     "id": "noah",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "hold",
+     "mood": "think",
+     "face": 0,
+     "hold": "paper"
+    }
+   ],
+   "noCheck": true
+  },
+  {
+   "say": "The tree only says yes… when someone is holding cake.",
+   "set": "house",
+   "time": "day",
+   "cam": "face:noah",
+   "actors": [
+    {
+     "id": "noah",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "idle",
+     "mood": "surprised",
+     "face": 0,
+     "hold": "cake"
+    }
+   ],
+   "pops": [
+    {
+     "text": "🎂 = 🟢",
+     "x": 0.5,
+     "y": 0.27,
+     "t": 0.25,
+     "size": 120
+    }
+   ]
+  },
+  {
+   "say": "Suddenly everyone in Mii Town carries cake.",
+   "set": "snowyard",
+   "time": "day",
+   "cam": "group",
+   "actors": [
+    {
+     "id": "pearl",
+     "at": [
+      -1.6,
+      1.2
+     ],
+     "do": "hold",
+     "mood": "smug",
+     "face": 20,
+     "hold": "cake"
+    },
+    {
+     "id": "gus",
+     "at": [
+      0,
+      1.4
+     ],
+     "do": "hold",
+     "mood": "happy",
+     "face": 0,
+     "hold": "cake"
+    },
+    {
+     "id": "leo",
+     "at": [
+      1.6,
+      1.2
+     ],
+     "do": "hold",
+     "mood": "grin",
+     "face": 340,
+     "hold": "cake"
+    }
+   ],
+   "fx": [
+    {
+     "type": "snow",
+     "t": 0
+    }
+   ]
+  },
+  {
+   "say": "Rex wants his job back… so he brings the biggest cake ever.",
+   "set": "xmasmarket",
+   "time": "day",
+   "cam": "medium:rex",
+   "actors": [
+    {
+     "id": "rex",
+     "at": [
+      1.2,
+      1.6
+     ],
+     "do": "hold",
+     "mood": "excited",
+     "face": 320,
+     "hold": "cake"
+    }
+   ],
+   "props": [
+    {
+     "type": "xmastree",
+     "at": [
+      -2.6,
+      0,
+      -2.8
+     ],
+     "s": 1.6
+    },
+    {
+     "type": "cake",
+     "at": [
+      0.0,
+      0,
+      1.0
+     ],
+     "s": 2.2
+    }
+   ],
+   "noCheck": true
+  },
+  {
+   "say": "Red.",
+   "set": "xmasmarket",
+   "time": "day",
+   "cam": "face:rex",
+   "actors": [
+    {
+     "id": "rex",
+     "at": [
+      1.2,
+      1.6
+     ],
+     "do": "idle",
+     "mood": "surprised",
+     "face": 320
+    }
+   ],
+   "props": [
+    {
+     "type": "xmastree",
+     "at": [
+      -2.6,
+      0,
+      -2.8
+     ],
+     "s": 1.6
+    }
+   ],
+   "pause": 0.3,
+   "sfx": [
+    [
+     "dun",
+     0.1
+    ]
+   ],
+   "pops": [
+    {
+     "text": "🔴 NO",
+     "x": 0.5,
+     "y": 0.27,
+     "t": 0.2,
+     "size": 130
+    }
+   ]
+  },
+  {
+   "say": "Noah sneaks behind the tree to look…",
+   "set": "xmasmarket",
+   "time": "day",
+   "cam": {
+    "type": "free",
+    "eye": [
+     2.6,
+     3.0,
+     8.4
+    ],
+    "look": [
+     -0.2,
+     1.8,
+     0.2
+    ]
+   },
+   "actors": [
+    {
+     "id": "noah",
+     "at": [
+      0.4,
+      0.8
+     ],
+     "do": "walk",
+     "mood": "nervous",
+     "face": 250,
+     "path": [
+      [
+       2.4,
+       1.6
+      ],
+      [
+       0.4,
+       0.8
+      ]
+     ]
+    }
+   ],
+   "props": [
+    {
+     "type": "xmastree",
+     "at": [
+      -1.6,
+      0,
+      -0.6
+     ],
+     "s": 1.2
+    }
+   ]
+  },
+  {
+   "say": "and finds… Biscuit!",
+   "set": "xmasmarket",
+   "time": "day",
+   "cam": "face:biscuit",
+   "actors": [
+    {
+     "id": "biscuit",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "idle",
+     "mood": "happy",
+     "face": 0,
+     "scale": 0.55
+    }
+   ],
+   "props": [
+    {
+     "type": "xmastree",
+     "at": [
+      -1.6,
+      0,
+      -0.6
+     ],
+     "s": 1.2
+    }
+   ],
+   "sfx": [
+    [
+     "ding",
+     0.2
+    ]
+   ],
+   "pops": [
+    {
+     "text": "🐶❗",
+     "x": 0.5,
+     "y": 0.27,
+     "t": 0.25,
+     "size": 120
+    }
+   ]
+  },
+  {
+   "say": "Lying right on the light switch.",
+   "set": "xmasmarket",
+   "time": "day",
+   "cam": {
+    "type": "free",
+    "eye": [
+     0.6,
+     2.2,
+     5.4
+    ],
+    "look": [
+     0,
+     0.6,
+     1.4
+    ]
+   },
+   "actors": [
+    {
+     "id": "biscuit",
+     "at": [
+      0,
+      1.4
+     ],
+     "do": "lie",
+     "mood": "sleepy",
+     "face": 0,
+     "scale": 0.55
+    }
+   ],
+   "props": [
+    {
+     "type": "xmastree",
+     "at": [
+      -1.6,
+      0,
+      -0.6
+     ],
+     "s": 1.2
+    },
+    {
+     "type": "panel",
+     "at": [
+      0.9,
+      0,
+      1.0
+     ]
+    }
+   ],
+   "noCheck": true
+  },
+  {
+   "say": "Every time he smells cake… he rolls onto the green button.",
+   "set": "xmasmarket",
+   "time": "day",
+   "cam": "close:noah",
+   "actors": [
+    {
+     "id": "noah",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "facepalm",
+     "mood": "surprised",
+     "face": 0
+    }
+   ],
+   "props": [
+    {
+     "type": "xmastree",
+     "at": [
+      -1.6,
+      0,
+      -0.6
+     ],
+     "s": 1.2
+    },
+    {
+     "type": "cake",
+     "at": [
+      1.0,
+      0,
+      1.8
+     ]
+    }
+   ],
+   "pops": [
+    {
+     "text": "👃🎂🟢",
+     "x": 0.5,
+     "y": 0.27,
+     "t": 0.25,
+     "size": 110
+    }
+   ]
+  },
+  {
+   "say": "And Rex's giant cake?",
+   "set": "xmasmarket",
+   "time": "day",
+   "cam": "medium:rex",
+   "actors": [
+    {
+     "id": "rex",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "idle",
+     "mood": "nervous",
+     "face": 0
+    }
+   ],
+   "props": [
+    {
+     "type": "xmastree",
+     "at": [
+      -1.6,
+      0,
+      -0.6
+     ],
+     "s": 1.2
+    }
+   ],
+   "noCheck": true
+  },
+  {
+   "say": "Biscuit ate the whole thing.",
+   "set": "xmasmarket",
+   "time": "day",
+   "cam": "face:biscuit",
+   "actors": [
+    {
+     "id": "biscuit",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "idle",
+     "mood": "happy",
+     "face": 0,
+     "scale": 0.55
+    }
+   ],
+   "props": [
+    {
+     "type": "xmastree",
+     "at": [
+      -1.6,
+      0,
+      -0.6
+     ],
+     "s": 1.2
+    }
+   ],
+   "pops": [
+    {
+     "text": "😋🎂",
+     "x": 0.5,
+     "y": 0.27,
+     "t": 0.25,
+     "size": 120
+    }
+   ],
+   "sfx": [
+    [
+     "boing",
+     0.2
+    ]
+   ],
+   "noActCheck": true
+  },
+  {
+   "say": "So for December, Mii Town's real mayor… is a puppy. Again.",
+   "set": "xmasmarket",
+   "time": "day",
+   "cam": "group",
+   "actors": [
+    {
+     "id": "rex",
+     "at": [
+      -1.4,
+      1.2
+     ],
+     "do": "facepalm",
+     "mood": "sad",
+     "face": 20
+    },
+    {
+     "id": "biscuit",
+     "at": [
+      0.2,
+      1.6
+     ],
+     "do": "idle",
+     "mood": "happy",
+     "face": 0,
+     "scale": 0.55
+    },
+    {
+     "id": "noah",
+     "at": [
+      1.6,
+      1.2
+     ],
+     "do": "shrug",
+     "mood": "smile",
+     "face": 340
+    }
+   ],
+   "props": [
+    {
+     "type": "xmastree",
+     "at": [
+      -2.6,
+      0,
+      -2.8
+     ],
+     "s": 1.6
+    }
+   ],
+   "fx": [
+    {
+     "type": "confetti",
+     "t": 0.3
+    }
+   ]
+  },
+  {
+   "say": "Would YOU vote for a Christmas tree?",
+   "set": "xmasmarket",
+   "time": "day",
+   "cam": "close:rex",
+   "actors": [
+    {
+     "id": "rex",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "shrug",
+     "mood": "think",
+     "face": 0
+    }
+   ],
+   "props": [
+    {
+     "type": "xmastree",
+     "at": [
+      -1.6,
+      0,
+      -0.6
+     ],
+     "s": 1.2
+    }
+   ]
+  }
+ ]
+}

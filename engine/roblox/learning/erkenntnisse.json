@@ -1,32 +1,32 @@
 {
- "stand": "2026-11-30T16:32Z",
+ "stand": "2026-12-01T04:01Z",
  "videos_archiv": 45,
- "videos_mit_aufrufen": 33,
+ "videos_mit_aufrufen": 35,
  "median_aufrufe": {
-  "youtube": 1136.5,
+  "youtube": 1121.0,
   "instagram": 395,
-  "tiktok": 111.0
+  "tiktok": 201
  },
  "merkmale": {
   "serie": {
    "OHNE SERIE": {
     "n": 2,
-    "index": 0.41,
+    "index": 0.38,
     "belastbar": false
    },
    "DARK STORIES": {
-    "n": 6,
-    "index": 1.17,
+    "n": 7,
+    "index": 1.2,
     "belastbar": true
    },
    "VS BATTLE": {
     "n": 5,
-    "index": 2.41,
+    "index": 1.72,
     "belastbar": true
    },
    "WEIRD TOWNS": {
     "n": 4,
-    "index": 1.76,
+    "index": 1.85,
     "belastbar": true
    },
    "TRENDING NOW": {
@@ -41,22 +41,22 @@
    },
    "GENZ TRENDS": {
     "n": 2,
-    "index": 1.43,
+    "index": 1.44,
     "belastbar": false
    },
    "SURVIVAL": {
-    "n": 3,
-    "index": 0.7,
+    "n": 4,
+    "index": 0.9,
     "belastbar": true
    },
    "IN MII TOWN": {
     "n": 2,
-    "index": 3.41,
+    "index": 2.85,
     "belastbar": false
    },
    "MII TOWN MYSTERY": {
     "n": 2,
-    "index": 1.71,
+    "index": 1.17,
     "belastbar": false
    },
    "BUILD AN EMPIRE": {
@@ -66,26 +66,26 @@
    },
    "GUESS THE MII TOWN MOVIE": {
     "n": 1,
-    "index": 1.7,
+    "index": 1.71,
     "belastbar": false
    }
   },
   "stimme": {
    "kokoro:af_heart": {
-    "n": 33,
-    "index": 1.63,
+    "n": 35,
+    "index": 1.47,
     "belastbar": true
    }
   },
   "kamera_schwerpunkt": {
    "free": {
     "n": 9,
-    "index": 1.67,
+    "index": 1.6,
     "belastbar": true
    },
    "medium": {
-    "n": 9,
-    "index": 1.8,
+    "n": 11,
+    "index": 1.45,
     "belastbar": true
    },
    "wide": {
@@ -95,48 +95,48 @@
    },
    "face": {
     "n": 1,
-    "index": 2.38,
+    "index": 2.06,
     "belastbar": false
    },
    "close": {
     "n": 13,
-    "index": 1.5,
+    "index": 1.4,
     "belastbar": true
    }
   },
   "shots": {
    "23+": {
-    "n": 32,
-    "index": 1.61,
+    "n": 33,
+    "index": 1.47,
     "belastbar": true
    },
    "17-22": {
-    "n": 1,
-    "index": 2.29,
+    "n": 2,
+    "index": 1.47,
     "belastbar": false
    }
   },
   "sets": {
    "3+": {
-    "n": 22,
-    "index": 1.8,
+    "n": 23,
+    "index": 1.62,
     "belastbar": true
    },
    "2": {
-    "n": 5,
-    "index": 1.4,
+    "n": 6,
+    "index": 1.18,
     "belastbar": true
    },
    "1": {
     "n": 6,
-    "index": 1.21,
+    "index": 1.16,
     "belastbar": true
    }
   },
   "engine": {
    "v1": {
-    "n": 33,
-    "index": 1.63,
+    "n": 35,
+    "index": 1.47,
     "belastbar": true
    }
   }
@@ -260,19 +260,19 @@
    ]
   },
   "ziele": {
-   "shots": 32,
-   "woerter": 148,
-   "pops": 6,
+   "shots": 35,
+   "woerter": 153,
+   "pops": 5,
    "set_anzahl": 3.5,
    "aus_videos": [
     "vs-cat-dog-3d5b3339",
     "mii-neighbor-wishes-5ba8d027",
     "school-dog-homework-195ad804",
-    "weird-hustle-hills-9cddbcf8",
     "school-group-project-dcaa2644",
-    "mii-umbrella-aa4dac96",
-    "dark-floor-eleven-b1de016b",
-    "mystery-bubbles-4732fce1"
+    "weird-frostwick-0013d78c",
+    "weird-hustle-hills-9cddbcf8",
+    "dark-snowman-be745d88",
+    "mii-umbrella-aa4dac96"
    ]
   }
  }

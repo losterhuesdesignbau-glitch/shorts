@@ -498,5 +498,15 @@
   "plot": "we never had a daughter, she sings every night, I heard singing too, new owners moved out",
   "twist": "second card: she found your new address, singing in our attic",
   "file": "dark_christmas_card.json"
+ },
+ {
+  "date": "2026-12-01",
+  "series": "IN MII TOWN",
+  "title": "In Mii Town, the New Mayor Is a TREE",
+  "topic": "christmas tree mayor answers with lights",
+  "hook": "a tree is the mayor",
+  "plot": "green yes red no, cake day, snowball fight in mall, only yes when holding cake",
+  "twist": "Biscuit lies on the light switch and rolls onto green when he smells cake",
+  "file": "mii_tree_mayor.json"
  }
 ]
