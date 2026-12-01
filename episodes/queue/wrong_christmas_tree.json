@@ -1,0 +1,943 @@
+{
+ "title": "Gus Puts Up a Christmas Tree",
+ "engine": "v2",
+ "music": "funny",
+ "tts": {
+  "voice": "kokoro:af_heart",
+  "room": 0.05
+ },
+ "viral": {
+  "hook": "HOW HARD\nCAN IT BE? 🎄",
+  "series": "MII TOWN WRONG ANSWERS #1",
+  "cta": "YES or NO? 👇",
+  "mid": "What would YOU do first? 👇",
+  "midAt": 0.42,
+  "share": "Send this to someone who ruins every Christmas tree 🎄",
+  "loop": true
+ },
+ "meta": {
+  "title": "Gus Tries to Put Up a Christmas Tree… How Hard Can It Be? 🎄😂",
+  "slot": "17:00",
+  "description": "Gus picks the biggest tree in Mii Town, gets stuck in the door, cuts it from the top, wraps the lights around the dog and waters it with soda. And then… Would YOU let Gus decorate your tree? 👇",
+  "hashtags": [
+   "miitown",
+   "funny",
+   "comedy",
+   "christmas",
+   "animation"
+  ],
+  "keywords": [
+   "christmas tree fail",
+   "mii town",
+   "how hard can it be"
+  ],
+  "question": "Would YOU let Gus decorate your tree? 👇",
+  "language": "en"
+ },
+ "cast": {
+  "gus": "@gus",
+  "pearl": "@pearl",
+  "biscuit": {
+   "animal": "dog"
+  }
+ },
+ "shots": [
+  {
+   "say": "Gus tries to set up a tree.",
+   "set": "xmasmarket",
+   "time": "day",
+   "cam": "medium:gus",
+   "actors": [
+    {
+     "id": "gus",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "cheer",
+     "mood": "excited",
+     "face": 0
+    }
+   ],
+   "props": [
+    {
+     "type": "xmastree",
+     "at": [
+      -2.4,
+      0,
+      -1.4
+     ],
+     "s": 1.9,
+     "star": false
+    }
+   ],
+   "fx": [
+    {
+     "type": "snow",
+     "t": 0
+    }
+   ]
+  },
+  {
+   "say": "How hard can it be?",
+   "set": "xmasmarket",
+   "time": "day",
+   "cam": "face:gus",
+   "actors": [
+    {
+     "id": "gus",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "idle",
+     "mood": "smug",
+     "face": 0
+    }
+   ],
+   "props": [
+    {
+     "type": "xmastree",
+     "at": [
+      -2.4,
+      0,
+      -1.4
+     ],
+     "s": 1.9,
+     "star": false
+    }
+   ],
+   "fx": [
+    {
+     "type": "snow",
+     "t": 0
+    }
+   ],
+   "pops": [
+    {
+     "text": "🎄😎",
+     "x": 0.5,
+     "y": 0.27,
+     "t": 0.25,
+     "size": 110
+    }
+   ]
+  },
+  {
+   "say": "Mistake one: he picks the biggest tree in Mii Town.",
+   "set": "xmasmarket",
+   "time": "day",
+   "cam": "medium:gus",
+   "actors": [
+    {
+     "id": "gus",
+     "at": [
+      1.2,
+      1.6
+     ],
+     "do": "point",
+     "mood": "excited",
+     "face": 320
+    }
+   ],
+   "props": [
+    {
+     "type": "xmastree",
+     "at": [
+      -2.4,
+      0,
+      -1.4
+     ],
+     "s": 1.9,
+     "star": false
+    }
+   ],
+   "fx": [
+    {
+     "type": "snow",
+     "t": 0
+    }
+   ],
+   "pops": [
+    {
+     "text": "1 ❌",
+     "x": 0.5,
+     "y": 0.27,
+     "t": 0.25,
+     "size": 110
+    }
+   ]
+  },
+  {
+   "say": "It's three times taller than his house.",
+   "set": "house",
+   "time": "day",
+   "cam": "wide",
+   "actors": [
+    {
+     "id": "gus",
+     "at": [
+      1.6,
+      1.6
+     ],
+     "do": "idle",
+     "mood": "surprised",
+     "face": 320
+    }
+   ],
+   "props": [
+    {
+     "type": "xmastree",
+     "at": [
+      -3.2,
+      0,
+      0.4
+     ],
+     "s": 2.6,
+     "star": false
+    }
+   ],
+   "pops": [
+    {
+     "text": "🏠📏😳",
+     "x": 0.5,
+     "y": 0.27,
+     "t": 0.25,
+     "size": 110
+    }
+   ]
+  },
+  {
+   "say": "Mistake two: he tries the front door anyway.",
+   "set": "house",
+   "time": "day",
+   "cam": "wide",
+   "actors": [
+    {
+     "id": "gus",
+     "at": [
+      1.4,
+      1.6
+     ],
+     "do": "wavearms",
+     "mood": "panic",
+     "face": 300
+    }
+   ],
+   "props": [
+    {
+     "type": "xmastree",
+     "at": [
+      -1.2,
+      0,
+      -1.6
+     ],
+     "s": 1.3,
+     "star": false
+    }
+   ],
+   "fx": [
+    {
+     "type": "shake",
+     "t": 0.3
+    }
+   ],
+   "sfx": [
+    [
+     "bonk",
+     0.3
+    ]
+   ],
+   "pops": [
+    {
+     "text": "2 ❌",
+     "x": 0.5,
+     "y": 0.27,
+     "t": 0.25,
+     "size": 110
+    }
+   ]
+  },
+  {
+   "say": "The tree gets stuck. So does Gus.",
+   "set": "house",
+   "time": "day",
+   "cam": "close:gus",
+   "actors": [
+    {
+     "id": "gus",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "idle",
+     "mood": "panic",
+     "face": 0
+    }
+   ],
+   "sfx": [
+    [
+     "boing",
+     0.2
+    ]
+   ],
+   "pops": [
+    {
+     "text": "🎄🚪😵",
+     "x": 0.5,
+     "y": 0.27,
+     "t": 0.25,
+     "size": 110
+    }
+   ],
+   "noCheck": true
+  },
+  {
+   "say": "Mistake three: he cuts it down to size…",
+   "set": "room",
+   "time": "day",
+   "cam": "medium:gus",
+   "actors": [
+    {
+     "id": "gus",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "hold",
+     "mood": "think",
+     "face": 0,
+     "hold": "pen"
+    }
+   ],
+   "props": [
+    {
+     "type": "xmastree",
+     "at": [
+      -2.2,
+      0,
+      -0.6
+     ],
+     "s": 1.15,
+     "star": false
+    }
+   ],
+   "pops": [
+    {
+     "text": "3 ✂️",
+     "x": 0.5,
+     "y": 0.27,
+     "t": 0.25,
+     "size": 110
+    }
+   ],
+   "noCheck": true
+  },
+  {
+   "say": "from the top. Now it's a very sad bush.",
+   "set": "room",
+   "time": "day",
+   "cam": "close:gus",
+   "actors": [
+    {
+     "id": "gus",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "idle",
+     "mood": "sad",
+     "face": 0
+    }
+   ],
+   "props": [
+    {
+     "type": "xmastree",
+     "at": [
+      -1.4,
+      0,
+      0.2
+     ],
+     "s": 0.45,
+     "star": false
+    }
+   ],
+   "pops": [
+    {
+     "text": "🌳😢",
+     "x": 0.5,
+     "y": 0.27,
+     "t": 0.25,
+     "size": 110
+    }
+   ],
+   "sfx": [
+    [
+     "dun",
+     0.1
+    ]
+   ]
+  },
+  {
+   "say": "What would YOU do first? Comment below.",
+   "set": "room",
+   "time": "day",
+   "cam": "face:gus",
+   "actors": [
+    {
+     "id": "gus",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "shrug",
+     "mood": "confused",
+     "face": 0
+    }
+   ],
+   "props": [
+    {
+     "type": "xmastree",
+     "at": [
+      -2.2,
+      0,
+      -0.6
+     ],
+     "s": 1.15,
+     "star": false
+    }
+   ]
+  },
+  {
+   "say": "Mistake four: the lights.",
+   "set": "room",
+   "time": "day",
+   "cam": "medium:gus",
+   "actors": [
+    {
+     "id": "gus",
+     "at": [
+      1.0,
+      1.4
+     ],
+     "do": "hold",
+     "mood": "excited",
+     "face": 330,
+     "hold": "lamp"
+    }
+   ],
+   "props": [
+    {
+     "type": "xmastree",
+     "at": [
+      -2.2,
+      0,
+      -0.6
+     ],
+     "s": 1.15,
+     "star": false
+    }
+   ],
+   "pops": [
+    {
+     "text": "4 💡",
+     "x": 0.5,
+     "y": 0.27,
+     "t": 0.25,
+     "size": 110
+    }
+   ],
+   "noCheck": true
+  },
+  {
+   "say": "He wraps them around the tree… and himself… and the dog.",
+   "set": "room",
+   "time": "day",
+   "cam": "group",
+   "actors": [
+    {
+     "id": "gus",
+     "at": [
+      0.6,
+      1.2
+     ],
+     "do": "wavearms",
+     "mood": "panic",
+     "face": 330
+    },
+    {
+     "id": "biscuit",
+     "at": [
+      -0.8,
+      1.6
+     ],
+     "do": "idle",
+     "mood": "happy",
+     "face": 20,
+     "scale": 0.55
+    }
+   ],
+   "props": [
+    {
+     "type": "xmastree",
+     "at": [
+      -2.2,
+      0,
+      -0.6
+     ],
+     "s": 1.15,
+     "star": false
+    }
+   ],
+   "fx": [
+    {
+     "type": "sparkle",
+     "t": 0.2
+    }
+   ],
+   "pops": [
+    {
+     "text": "💡🐶💡",
+     "x": 0.5,
+     "y": 0.27,
+     "t": 0.25,
+     "size": 110
+    }
+   ],
+   "noCheck": true
+  },
+  {
+   "say": "He plugs them in… and the whole street goes dark.",
+   "set": "street",
+   "time": "night",
+   "cam": "wide",
+   "actors": [
+    {
+     "id": "gus",
+     "at": [
+      0,
+      1.6
+     ],
+     "do": "idle",
+     "mood": "surprised",
+     "face": 0
+    }
+   ],
+   "fx": [
+    {
+     "type": "flash",
+     "t": 0.1
+    }
+   ],
+   "sfx": [
+    [
+     "bassboom",
+     0.2
+    ]
+   ],
+   "pops": [
+    {
+     "text": "🔌🌑",
+     "x": 0.5,
+     "y": 0.27,
+     "t": 0.25,
+     "size": 110
+    }
+   ]
+  },
+  {
+   "say": "Biscuit runs. Gus follows. The tree follows Gus.",
+   "set": "room",
+   "time": "day",
+   "cam": "wide",
+   "actors": [
+    {
+     "id": "biscuit",
+     "at": [
+      2.8,
+      1.8
+     ],
+     "do": "walk",
+     "mood": "excited",
+     "face": 90,
+     "scale": 0.55,
+     "path": [
+      [
+       0.2,
+       1.9
+      ],
+      [
+       2.8,
+       1.8
+      ]
+     ]
+    },
+    {
+     "id": "gus",
+     "at": [
+      -0.4,
+      0.9
+     ],
+     "do": "walk",
+     "mood": "panic",
+     "face": 90,
+     "path": [
+      [
+       -2.8,
+       0.9
+      ],
+      [
+       -0.4,
+       0.9
+      ]
+     ]
+    }
+   ],
+   "props": [
+    {
+     "type": "xmastree",
+     "at": [
+      -2.2,
+      0,
+      -0.6
+     ],
+     "s": 1.15,
+     "star": false
+    }
+   ],
+   "fx": [
+    {
+     "type": "shake",
+     "t": 0.2
+    }
+   ],
+   "sfx": [
+    [
+     "crash",
+     0.4
+    ]
+   ],
+   "noActCheck": true
+  },
+  {
+   "say": "Mistake five: he waters the tree… with soda.",
+   "set": "kitchen",
+   "time": "day",
+   "cam": "medium:gus",
+   "actors": [
+    {
+     "id": "gus",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "hold",
+     "mood": "happy",
+     "face": 0,
+     "hold": "soda"
+    }
+   ],
+   "pops": [
+    {
+     "text": "5 🥤",
+     "x": 0.5,
+     "y": 0.27,
+     "t": 0.25,
+     "size": 110
+    }
+   ]
+  },
+  {
+   "say": "Now the whole tree is sticky.",
+   "set": "kitchen",
+   "time": "day",
+   "cam": "close:gus",
+   "actors": [
+    {
+     "id": "gus",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "idle",
+     "mood": "disgust",
+     "face": 0
+    }
+   ],
+   "pops": [
+    {
+     "text": "🎄🍯😖",
+     "x": 0.5,
+     "y": 0.27,
+     "t": 0.25,
+     "size": 110
+    }
+   ],
+   "sfx": [
+    [
+     "splash",
+     0.2
+    ]
+   ]
+  },
+  {
+   "say": "Even Biscuit is stuck to it now.",
+   "set": "kitchen",
+   "time": "day",
+   "cam": "face:biscuit",
+   "actors": [
+    {
+     "id": "biscuit",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "idle",
+     "mood": "sad",
+     "face": 0,
+     "scale": 0.55
+    }
+   ],
+   "pops": [
+    {
+     "text": "🐶🍯",
+     "x": 0.5,
+     "y": 0.27,
+     "t": 0.25,
+     "size": 110
+    }
+   ]
+  },
+  {
+   "say": "Grandma Pearl walks in with a tiny tree.",
+   "set": "room",
+   "time": "day",
+   "cam": "medium:pearl",
+   "actors": [
+    {
+     "id": "pearl",
+     "at": [
+      0.4,
+      1.4
+     ],
+     "do": "hold",
+     "mood": "happy",
+     "face": 0,
+     "hold": "xmastree"
+    }
+   ],
+   "noCheck": true
+  },
+  {
+   "say": "She puts it on the table. Done in two seconds.",
+   "set": "room",
+   "time": "day",
+   "cam": "close:pearl",
+   "actors": [
+    {
+     "id": "pearl",
+     "at": [
+      0.4,
+      1.4
+     ],
+     "do": "idle",
+     "mood": "smug",
+     "face": 330
+    }
+   ],
+   "props": [
+    {
+     "type": "table",
+     "at": [
+      -1.4,
+      0,
+      0.6
+     ]
+    },
+    {
+     "type": "xmastree",
+     "at": [
+      -1.4,
+      2.43,
+      0.6
+     ],
+     "s": 0.25
+    }
+   ],
+   "fx": [
+    {
+     "type": "sparkle",
+     "t": 0.3
+    }
+   ],
+   "sfx": [
+    [
+     "ding",
+     0.3
+    ]
+   ],
+   "pops": [
+    {
+     "text": "⏱️ 2 SEC ✅",
+     "x": 0.5,
+     "y": 0.27,
+     "t": 0.25,
+     "size": 100
+    }
+   ]
+  },
+  {
+   "say": "But wait… the neighbors love Gus's tree.",
+   "set": "street",
+   "time": "day",
+   "cam": "wide",
+   "actors": [
+    {
+     "id": "gus",
+     "at": [
+      0,
+      1.6
+     ],
+     "do": "idle",
+     "mood": "surprised",
+     "face": 0
+    }
+   ],
+   "crowd": {
+    "n": 10,
+    "area": [
+     -8,
+     -9,
+     8,
+     -4
+    ],
+    "do": "cheer",
+    "mood": "happy",
+    "face": 0,
+    "seed": 9
+   },
+   "fx": [
+    {
+     "type": "snow",
+     "t": 0
+    }
+   ]
+  },
+  {
+   "say": "Glowing, sticky, and still wrapped around Gus.",
+   "set": "street",
+   "time": "day",
+   "cam": "medium:gus",
+   "actors": [
+    {
+     "id": "gus",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "cheer",
+     "mood": "excited",
+     "face": 0
+    }
+   ],
+   "fx": [
+    {
+     "type": "snow",
+     "t": 0
+    },
+    {
+     "type": "sparkle",
+     "t": 0.1
+    }
+   ],
+   "pops": [
+    {
+     "text": "✨🎄✨",
+     "x": 0.5,
+     "y": 0.27,
+     "t": 0.25,
+     "size": 110
+    }
+   ]
+  },
+  {
+   "say": "It just won best tree in Mii Town.",
+   "set": "street",
+   "time": "day",
+   "cam": "group",
+   "actors": [
+    {
+     "id": "gus",
+     "at": [
+      -0.8,
+      1.2
+     ],
+     "do": "cheer",
+     "mood": "excited",
+     "face": 20,
+     "hold": "trophy"
+    },
+    {
+     "id": "pearl",
+     "at": [
+      1.0,
+      1.4
+     ],
+     "do": "facepalm",
+     "mood": "surprised",
+     "face": 340
+    }
+   ],
+   "fx": [
+    {
+     "type": "snow",
+     "t": 0
+    },
+    {
+     "type": "confetti",
+     "t": 0.2
+    }
+   ],
+   "sfx": [
+    [
+     "tada",
+     0.2
+    ]
+   ],
+   "pops": [
+    {
+     "text": "🏆🎄",
+     "x": 0.5,
+     "y": 0.27,
+     "t": 0.25,
+     "size": 110
+    }
+   ],
+   "noCheck": true
+  },
+  {
+   "say": "Would YOU let Gus decorate your tree?",
+   "set": "street",
+   "time": "day",
+   "cam": "close:gus",
+   "actors": [
+    {
+     "id": "gus",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "wink",
+     "mood": "smug",
+     "face": 0
+    }
+   ],
+   "fx": [
+    {
+     "type": "snow",
+     "t": 0
+    }
+   ]
+  }
+ ]
+}

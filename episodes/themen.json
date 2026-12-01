@@ -518,5 +518,15 @@
   "plot": "inside pocket, low power mode, screen off, not in cold car, don't charge frozen phone, warm up slowly",
   "twist": "12 missed calls from Pearl who stood next to him",
   "file": "howto_phone_cold.json"
+ },
+ {
+  "date": "2026-12-01",
+  "series": "MII TOWN WRONG ANSWERS",
+  "title": "Gus Tries to Put Up a Christmas Tree How Hard Can It Be",
+  "topic": "putting up a christmas tree goes wrong",
+  "hook": "Gus tries to set up a tree",
+  "plot": "biggest tree, stuck in door, cut from the top, lights around dog, street goes dark, waters with soda",
+  "twist": "Pearl does it in 2 s, but Gus wins best tree",
+  "file": "wrong_christmas_tree.json"
  }
 ]
