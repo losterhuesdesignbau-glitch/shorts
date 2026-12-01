@@ -259,3 +259,5 @@ Episode nach `episodes/tests/<name>.json` legen (nicht queue!), pushen, dann Wor
 - **Intro** (1–2 s) automatisch bei Mii-Figuren: Kategorie aus `"category"` (standard, battle, horror, comedy, mystery, survival, challenge) oder aus Musik/Serie/Titel. Satz + „MII TOWN“-Logo + Motiv `sfx motif_<kategorie>`. Aus: `"intro": false`. Hook (`viral.hook`) liegt auf dem ersten echten Shot.
 - **Bewegung:** Schritte passend zur Figurgröße, Gesten auf Wortgrenzen, Betonung auf `*Wort*`, Kopf dreht vor dem Körper, Zuhörer nicken/reagieren.
 - **Prüfung:** `Mii-Town-Prüfung` im Log (Identität, Fußrutschen, Intro) + `<video>_bericht.md`.
+
+- **Mocap-Drehungen (01.12.2026):** `mocap_retarget.py --turn 1` erkennt Drehungen um die eigene Achse (Rücken zur Kamera, Pirouetten) aus Schulter-/Hüftbreite und L/R-Lage → neue Spur `spin`; Rückansicht wird für die Arm-/Beinwinkel gespiegelt. `tanz_nachbauen.py` nutzt das automatisch.

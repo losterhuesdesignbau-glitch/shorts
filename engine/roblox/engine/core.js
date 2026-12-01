@@ -251,7 +251,7 @@ void main(){vec3 n=normalize(vN);
   vec3 gr=sign(det)*(hx*r1+hy*r2);float fd=1.0/(1.0+0.05*length(vW-uEye));n=normalize(abs(det)*n-gr*bs*0.35*fd);
   vec3 on=normalize(vON);
   if(on.y<0.6&&mid!=9.0&&mid!=14.0){float gw=tn(vW.xz*0.35+vW.y*0.2);vc*=mix(0.8+0.1*gw,1.0,smoothstep(0.0,1.4,vW.y));vc*=0.94+0.1*tn(vW.xy*0.18+vW.zy*0.13);}
-  if(mid>3.5&&mid<4.5&&on.y>0.8){vec2 q=vW.xz;float cr=abs(tn(q*0.22)-0.5);vc*=mix(0.62,1.0,smoothstep(0.004,0.02,cr));
+  if(mid>3.5&&mid<4.5&&on.y>0.8){vec2 q=vW.xz;float cr=abs(tn(q*0.22)-0.5)+0.6*abs(tn(q*0.05+3.1)-0.5);vc*=mix(0.8,1.0,smoothstep(0.0015,0.006,cr));
    vc*=0.9+0.2*hh(floor(vec3(q*9.0,1.0)));vc*=0.96+0.06*tg(q*2.3);}
  }
 #endif

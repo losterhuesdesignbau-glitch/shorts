@@ -32,7 +32,7 @@ def main():
     if not kp.exists():
         subprocess.run([sys.executable, str(HERE / 'mocap_extract.py'), a.video, str(kp), '--people', str(a.people), '--model', a.model], check=True)
     pin = a.pin if a.pin is not None else int(a.people > 1)
-    subprocess.run([sys.executable, str(HERE / 'mocap_retarget.py'), str(kp), str(mc), '--pin', str(pin)], check=True)
+    subprocess.run([sys.executable, str(HERE / 'mocap_retarget.py'), str(kp), str(mc), '--pin', str(pin), '--turn', '1'], check=True)
     M = json.load(open(mc)); n = len(M['people'][0]['frames']); fps = M['fps']
     looks = ['woman', 'man', 'girl', 'kid']; shirts = ['#f2f2f2', '#2a9d8f', '#d62839', '#ffd23f']
     cast, actors = {}, []

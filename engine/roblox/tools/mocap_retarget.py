@@ -50,9 +50,10 @@ def main():
     ap.add_argument('--camdist', type=float, default=14.0, help='angenommener Kamera-Abstand für dz')
     ap.add_argument('--pin', type=int, default=0, help='Figur bleibt am Platz (dx=dz=0), z. B. für Tänze auf der Stelle')
     ap.add_argument('--smooth', type=float, default=1.4, help='Glättung der Gelenkwinkel (Gauß-Sigma in Frames, gegen Zittern)')
+    ap.add_argument('--turn', type=int, default=0, help='Körperdrehung erkennen (Rücken zur Kamera, Pirouetten) -> Spur "spin" (01.12.)')
     a = ap.parse_args()
     K = json.load(open(a.kp)); F = K['frames']; n = len(F); npl = max(len(f) for f in F)
-    out = {'fps': K['fps'], 'keys': KEYS + ['dz'], 'people': []}
+    out = {'fps': K['fps'], 'keys': KEYS + ['dz'] + (['spin'] if a.turn else []), 'people': []}
     for p in range(npl):
         P = np.zeros((n, 17, 2)); C = np.zeros((n, 17))
         for i, f in enumerate(F):
@@ -73,6 +74,25 @@ def main():
             sc = gaussian_filter1d(median_filter(tl, 15, mode='nearest'), 8, mode='nearest'); sc = sc / np.median(sc)
             hc = ((V[:, 11] + V[:, 12]) / 2)[:, None, :]
             V = hc + (V - hc) / sc[:, None, None]
+        spin = np.zeros(n)
+        if a.turn:  # 01.12.: Drehung um die eigene Achse aus Schulter-/Hüftbreite (L/R-Lage im Bild); Rückansicht -> spiegeln + 180°
+            from scipy.ndimage import gaussian_filter1d as _gt
+            tl_ = np.linalg.norm((V[:, 5] + V[:, 6]) / 2 - (V[:, 11] + V[:, 12]) / 2, axis=1) + 1e-6
+            fr = ((V[:, 5, 0] - V[:, 6, 0]) + (V[:, 11, 0] - V[:, 12, 0])) / 2 / tl_
+            fr = _gt(fr, 2.0, mode='nearest'); f0 = max(1e-3, np.percentile(fr, 90))
+            yaw = np.degrees(np.arccos(np.clip(fr / f0, -1, 1)))          # 0 = zur Kamera, 180 = Rücken
+            smid = (V[:, 5, 0] + V[:, 6, 0]) / 2
+            sg, cur = np.ones(n), 1.0
+            for i in range(n):  # Drehrichtung aus der Nase (nur solange sichtbar), sonst Richtung halten
+                if C[i, 0] > 0.5 and 15 < yaw[i] < 100: cur = 1.0 if (V[i, 0, 0] - smid[i]) > 0 else -1.0
+                if yaw[i] < 8: cur = sg[i - 1] if i else 1.0
+                sg[i] = cur
+            spin = np.where(yaw > 12, yaw, 0.0) * sg
+            back = yaw > 90
+            if back.any():  # Rückansicht: Bild spiegeln, damit Arm-/Beinwinkel körperbezogen stimmen
+                hcx = ((V[:, 11, 0] + V[:, 12, 0]) / 2)[:, None]
+                V[back, :, 0] = (2 * hcx[back] - V[back, :, 0])
+            print(f'Drehung: {int(back.sum())} Frames mit Rücken zur Kamera, max {np.abs(spin).max():.0f}°')
         seg = lambda i, j: V[:, j] - V[:, i]
         segs = {'uaL': (5, 7), 'faL': (7, 9), 'uaR': (6, 8), 'faR': (8, 10), 'thL': (11, 13), 'shL': (13, 15), 'thR': (12, 14), 'shR': (14, 16)}
         Lmax = {k: np.percentile(np.linalg.norm(seg(*v), axis=1), 90) for k, v in segs.items()}
@@ -151,6 +171,9 @@ def main():
             gy = np.maximum(drop('L'), drop('R')) - 2.0
             arr[:, ix['y']] = _g(gy, 1.5, mode='nearest')
         arr = np.hstack([arr, np.round(dz, 2)[:, None]])
+        if a.turn:
+            from scipy.ndimage import gaussian_filter1d as _gs
+            arr = np.hstack([arr, np.round(_gs(np.degrees(np.unwrap(np.radians(spin))), 1.5, mode='nearest'), 1)[:, None]])
         out['people'].append({'frames': np.round(arr, 2).tolist()})
     json.dump(out, open(a.out, 'w'))
     print(f'{n} Frames, {npl} Personen -> {a.out}')
