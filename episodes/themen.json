@@ -538,5 +538,15 @@
   "plot": "darker nights, tides less than half, animals, no eclipses, tilt wobbles 10-45 degrees slowly",
   "twist": "the moon is already drifting away about 4 cm per year",
   "file": "whatif_moon.json"
+ },
+ {
+  "date": "2026-12-02",
+  "series": "IN MII TOWN",
+  "title": "In Mii Town, the Elevator Only Moves If You Make It LAUGH",
+  "topic": "elevator needs jokes",
+  "hook": "elevators need jokes",
+  "plot": "bad joke basement, Leo floor ten, Gus stuck, long line, manual says it listens to laughing, Pearl laughs at own jokes",
+  "twist": "there were stairs right next to it the whole time",
+  "file": "mii_laughing_elevator.json"
  }
 ]

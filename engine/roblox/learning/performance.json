@@ -1,8 +1,8 @@
 {
- "stand": "2026-12-01T04:01Z",
+ "stand": "2026-12-02T04:02Z",
  "follower": {
-  "youtube": 85,
-  "instagram": 13,
+  "youtube": 90,
+  "instagram": 15,
   "tiktok": 2
  },
  "videos": {
@@ -15,9 +15,9 @@
     "shares": 1
    },
    "youtube": {
-    "aufrufe": 1253,
+    "aufrufe": 1255,
     "likes": 26,
-    "kommentare": 1,
+    "kommentare": 2,
     "shares": 0
    },
    "instagram": {
@@ -30,13 +30,13 @@
   "dark-snowman-be745d88": {
    "veroeffentlicht": "2026-11-20T18:00",
    "tiktok": {
-    "aufrufe": 1038,
+    "aufrufe": 1086,
     "likes": 52,
     "kommentare": 2,
     "shares": 1
    },
    "youtube": {
-    "aufrufe": 1285,
+    "aufrufe": 1286,
     "likes": 30,
     "kommentare": 1,
     "shares": 0
@@ -57,8 +57,8 @@
     "shares": 0
    },
    "youtube": {
-    "aufrufe": 1004,
-    "likes": 12,
+    "aufrufe": 1015,
+    "likes": 13,
     "kommentare": 0,
     "shares": 0
    },
@@ -78,7 +78,7 @@
     "shares": 0
    },
    "youtube": {
-    "aufrufe": 1254,
+    "aufrufe": 1262,
     "likes": 30,
     "kommentare": 1,
     "shares": 0
@@ -99,8 +99,8 @@
     "shares": 0
    },
    "youtube": {
-    "aufrufe": 943,
-    "likes": 18,
+    "aufrufe": 944,
+    "likes": 19,
     "kommentare": 1,
     "shares": 0
    },
@@ -109,6 +109,48 @@
     "likes": 2,
     "kommentare": 1,
     "shares": 0
+   }
+  },
+  "dark-christmas-card-85f73aeb": {
+   "veroeffentlicht": "2026-11-30T20:00",
+   "tiktok": {
+    "aufrufe": 550,
+    "likes": 42,
+    "kommentare": 0,
+    "shares": 1
+   },
+   "youtube": {
+    "aufrufe": 73,
+    "likes": 7,
+    "kommentare": 0,
+    "shares": 0
+   },
+   "instagram": {
+    "aufrufe": 219,
+    "likes": 6,
+    "kommentare": 0,
+    "shares": 0
+   }
+  },
+  "mii-job-swap-290ef83b": {
+   "veroeffentlicht": "2026-11-30T07:01",
+   "tiktok": {
+    "aufrufe": 492,
+    "likes": 27,
+    "kommentare": 0,
+    "shares": 1
+   },
+   "youtube": {
+    "aufrufe": 136,
+    "likes": 5,
+    "kommentare": 0,
+    "shares": 0
+   },
+   "instagram": {
+    "aufrufe": 1979,
+    "likes": 35,
+    "kommentare": 0,
+    "shares": 1
    }
   },
   "weird-frostwick-0013d78c": {
@@ -120,7 +162,7 @@
     "shares": 1
    },
    "youtube": {
-    "aufrufe": 1225,
+    "aufrufe": 1226,
     "likes": 24,
     "kommentare": 0,
     "shares": 0
@@ -128,27 +170,6 @@
    "instagram": {
     "aufrufe": 1595,
     "likes": 23,
-    "kommentare": 0,
-    "shares": 1
-   }
-  },
-  "mii-job-swap-290ef83b": {
-   "veroeffentlicht": "2026-11-30T07:01",
-   "tiktok": {
-    "aufrufe": 477,
-    "likes": 25,
-    "kommentare": 0,
-    "shares": 1
-   },
-   "youtube": {
-    "aufrufe": 119,
-    "likes": 4,
-    "kommentare": 0,
-    "shares": 0
-   },
-   "instagram": {
-    "aufrufe": 1978,
-    "likes": 35,
     "kommentare": 0,
     "shares": 1
    }
@@ -162,8 +183,8 @@
     "shares": 0
    },
    "youtube": {
-    "aufrufe": 880,
-    "likes": 8,
+    "aufrufe": 891,
+    "likes": 9,
     "kommentare": 1,
     "shares": 0
    },
@@ -171,6 +192,48 @@
     "aufrufe": 471,
     "likes": 8,
     "kommentare": 0,
+    "shares": 0
+   }
+  },
+  "movie-harry-potter-e267b3a9": {
+   "veroeffentlicht": "2026-11-30T14:30",
+   "tiktok": {
+    "aufrufe": 385,
+    "likes": 15,
+    "kommentare": 2,
+    "shares": 0
+   },
+   "youtube": {
+    "aufrufe": 486,
+    "likes": 4,
+    "kommentare": 5,
+    "shares": 0
+   },
+   "instagram": {
+    "aufrufe": 1716,
+    "likes": 76,
+    "kommentare": 26,
+    "shares": 3
+   }
+  },
+  "mystery-window-70ae8f7c": {
+   "veroeffentlicht": "2026-11-30T11:31",
+   "tiktok": {
+    "aufrufe": 358,
+    "likes": 21,
+    "kommentare": 0,
+    "shares": 0
+   },
+   "youtube": {
+    "aufrufe": 196,
+    "likes": 3,
+    "kommentare": 0,
+    "shares": 0
+   },
+   "instagram": {
+    "aufrufe": 544,
+    "likes": 16,
+    "kommentare": 2,
     "shares": 0
    }
   },
@@ -183,7 +246,7 @@
     "shares": 1
    },
    "youtube": {
-    "aufrufe": 1465,
+    "aufrufe": 1466,
     "likes": 24,
     "kommentare": 0,
     "shares": 0
@@ -204,7 +267,7 @@
     "shares": 0
    },
    "youtube": {
-    "aufrufe": 886,
+    "aufrufe": 887,
     "likes": 12,
     "kommentare": 0,
     "shares": 0
@@ -226,7 +289,7 @@
    },
    "youtube": {
     "aufrufe": 1001,
-    "likes": 12,
+    "likes": 13,
     "kommentare": 0,
     "shares": 0
    },
@@ -237,45 +300,24 @@
     "shares": 0
    }
   },
-  "movie-harry-potter-e267b3a9": {
-   "veroeffentlicht": "2026-11-30T14:30",
+  "mii-tree-mayor-94402d3f": {
+   "veroeffentlicht": "2026-12-01T07:00",
    "tiktok": {
-    "aufrufe": 311,
-    "likes": 8,
-    "kommentare": 1,
+    "aufrufe": 319,
+    "likes": 15,
+    "kommentare": 0,
     "shares": 0
    },
    "youtube": {
-    "aufrufe": 104,
+    "aufrufe": 64,
     "likes": 3,
-    "kommentare": 2,
-    "shares": 0
-   },
-   "instagram": {
-    "aufrufe": 1696,
-    "likes": 74,
-    "kommentare": 25,
-    "shares": 3
-   }
-  },
-  "mystery-window-70ae8f7c": {
-   "veroeffentlicht": "2026-11-30T11:31",
-   "tiktok": {
-    "aufrufe": 305,
-    "likes": 10,
-    "kommentare": 0,
-    "shares": 0
-   },
-   "youtube": {
-    "aufrufe": 180,
-    "likes": 2,
     "kommentare": 0,
     "shares": 0
    },
    "instagram": {
-    "aufrufe": 463,
-    "likes": 10,
-    "kommentare": 2,
+    "aufrufe": 565,
+    "likes": 12,
+    "kommentare": 0,
     "shares": 0
    }
   },
@@ -288,8 +330,8 @@
     "shares": 0
    },
    "youtube": {
-    "aufrufe": 795,
-    "likes": 15,
+    "aufrufe": 816,
+    "likes": 16,
     "kommentare": 0,
     "shares": 0
    },
@@ -300,23 +342,23 @@
     "shares": 0
    }
   },
-  "dark-christmas-card-85f73aeb": {
-   "veroeffentlicht": "2026-11-30T20:00",
+  "wrong-christmas-tree-39221b7d": {
+   "veroeffentlicht": "2026-12-01T16:01",
    "tiktok": {
-    "aufrufe": 284,
-    "likes": 19,
+    "aufrufe": 283,
+    "likes": 7,
     "kommentare": 0,
-    "shares": 1
+    "shares": 0
    },
    "youtube": {
-    "aufrufe": 29,
-    "likes": 1,
+    "aufrufe": 62,
+    "likes": 2,
     "kommentare": 0,
     "shares": 0
    },
    "instagram": {
-    "aufrufe": 164,
-    "likes": 4,
+    "aufrufe": 145,
+    "likes": 2,
     "kommentare": 0,
     "shares": 0
    }
@@ -330,7 +372,7 @@
     "shares": 0
    },
    "youtube": {
-    "aufrufe": 1437,
+    "aufrufe": 1439,
     "likes": 22,
     "kommentare": 2,
     "shares": 0
@@ -338,6 +380,27 @@
    "instagram": {
     "aufrufe": 395,
     "likes": 3,
+    "kommentare": 0,
+    "shares": 0
+   }
+  },
+  "whatif-moon-d228f2fa": {
+   "veroeffentlicht": "2026-12-01T19:01",
+   "tiktok": {
+    "aufrufe": 255,
+    "likes": 8,
+    "kommentare": 0,
+    "shares": 1
+   },
+   "youtube": {
+    "aufrufe": 1003,
+    "likes": 13,
+    "kommentare": 1,
+    "shares": 0
+   },
+   "instagram": {
+    "aufrufe": 135,
+    "likes": 5,
     "kommentare": 0,
     "shares": 0
    }
@@ -351,7 +414,7 @@
     "shares": 0
    },
    "youtube": {
-    "aufrufe": 1198,
+    "aufrufe": 1199,
     "likes": 26,
     "kommentare": 2,
     "shares": 0
@@ -372,8 +435,8 @@
     "shares": 0
    },
    "youtube": {
-    "aufrufe": 912,
-    "likes": 11,
+    "aufrufe": 914,
+    "likes": 12,
     "kommentare": 0,
     "shares": 0
    },
@@ -393,7 +456,7 @@
     "shares": 0
    },
    "youtube": {
-    "aufrufe": 1150,
+    "aufrufe": 1153,
     "likes": 16,
     "kommentare": 1,
     "shares": 0
@@ -435,7 +498,7 @@
     "shares": 0
    },
    "youtube": {
-    "aufrufe": 668,
+    "aufrufe": 670,
     "likes": 7,
     "kommentare": 0,
     "shares": 0
@@ -450,14 +513,14 @@
   "empire-ikea-2d025997": {
    "veroeffentlicht": "2026-11-29T09:01",
    "tiktok": {
-    "aufrufe": 43,
+    "aufrufe": 44,
     "likes": 7,
     "kommentare": 0,
     "shares": 0
    },
    "youtube": {
-    "aufrufe": 990,
-    "likes": 15,
+    "aufrufe": 1056,
+    "likes": 17,
     "kommentare": 0,
     "shares": 0
    },
@@ -477,7 +540,7 @@
     "shares": 0
    },
    "youtube": {
-    "aufrufe": 1170,
+    "aufrufe": 1171,
     "likes": 21,
     "kommentare": 3,
     "shares": 0
@@ -487,6 +550,27 @@
     "likes": 4,
     "kommentare": 0,
     "shares": 0
+   }
+  },
+  "howto-phone-cold-9554adf4": {
+   "veroeffentlicht": "2026-12-01T11:30",
+   "tiktok": {
+    "aufrufe": 26,
+    "likes": 1,
+    "kommentare": 0,
+    "shares": 0
+   },
+   "youtube": {
+    "aufrufe": 815,
+    "likes": 11,
+    "kommentare": 0,
+    "shares": 0
+   },
+   "instagram": {
+    "aufrufe": 384,
+    "likes": 11,
+    "kommentare": 0,
+    "shares": 1
    }
   },
   "town-in-one-building-c57ccdd6": {
@@ -513,7 +597,7 @@
     "shares": 0
    },
    "youtube": {
-    "aufrufe": 1142,
+    "aufrufe": 1144,
     "likes": 15,
     "kommentare": 0,
     "shares": 0
@@ -534,7 +618,7 @@
     "shares": 0
    },
    "youtube": {
-    "aufrufe": 1187,
+    "aufrufe": 1188,
     "likes": 15,
     "kommentare": 2,
     "shares": 0
@@ -555,7 +639,7 @@
     "shares": 0
    },
    "youtube": {
-    "aufrufe": 1111,
+    "aufrufe": 1112,
     "likes": 12,
     "kommentare": 1,
     "shares": 0
@@ -576,7 +660,7 @@
     "shares": 0
    },
    "youtube": {
-    "aufrufe": 1206,
+    "aufrufe": 1207,
     "likes": 18,
     "kommentare": 1,
     "shares": 0
@@ -597,7 +681,7 @@
     "shares": 0
    },
    "youtube": {
-    "aufrufe": 1323,
+    "aufrufe": 1326,
     "likes": 13,
     "kommentare": 1,
     "shares": 0
@@ -618,7 +702,7 @@
     "shares": 0
    },
    "youtube": {
-    "aufrufe": 1381,
+    "aufrufe": 1382,
     "likes": 29,
     "kommentare": 1,
     "shares": 0
@@ -639,9 +723,9 @@
     "shares": 0
    },
    "youtube": {
-    "aufrufe": 1326,
+    "aufrufe": 1328,
     "likes": 17,
-    "kommentare": 0,
+    "kommentare": 1,
     "shares": 0
    },
    "instagram": {
@@ -654,9 +738,9 @@
   "vs-penguin-ostrich-aa59b380": {
    "veroeffentlicht": "2026-11-21T11:30",
    "youtube": {
-    "aufrufe": 1234,
+    "aufrufe": 1236,
     "likes": 15,
-    "kommentare": 1,
+    "kommentare": 2,
     "shares": 0
    },
    "instagram": {
@@ -669,7 +753,7 @@
   "school-dog-homework-195ad804": {
    "veroeffentlicht": "2026-11-22T09:20",
    "youtube": {
-    "aufrufe": 1131,
+    "aufrufe": 1132,
     "likes": 14,
     "kommentare": 0,
     "shares": 0
@@ -681,10 +765,25 @@
     "shares": 1
    }
   },
+  "survival-jellyfish-2eee2dc4": {
+   "veroeffentlicht": "2026-11-29T17:31",
+   "youtube": {
+    "aufrufe": 1075,
+    "likes": 12,
+    "kommentare": 0,
+    "shares": 0
+   },
+   "instagram": {
+    "aufrufe": 1643,
+    "likes": 35,
+    "kommentare": 0,
+    "shares": 0
+   }
+  },
   "survival-snowstorm-1c16ff58": {
    "veroeffentlicht": "2026-11-22T17:30",
    "youtube": {
-    "aufrufe": 1071,
+    "aufrufe": 1072,
     "likes": 18,
     "kommentare": 1,
     "shares": 0
@@ -699,7 +798,7 @@
   "genz-steal-an-egg-61f2b749": {
    "veroeffentlicht": "2026-11-22T14:30",
    "youtube": {
-    "aufrufe": 1008,
+    "aufrufe": 1010,
     "likes": 15,
     "kommentare": 1,
     "shares": 0
@@ -714,9 +813,9 @@
   "survival-thin-ice-9d2a4b99": {
    "veroeffentlicht": "2026-11-28T17:31",
    "youtube": {
-    "aufrufe": 963,
-    "likes": 14,
-    "kommentare": 0,
+    "aufrufe": 967,
+    "likes": 15,
+    "kommentare": 1,
     "shares": 0
    },
    "instagram": {
@@ -729,7 +828,7 @@
   "school-group-project-dcaa2644": {
    "veroeffentlicht": "2026-11-23T09:00",
    "youtube": {
-    "aufrufe": 935,
+    "aufrufe": 936,
     "likes": 21,
     "kommentare": 0,
     "shares": 0
@@ -744,13 +843,13 @@
   "movie-frozen-5dfdec98": {
    "veroeffentlicht": "2026-11-29T14:31",
    "youtube": {
-    "aufrufe": 893,
-    "likes": 11,
+    "aufrufe": 912,
+    "likes": 12,
     "kommentare": 11,
     "shares": 0
    },
    "instagram": {
-    "aufrufe": 1818,
+    "aufrufe": 1821,
     "likes": 56,
     "kommentare": 42,
     "shares": 2
@@ -759,37 +858,22 @@
   "movie-home-alone-0dc09b51": {
    "veroeffentlicht": "2026-11-28T14:30",
    "youtube": {
-    "aufrufe": 882,
-    "likes": 9,
+    "aufrufe": 881,
+    "likes": 10,
     "kommentare": 11,
     "shares": 0
    },
    "instagram": {
-    "aufrufe": 1038,
+    "aufrufe": 1039,
     "likes": 32,
     "kommentare": 24,
-    "shares": 0
-   }
-  },
-  "survival-jellyfish-2eee2dc4": {
-   "veroeffentlicht": "2026-11-29T17:31",
-   "youtube": {
-    "aufrufe": 873,
-    "likes": 10,
-    "kommentare": 0,
-    "shares": 0
-   },
-   "instagram": {
-    "aufrufe": 1642,
-    "likes": 35,
-    "kommentare": 0,
     "shares": 0
    }
   },
   "genz-barber-empire-c0410c12": {
    "veroeffentlicht": "2026-11-27T14:31",
    "youtube": {
-    "aufrufe": 521,
+    "aufrufe": 527,
     "likes": 4,
     "kommentare": 0,
     "shares": 0
@@ -804,7 +888,7 @@
   "survival-power-outage-360e32c4": {
    "veroeffentlicht": "2026-11-27T17:30",
    "youtube": {
-    "aufrufe": 470,
+    "aufrufe": 471,
     "likes": 4,
     "kommentare": 0,
     "shares": 0
@@ -819,7 +903,7 @@
   "survival-elevator-ed6e489d": {
    "veroeffentlicht": "2026-11-26T17:30",
    "youtube": {
-    "aufrufe": 314,
+    "aufrufe": 315,
     "likes": 9,
     "kommentare": 0,
     "shares": 0
@@ -831,10 +915,25 @@
     "shares": 0
    }
   },
+  "empire-lamborghini-712589b0": {
+   "veroeffentlicht": "2026-11-30T09:01",
+   "youtube": {
+    "aufrufe": 285,
+    "likes": 6,
+    "kommentare": 0,
+    "shares": 0
+   },
+   "instagram": {
+    "aufrufe": 456,
+    "likes": 3,
+    "kommentare": 0,
+    "shares": 0
+   }
+  },
   "school-name-swap-4e622da9": {
    "veroeffentlicht": "2026-11-27T09:00",
    "youtube": {
-    "aufrufe": 227,
+    "aufrufe": 229,
     "likes": 6,
     "kommentare": 0,
     "shares": 0
@@ -842,21 +941,6 @@
    "instagram": {
     "aufrufe": 1451,
     "likes": 19,
-    "kommentare": 0,
-    "shares": 0
-   }
-  },
-  "empire-lamborghini-712589b0": {
-   "veroeffentlicht": "2026-11-30T09:01",
-   "youtube": {
-    "aufrufe": 156,
-    "likes": 4,
-    "kommentare": 0,
-    "shares": 0
-   },
-   "instagram": {
-    "aufrufe": 448,
-    "likes": 3,
     "kommentare": 0,
     "shares": 0
    }
@@ -879,14 +963,14 @@
   "survival-car-snowstorm-f7888de5": {
    "veroeffentlicht": "2026-11-30T17:31",
    "youtube": {
-    "aufrufe": 21,
-    "likes": 1,
-    "kommentare": 0,
+    "aufrufe": 47,
+    "likes": 3,
+    "kommentare": 1,
     "shares": 0
    },
    "instagram": {
-    "aufrufe": 157,
-    "likes": 1,
+    "aufrufe": 194,
+    "likes": 2,
     "kommentare": 0,
     "shares": 0
    }

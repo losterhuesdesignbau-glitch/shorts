@@ -1,168 +1,162 @@
 {
- "stand": "2026-12-01T04:01Z",
- "videos_archiv": 45,
- "videos_mit_aufrufen": 35,
+ "stand": "2026-12-02T04:02Z",
+ "videos_archiv": 49,
+ "videos_mit_aufrufen": 41,
  "median_aufrufe": {
-  "youtube": 1121.0,
-  "instagram": 395,
-  "tiktok": 201
+  "youtube": 1064.0,
+  "instagram": 473,
+  "tiktok": 228
  },
  "merkmale": {
   "serie": {
    "OHNE SERIE": {
     "n": 2,
-    "index": 0.38,
+    "index": 0.36,
     "belastbar": false
    },
    "DARK STORIES": {
-    "n": 7,
-    "index": 1.2,
+    "n": 8,
+    "index": 1.08,
     "belastbar": true
    },
    "VS BATTLE": {
     "n": 5,
-    "index": 1.72,
+    "index": 1.57,
     "belastbar": true
    },
    "WEIRD TOWNS": {
     "n": 4,
-    "index": 1.85,
+    "index": 1.64,
     "belastbar": true
    },
    "TRENDING NOW": {
     "n": 1,
-    "index": 0.49,
+    "index": 0.5,
     "belastbar": false
    },
    "SCHOOL LIFE": {
     "n": 4,
-    "index": 2.32,
+    "index": 2.02,
     "belastbar": true
    },
    "GENZ TRENDS": {
     "n": 2,
-    "index": 1.44,
+    "index": 1.27,
     "belastbar": false
    },
    "SURVIVAL": {
-    "n": 4,
-    "index": 0.9,
+    "n": 5,
+    "index": 1.1,
     "belastbar": true
    },
    "IN MII TOWN": {
-    "n": 2,
-    "index": 2.85,
-    "belastbar": false
+    "n": 3,
+    "index": 2.53,
+    "belastbar": true
    },
    "MII TOWN MYSTERY": {
-    "n": 2,
-    "index": 1.17,
-    "belastbar": false
+    "n": 3,
+    "index": 1.11,
+    "belastbar": true
    },
    "BUILD AN EMPIRE": {
-    "n": 1,
-    "index": 0.22,
+    "n": 2,
+    "index": 0.65,
     "belastbar": false
    },
    "GUESS THE MII TOWN MOVIE": {
-    "n": 1,
-    "index": 1.71,
+    "n": 2,
+    "index": 1.93,
     "belastbar": false
    }
   },
   "stimme": {
    "kokoro:af_heart": {
-    "n": 35,
-    "index": 1.47,
+    "n": 41,
+    "index": 1.38,
     "belastbar": true
    }
   },
   "kamera_schwerpunkt": {
    "free": {
     "n": 9,
-    "index": 1.6,
+    "index": 1.44,
     "belastbar": true
    },
    "medium": {
-    "n": 11,
-    "index": 1.45,
+    "n": 13,
+    "index": 1.39,
     "belastbar": true
    },
    "wide": {
     "n": 1,
-    "index": 0.77,
+    "index": 0.72,
     "belastbar": false
    },
    "face": {
     "n": 1,
-    "index": 2.06,
+    "index": 1.81,
     "belastbar": false
    },
    "close": {
-    "n": 13,
-    "index": 1.4,
+    "n": 16,
+    "index": 1.27,
     "belastbar": true
+   },
+   "group": {
+    "n": 1,
+    "index": 2.63,
+    "belastbar": false
    }
   },
   "shots": {
    "23+": {
-    "n": 33,
-    "index": 1.47,
+    "n": 34,
+    "index": 1.35,
     "belastbar": true
    },
    "17-22": {
-    "n": 2,
-    "index": 1.47,
-    "belastbar": false
+    "n": 7,
+    "index": 1.5,
+    "belastbar": true
    }
   },
   "sets": {
    "3+": {
-    "n": 23,
-    "index": 1.62,
+    "n": 27,
+    "index": 1.44,
     "belastbar": true
    },
    "2": {
-    "n": 6,
-    "index": 1.18,
+    "n": 8,
+    "index": 1.4,
     "belastbar": true
    },
    "1": {
     "n": 6,
-    "index": 1.16,
+    "index": 1.05,
     "belastbar": true
    }
   },
   "engine": {
    "v1": {
-    "n": 35,
-    "index": 1.47,
+    "n": 41,
+    "index": 1.38,
     "belastbar": true
    }
   }
  },
- "ab_tests": {
-  "stimme": {
-   "merkmal": "stimme",
-   "varianten": [
-    "kokoro:am_fenrir",
-    "kokoro:am_puck"
-   ],
-   "stand": {
-    "kokoro:am_fenrir": {
-     "n": 0,
-     "index": null
-    },
-    "kokoro:am_puck": {
-     "n": 0,
-     "index": null
-    }
-   },
-   "gewinner": null,
-   "vorsprung": -1.0
+ "ab_tests": {},
+ "trend": {
+  "2026-W49": {
+   "grafik": 98,
+   "kamera": 94,
+   "story": 95,
+   "audio": 96,
+   "produktion": 90,
+   "gesamt": 94
   }
  },
- "trend": {},
  "regeln": {
   "intro_gewichte": {},
   "sets_zuletzt": {
@@ -229,11 +223,14 @@
    ],
    "IN MII TOWN": [
     "classroom",
+    "house",
     "kitchen",
-    "park",
+    "mall",
     "plaza",
     "room",
-    "street"
+    "snowyard",
+    "street",
+    "xmasmarket"
    ],
    "MII TOWN MYSTERY": [
     "plaza",
@@ -257,22 +254,47 @@
     "snow",
     "snowyard",
     "street"
+   ],
+   "MII TOWN HOW TO": [
+    "room",
+    "snow",
+    "snowyard",
+    "street"
+   ],
+   "MII TOWN WRONG ANSWERS": [
+    "house",
+    "kitchen",
+    "room",
+    "street",
+    "xmasmarket"
+   ],
+   "WHAT IF": [
+    "beach",
+    "field",
+    "house",
+    "park",
+    "plaza",
+    "room",
+    "snow",
+    "street"
    ]
   },
   "ziele": {
-   "shots": 35,
-   "woerter": 153,
-   "pops": 5,
+   "shots": 32,
+   "woerter": 148,
+   "pops": 6,
    "set_anzahl": 3.5,
    "aus_videos": [
     "vs-cat-dog-3d5b3339",
     "mii-neighbor-wishes-5ba8d027",
     "school-dog-homework-195ad804",
+    "mii-traffic-light-b82bc635",
+    "movie-frozen-5dfdec98",
     "school-group-project-dcaa2644",
+    "survival-jellyfish-2eee2dc4",
     "weird-frostwick-0013d78c",
-    "weird-hustle-hills-9cddbcf8",
     "dark-snowman-be745d88",
-    "mii-umbrella-aa4dac96"
+    "weird-hustle-hills-9cddbcf8"
    ]
   }
  }

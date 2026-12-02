@@ -1,0 +1,730 @@
+{
+ "title": "Laughing Elevator",
+ "engine": "v2",
+ "music": "mystery",
+ "tts": {
+  "voice": "kokoro:af_heart",
+  "room": 0.05
+ },
+ "viral": {
+  "hook": "NO JOKE,\nNO RIDE 🛗😂",
+  "series": "IN MII TOWN #6",
+  "cta": "Stairs or joke? 👇",
+  "mid": "Which joke would YOU tell? 👇",
+  "midAt": 0.5,
+  "share": "Send this to the funniest person you know 😂",
+  "loop": true
+ },
+ "meta": {
+  "title": "In Mii Town, the Elevator Only Moves If You Make It LAUGH 😂🛗",
+  "slot": "08:00",
+  "description": "In Mii Town, the elevator only moves if you make it laugh. Bad joke? Basement. Great joke? Floor ten. But then Noah reads the manual… Which joke would YOU tell? 👇",
+  "hashtags": [
+   "miitown",
+   "weirdrules",
+   "funny",
+   "jokes",
+   "animation"
+  ],
+  "keywords": [
+   "mii town",
+   "laughing elevator",
+   "weird town rules"
+  ],
+  "question": "Would YOU take the stairs or tell a joke? 👇",
+  "language": "en"
+ },
+ "cast": {
+  "rex": "@rex",
+  "gus": "@gus",
+  "leo": "@leo",
+  "zoe": "@zoe",
+  "noah": "@noah",
+  "pearl": "@pearl"
+ },
+ "shots": [
+  {
+   "say": "In Mii Town, elevators need *jokes*.",
+   "set": "elevator",
+   "time": "day",
+   "cam": "medium:rex",
+   "actors": [
+    {
+     "id": "rex",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "point",
+     "mood": "excited",
+     "face": 0
+    }
+   ],
+   "sfx": [
+    [
+     "bassboom",
+     0.05
+    ]
+   ]
+  },
+  {
+   "say": "It only moves… if you make it laugh.",
+   "set": "elevator",
+   "time": "day",
+   "cam": "close:rex",
+   "actors": [
+    {
+     "id": "rex",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "laugh",
+     "mood": "laugh",
+     "face": 0
+    }
+   ]
+  },
+  {
+   "say": "No joke, no ride.",
+   "set": "elevator",
+   "time": "day",
+   "cam": "face:rex",
+   "actors": [
+    {
+     "id": "rex",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "idle",
+     "mood": "smug",
+     "face": 0
+    }
+   ],
+   "pops": [
+    {
+     "text": "😂🛗",
+     "x": 0.5,
+     "y": 0.27,
+     "t": 0.25,
+     "size": 120
+    }
+   ]
+  },
+  {
+   "say": "Rex goes first.",
+   "set": "elevator",
+   "time": "day",
+   "cam": "medium:rex",
+   "actors": [
+    {
+     "id": "rex",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "talk",
+     "mood": "happy",
+     "face": 0
+    }
+   ]
+  },
+  {
+   "say": "Why did the chicken cross the road?",
+   "set": "elevator",
+   "time": "day",
+   "cam": "close:rex",
+   "actors": [
+    {
+     "id": "rex",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "talk",
+     "mood": "grin",
+     "face": 0
+    }
+   ],
+   "pops": [
+    {
+     "text": "🐔❓",
+     "x": 0.5,
+     "y": 0.27,
+     "t": 0.25,
+     "size": 120
+    }
+   ],
+   "noCheck": true
+  },
+  {
+   "say": "The elevator goes… down. To the basement.",
+   "set": "elevator",
+   "time": "day",
+   "cam": "face:rex",
+   "actors": [
+    {
+     "id": "rex",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "idle",
+     "mood": "surprised",
+     "face": 0
+    }
+   ],
+   "fx": [
+    {
+     "type": "shake",
+     "t": 0.2
+    }
+   ],
+   "sfx": [
+    [
+     "dun",
+     0.2
+    ]
+   ],
+   "pops": [
+    {
+     "text": "⬇️ B2",
+     "x": 0.5,
+     "y": 0.27,
+     "t": 0.25,
+     "size": 120
+    }
+   ]
+  },
+  {
+   "say": "Now everyone in Mii Town practices jokes.",
+   "set": "park",
+   "time": "day",
+   "cam": "wide",
+   "actors": [
+    {
+     "id": "gus",
+     "at": [
+      -1.4,
+      1.2
+     ],
+     "do": "talk",
+     "mood": "happy",
+     "face": 30
+    },
+    {
+     "id": "zoe",
+     "at": [
+      1.4,
+      1.2
+     ],
+     "do": "laugh",
+     "mood": "laugh",
+     "face": 330
+    }
+   ],
+   "crowd": {
+    "n": 10,
+    "area": [
+     -8,
+     -9,
+     8,
+     -3
+    ],
+    "do": "talk",
+    "mood": "happy",
+    "face": 0,
+    "seed": 21
+   }
+  },
+  {
+   "say": "Gus reads joke books on the way to work.",
+   "set": "park",
+   "time": "day",
+   "cam": "medium:gus",
+   "actors": [
+    {
+     "id": "gus",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "hold",
+     "mood": "think",
+     "face": 0,
+     "hold": "book"
+    }
+   ]
+  },
+  {
+   "say": "Leo writes his jokes on his arm.",
+   "set": "patio",
+   "time": "day",
+   "cam": "close:leo",
+   "actors": [
+    {
+     "id": "leo",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "hold",
+     "mood": "evil",
+     "face": 0,
+     "hold": "pen"
+    }
+   ],
+   "noCheck": true
+  },
+  {
+   "say": "Leo's joke? Floor ten. Instantly.",
+   "set": "elevator",
+   "time": "day",
+   "cam": "medium:leo",
+   "actors": [
+    {
+     "id": "leo",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "cheer",
+     "mood": "excited",
+     "face": 0
+    }
+   ],
+   "fx": [
+    {
+     "type": "confetti",
+     "t": 0.2
+    }
+   ],
+   "sfx": [
+    [
+     "ding",
+     0.2
+    ]
+   ],
+   "pops": [
+    {
+     "text": "⬆️ 10",
+     "x": 0.5,
+     "y": 0.27,
+     "t": 0.25,
+     "size": 120
+    }
+   ]
+  },
+  {
+   "say": "Gus tells the same joke… and gets stuck between floors.",
+   "set": "elevator",
+   "time": "day",
+   "cam": "medium:gus",
+   "actors": [
+    {
+     "id": "gus",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "facepalm",
+     "mood": "sad",
+     "face": 0
+    }
+   ],
+   "fx": [
+    {
+     "type": "shake",
+     "t": 0.3
+    }
+   ],
+   "pops": [
+    {
+     "text": "🛗😐",
+     "x": 0.5,
+     "y": 0.27,
+     "t": 0.25,
+     "size": 120
+    }
+   ]
+  },
+  {
+   "say": "So the line for the elevator gets longer… and longer.",
+   "set": "mall",
+   "time": "day",
+   "cam": "group",
+   "actors": [
+    {
+     "id": "rex",
+     "at": [
+      -1.7,
+      1.2
+     ],
+     "do": "idle",
+     "mood": "sad",
+     "face": 20
+    },
+    {
+     "id": "gus",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "idle",
+     "mood": "sad",
+     "face": 0
+    },
+    {
+     "id": "zoe",
+     "at": [
+      1.7,
+      1.2
+     ],
+     "do": "shrug",
+     "mood": "confused",
+     "face": 340
+    }
+   ]
+  },
+  {
+   "say": "Which joke would YOU tell? Comment below.",
+   "set": "hallway",
+   "time": "day",
+   "cam": "face:zoe",
+   "actors": [
+    {
+     "id": "zoe",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "think",
+     "mood": "think",
+     "face": 0
+    }
+   ]
+  },
+  {
+   "say": "Then Noah reads the manual.",
+   "set": "hallway",
+   "time": "day",
+   "cam": "close:noah",
+   "actors": [
+    {
+     "id": "noah",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "hold",
+     "mood": "think",
+     "face": 0,
+     "hold": "book"
+    }
+   ]
+  },
+  {
+   "say": "The elevator doesn't care about jokes at all.",
+   "set": "hallway",
+   "time": "day",
+   "cam": "face:noah",
+   "actors": [
+    {
+     "id": "noah",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "idle",
+     "mood": "surprised",
+     "face": 0
+    }
+   ],
+   "pops": [
+    {
+     "text": "📖❗",
+     "x": 0.5,
+     "y": 0.27,
+     "t": 0.25,
+     "size": 120
+    }
+   ]
+  },
+  {
+   "say": "It only listens to the *laughing*.",
+   "set": "hallway",
+   "time": "day",
+   "cam": "medium:noah",
+   "actors": [
+    {
+     "id": "noah",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "laugh",
+     "mood": "laugh",
+     "face": 0
+    }
+   ],
+   "pops": [
+    {
+     "text": "😂🔊",
+     "x": 0.5,
+     "y": 0.27,
+     "t": 0.25,
+     "size": 120
+    }
+   ]
+  },
+  {
+   "say": "That's why Grandma Pearl always gets to the top floor.",
+   "set": "elevator",
+   "time": "day",
+   "cam": "medium:pearl",
+   "actors": [
+    {
+     "id": "pearl",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "laugh",
+     "mood": "laugh",
+     "face": 0
+    }
+   ],
+   "sfx": [
+    [
+     "ding",
+     0.3
+    ]
+   ],
+   "pops": [
+    {
+     "text": "⬆️ TOP",
+     "x": 0.5,
+     "y": 0.27,
+     "t": 0.25,
+     "size": 110
+    }
+   ]
+  },
+  {
+   "say": "She laughs at her own jokes. Very loudly.",
+   "set": "elevator",
+   "time": "day",
+   "cam": "close:pearl",
+   "actors": [
+    {
+     "id": "pearl",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "laugh",
+     "mood": "laugh",
+     "face": 0
+    }
+   ],
+   "pops": [
+    {
+     "text": "👵😂😂",
+     "x": 0.5,
+     "y": 0.27,
+     "t": 0.25,
+     "size": 120
+    }
+   ]
+  },
+  {
+   "say": "Now the whole town laughs in the elevator.",
+   "set": "elevator",
+   "time": "day",
+   "cam": "group",
+   "actors": [
+    {
+     "id": "rex",
+     "at": [
+      -1.0,
+      1.2
+     ],
+     "do": "laugh",
+     "mood": "laugh",
+     "face": 20
+    },
+    {
+     "id": "pearl",
+     "at": [
+      1.0,
+      1.2
+     ],
+     "do": "laugh",
+     "mood": "laugh",
+     "face": 340
+    }
+   ]
+  },
+  {
+   "say": "Even at jokes that aren't funny.",
+   "set": "elevator",
+   "time": "day",
+   "cam": "close:gus",
+   "actors": [
+    {
+     "id": "gus",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "laugh",
+     "mood": "nervous",
+     "face": 0
+    }
+   ],
+   "noActCheck": true
+  },
+  {
+   "say": "But here's the twist…",
+   "set": "hallway",
+   "time": "day",
+   "cam": "face:rex",
+   "actors": [
+    {
+     "id": "rex",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "idle",
+     "mood": "surprised",
+     "face": 0
+    }
+   ],
+   "pause": 0.4,
+   "sfx": [
+    [
+     "riser",
+     0.1
+    ]
+   ]
+  },
+  {
+   "say": "there were stairs right next to it. The whole time.",
+   "set": "hallway",
+   "time": "day",
+   "cam": {
+    "type": "free",
+    "eye": [
+     1.6,
+     3.4,
+     9.8
+    ],
+    "look": [
+     -1.4,
+     2.0,
+     0.0
+    ]
+   },
+   "actors": [
+    {
+     "id": "rex",
+     "at": [
+      0.2,
+      1.6
+     ],
+     "do": "point",
+     "mood": "surprised",
+     "face": 300
+    }
+   ],
+   "props": [
+    {
+     "type": "stairs",
+     "at": [
+      -2.8,
+      0,
+      -0.4
+     ],
+     "ry": 270
+    }
+   ],
+   "sfx": [
+    [
+     "dun",
+     0.2
+    ]
+   ],
+   "pops": [
+    {
+     "text": "🪜👀",
+     "x": 0.5,
+     "y": 0.27,
+     "t": 0.25,
+     "size": 120
+    }
+   ],
+   "noCheck": true
+  },
+  {
+   "say": "Nobody in Mii Town has ever used them.",
+   "set": "hallway",
+   "time": "day",
+   "cam": "medium:rex",
+   "actors": [
+    {
+     "id": "rex",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "facepalm",
+     "mood": "sad",
+     "face": 0
+    }
+   ],
+   "props": [
+    {
+     "type": "stairs",
+     "at": [
+      -2.8,
+      0,
+      -0.4
+     ],
+     "ry": 270
+    }
+   ],
+   "noCheck": true
+  },
+  {
+   "say": "Would YOU take the stairs… or tell a joke?",
+   "set": "hallway",
+   "time": "day",
+   "cam": "medium:pearl",
+   "actors": [
+    {
+     "id": "pearl",
+     "at": [
+      0.6,
+      1.4
+     ],
+     "do": "shrug",
+     "mood": "smile",
+     "face": 330
+    }
+   ],
+   "props": [
+    {
+     "type": "stairs",
+     "at": [
+      -2.8,
+      0,
+      -0.4
+     ],
+     "ry": 270
+    }
+   ]
+  }
+ ]
+}
