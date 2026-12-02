@@ -558,5 +558,15 @@
   "plot": "older eggs, float test, into boiling water, ice bath, crack wide end, peel under water",
   "twist": "Rex eats every egg",
   "file": "howto_peel_egg.json"
+ },
+ {
+  "date": "2026-12-02",
+  "series": "MII TOWN WRONG ANSWERS",
+  "title": "Grandma Pearl Tries to Take a Selfie How Hard Can It Be",
+  "topic": "grandma takes a selfie",
+  "hook": "Pearl tries to take a selfie",
+  "plot": "wrong camera, nose photos, flash, selfie stick hits Rex, cat filter",
+  "twist": "blurry thumb photo gets a million likes, she becomes influencer",
+  "file": "wrong_selfie.json"
  }
 ]

@@ -1,0 +1,735 @@
+{
+ "title": "Pearl Takes a Selfie",
+ "engine": "v2",
+ "music": "funny",
+ "tts": {
+  "voice": "kokoro:af_heart",
+  "room": 0.05
+ },
+ "viral": {
+  "hook": "HOW HARD\nCAN IT BE? 🤳",
+  "series": "MII TOWN WRONG ANSWERS #2",
+  "cta": "YES or NO? 👇",
+  "mid": "What would YOU do first? 👇",
+  "midAt": 0.42,
+  "share": "Send this to your grandma 👵📱",
+  "loop": true
+ },
+ "meta": {
+  "title": "Grandma Pearl Tries to Take a Selfie… How Hard Can It Be? 🤳😂",
+  "slot": "17:00",
+  "description": "Wrong camera, nose photos, the flash, a selfie stick and a cat filter she can't turn off. And then… her thumb photo goes viral. Would YOU follow Grandma Pearl? 👇",
+  "hashtags": [
+   "miitown",
+   "funny",
+   "comedy",
+   "selfie",
+   "animation"
+  ],
+  "keywords": [
+   "grandma selfie",
+   "mii town",
+   "how hard can it be"
+  ],
+  "question": "Would YOU follow Grandma Pearl? 👇",
+  "language": "en"
+ },
+ "cast": {
+  "pearl": "@pearl",
+  "rex": "@rex"
+ },
+ "shots": [
+  {
+   "say": "Grandma Pearl tries to take a selfie.",
+   "set": "park",
+   "time": "day",
+   "cam": "medium:pearl",
+   "actors": [
+    {
+     "id": "pearl",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "hold",
+     "mood": "excited",
+     "face": 0,
+     "hold": "phone"
+    }
+   ]
+  },
+  {
+   "say": "How hard can it be?",
+   "set": "park",
+   "time": "day",
+   "cam": "face:pearl",
+   "actors": [
+    {
+     "id": "pearl",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "hold",
+     "mood": "smug",
+     "face": 0,
+     "hold": "phone"
+    }
+   ],
+   "pops": [
+    {
+     "text": "🤳😎",
+     "x": 0.5,
+     "y": 0.27,
+     "t": 0.25,
+     "size": 110
+    }
+   ]
+  },
+  {
+   "say": "Mistake one: the camera faces the wrong way.",
+   "set": "park",
+   "time": "day",
+   "cam": "medium:pearl",
+   "actors": [
+    {
+     "id": "pearl",
+     "at": [
+      0.6,
+      1.4
+     ],
+     "do": "hold",
+     "mood": "confused",
+     "face": 330,
+     "hold": "phone"
+    }
+   ],
+   "pops": [
+    {
+     "text": "1 ❌",
+     "x": 0.5,
+     "y": 0.27,
+     "t": 0.25,
+     "size": 110
+    }
+   ]
+  },
+  {
+   "say": "She takes fifty photos of a tree.",
+   "set": "park",
+   "time": "day",
+   "cam": "wide",
+   "actors": [
+    {
+     "id": "pearl",
+     "at": [
+      1.2,
+      1.6
+     ],
+     "do": "hold",
+     "mood": "happy",
+     "face": 300,
+     "hold": "phone"
+    }
+   ],
+   "pops": [
+    {
+     "text": "🌳📸 50",
+     "x": 0.5,
+     "y": 0.27,
+     "t": 0.25,
+     "size": 100
+    }
+   ]
+  },
+  {
+   "say": "The tree looks great. Pearl isn't in any of them.",
+   "set": "park",
+   "time": "day",
+   "cam": "close:pearl",
+   "actors": [
+    {
+     "id": "pearl",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "hold",
+     "mood": "confused",
+     "face": 0,
+     "hold": "phone"
+    }
+   ],
+   "pops": [
+    {
+     "text": "🌳✅ 👵❌",
+     "x": 0.5,
+     "y": 0.27,
+     "t": 0.25,
+     "size": 100
+    }
+   ]
+  },
+  {
+   "say": "Mistake two: she holds the phone way too close.",
+   "set": "park",
+   "time": "day",
+   "cam": "face:pearl",
+   "actors": [
+    {
+     "id": "pearl",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "hold",
+     "mood": "happy",
+     "face": 0,
+     "hold": "phone"
+    }
+   ],
+   "pops": [
+    {
+     "text": "2 ❌",
+     "x": 0.5,
+     "y": 0.27,
+     "t": 0.25,
+     "size": 110
+    }
+   ]
+  },
+  {
+   "say": "Every photo is just her nose.",
+   "set": "park",
+   "time": "day",
+   "cam": "close:pearl",
+   "actors": [
+    {
+     "id": "pearl",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "hold",
+     "mood": "surprised",
+     "face": 0,
+     "hold": "phone"
+    }
+   ],
+   "pops": [
+    {
+     "text": "👃📸",
+     "x": 0.5,
+     "y": 0.27,
+     "t": 0.25,
+     "size": 110
+    }
+   ]
+  },
+  {
+   "say": "Mistake three: she finds the flash.",
+   "set": "paris",
+   "time": "day",
+   "cam": "medium:pearl",
+   "actors": [
+    {
+     "id": "pearl",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "hold",
+     "mood": "excited",
+     "face": 0,
+     "hold": "phone"
+    }
+   ],
+   "fx": [
+    {
+     "type": "flash",
+     "t": 0.4
+    }
+   ],
+   "sfx": [
+    [
+     "ding",
+     0.4
+    ]
+   ],
+   "pops": [
+    {
+     "text": "3 ⚡",
+     "x": 0.5,
+     "y": 0.27,
+     "t": 0.25,
+     "size": 110
+    }
+   ]
+  },
+  {
+   "say": "Now she can't see anything for a minute.",
+   "set": "paris",
+   "time": "day",
+   "cam": "close:pearl",
+   "actors": [
+    {
+     "id": "pearl",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "wavearms",
+     "mood": "dizzy",
+     "face": 0
+    }
+   ],
+   "pops": [
+    {
+     "text": "😵✨",
+     "x": 0.5,
+     "y": 0.27,
+     "t": 0.25,
+     "size": 110
+    }
+   ]
+  },
+  {
+   "say": "What would YOU do first? Comment below.",
+   "set": "paris",
+   "time": "day",
+   "cam": "face:rex",
+   "actors": [
+    {
+     "id": "rex",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "shrug",
+     "mood": "confused",
+     "face": 0
+    }
+   ]
+  },
+  {
+   "say": "Mistake four: a selfie stick.",
+   "set": "stadium",
+   "time": "day",
+   "cam": "medium:pearl",
+   "actors": [
+    {
+     "id": "pearl",
+     "at": [
+      0.8,
+      1.4
+     ],
+     "do": "hold",
+     "mood": "happy",
+     "face": 330,
+     "hold": "broom"
+    }
+   ],
+   "pops": [
+    {
+     "text": "4 🦯",
+     "x": 0.5,
+     "y": 0.27,
+     "t": 0.25,
+     "size": 110
+    }
+   ],
+   "noCheck": true
+  },
+  {
+   "say": "She swings it around… and knocks Rex's hat off.",
+   "set": "stadium",
+   "time": "day",
+   "cam": "group",
+   "actors": [
+    {
+     "id": "pearl",
+     "at": [
+      -1.0,
+      1.2
+     ],
+     "do": "wave",
+     "mood": "excited",
+     "face": 30,
+     "hold": "broom"
+    },
+    {
+     "id": "rex",
+     "at": [
+      1.1,
+      1.2
+     ],
+     "do": "idle",
+     "mood": "surprised",
+     "face": 340
+    }
+   ],
+   "sfx": [
+    [
+     "bonk",
+     0.4
+    ]
+   ],
+   "pops": [
+    {
+     "text": "🎩💨",
+     "x": 0.5,
+     "y": 0.27,
+     "t": 0.25,
+     "size": 110
+    }
+   ],
+   "noCheck": true
+  },
+  {
+   "say": "Rex is not amused.",
+   "set": "stadium",
+   "time": "day",
+   "cam": "face:rex",
+   "actors": [
+    {
+     "id": "rex",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "idle",
+     "mood": "angry",
+     "face": 0
+    }
+   ]
+  },
+  {
+   "say": "Mistake five: she turns on a filter.",
+   "set": "beach",
+   "time": "day",
+   "cam": "medium:pearl",
+   "actors": [
+    {
+     "id": "pearl",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "hold",
+     "mood": "happy",
+     "face": 0,
+     "hold": "phone"
+    }
+   ],
+   "pops": [
+    {
+     "text": "5 🐱",
+     "x": 0.5,
+     "y": 0.27,
+     "t": 0.25,
+     "size": 110
+    }
+   ]
+  },
+  {
+   "say": "Now she's a cat. And she can't turn it off.",
+   "set": "beach",
+   "time": "day",
+   "cam": "close:pearl",
+   "actors": [
+    {
+     "id": "pearl",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "hold",
+     "mood": "panic",
+     "face": 0,
+     "hold": "phone"
+    }
+   ],
+   "pops": [
+    {
+     "text": "😺😺😺",
+     "x": 0.5,
+     "y": 0.27,
+     "t": 0.25,
+     "size": 110
+    }
+   ],
+   "noCheck": true
+  },
+  {
+   "say": "In the end, she posts one photo of her thumb.",
+   "set": "beach",
+   "time": "day",
+   "cam": "medium:pearl",
+   "actors": [
+    {
+     "id": "pearl",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "hold",
+     "mood": "sad",
+     "face": 0,
+     "hold": "phone"
+    }
+   ],
+   "sfx": [
+    [
+     "dun",
+     0.2
+    ]
+   ],
+   "pops": [
+    {
+     "text": "👍📸",
+     "x": 0.5,
+     "y": 0.27,
+     "t": 0.25,
+     "size": 110
+    }
+   ]
+  },
+  {
+   "say": "Just a big, blurry thumb.",
+   "set": "beach",
+   "time": "day",
+   "cam": "face:pearl",
+   "actors": [
+    {
+     "id": "pearl",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "idle",
+     "mood": "sad",
+     "face": 0
+    }
+   ],
+   "pops": [
+    {
+     "text": "👍😶",
+     "x": 0.5,
+     "y": 0.27,
+     "t": 0.25,
+     "size": 110
+    }
+   ]
+  },
+  {
+   "say": "Rex says it's the worst selfie he has ever seen.",
+   "set": "beach",
+   "time": "day",
+   "cam": "close:rex",
+   "actors": [
+    {
+     "id": "rex",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "facepalm",
+     "mood": "disgust",
+     "face": 0
+    }
+   ]
+  },
+  {
+   "say": "The next morning, her phone won't stop buzzing.",
+   "set": "park",
+   "time": "day",
+   "cam": "close:pearl",
+   "actors": [
+    {
+     "id": "pearl",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "hold",
+     "mood": "surprised",
+     "face": 0,
+     "hold": "phone"
+    }
+   ],
+   "sfx": [
+    [
+     "buzz",
+     0.1
+    ],
+    [
+     "buzz",
+     0.4
+    ]
+   ],
+   "pops": [
+    {
+     "text": "📳📳📳",
+     "x": 0.5,
+     "y": 0.27,
+     "t": 0.25,
+     "size": 110
+    }
+   ]
+  },
+  {
+   "say": "The thumb photo has a million likes.",
+   "set": "park",
+   "time": "day",
+   "cam": "face:pearl",
+   "actors": [
+    {
+     "id": "pearl",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "hold",
+     "mood": "excited",
+     "face": 0,
+     "hold": "phone"
+    }
+   ],
+   "fx": [
+    {
+     "type": "confetti",
+     "t": 0.2
+    }
+   ],
+   "sfx": [
+    [
+     "tada",
+     0.2
+    ]
+   ],
+   "pops": [
+    {
+     "text": "1M ❤️",
+     "x": 0.5,
+     "y": 0.27,
+     "t": 0.25,
+     "size": 120
+    }
+   ]
+  },
+  {
+   "say": "Everyone in Mii Town now posts thumb selfies.",
+   "set": "park",
+   "time": "day",
+   "cam": "wide",
+   "actors": [
+    {
+     "id": "pearl",
+     "at": [
+      0,
+      1.6
+     ],
+     "do": "cheer",
+     "mood": "excited",
+     "face": 0
+    }
+   ],
+   "crowd": {
+    "n": 12,
+    "area": [
+     -9,
+     -10,
+     9,
+     -3
+    ],
+    "do": "cheer",
+    "mood": "happy",
+    "face": 0,
+    "seed": 44
+   },
+   "pops": [
+    {
+     "text": "👍👍👍",
+     "x": 0.5,
+     "y": 0.27,
+     "t": 0.25,
+     "size": 110
+    }
+   ]
+  },
+  {
+   "say": "Pearl is now Mii Town's biggest influencer.",
+   "set": "park",
+   "time": "day",
+   "cam": "medium:pearl",
+   "actors": [
+    {
+     "id": "pearl",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "hold",
+     "mood": "smug",
+     "face": 0,
+     "hold": "phone"
+    }
+   ],
+   "pops": [
+    {
+     "text": "👑📱",
+     "x": 0.5,
+     "y": 0.27,
+     "t": 0.25,
+     "size": 110
+    }
+   ]
+  },
+  {
+   "say": "She still can't turn off the cat filter.",
+   "set": "park",
+   "time": "day",
+   "cam": "close:pearl",
+   "actors": [
+    {
+     "id": "pearl",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "shrug",
+     "mood": "happy",
+     "face": 0
+    }
+   ],
+   "pops": [
+    {
+     "text": "😺",
+     "x": 0.5,
+     "y": 0.27,
+     "t": 0.25,
+     "size": 110
+    }
+   ],
+   "noCheck": true
+  },
+  {
+   "say": "Would YOU follow Grandma Pearl?",
+   "set": "park",
+   "time": "day",
+   "cam": "close:rex",
+   "actors": [
+    {
+     "id": "rex",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "wink",
+     "mood": "smug",
+     "face": 0
+    }
+   ]
+  }
+ ]
+}
