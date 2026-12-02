@@ -1,0 +1,926 @@
+{
+ "title": "How to peel an egg perfectly",
+ "engine": "v2",
+ "music": "happy",
+ "tts": {
+  "voice": "kokoro:af_heart",
+  "room": 0.05
+ },
+ "viral": {
+  "hook": "EGGS NEVER\nPEEL RIGHT? 🥚",
+  "series": "MII TOWN HOW TO #4",
+  "cta": "Next how-to? 👇",
+  "mid": "Did you know this? 👇",
+  "midAt": 0.62,
+  "share": "Send this to someone who hates peeling eggs 🥚",
+  "loop": true
+ },
+ "meta": {
+  "title": "How to Peel an Egg Perfectly Every Time 🥚 (The Shell Slides Off!)",
+  "slot": "12:30",
+  "description": "Use eggs that are 1–2 weeks old, lower them into boiling water, cool them in ice water, crack the wide end first and peel under water. The shell slides right off! Did you know this? 👇",
+  "hashtags": [
+   "howto",
+   "kitchenhacks",
+   "lifehacks",
+   "eggs",
+   "miitown"
+  ],
+  "keywords": [
+   "how to peel an egg",
+   "egg peeling hack",
+   "hard boiled eggs"
+  ],
+  "question": "What should we show next? 👇",
+  "language": "en"
+ },
+ "cast": {
+  "leo": "@leo",
+  "gus": "@gus",
+  "rex": "@rex"
+ },
+ "shots": [
+  {
+   "say": "Leo spent ten minutes peeling one egg.",
+   "set": "kitchen",
+   "time": "day",
+   "cam": "close:leo",
+   "actors": [
+    {
+     "id": "leo",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "hold",
+     "mood": "angry",
+     "face": 0,
+     "hold": {
+      "type": "egg",
+      "color": "#f4ede0",
+      "s": 0.5
+     }
+    }
+   ],
+   "pops": [
+    {
+     "text": "🥚😤",
+     "x": 0.5,
+     "y": 0.27,
+     "t": 0.25,
+     "size": 110
+    }
+   ]
+  },
+  {
+   "say": "Half the egg came off with the shell. Again.",
+   "set": "kitchen",
+   "time": "day",
+   "cam": "face:leo",
+   "actors": [
+    {
+     "id": "leo",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "hold",
+     "mood": "sad",
+     "face": 0,
+     "hold": {
+      "type": "egg",
+      "color": "#f4ede0",
+      "s": 0.5
+     }
+    }
+   ],
+   "sfx": [
+    [
+     "dun",
+     0.2
+    ]
+   ],
+   "pops": [
+    {
+     "text": "🥚💔",
+     "x": 0.5,
+     "y": 0.27,
+     "t": 0.25,
+     "size": 110
+    }
+   ]
+  },
+  {
+   "say": "Baker Gus peels eggs every morning.",
+   "set": "kitchen",
+   "time": "day",
+   "cam": "group",
+   "actors": [
+    {
+     "id": "leo",
+     "at": [
+      -1.0,
+      1.2
+     ],
+     "do": "idle",
+     "mood": "sad",
+     "face": 30
+    },
+    {
+     "id": "gus",
+     "at": [
+      1.0,
+      1.4
+     ],
+     "do": "nod",
+     "mood": "confident",
+     "face": 330,
+     "hold": {
+      "type": "egg",
+      "color": "#f4ede0",
+      "s": 0.5
+     }
+    }
+   ]
+  },
+  {
+   "say": "Step one: use eggs that are one or two weeks old.",
+   "set": "mall",
+   "time": "day",
+   "cam": "medium:gus",
+   "actors": [
+    {
+     "id": "gus",
+     "at": [
+      1.2,
+      1.4
+     ],
+     "do": "hold",
+     "mood": "confident",
+     "face": 320,
+     "hold": {
+      "type": "egg",
+      "color": "#f4ede0",
+      "s": 0.5
+     }
+    }
+   ],
+   "pops": [
+    {
+     "text": "STEP 1 📅",
+     "x": 0.5,
+     "y": 0.25,
+     "t": 0.05,
+     "size": 110,
+     "dur": 3.2,
+     "rise": 0
+    }
+   ],
+   "noCheck": true
+  },
+  {
+   "say": "Older eggs have a bigger air pocket, so the shell lets go more easily.",
+   "set": "mall",
+   "time": "day",
+   "cam": "close:gus",
+   "actors": [
+    {
+     "id": "gus",
+     "at": [
+      1.2,
+      1.4
+     ],
+     "do": "talk",
+     "mood": "smug",
+     "face": 320,
+     "hold": {
+      "type": "egg",
+      "color": "#f4ede0",
+      "s": 0.5
+     }
+    }
+   ],
+   "pops": [
+    {
+     "text": "🥚💨",
+     "x": 0.5,
+     "y": 0.27,
+     "t": 0.25,
+     "size": 110
+    }
+   ]
+  },
+  {
+   "say": "Quick test: put the egg in water.",
+   "set": "mall",
+   "time": "day",
+   "cam": "medium:gus",
+   "actors": [
+    {
+     "id": "gus",
+     "at": [
+      1.2,
+      1.4
+     ],
+     "do": "point",
+     "mood": "happy",
+     "face": 320
+    }
+   ],
+   "props": [
+    {
+     "type": "water",
+     "at": [
+      -0.6,
+      0,
+      1.0
+     ],
+     "r": 0.9
+    }
+   ],
+   "noCheck": true
+  },
+  {
+   "say": "If the wide end floats up a little, it's perfect for boiling.",
+   "set": "mall",
+   "time": "day",
+   "cam": "close:leo",
+   "actors": [
+    {
+     "id": "leo",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "idle",
+     "mood": "surprised",
+     "face": 0
+    }
+   ],
+   "pops": [
+    {
+     "text": "🥚⬆️✅",
+     "x": 0.5,
+     "y": 0.27,
+     "t": 0.25,
+     "size": 110
+    }
+   ]
+  },
+  {
+   "say": "Step two: lower the eggs gently into boiling water.",
+   "set": "kitchen",
+   "time": "day",
+   "cam": "medium:gus",
+   "actors": [
+    {
+     "id": "gus",
+     "at": [
+      1.2,
+      1.4
+     ],
+     "do": "hold",
+     "mood": "think",
+     "face": 320,
+     "hold": {
+      "type": "egg",
+      "color": "#f4ede0",
+      "s": 0.5
+     }
+    }
+   ],
+   "props": [
+    {
+     "type": "egg",
+     "at": [
+      -0.8,
+      2.43,
+      0.3
+     ],
+     "color": "#f4ede0",
+     "s": 0.45
+    },
+    {
+     "type": "egg",
+     "at": [
+      -0.4,
+      2.43,
+      0.4
+     ],
+     "color": "#f4ede0",
+     "s": 0.45
+    },
+    {
+     "type": "egg",
+     "at": [
+      0.0,
+      2.43,
+      0.3
+     ],
+     "color": "#f4ede0",
+     "s": 0.45
+    }
+   ],
+   "pops": [
+    {
+     "text": "STEP 2 ♨️",
+     "x": 0.5,
+     "y": 0.25,
+     "t": 0.05,
+     "size": 110,
+     "dur": 3.2,
+     "rise": 0
+    }
+   ],
+   "noCheck": true
+  },
+  {
+   "say": "Step three: straight into ice water when they're done.",
+   "set": "kitchen",
+   "time": "day",
+   "cam": "medium:gus",
+   "actors": [
+    {
+     "id": "gus",
+     "at": [
+      1.2,
+      1.4
+     ],
+     "do": "point",
+     "mood": "confident",
+     "face": 320
+    }
+   ],
+   "props": [
+    {
+     "type": "egg",
+     "at": [
+      -0.8,
+      2.43,
+      0.3
+     ],
+     "color": "#f4ede0",
+     "s": 0.45
+    },
+    {
+     "type": "egg",
+     "at": [
+      -0.4,
+      2.43,
+      0.4
+     ],
+     "color": "#f4ede0",
+     "s": 0.45
+    },
+    {
+     "type": "egg",
+     "at": [
+      0.0,
+      2.43,
+      0.3
+     ],
+     "color": "#f4ede0",
+     "s": 0.45
+    }
+   ],
+   "pops": [
+    {
+     "text": "STEP 3 🧊",
+     "x": 0.5,
+     "y": 0.25,
+     "t": 0.05,
+     "size": 110,
+     "dur": 3.2,
+     "rise": 0
+    }
+   ],
+   "noCheck": true
+  },
+  {
+   "say": "The cold makes the egg white shrink away from the shell.",
+   "set": "kitchen",
+   "time": "day",
+   "cam": "close:gus",
+   "actors": [
+    {
+     "id": "gus",
+     "at": [
+      1.2,
+      1.4
+     ],
+     "do": "nod",
+     "mood": "smug",
+     "face": 320
+    }
+   ],
+   "props": [
+    {
+     "type": "egg",
+     "at": [
+      -0.8,
+      2.43,
+      0.3
+     ],
+     "color": "#f4ede0",
+     "s": 0.45
+    },
+    {
+     "type": "egg",
+     "at": [
+      -0.4,
+      2.43,
+      0.4
+     ],
+     "color": "#f4ede0",
+     "s": 0.45
+    },
+    {
+     "type": "egg",
+     "at": [
+      0.0,
+      2.43,
+      0.3
+     ],
+     "color": "#f4ede0",
+     "s": 0.45
+    }
+   ],
+   "pops": [
+    {
+     "text": "🥚🧊",
+     "x": 0.5,
+     "y": 0.27,
+     "t": 0.25,
+     "size": 110
+    }
+   ]
+  },
+  {
+   "say": "Step four: tap the wide end first, then crack it all over.",
+   "set": "kitchen",
+   "time": "day",
+   "cam": "medium:leo",
+   "actors": [
+    {
+     "id": "leo",
+     "at": [
+      0.8,
+      1.4
+     ],
+     "do": "hold",
+     "mood": "think",
+     "face": 320,
+     "hold": {
+      "type": "egg",
+      "color": "#f4ede0",
+      "s": 0.5
+     }
+    }
+   ],
+   "props": [
+    {
+     "type": "egg",
+     "at": [
+      -0.8,
+      2.43,
+      0.3
+     ],
+     "color": "#f4ede0",
+     "s": 0.45
+    },
+    {
+     "type": "egg",
+     "at": [
+      -0.4,
+      2.43,
+      0.4
+     ],
+     "color": "#f4ede0",
+     "s": 0.45
+    },
+    {
+     "type": "egg",
+     "at": [
+      0.0,
+      2.43,
+      0.3
+     ],
+     "color": "#f4ede0",
+     "s": 0.45
+    }
+   ],
+   "pops": [
+    {
+     "text": "STEP 4 🔨",
+     "x": 0.5,
+     "y": 0.25,
+     "t": 0.05,
+     "size": 110,
+     "dur": 3.2,
+     "rise": 0
+    }
+   ],
+   "sfx": [
+    [
+     "tick",
+     0.3
+    ],
+    [
+     "tick",
+     0.5
+    ]
+   ],
+   "noCheck": true
+  },
+  {
+   "say": "Step five: peel it under water, starting at the wide end.",
+   "set": "kitchen",
+   "time": "day",
+   "cam": "close:leo",
+   "actors": [
+    {
+     "id": "leo",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "hold",
+     "mood": "happy",
+     "face": 0,
+     "hold": {
+      "type": "egg",
+      "color": "#f4ede0",
+      "s": 0.5
+     }
+    }
+   ],
+   "props": [
+    {
+     "type": "egg",
+     "at": [
+      -0.8,
+      2.43,
+      0.3
+     ],
+     "color": "#f4ede0",
+     "s": 0.45
+    },
+    {
+     "type": "egg",
+     "at": [
+      -0.4,
+      2.43,
+      0.4
+     ],
+     "color": "#f4ede0",
+     "s": 0.45
+    },
+    {
+     "type": "egg",
+     "at": [
+      0.0,
+      2.43,
+      0.3
+     ],
+     "color": "#f4ede0",
+     "s": 0.45
+    }
+   ],
+   "pops": [
+    {
+     "text": "STEP 5 💧",
+     "x": 0.5,
+     "y": 0.25,
+     "t": 0.05,
+     "size": 110,
+     "dur": 3.2,
+     "rise": 0
+    }
+   ],
+   "noCheck": true
+  },
+  {
+   "say": "Water gets under the skin, and the shell slides right off.",
+   "set": "kitchen",
+   "time": "day",
+   "cam": "face:leo",
+   "actors": [
+    {
+     "id": "leo",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "hold",
+     "mood": "excited",
+     "face": 0,
+     "hold": {
+      "type": "egg",
+      "color": "#f4ede0",
+      "s": 0.5
+     }
+    }
+   ],
+   "fx": [
+    {
+     "type": "sparkle",
+     "t": 0.3
+    }
+   ],
+   "sfx": [
+    [
+     "ding",
+     0.3
+    ]
+   ],
+   "pops": [
+    {
+     "text": "✨🥚✨",
+     "x": 0.5,
+     "y": 0.27,
+     "t": 0.25,
+     "size": 110
+    }
+   ]
+  },
+  {
+   "say": "Did you know this trick?",
+   "set": "kitchen",
+   "time": "day",
+   "cam": "close:gus",
+   "actors": [
+    {
+     "id": "gus",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "wink",
+     "mood": "smug",
+     "face": 0
+    }
+   ]
+  },
+  {
+   "say": "Leo peels the whole box in two minutes.",
+   "set": "patio",
+   "time": "day",
+   "cam": "medium:leo",
+   "actors": [
+    {
+     "id": "leo",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "cheer",
+     "mood": "excited",
+     "face": 0
+    }
+   ],
+   "props": [
+    {
+     "type": "table",
+     "at": [
+      -1.4,
+      0,
+      0.6
+     ]
+    },
+    {
+     "type": "egg",
+     "at": [
+      -1.8,
+      2.43,
+      0.5
+     ],
+     "color": "#f4ede0",
+     "s": 0.45
+    },
+    {
+     "type": "egg",
+     "at": [
+      -1.4,
+      2.43,
+      0.7
+     ],
+     "color": "#f4ede0",
+     "s": 0.45
+    },
+    {
+     "type": "egg",
+     "at": [
+      -1.0,
+      2.43,
+      0.5
+     ],
+     "color": "#f4ede0",
+     "s": 0.45
+    }
+   ],
+   "pops": [
+    {
+     "text": "2 MIN ⏱️",
+     "x": 0.5,
+     "y": 0.27,
+     "t": 0.25,
+     "size": 100
+    }
+   ]
+  },
+  {
+   "say": "Perfect eggs for the picnic.",
+   "set": "patio",
+   "time": "day",
+   "cam": "group",
+   "actors": [
+    {
+     "id": "leo",
+     "at": [
+      -1.0,
+      1.2
+     ],
+     "do": "cheer",
+     "mood": "happy",
+     "face": 20,
+     "hold": {
+      "type": "egg",
+      "color": "#f4ede0",
+      "s": 0.5
+     }
+    },
+    {
+     "id": "gus",
+     "at": [
+      1.0,
+      1.4
+     ],
+     "do": "cheer",
+     "mood": "happy",
+     "face": 340,
+     "hold": {
+      "type": "egg",
+      "color": "#f4ede0",
+      "s": 0.5
+     }
+    }
+   ],
+   "fx": [
+    {
+     "type": "confetti",
+     "t": 0.2
+    }
+   ]
+  },
+  {
+   "say": "Then Rex walks by…",
+   "set": "backyard",
+   "time": "day",
+   "cam": "medium:rex",
+   "actors": [
+    {
+     "id": "rex",
+     "at": [
+      0,
+      1.4
+     ],
+     "do": "walk",
+     "mood": "happy",
+     "face": 270,
+     "path": [
+      [
+       2.4,
+       1.4
+      ],
+      [
+       0.4,
+       1.4
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "say": "and eats every single one.",
+   "set": "backyard",
+   "time": "day",
+   "cam": "face:rex",
+   "actors": [
+    {
+     "id": "rex",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "hold",
+     "mood": "happy",
+     "face": 0,
+     "hold": {
+      "type": "egg",
+      "color": "#f4ede0",
+      "s": 0.5
+     }
+    }
+   ],
+   "sfx": [
+    [
+     "boing",
+     0.2
+    ]
+   ],
+   "pops": [
+    {
+     "text": "😋🥚🥚🥚",
+     "x": 0.5,
+     "y": 0.27,
+     "t": 0.25,
+     "size": 110
+    }
+   ],
+   "noActCheck": true
+  },
+  {
+   "say": "Leo has to start all over again.",
+   "set": "patio",
+   "time": "day",
+   "cam": "close:leo",
+   "actors": [
+    {
+     "id": "leo",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "facepalm",
+     "mood": "angry",
+     "face": 0
+    }
+   ],
+   "sfx": [
+    [
+     "dun",
+     0.2
+    ]
+   ]
+  },
+  {
+   "say": "This time, he hides the eggs from Rex first.",
+   "set": "patio",
+   "time": "day",
+   "cam": "medium:leo",
+   "actors": [
+    {
+     "id": "leo",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "hold",
+     "mood": "evil",
+     "face": 0,
+     "hold": {
+      "type": "egg",
+      "color": "#f4ede0",
+      "s": 0.5
+     }
+    }
+   ]
+  },
+  {
+   "say": "At least now he knows how.",
+   "set": "patio",
+   "time": "day",
+   "cam": "medium:leo",
+   "actors": [
+    {
+     "id": "leo",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "shrug",
+     "mood": "smile",
+     "face": 0
+    }
+   ]
+  },
+  {
+   "say": "What should we show you next?",
+   "set": "patio",
+   "time": "day",
+   "cam": "close:gus",
+   "actors": [
+    {
+     "id": "gus",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "shrug",
+     "mood": "smile",
+     "face": 0
+    }
+   ]
+  }
+ ]
+}

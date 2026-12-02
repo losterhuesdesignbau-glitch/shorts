@@ -548,5 +548,15 @@
   "plot": "bad joke basement, Leo floor ten, Gus stuck, long line, manual says it listens to laughing, Pearl laughs at own jokes",
   "twist": "there were stairs right next to it the whole time",
   "file": "mii_laughing_elevator.json"
+ },
+ {
+  "date": "2026-12-02",
+  "series": "MII TOWN HOW TO",
+  "title": "How to Peel an Egg Perfectly Every Time",
+  "topic": "peeling hard boiled eggs",
+  "hook": "ten minutes peeling one egg",
+  "plot": "older eggs, float test, into boiling water, ice bath, crack wide end, peel under water",
+  "twist": "Rex eats every egg",
+  "file": "howto_peel_egg.json"
  }
 ]
