@@ -568,5 +568,15 @@
   "plot": "wrong camera, nose photos, flash, selfie stick hits Rex, cat filter",
   "twist": "blurry thumb photo gets a million likes, she becomes influencer",
   "file": "wrong_selfie.json"
+ },
+ {
+  "date": "2026-12-02",
+  "series": "WHAT IF",
+  "title": "What If Earth Stopped Spinning",
+  "topic": "earth stops rotating",
+  "hook": "what if earth stopped spinning",
+  "plot": "1600 km/h at equator, day lasts a year, oceans to poles, giant equator continent",
+  "twist": "earth is slowing down a few ms per century (moon brake)",
+  "file": "whatif_earth_spin.json"
  }
 ]

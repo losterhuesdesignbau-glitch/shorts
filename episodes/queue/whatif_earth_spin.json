@@ -1,0 +1,645 @@
+{
+ "title": "What if Earth stopped spinning",
+ "engine": "v2",
+ "music": "epic",
+ "tts": {
+  "voice": "kokoro:af_heart",
+  "room": 0.05
+ },
+ "viral": {
+  "hook": "WHAT IF EARTH\nSTOPPED? 🌍",
+  "series": "WHAT IF #2",
+  "cta": "Next what-if? 👇",
+  "mid": "Day side or night side? 👇",
+  "midAt": 0.45,
+  "share": "Send this to someone who loves space 🌍",
+  "loop": true
+ },
+ "meta": {
+  "title": "What If Earth Stopped Spinning? 🌍😱",
+  "slot": "20:00",
+  "description": "A day would last a whole year – six months of sun, six months of night. The oceans would flow to the poles and a giant continent would rise around the equator. And the twist: Earth IS slowing down. Day side or night side? 👇",
+  "hashtags": [
+   "whatif",
+   "science",
+   "space",
+   "earth",
+   "miitown"
+  ],
+  "keywords": [
+   "what if earth stopped spinning",
+   "earth rotation",
+   "space what if"
+  ],
+  "question": "Day side or night side? 👇",
+  "language": "en"
+ },
+ "cast": {
+  "noah": "@noah",
+  "pearl": "@pearl",
+  "leo": "@leo",
+  "rex": "@rex"
+ },
+ "shots": [
+  {
+   "say": "What if Earth just… stopped spinning?",
+   "set": "backyard",
+   "time": "day",
+   "cam": "face:noah",
+   "actors": [
+    {
+     "id": "noah",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "idle",
+     "mood": "surprised",
+     "face": 0
+    }
+   ],
+   "sfx": [
+    [
+     "bassboom",
+     0.05
+    ]
+   ],
+   "pops": [
+    {
+     "text": "🌍🛑",
+     "x": 0.5,
+     "y": 0.27,
+     "t": 0.25,
+     "size": 110
+    }
+   ]
+  },
+  {
+   "say": "Right now, the ground at the equator moves about sixteen hundred kilometers an hour.",
+   "set": "backyard",
+   "time": "day",
+   "cam": "medium:noah",
+   "actors": [
+    {
+     "id": "noah",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "point",
+     "mood": "think",
+     "face": 0
+    }
+   ],
+   "pops": [
+    {
+     "text": "1600 KM/H 🌍",
+     "x": 0.5,
+     "y": 0.27,
+     "t": 0.25,
+     "size": 90
+    }
+   ]
+  },
+  {
+   "say": "You just don't feel it.",
+   "set": "backyard",
+   "time": "day",
+   "cam": "close:rex",
+   "actors": [
+    {
+     "id": "rex",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "shrug",
+     "mood": "confused",
+     "face": 0
+    }
+   ]
+  },
+  {
+   "say": "If it stopped suddenly, everything not attached would keep flying east.",
+   "set": "stadium",
+   "time": "day",
+   "cam": "wide",
+   "actors": [
+    {
+     "id": "rex",
+     "at": [
+      0,
+      1.6
+     ],
+     "do": "wavearms",
+     "mood": "panic",
+     "face": 0
+    }
+   ],
+   "fx": [
+    {
+     "type": "shake",
+     "t": 0.1
+    }
+   ],
+   "sfx": [
+    [
+     "whoosh",
+     0.2
+    ]
+   ],
+   "pops": [
+    {
+     "text": "💨➡️",
+     "x": 0.5,
+     "y": 0.27,
+     "t": 0.25,
+     "size": 110
+    }
+   ]
+  },
+  {
+   "say": "Air, water, houses… all of it.",
+   "set": "stadium",
+   "time": "day",
+   "cam": "medium:rex",
+   "actors": [
+    {
+     "id": "rex",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "idle",
+     "mood": "scared",
+     "face": 0
+    }
+   ],
+   "pops": [
+    {
+     "text": "🌊🏠💨",
+     "x": 0.5,
+     "y": 0.27,
+     "t": 0.25,
+     "size": 110
+    }
+   ]
+  },
+  {
+   "say": "So let's say it slows down… very gently.",
+   "set": "danceroom",
+   "time": "day",
+   "cam": "close:noah",
+   "actors": [
+    {
+     "id": "noah",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "nod",
+     "mood": "confident",
+     "face": 0
+    }
+   ],
+   "pause": 0.2
+  },
+  {
+   "say": "First change: one day would last a whole year.",
+   "set": "danceroom",
+   "time": "day",
+   "cam": "medium:noah",
+   "actors": [
+    {
+     "id": "noah",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "point",
+     "mood": "surprised",
+     "face": 0
+    }
+   ],
+   "pops": [
+    {
+     "text": "1 DAY = 1 YEAR",
+     "x": 0.5,
+     "y": 0.27,
+     "t": 0.25,
+     "size": 90
+    }
+   ]
+  },
+  {
+   "say": "Six months of sunshine…",
+   "set": "paris",
+   "time": "day",
+   "cam": "wide",
+   "actors": [
+    {
+     "id": "leo",
+     "at": [
+      0,
+      1.6
+     ],
+     "do": "cheer",
+     "mood": "happy",
+     "face": 0
+    }
+   ],
+   "pops": [
+    {
+     "text": "☀️ 6 MONTHS",
+     "x": 0.5,
+     "y": 0.27,
+     "t": 0.25,
+     "size": 100
+    }
+   ]
+  },
+  {
+   "say": "then six months of night.",
+   "set": "snowyard",
+   "time": "night",
+   "cam": "wide",
+   "actors": [
+    {
+     "id": "leo",
+     "at": [
+      0,
+      1.6
+     ],
+     "do": "idle",
+     "mood": "scared",
+     "face": 0
+    }
+   ],
+   "fx": [
+    {
+     "type": "snow",
+     "t": 0
+    }
+   ],
+   "pops": [
+    {
+     "text": "🌙 6 MONTHS",
+     "x": 0.5,
+     "y": 0.27,
+     "t": 0.25,
+     "size": 100
+    }
+   ]
+  },
+  {
+   "say": "Would YOU rather live on the day side or the night side?",
+   "set": "mall",
+   "time": "day",
+   "cam": "close:pearl",
+   "actors": [
+    {
+     "id": "pearl",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "think",
+     "mood": "think",
+     "face": 0
+    }
+   ]
+  },
+  {
+   "say": "Your birthday party would be one very, very long day.",
+   "set": "paris",
+   "time": "day",
+   "cam": "close:leo",
+   "actors": [
+    {
+     "id": "leo",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "cheer",
+     "mood": "excited",
+     "face": 0
+    }
+   ],
+   "pops": [
+    {
+     "text": "🎂☀️",
+     "x": 0.5,
+     "y": 0.27,
+     "t": 0.25,
+     "size": 110
+    }
+   ]
+  },
+  {
+   "say": "Second change: the oceans.",
+   "set": "danceroom",
+   "time": "day",
+   "cam": "medium:noah",
+   "actors": [
+    {
+     "id": "noah",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "point",
+     "mood": "think",
+     "face": 0
+    }
+   ]
+  },
+  {
+   "say": "Earth's spin pushes water out toward the equator.",
+   "set": "danceroom",
+   "time": "day",
+   "cam": "close:noah",
+   "actors": [
+    {
+     "id": "noah",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "talk",
+     "mood": "think",
+     "face": 0
+    }
+   ],
+   "pops": [
+    {
+     "text": "🌊↔️",
+     "x": 0.5,
+     "y": 0.27,
+     "t": 0.25,
+     "size": 110
+    }
+   ]
+  },
+  {
+   "say": "Without it, the oceans would flow to the poles.",
+   "set": "danceroom",
+   "time": "day",
+   "cam": "face:noah",
+   "actors": [
+    {
+     "id": "noah",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "idle",
+     "mood": "surprised",
+     "face": 0
+    }
+   ],
+   "pops": [
+    {
+     "text": "🌊⬆️⬇️",
+     "x": 0.5,
+     "y": 0.27,
+     "t": 0.25,
+     "size": 110
+    }
+   ]
+  },
+  {
+   "say": "And one giant new continent would rise around the middle of the planet.",
+   "set": "danceroom",
+   "time": "day",
+   "cam": "medium:noah",
+   "actors": [
+    {
+     "id": "noah",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "wavearms",
+     "mood": "excited",
+     "face": 0
+    }
+   ],
+   "fx": [
+    {
+     "type": "shake",
+     "t": 0.3
+    }
+   ],
+   "pops": [
+    {
+     "text": "🌍⛰️",
+     "x": 0.5,
+     "y": 0.27,
+     "t": 0.25,
+     "size": 110
+    }
+   ],
+   "noActCheck": true
+  },
+  {
+   "say": "You could walk from Africa to South America.",
+   "set": "backyard",
+   "time": "day",
+   "cam": "wide",
+   "actors": [
+    {
+     "id": "leo",
+     "at": [
+      0,
+      1.6
+     ],
+     "do": "walk",
+     "mood": "excited",
+     "face": 90,
+     "path": [
+      [
+       -2.4,
+       1.6
+      ],
+      [
+       2.0,
+       1.6
+      ]
+     ]
+    }
+   ],
+   "pops": [
+    {
+     "text": "🚶🌍",
+     "x": 0.5,
+     "y": 0.27,
+     "t": 0.25,
+     "size": 110
+    }
+   ]
+  },
+  {
+   "say": "Luckily, Earth isn't going to stop.",
+   "set": "mall",
+   "time": "day",
+   "cam": "close:pearl",
+   "actors": [
+    {
+     "id": "pearl",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "nod",
+     "mood": "happy",
+     "face": 0
+    }
+   ]
+  },
+  {
+   "say": "But here's the twist…",
+   "set": "danceroom",
+   "time": "day",
+   "cam": "face:noah",
+   "actors": [
+    {
+     "id": "noah",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "idle",
+     "mood": "surprised",
+     "face": 0
+    }
+   ],
+   "pause": 0.3,
+   "sfx": [
+    [
+     "riser",
+     0.1
+    ]
+   ]
+  },
+  {
+   "say": "it IS slowing down. A tiny bit.",
+   "set": "danceroom",
+   "time": "day",
+   "cam": "medium:noah",
+   "actors": [
+    {
+     "id": "noah",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "point",
+     "mood": "smug",
+     "face": 0
+    }
+   ],
+   "pops": [
+    {
+     "text": "🐢🌍",
+     "x": 0.5,
+     "y": 0.27,
+     "t": 0.25,
+     "size": 110
+    }
+   ]
+  },
+  {
+   "say": "The Moon pulls on our oceans like a brake.",
+   "set": "danceroom",
+   "time": "day",
+   "cam": "close:noah",
+   "actors": [
+    {
+     "id": "noah",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "talk",
+     "mood": "think",
+     "face": 0
+    }
+   ],
+   "pops": [
+    {
+     "text": "🌙🛑",
+     "x": 0.5,
+     "y": 0.27,
+     "t": 0.25,
+     "size": 110
+    }
+   ]
+  },
+  {
+   "say": "So every century, our days get a few milliseconds longer.",
+   "set": "danceroom",
+   "time": "day",
+   "cam": "face:noah",
+   "actors": [
+    {
+     "id": "noah",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "idle",
+     "mood": "happy",
+     "face": 0
+    }
+   ],
+   "pops": [
+    {
+     "text": "+ MS / 100 YEARS ⏱️",
+     "x": 0.5,
+     "y": 0.27,
+     "t": 0.25,
+     "size": 80
+    }
+   ]
+  },
+  {
+   "say": "Which what-if should we do next?",
+   "set": "mall",
+   "time": "day",
+   "cam": "group",
+   "actors": [
+    {
+     "id": "pearl",
+     "at": [
+      -1.4,
+      1.2
+     ],
+     "do": "idle",
+     "mood": "happy",
+     "face": 20
+    },
+    {
+     "id": "noah",
+     "at": [
+      0,
+      1.4
+     ],
+     "do": "shrug",
+     "mood": "smile",
+     "face": 0
+    },
+    {
+     "id": "leo",
+     "at": [
+      1.4,
+      1.2
+     ],
+     "do": "idle",
+     "mood": "grin",
+     "face": 340
+    }
+   ]
+  }
+ ]
+}
