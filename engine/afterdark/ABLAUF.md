@@ -55,9 +55,15 @@ git add … && git commit && git push
 gh api -X POST repos/losterhuesdesignbau-glitch/shorts/actions/workflows/ad-render.yml/dispatches -f ref=main \
   -f "inputs[module]=engine/afterdark/shots_json.py" -f "inputs[case]=engine/afterdark/cases/case_NNN_en.json" \
   -f "inputs[spp]=12" -f "inputs[pct]=67" -f "inputs[chunk]=30"
-# fertig -> ad-collect.yml mit run_id -> Branch ad-renders klonen -> Endschnitt:
+# fertig (Status 'completed' abwarten, sonst fehlen Teile!) -> ad-collect.yml mit run_id ->
+# NUR die Ordner des Falls holen (Branch ist groß, Platte knapp – alte Klone/Arbeitsordner vorher löschen):
+git clone -q --depth 1 --filter=blob:none --sparse -b ad-renders https://github.com/losterhuesdesignbau-glitch/shorts.git /home/claude/afterdark/full_NNN
+cd /home/claude/afterdark/full_NNN && git sparse-checkout set --no-cone '/<shot-prefix>*'   # z. B. '/h*' für Shots h01–h12
+# Endschnitt:
 python3 assemble.py cases/case_NNN_en.json <ad-renders-klon> /home/claude/afterdark/AFTER_DARK_CASE_NNN_<Titel>.mp4
 ```
+- Shot-IDs pro Fall mit eigenem Buchstaben (001 s, 002 p, 003 v, dann z. B. 004 h, 005 k), damit sich Ordner im Branch nicht überschreiben.
+- Innenräume: in jeder Szene `"indoor": true` (Regen gedämpft).
 - Rendern: ~80–100 min pro Fall auf GitHub (20 Server parallel). Endschnitt lokal ~10 min (Stimme, Ton, Qualitätsbericht).
 - Qualitätsbericht: `<Ausgabe ohne .mp4>/qualitaet.md` – Befunde ansehen; zu dunkle Szenen werden automatisch korrigiert.
 - MP4 **nicht** ins Repo. Lukas bekommt die Datei per Chat. Hochladen erst, wenn Lukas es wieder erlaubt.

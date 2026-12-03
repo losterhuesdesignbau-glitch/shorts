@@ -85,7 +85,8 @@
      "fstop": 4.0
     }
    },
-   "dur": 8.526
+   "dur": 8.526,
+   "indoor": true
   },
   {
    "shot": "v02",
@@ -140,7 +141,8 @@
      "fstop": 2.2
     }
    },
-   "dur": 2.945
+   "dur": 2.945,
+   "indoor": true
   },
   {
    "shot": "v03",
@@ -183,7 +185,8 @@
      ]
     ]
    },
-   "dur": 6.148
+   "dur": 6.148,
+   "indoor": true
   },
   {
    "shot": "v04",
@@ -227,7 +230,8 @@
      ]
     ]
    },
-   "dur": 3.341
+   "dur": 3.341,
+   "indoor": true
   },
   {
    "shot": "v05",
@@ -311,7 +315,8 @@
     ],
     "rim_energy": 110
    },
-   "dur": 4.981
+   "dur": 4.981,
+   "indoor": true
   },
   {
    "shot": "v06",
@@ -358,7 +363,8 @@
      "fstop": 2.2
     }
    },
-   "dur": 4.038
+   "dur": 4.038,
+   "indoor": true
   },
   {
    "shot": "v07",
@@ -402,7 +408,8 @@
      "fstop": 2.2
     }
    },
-   "dur": 7.455
+   "dur": 7.455,
+   "indoor": true
   },
   {
    "shot": "v08",
@@ -465,7 +472,8 @@
      "fstop": 2.8
     }
    },
-   "dur": 2.226
+   "dur": 2.226,
+   "indoor": true
   },
   {
    "shot": "v09",
@@ -541,7 +549,8 @@
      ]
     ]
    },
-   "dur": 5.895
+   "dur": 5.895,
+   "indoor": true
   },
   {
    "shot": "v10",
@@ -588,7 +597,8 @@
      "fstop": 2.0
     }
    },
-   "dur": 4.209
+   "dur": 4.209,
+   "indoor": true
   },
   {
    "shot": "v11",
@@ -636,7 +646,8 @@
      "fstop": 2.0
     }
    },
-   "dur": 4.914
+   "dur": 4.914,
+   "indoor": true
   },
   {
    "shot": "v12",
@@ -663,7 +674,8 @@
      "fstop": null
     }
    },
-   "dur": 5.324
+   "dur": 5.324,
+   "indoor": true
   }
  ]
 }
