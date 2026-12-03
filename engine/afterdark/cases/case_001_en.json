@@ -59,7 +59,8 @@
     "Elias Voss"
    ],
    "anim": true,
-   "dur": 2.708
+   "dur": 2.708,
+   "fps": 15
   },
   {
    "shot": "s03",
@@ -88,7 +89,8 @@
     "Helena Roth"
    ],
    "anim": true,
-   "dur": 6.034
+   "dur": 6.034,
+   "fps": 15
   },
   {
    "shot": "s06",
@@ -97,7 +99,8 @@
     "Otto Brandt"
    ],
    "anim": true,
-   "dur": 5.843
+   "dur": 5.843,
+   "fps": 15
   },
   {
    "shot": "s07",
@@ -106,7 +109,8 @@
     "Vincent Graf"
    ],
    "anim": true,
-   "dur": 4.628
+   "dur": 4.628,
+   "fps": 15
   },
   {
    "shot": "s10",
@@ -115,7 +119,8 @@
     "only one window"
    ],
    "anim": true,
-   "dur": 5.028
+   "dur": 5.028,
+   "fps": 15
   },
   {
    "shot": "s08",
@@ -143,7 +148,8 @@
     "lying"
    ],
    "anim": true,
-   "dur": 4.287
+   "dur": 4.287,
+   "fps": 15
   },
   {
    "shot": "s12",

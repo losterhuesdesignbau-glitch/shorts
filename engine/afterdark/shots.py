@@ -94,25 +94,32 @@ def s12():   # Ende: leere Gasse, nur die Laterne
 
 SHOTS = {k: v for k, v in globals().items() if k[:1] == 's' and k[1:].isdigit()}
 
-if __name__ == '__main__':
+FPS_ANIM = 30
+
+
+def run(SHOTS_):
     import argparse, inspect, json, math
     ap = argparse.ArgumentParser()
     ap.add_argument('which'); ap.add_argument('out'); ap.add_argument('pct', nargs='?', type=int, default=100)
     ap.add_argument('spp', nargs='?', type=int, default=96)
-    ap.add_argument('--case', help='Falldatei mit "dur" je Shot -> animierte Shots als Bildfolge (15 fps)')
+    ap.add_argument('--case', help='Falldatei mit "dur" je Shot -> animierte Shots als Bildfolge (30 fps)')
     ap.add_argument('--range', help='Frames a-b (für Aufteilung auf mehrere Server)')
     a = ap.parse_args(); out = Path(a.out); out.mkdir(parents=True, exist_ok=True)
     durs = {}
     if a.case:
         c = json.loads(Path(a.case).read_text(encoding='utf-8'))
         durs = {x['shot']: x['dur'] for x in c['shots'] if x.get('anim')}
-    for sid in (sorted(SHOTS) if a.which == 'all' else a.which.split(',')):
+    for sid in (sorted(SHOTS_) if a.which == 'all' else a.which.split(',')):
         S.reset()
-        if sid in durs and 'n' in inspect.signature(SHOTS[sid]).parameters:
-            n = math.ceil(durs[sid] * 15) + 1
-            SHOTS[sid](n)
+        if sid in durs and 'n' in inspect.signature(SHOTS_[sid]).parameters:
+            n = math.ceil(durs[sid] * FPS_ANIM) + 1
+            SHOTS_[sid](n)
             f0, f1 = (map(int, a.range.split('-')) if a.range else (1, n))
-            S.anim_render(out / sid, f0, min(f1, n), 15, a.pct, a.spp)
+            S.anim_render(out / sid, f0, min(f1, n), FPS_ANIM, a.pct, a.spp)
         else:
-            SHOTS[sid](); S.render(out / f'{sid}.png', a.pct, a.spp)
+            SHOTS_[sid](); S.render(out / f'{sid}.png', a.pct, a.spp)
         print('OK', sid, flush=True)
+
+
+if __name__ == '__main__':
+    run(SHOTS)

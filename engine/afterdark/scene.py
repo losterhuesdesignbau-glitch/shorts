@@ -303,8 +303,23 @@ def human(name, loc, face_deg=0.0, look='elias', hat=True, coat=True, umbrella=F
     if coat:   # langer Mantelschoß vom Becken bis unters Knie (gerade, leicht ausgestellt)
         bpy.ops.mesh.primitive_cone_add(vertices=48, radius1=0.235, radius2=0.205, depth=z_hip - z_knee + 0.2, end_fill_type='NOTHING',
                                         location=(0, 0.01, (z_hip + z_knee) / 2 - 0.08))
-        sk = bpy.context.object; sk.scale = (1.0, 0.66, 1); assign(sk, wool); bpy.ops.object.shade_smooth()
-        sk.modifiers.new('s', 'SOLIDIFY').thickness = 0.01; extra.append(sk)
+        sk = bpy.context.object; sk.scale = (1.0, 0.66, 1); bpy.ops.object.transform_apply(scale=True); assign(sk, wool)
+        bm = bmesh.new(); bm.from_mesh(sk.data)
+        vert_edges = [e for e in bm.edges if abs(e.verts[0].co.z - e.verts[1].co.z) > 0.05]
+        bmesh.ops.subdivide_edges(bm, edges=vert_edges, cuts=8, use_grid_fill=False)
+        bm.to_mesh(sk.data); bm.free(); bpy.ops.object.shade_smooth()
+        # Mantelschoß folgt den Oberschenkeln (Gewichte nach Höhe und Seite) -> schwingt beim Gehen mit
+        top = max(v.co.z for v in sk.data.vertices); bot = min(v.co.z for v in sk.data.vertices)
+        g_root = sk.vertex_groups.new(name='spine05'); g_l = sk.vertex_groups.new(name='upperleg01.L'); g_r = sk.vertex_groups.new(name='upperleg01.R')
+        for v in sk.data.vertices:
+            wz = (top - (v.co.z + sk.location.z - sk.location.z)) / max(1e-6, top - bot)
+            wz = min(1.0, max(0.0, wz)) ** 1.2
+            side = 0.5 + 0.5 * max(-1.0, min(1.0, v.co.x / 0.12))      # 1 = links (+x), 0 = rechts
+            g_root.add([v.index], 1 - wz, 'REPLACE')
+            g_l.add([v.index], wz * side * 0.85, 'REPLACE'); g_r.add([v.index], wz * (1 - side) * 0.85, 'REPLACE')
+        sk.modifiers.new('s', 'SOLIDIFY').thickness = 0.01
+        am = sk.modifiers.new('arm', 'ARMATURE'); am.object = rig; sk.modifiers.move(len(sk.modifiers) - 1, 0)
+        extra.append(sk)
         # Kragen
         hc = J[skel['bones']['neck01']['head']]
         bpy.ops.mesh.primitive_cone_add(vertices=32, radius1=0.085, radius2=0.075, depth=0.09, end_fill_type='NOTHING', location=(hc.x, hc.y, hc.z + 0.03))
@@ -482,33 +497,69 @@ def face_angle(a, b):
     return math.degrees(math.atan2(dx, -dy))
 
 
-def walk(rig, a, b, f0, f1, stride=0.62, umbrella=False, settle=0, z=0.0):
-    """Gehzyklus von a nach b zwischen Frame f0 und f1 (dann stehen bleiben). Becken wippt, Arme pendeln gegengleich."""
+# Gangkurven (Biomechanik, Winter 1991 – genähert): Prozent des Gangzyklus -> Winkel in Grad, Fersenaufsatz bei 0 %.
+GAIT = {
+    'hip':   [(0, 25), (10, 21), (30, 5), (50, -10), (60, -6), (70, 8), (85, 24), (100, 25)],      # Beugung nach vorn +
+    'knee':  [(0, 4), (12, 17), (25, 10), (40, 4), (55, 20), (65, 50), (73, 60), (85, 30), (95, 5), (100, 4)],
+    'ankle': [(0, 0), (8, -7), (25, 6), (45, 10), (55, 2), (62, -16), (72, -6), (85, 1), (100, 0)],  # Dorsalflexion +
+    'shoulder': [(0, -16), (50, 14), (100, -16)],      # Arm gegengleich zum Bein derselben Seite
+    'elbow': [(0, 12), (50, 28), (100, 12)],
+}
+
+
+def _gait(name, pct):
+    """Periodische Catmull-Rom-Interpolation der Gangkurve."""
+    pts = GAIT[name]; pct %= 100
+    xs = [p[0] for p in pts]; ys = [p[1] for p in pts]
+    i = max(k for k in range(len(xs) - 1) if xs[k] <= pct)
+    t = (pct - xs[i]) / (xs[i + 1] - xs[i])
+    y0 = ys[i - 1] if i > 0 else ys[-2]; y1, y2 = ys[i], ys[i + 1]; y3 = ys[i + 2] if i + 2 < len(ys) else ys[1]
+    return 0.5 * ((2 * y1) + (-y0 + y2) * t + (2 * y0 - 5 * y1 + 4 * y2 - y3) * t * t + (-y0 + 3 * y1 - 3 * y2 + y3) * t ** 3)
+
+
+def walk(rig, a, b, f0, f1, stride=0.72, umbrella=False, settle=0, z=0.0, energy=1.0):
+    """Realistischer Gang nach Biomechanik-Kurven: Hüfte/Knie/Sprunggelenk je Phase, Becken hebt sich in der Standphase
+    (2 Wellen pro Zyklus), seitliches Verlagern, Becken- und Schulterrotation gegengleich, Arme pendeln locker mit Ellbogen.
+    Anlaufen/Abbremsen weich (Ease), am Ende ruhiges Stehen mit Atmung."""
     ang = face_angle(a, b); rig.rotation_euler = (0, 0, math.radians(ang)); rig.keyframe_insert('rotation_euler', frame=f0)
-    dist = math.dist(a, b)
+    dist = math.dist(a, b); n = max(1, f1 - f0)
+    fwd = Vector((b[0] - a[0], b[1] - a[1], 0)).normalized() if dist > 1e-6 else Vector((0, -1, 0))
+    side = Vector((-fwd.y, fwd.x, 0))
+    ease = lambda u: u * u * (3 - 2 * u) if settle else u
+    amp_prev = 0.0
     for f in range(f0, f1 + 1):
-        u = (f - f0) / max(1, f1 - f0)
-        x, y = a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u
-        ph = 2 * math.pi * (dist * u) / (2 * stride)
-        rig.location = (x, y, z + 0.018 * abs(math.cos(ph)) - 0.01); rig.keyframe_insert('location', frame=f)
-        for s, sg in (('L', 1), ('R', -1)):
-            sw = math.sin(ph) * sg
-            _key_bone(rig, f'upperleg01.{s}', f, -24 * sw)
-            knee = 8 + 38 * max(0.0, math.sin(ph * 1.0 + (0 if sg > 0 else math.pi) - 1.2))
-            _key_bone(rig, f'lowerleg01.{s}', f, knee)
-            _key_bone(rig, f'foot.{s}', f, -8 * sw)
+        u = (f - f0) / n
+        # Weg mit weichem Abbremsen am Ende, wenn danach gestanden wird
+        us = (0.15 * ease(u) + 0.85 * u) if settle else u
+        d = dist * us
+        cyc = 100 * d / (2 * stride)                     # Gangzyklus in % (linkes Bein Fersenaufsatz bei 0)
+        amp = min(1.0, 4 * min(u, 1 - u) + 0.35) if settle else min(1.0, 6 * u + 0.4)   # An-/Auslaufen
+        amp *= energy
+        bob = 0.022 * (0.5 - 0.5 * math.cos(math.radians(cyc * 7.2))) * amp   # 2 Wellen pro Zyklus
+        sway = 0.018 * math.sin(math.radians(cyc * 3.6)) * amp
+        p = Vector((a[0], a[1], 0)) + fwd * d + side * sway
+        rig.location = (p.x, p.y, z + bob - 0.012 * amp); rig.keyframe_insert('location', frame=f)
+        for s, off in (('L', 0), ('R', 50)):
+            c = cyc + off
+            _key_bone(rig, f'upperleg01.{s}', f, -_gait('hip', c) * amp)
+            _key_bone(rig, f'lowerleg01.{s}', f, _gait('knee', c) * amp + 3)
+            _key_bone(rig, f'foot.{s}', f, -_gait('ankle', c) * amp)
             if not (umbrella and s == 'R'):
-                _key_bone(rig, f'upperarm01.{s}', f, 14 * sw)
-                _key_bone(rig, f'lowerarm01.{s}', f, -10 - 6 * max(0, sw))
-        _key_bone(rig, 'spine03', f, 0, 4 * math.sin(ph))
-    for f in range(f1 + 1, f1 + 1 + settle):   # stehen
+                _key_bone(rig, f'upperarm01.{s}', f, -_gait('shoulder', c) * 0.8 * amp)
+                _key_bone(rig, f'lowerarm01.{s}', f, -_gait('elbow', c) * amp - 6)
+        yaw = 5 * math.sin(math.radians(cyc * 3.6)) * amp
+        _key_bone(rig, 'pelvis.L', f, 0, 0, 0); _key_bone(rig, 'pelvis.R', f, 0, 0, 0)
+        _key_bone(rig, 'spine05', f, 2, yaw * 0.6, 1.5 * math.sin(math.radians(cyc * 3.6)) * amp)
+        _key_bone(rig, 'spine03', f, 3, -yaw, 0)          # Oberkörper leicht vorgeneigt, Schultern gegengleich
+        _key_bone(rig, 'neck01', f, -2, yaw * 0.5, 0)
+    for k, f in enumerate(range(f1 + 1, f1 + 1 + settle)):   # stehen + atmen
         rig.location = (b[0], b[1], z); rig.keyframe_insert('location', frame=f)
+        br = 1.0 * math.sin(2 * math.pi * k / 54)
         for s in ('L', 'R'):
-            for bn, v in ((f'upperleg01.{s}', 0), (f'lowerleg01.{s}', 4), (f'foot.{s}', 0)):
-                _key_bone(rig, bn, f, v)
+            _key_bone(rig, f'upperleg01.{s}', f, -2); _key_bone(rig, f'lowerleg01.{s}', f, 5); _key_bone(rig, f'foot.{s}', f, 0)
             if not (umbrella and s == 'R'):
-                _key_bone(rig, f'upperarm01.{s}', f, 0); _key_bone(rig, f'lowerarm01.{s}', f, -10)
-        _key_bone(rig, 'spine03', f, 0)
+                _key_bone(rig, f'upperarm01.{s}', f, 2); _key_bone(rig, f'lowerarm01.{s}', f, -12)
+        _key_bone(rig, 'spine05', f, 1 + br * 0.5); _key_bone(rig, 'spine03', f, 2 + br); _key_bone(rig, 'neck01', f, -1)
 
 
 def look(rig, f0, f1, pitch0, pitch1, yaw0=0.0, yaw1=0.0):
@@ -527,7 +578,199 @@ def breathe(rig, f0, f1, fps=15):
 def anim_render(out_dir, f0, f1, fps=15, pct=75, spp=20, exposure=0.0):
     sc = bpy.context.scene; sc.render.fps = fps; sc.frame_start, sc.frame_end = f0, f1
     sc.render.use_persistent_data = True
+    sc.render.use_motion_blur = True; sc.render.motion_blur_shutter = 0.45
     out_dir = Path(out_dir); out_dir.mkdir(parents=True, exist_ok=True)
     for f in range(f0, f1 + 1):
         sc.frame_set(f)
         render(out_dir / f'{f:04d}.png', pct, spp, exposure)
+
+
+# ---------------------------------------------------------------- Bahnhof (CASE 002)
+def tiles_mat(name='tiles', c1=(0.32, 0.33, 0.31), c2=(0.27, 0.28, 0.27)):
+    m = bpy.data.materials.new(name); m.use_nodes = True; nt = m.node_tree; P = nt.nodes['Principled BSDF']
+    tc = nt.nodes.new('ShaderNodeTexCoord'); bt = nt.nodes.new('ShaderNodeTexBrick')
+    bt.inputs['Scale'].default_value = 3.2; bt.inputs['Mortar Size'].default_value = 0.01; bt.offset = 0.0
+    bt.inputs['Brick Width'].default_value = 0.5; bt.inputs['Row Height'].default_value = 0.25
+    bt.inputs['Color1'].default_value = (*c1, 1); bt.inputs['Color2'].default_value = (*c2, 1)
+    bt.inputs['Mortar'].default_value = (0.08, 0.08, 0.075, 1)
+    nt.links.new(tc.outputs['Object'], bt.inputs['Vector'])
+    dirt = nt.nodes.new('ShaderNodeTexNoise'); dirt.inputs['Scale'].default_value = 0.9; dirt.inputs['Detail'].default_value = 7
+    nt.links.new(tc.outputs['Object'], dirt.inputs['Vector'])
+    mix = nt.nodes.new('ShaderNodeMix'); mix.data_type = 'RGBA'; mix.blend_type = 'MULTIPLY'; mix.inputs['Factor'].default_value = 0.8
+    nt.links.new(bt.outputs['Color'], mix.inputs['A']); nt.links.new(dirt.outputs['Color'], mix.inputs['B'])
+    nt.links.new(mix.outputs['Result'], P.inputs['Base Color']); P.inputs['Roughness'].default_value = 0.18
+    bb = nt.nodes.new('ShaderNodeBump'); bb.inputs['Strength'].default_value = 0.4
+    nt.links.new(bt.outputs['Fac'], bb.inputs['Height']); nt.links.new(bb.outputs['Normal'], P.inputs['Normal'])
+    return m
+
+
+def concrete_mat(name='concrete', wet=True):
+    m = bump_noise(mat(name, **{'Base Color': (0.11, 0.11, 0.105, 1), 'Roughness': 0.35 if wet else 0.8}), 18, 0.35)
+    nt = m.node_tree; P = nt.nodes['Principled BSDF']; tc = nt.nodes.new('ShaderNodeTexCoord')
+    st = nt.nodes.new('ShaderNodeTexNoise'); st.inputs['Scale'].default_value = 0.6; st.inputs['Detail'].default_value = 5
+    nt.links.new(tc.outputs['Object'], st.inputs['Vector'])
+    cr = nt.nodes.new('ShaderNodeValToRGB'); cr.color_ramp.elements[0].position = 0.45; cr.color_ramp.elements[1].position = 0.6
+    cr.color_ramp.elements[0].color = (0.05, 0.05, 0.05, 1); cr.color_ramp.elements[1].color = (0.13, 0.13, 0.125, 1)
+    nt.links.new(st.outputs['Fac'], cr.inputs['Fac']); nt.links.new(cr.outputs['Color'], P.inputs['Base Color'])
+    if wet:   # Pfützen auf dem Bahnsteig
+        rr = nt.nodes.new('ShaderNodeMapRange'); rr.inputs['From Min'].default_value = 0.5; rr.inputs['From Max'].default_value = 0.56
+        rr.inputs['To Min'].default_value = 0.42; rr.inputs['To Max'].default_value = 0.04
+        nt.links.new(st.outputs['Fac'], rr.inputs['Value']); nt.links.new(rr.outputs['Result'], P.inputs['Roughness'])
+    return m
+
+
+def text3d(body, loc, size, m, rot=(90, 0, 0), align='CENTER', extrude=0.0, font=None):
+    bpy.ops.object.text_add(location=loc, rotation=[math.radians(a) for a in rot])
+    t = bpy.context.object; t.data.body = body; t.data.size = size; t.data.align_x = align; t.data.align_y = 'CENTER'
+    t.data.extrude = extrude; assign(t, m)
+    return t
+
+
+def clock(loc, hh=11, mm_=58, r=0.32, rot_z=0, double=True):
+    """Bahnhofsuhr (Hängeuhr), weißes Zifferblatt, schwarze Zeiger. Zifferblatt-Normale entlang -Y (vor rot_z)."""
+    dial = mat('clockdial', **{'Base Color': (0.9, 0.9, 0.86, 1), 'Roughness': 0.35, 'Emission Color': (1, 0.97, 0.9, 1), 'Emission Strength': 0.35})
+    ink = mat('clockink', **{'Base Color': (0.01, 0.01, 0.01, 1), 'Roughness': 0.4})
+    rim = mat('clockrim', **{'Base Color': (0.02, 0.02, 0.022, 1), 'Metallic': 1, 'Roughness': 0.3})
+    e = link(bpy.data.objects.new('clock', None)); objs = []
+    objs.append(cyl((0, 0, 0), r + 0.03, 0.12, rim, 64, rot=(math.radians(90), 0, 0)))
+    for sgn in ((-1, 1) if double else (-1,)):
+        sx = 1 if sgn < 0 else -1          # Vorderseite (-Y) normal, Rückseite gespiegelt
+        objs.append(cyl((0, sgn * 0.061, 0), r, 0.004, dial, 64, rot=(math.radians(90), 0, 0)))
+        for k in range(60):
+            th = math.radians(k * 6); big = k % 5 == 0
+            o = cube((sx * r * 0.86 * math.sin(th), sgn * 0.064, r * 0.86 * math.cos(th)), ((0.006 if big else 0.002), 0.002, (0.035 if big else 0.012)), ink)
+            o.rotation_euler.y = sx * th; objs.append(o)
+        for th_deg, ln, w in (((hh % 12 + mm_ / 60) * 30, 0.55 * r, 0.012), (mm_ * 6, 0.82 * r, 0.008)):
+            th = math.radians(th_deg); d = (sx * math.sin(th), math.cos(th))
+            o = cube((d[0] * ln / 2, sgn * 0.068, d[1] * ln / 2), (ln / 2, 0.002, w), ink)
+            o.rotation_euler.y = math.atan2(-d[1], d[0]); objs.append(o)
+    objs.append(cyl((0, 0, r + 0.5), 0.015, 1.0, rim, 12))
+    for o in objs: o.parent = e
+    e.location = loc; e.rotation_euler.z = math.radians(rot_z)
+    return e
+
+
+def bench(mm, loc, rot_z=0):
+    e = link(bpy.data.objects.new('bench', None)); objs = []
+    for k in range(4):
+        objs.append(cube((0, -0.2 + k * 0.13, 0.45), (0.9, 0.05, 0.02), mm.wood))
+    for k in range(3):
+        o = cube((0, 0.2, 0.62 + k * 0.12), (0.9, 0.02, 0.045), mm.wood); objs.append(o)
+    for x in (-0.8, 0.8):
+        objs.append(cube((x, 0, 0.22), (0.03, 0.22, 0.22), mm.iron))
+    for o in objs: o.parent = e
+    e.location = loc; e.rotation_euler.z = math.radians(rot_z)
+    return e
+
+
+def cctv_cam(mm, loc, rot_z=0, tilt=-25):
+    e = link(bpy.data.objects.new('cctv', None))
+    body = cube((0, -0.12, 0), (0.07, 0.17, 0.06), mat('cctvbody', **{'Base Color': (0.5, 0.5, 0.48, 1), 'Roughness': 0.4}))
+    lens = cyl((0, -0.3, 0), 0.04, 0.02, mm.glass, 24, rot=(math.radians(90), 0, 0))
+    led = mat('led', **{'Base Color': (0, 0, 0, 1), 'Emission Color': (1, 0.05, 0.02, 1), 'Emission Strength': 40})
+    l = cube((0.045, -0.3, 0.04), (0.006, 0.004, 0.006), led)
+    arm = cube((0, 0.05, 0.05), (0.02, 0.08, 0.02), mm.iron)
+    for o in (body, lens, l, arm): o.parent = e
+    e.location = loc; e.rotation_euler = (math.radians(tilt), 0, math.radians(rot_z))
+    return e
+
+
+def station(mm, flicker_off=(), fog_density=0.012, train_lights=True):
+    """Bahnsteig 4: Bahnsteig x∈[-1, 4.6], Gleis bei x≈-2.6 (1 m tiefer), Dach bei z=4.2, Uhr bei y=9, Anzeigetafel bei y=14."""
+    conc = concrete_mat(); tiles = tiles_mat()
+    gravel = bump_noise(mat('gravel', **{'Base Color': (0.035, 0.033, 0.03, 1), 'Roughness': 0.75}), 140, 0.9, 0.03)
+    yellow = mat('edge', **{'Base Color': (0.55, 0.42, 0.05, 1), 'Roughness': 0.45})
+    rail = mat('rail', **{'Base Color': (0.3, 0.28, 0.26, 1), 'Metallic': 1, 'Roughness': 0.25})
+    sleeper = bump_noise(mat('sleeper', **{'Base Color': (0.05, 0.045, 0.04, 1), 'Roughness': 0.7}), 50, 0.4)
+    roofm = mat('roof', **{'Base Color': (0.03, 0.032, 0.035, 1), 'Roughness': 0.6})
+    tube = mat('tube', **{'Base Color': (1, 1, 1, 1), 'Emission Color': (0.82, 0.92, 1.0, 1), 'Emission Strength': 22})
+    amber = mat('amber', **{'Base Color': (0, 0, 0, 1), 'Emission Color': (1.0, 0.55, 0.08, 1), 'Emission Strength': 14})
+    signw = mat('signw', **{'Base Color': (0.75, 0.76, 0.78, 1), 'Roughness': 0.4})
+    signblue = mat('signblue', **{'Base Color': (0.02, 0.06, 0.16, 1), 'Roughness': 0.4})
+    cube((1.8, 18, 0.5), (2.8, 30, 0.5), conc, 'platform')
+    cube((-0.85, 18, 1.005), (0.15, 30, 0.006), yellow, 'edge')
+    cube((-3.5, 18, -0.05), (2.5, 30, 0.05), gravel, 'trackbed')
+    for x in (-3.3, -1.9):
+        cube((x, 18, 0.12), (0.035, 30, 0.06), rail)
+    for k in range(80):
+        cube((-2.6, -10 + k * 0.7, 0.03), (1.2, 0.12, 0.04), sleeper)
+    cube((-6.2, 18, 2.5), (0.3, 30, 2.5), mm.brick, 'far_wall')
+    cube((4.75, 18, 2.6), (0.15, 30, 2.6), tiles, 'back_wall')
+    cube((1.9, 18, 4.3), (2.9, 30, 0.06), roofm, 'roof')
+    for k in range(9):
+        y = -4 + k * 5.5
+        cyl((1.8, y, 2.15), 0.09, 4.3, mm.iron, 16)
+        cube((1.8, y, 4.15), (0.08, 0.6, 0.12), mm.iron)
+        on = k not in flicker_off
+        t = cube((1.0, y + 2.7, 4.05), (0.05, 0.75, 0.03), tube if on else mm.glass, 'tube')
+        if on:
+            light('AREA', (1.0, y + 2.7, 3.98), 140, (0.82, 0.92, 1.0), rot=(0, 0, 0), size=1.2, name=f'tube{k}')
+        if k % 3 == 1:   # Plakate an der Wand
+            cube((4.58, y + 2.7, 1.9), (0.02, 0.6, 0.85), mat(f'poster{k}', **{'Base Color': (0.08 + 0.05 * (k % 2), 0.05, 0.04, 1), 'Roughness': 0.15}))
+    # Schild GLEIS 4 / PLATFORM 4
+    cube((4.58, 6.0, 2.9), (0.02, 0.9, 0.22), signblue)
+    text3d('PLATFORM  4', (4.555, 6.0, 2.9), 0.22, signw, rot=(90, 0, -90))
+    bench(mm, (4.1, 3.8, 1.0), 90); bench(mm, (4.1, 16.0, 1.0), 90)
+    clock((1.8, 9.0, 3.25), 11, 58)
+    # Abfahrtstafel
+    cube((1.8, 14.0, 3.35), (0.08, 1.1, 0.32), mat('board', **{'Base Color': (0.005, 0.005, 0.005, 1), 'Roughness': 0.3}))
+    for sgn, rz in ((-1, 0), (1, 180)):
+        text3d('00:04  NORTHGATE', (1.8 + sgn * 0.085, 14.0, 3.48), 0.15, amber, rot=(90, 0, -90 if sgn < 0 else 90))
+        text3d('ON TIME', (1.8 + sgn * 0.085, 14.0, 3.22), 0.13, amber, rot=(90, 0, -90 if sgn < 0 else 90))
+    light('POINT', (1.5, 14.0, 3.3), 15, (1.0, 0.55, 0.1), size=0.5, name='board_glow')
+    cctv_cam(mm, (1.8, 6.95, 3.9), rot_z=180, tilt=-28)
+    # Signale im Tunnel/Nebel
+    if train_lights:
+        for (y, c) in ((44, (1, 0.05, 0.02)), (47, (0.1, 1, 0.3))):
+            m = mat('sig', **{'Base Color': (0, 0, 0, 1), 'Emission Color': (*c, 1), 'Emission Strength': 60})
+            bpy.ops.mesh.primitive_uv_sphere_add(radius=0.08, location=(-4.2, y, 3.0)); assign(bpy.context.object, m)
+    light('POINT', (-2.6, 46, 3.5), 900, (1.0, 0.6, 0.3), size=0.5, name='far_sodium')
+    light('AREA', (-3.0, 10, 6), 300, (0.45, 0.55, 0.8), rot=(0, 0, 0), size=8, name='sky_fill')
+    fog((0, 22, 3), (7, 26, 3.5), fog_density, (0.75, 0.82, 1.0))
+    world((0.003, 0.004, 0.008))
+
+
+def control_room(mm, monitors=3, umbrella_wet=True):
+    """Kleiner Stellwerks-/Technikraum: Tisch, Monitore (bläulich), Stuhl, Schirm am Tisch. Tür zur Kamera hin (y=0)."""
+    tiles = tiles_mat('ctiles', (0.18, 0.19, 0.18), (0.15, 0.16, 0.155))
+    floor = concrete_mat('cfloor', wet=False)
+    cube((0, 2, -0.02), (2.5, 2.5, 0.02), floor); cube((0, 4.5, 1.6), (2.5, 0.08, 1.6), tiles); cube((-2.5, 2, 1.6), (0.08, 2.5, 1.6), tiles)
+    cube((2.5, 2, 1.6), (0.08, 2.5, 1.6), tiles); cube((0, 2, 3.2), (2.5, 2.5, 0.05), mat('ceil', **{'Base Color': (0.05, 0.05, 0.05, 1)}))
+    cube((0, 3.8, 0.76), (1.3, 0.4, 0.03), mm.wood, 'desk')
+    for x in (-1.2, 1.2):
+        cube((x, 3.8, 0.37), (0.04, 0.35, 0.37), mm.iron)
+    import numpy as _np
+    for k in range(monitors):
+        x = -0.75 + k * 0.75
+        cube((x, 4.0, 1.05), (0.32, 0.05, 0.22), mat(f'mon{k}', **{'Base Color': (0.01, 0.01, 0.01, 1)}))
+        scr = mat(f'scr{k}', **{'Base Color': (0, 0, 0, 1), 'Emission Color': (0.45, 0.6, 0.75, 1), 'Emission Strength': 4.5})
+        nt = scr.node_tree; nz = nt.nodes.new('ShaderNodeTexNoise'); nz.inputs['Scale'].default_value = 30 + k * 10
+        cr = nt.nodes.new('ShaderNodeValToRGB'); cr.color_ramp.elements[0].color = (0.15, 0.2, 0.25, 1); cr.color_ramp.elements[1].color = (0.6, 0.75, 0.9, 1)
+        nt.links.new(nz.outputs['Fac'], cr.inputs['Fac']); nt.links.new(cr.outputs['Color'], nt.nodes['Principled BSDF'].inputs['Emission Color'])
+        cube((x, 3.945, 1.05), (0.29, 0.005, 0.19), scr)
+        cube((x, 4.0, 0.83), (0.04, 0.04, 0.06), mm.iron)
+    light('AREA', (0, 3.5, 1.1), 60, (0.5, 0.65, 0.85), rot=(90, 0, 180), size=1.8, name='monitor_glow')
+    light('POINT', (0.0, 2.0, 2.9), 25, (1.0, 0.8, 0.55), size=0.3, name='bulb')
+    # Stuhl
+    cube((0.2, 3.1, 0.47), (0.25, 0.25, 0.03), mm.iron); cube((0.2, 2.88, 0.8), (0.25, 0.03, 0.3), mm.iron)
+    cyl((0.2, 3.1, 0.24), 0.03, 0.46, mm.iron, 12)
+    if umbrella_wet:   # nasser Schirm, angelehnt, Tropfen am Boden
+        m = mat('umb2', **{'Base Color': (0.01, 0.01, 0.012, 1), 'Roughness': 0.05, 'Coat Weight': 1.0})
+        bpy.ops.mesh.primitive_cone_add(vertices=8, radius1=0.09, radius2=0.012, depth=0.72, location=(1.45, 3.35, 0.45))
+        u = bpy.context.object; assign(u, m); u.rotation_euler = (math.radians(-12), math.radians(18), 0); bpy.ops.object.shade_smooth()
+        cyl((1.53, 3.39, 0.95), 0.012, 0.35, m, 8, rot=(math.radians(-12), math.radians(18), 0))
+        water = mat('puddle2', **{'Base Color': (0.02, 0.02, 0.02, 1), 'Roughness': 0.0, 'Coat Weight': 1.0})
+        bpy.ops.mesh.primitive_circle_add(vertices=32, radius=0.22, fill_type='NGON', location=(1.4, 3.32, 0.002))
+        pz = bpy.context.object; pz.scale = (1.3, 0.8, 1); assign(pz, water)
+        droplets((1.42, 3.3), 0.12, 60, seed=9)
+        for d in bpy.context.scene.objects:
+            if d.name.startswith('Sphere') and d.location.z < 0.01: d.location.z += 0.001
+    # Tür zum Bahnsteig (Kamera steht davor, y<0)
+    wall = cube((0, -0.05, 1.6), (2.5, 0.08, 1.6), tiles, 'front_wall')
+    cut = cube((0.9, -0.05, 1.05), (0.5, 0.2, 1.05), None, 'cut')
+    b = wall.modifiers.new('door', 'BOOLEAN'); b.object = cut; b.operation = 'DIFFERENCE'; cut.hide_render = True
+    win = cube((-1.0, -0.05, 1.7), (0.7, 0.2, 0.5), None, 'wcut')
+    b2 = wall.modifiers.new('win', 'BOOLEAN'); b2.object = win; b2.operation = 'DIFFERENCE'; win.hide_render = True
+    cube((-1.0, -0.02, 1.7), (0.7, 0.004, 0.5), mat('cwin', **{'Base Color': (1, 1, 1, 1), 'Roughness': 0.05, 'Transmission Weight': 1.0}))
+    cube((0, -3, -0.02), (3, 3, 0.02), concrete_mat('outside'))
+    world((0.002, 0.003, 0.006))

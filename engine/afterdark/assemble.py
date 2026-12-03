@@ -22,8 +22,23 @@ def voice(text, length_scale, lang='de', spec=None):
     """Deutsch: Piper thorsten (length_scale). Englisch: Kokoro britischer Mann (speed = 1/length_scale)."""
     import tts
     if lang == 'en':
-        a, _, _, _ = tts.synth_kokoro(spec or 'kokoro:bm_george', [{'raw': w} for w in text.split()], 1.0 / length_scale)
-        y = np.asarray(a, dtype=np.float64)
+        # Düsterer Erzähler: Satz für Satz sprechen (dramatische Pausen), Betonung verstärken, etwas tiefer, warmer Raum
+        import re
+        parts = [p for p in re.split(r'(?<=[.?!…])\s+', text.strip()) if p]
+        out = []
+        for k, ptxt in enumerate(parts):
+            slow = 0.9 if len(ptxt.split()) <= 4 else 1.0           # kurze Sätze langsamer = mehr Gewicht
+            a, _, _, _ = tts.synth_kokoro(spec or 'kokoro:bm_lewis', [{'raw': w} for w in ptxt.split()], slow / length_scale)
+            out.append(np.asarray(a, np.float64))
+            if k < len(parts) - 1:
+                out.append(np.zeros(int(SR * (0.5 if ptxt.endswith(('…', '...')) else 0.3))))
+        y = np.concatenate(out)
+        y = tts.expressive(y, 1.3)                                  # mehr Melodie/Betonung
+        y = tts.pitch_shift(y, -1.2, 0.97)                          # tiefer, dunkler
+        y = tts.polish(y, room=0.16)
+        from scipy.signal import lfilter
+        y = tts._biquad(y, 'peak', 140, 2.5, 0.8)                   # Wärme/Brust
+        y = np.asarray(y, np.float64) / (np.abs(y).max() + 1e-9) * 0.9
     else:
         v, _, sid = tts.load('thorsten')
         from piper import SynthesisConfig
@@ -39,10 +54,12 @@ def voice(text, length_scale, lang='de', spec=None):
 def timing(case):
     """Stimme erzeugen und Schnittpunkte festlegen (Frage bei ~53.5 s). -> clips, starts, cuts, q_at"""
     lines = case['shots']; gap = 0.38; lang = case.get('language', 'de'); spec = case.get('voice')
-    for ls in (1.05, 1.0, 0.96, 0.92, 0.88):
+    ls = 1.0
+    for _ in range(2):   # einmal messen, dann Tempo passend setzen (max. 18 % schneller / 8 % langsamer)
         clips = [voice(s['say'], ls, lang, spec) for s in lines]
         need = sum(len(c) / SR + gap for c in clips[:-1]) + 0.6
-        if need <= 54.5: break
+        if 51.5 <= need <= 54.5: break
+        ls = max(0.85, min(1.08, ls * 53.5 / need)); print(f'Sprechtempo: {1 / ls:.2f}x', flush=True)
     starts, t = [], 0.6
     for c in clips:
         starts.append(t); t += len(c) / SR + gap
@@ -167,8 +184,8 @@ def ass_time(t):
     return f'{int(t // 3600)}:{int(t % 3600 // 60):02d}:{t % 60:05.2f}'
 
 
-def subtitles(path, segs, brand, question):
-    hl = '{\\c&H3FB4F2&}'   # Bernstein für Schlüsselwörter (BGR)
+def subtitles(path, segs, brand, question, cctv=()):
+    hl = '{\\c&H6FA8C8&}'   # Bernstein für Schlüsselwörter (BGR)
     hdr = f"""[Script Info]
 ScriptType: v4.00+
 PlayResX: {W}
@@ -176,9 +193,10 @@ PlayResY: {H}
 
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
-Style: Sub,Inter SemiBold,58,&H00E4EDF2,&H00FFFFFF,&H00101010,&H96000000,0,0,0,0,100,100,0.5,0,1,1.6,3,2,90,90,560,1
+Style: Sub,Inter Medium,50,&H58D6DCE0,&H00FFFFFF,&H00101010,&HB4000000,0,0,0,0,100,100,0.6,0,1,0,2,2,110,110,470,1
 Style: Brand,Inter SemiBold,40,&H00E4EDF2,&H00FFFFFF,&H00000000,&H00000000,0,0,0,0,100,100,9,0,1,0,2,8,60,60,150,1
 Style: Case,Inter Medium,30,&H0099A3AA,&H00FFFFFF,&H00000000,&H00000000,0,0,0,0,100,100,6,0,1,0,2,8,60,60,205,1
+Style: Cam,DejaVu Sans Mono,34,&H00E8E8E8,&H00FFFFFF,&H00000000,&H00000000,0,0,0,0,100,100,1,0,1,0,1,7,70,70,330,1
 Style: Q,Inter Display Bold,92,&H00F2F2F2,&H00FFFFFF,&H00000000,&H64000000,0,0,0,0,100,100,1,0,1,0,4,5,80,80,0,1
 Style: Q2,Inter SemiBold,52,&H00E4EDF2,&H00FFFFFF,&H00000000,&H64000000,0,0,0,0,100,100,1,0,1,0,3,5,80,80,0,1
 
@@ -191,8 +209,15 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
     ev.append(f'Dialogue: 0,{ass_time(0)},{ass_time(3.2)},Case,,0,0,0,,{{\\fad(200,400)}}THE CASE FILES  ·  {b1}')
     for t0, t1, txt, keys in segs:
         for k in keys:
-            txt = txt.replace(k, hl + k + '{\\c&H00E4EDF2&}')
-        ev.append(f'Dialogue: 0,{ass_time(t0)},{ass_time(t1)},Sub,,0,0,0,,{{\\fad(80,80)}}{txt}')
+            txt = txt.replace(k, hl + k + '{\\c&HD6DCE0&}')
+        ev.append(f'Dialogue: 0,{ass_time(t0)},{ass_time(t1)},Sub,,0,0,0,,{{\\fad(160,160)\\blur0.6}}{txt}')
+    for t0, t1, clock0 in cctv:
+        h, m, sec = map(int, clock0.split(':')); k = 0
+        while t0 + k < t1:
+            tt = h * 3600 + m * 60 + sec + k
+            stamp = f'{tt // 3600 % 24:02d}:{tt // 60 % 60:02d}:{tt % 60:02d}'
+            ev.append(f'Dialogue: 2,{ass_time(t0 + k)},{ass_time(min(t1, t0 + k + 1))},Cam,,0,0,0,,{{\\c&H2020E0&}}●{{\\c&HE8E8E8&}} REC   CAM 04  ·  PLATFORM 4\\N{stamp}')
+            k += 1
     qt, l1, l2, l3 = question
     ev.append(f'Dialogue: 1,{ass_time(qt)},{ass_time(TOTAL)},Q,,0,0,0,,{{\\pos({W // 2},{H // 2 - 170})\\fad(150,0)}}{l1}')
     ev.append(f'Dialogue: 1,{ass_time(qt + 0.6)},{ass_time(TOTAL)},Q2,,0,0,0,,{{\\pos({W // 2},{H // 2 - 30})\\fad(200,0)}}{l2}')
@@ -238,8 +263,8 @@ def main(case_path, png_dir, out):
         seq = png_dir / s['shot']
         if seq.is_dir() and any(seq.glob('*.png')):   # animierter Shot: Bildfolge (15 fps) -> 30 fps, leichter Push-in
             p = work / f'p{i:02d}.mp4'
-            subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-framerate', str(s.get('fps', 15)), '-pattern_type', 'glob', '-i', str(seq / '*.png'),
-                            '-filter_complex', f"[0:v]scale={W}:{H}:flags=lanczos,minterpolate=fps={FPS}:mi_mode=blend,"
+            subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-framerate', str(s.get('fps', 30)), '-pattern_type', 'glob', '-i', str(seq / '*.png'),
+                            '-filter_complex', f"[0:v]scale={W}:{H}:flags=lanczos," + (f"minterpolate=fps={FPS}:mi_mode=blend," if s.get('fps', 30) != FPS else '') +
                             f"tpad=stop_mode=clone:stop_duration=5,trim=end_frame={nf},"
                             f"scale={W * 2}:{H * 2},zoompan=z='1+0.05*on/{nf}':d=1:x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':s={W}x{H}:fps={FPS},setsar=1",
                             '-frames:v', str(nf), '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '16', '-pix_fmt', 'yuv420p', str(p)], check=True)
@@ -254,11 +279,27 @@ def main(case_path, png_dir, out):
                         f"[0:v]scale={W * 2}:{H * 2}:flags=lanczos,zoompan=z='{z}':x='{x}':y='ih/2-(ih/zoom/2)':d={nf}:s={W}x{H}:fps={FPS},setsar=1",
                         '-frames:v', str(nf), '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '16', '-pix_fmt', 'yuv420p', str(p)], check=True)
         parts.append(p)
+    rain_mp4 = work / 'rain.mp4'
+    if not rain_mp4.exists(): rain_layer(rain_mp4)
+    for i, s in enumerate(lines):   # Regen je Shot (Stärke 'rain', 0 = innen)
+        op = float(s.get('rain', case.get('rain', 0.32)))
+        if op <= 0: continue
+        src = parts[i]; dst = work / f'r{i:02d}.mp4'
+        subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', str(src), '-stream_loop', '-1', '-i', str(rain_mp4), '-filter_complex',
+                        f'[0:v]format=gbrp[a];[1:v]format=gbrp[b];[a][b]blend=all_mode=screen:all_opacity={op},format=yuv420p',
+                        '-shortest', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '16', str(dst)], check=True)
+        parts[i] = dst
+    for i, s in enumerate(lines):   # Überwachungskamera-Look: s/w, Rauschen, Zeilen, ruckelig
+        if s.get('cctv'):
+            src = parts[i]; dst = work / f'c{i:02d}.mp4'
+            subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', str(src), '-vf',
+                            'fps=12,fps=30,format=gray,eq=contrast=1.25:brightness=0.02:gamma=1.15,noise=alls=26:allf=t,'
+                            'drawgrid=w=iw:h=4:t=1:c=black@0.28,vignette=PI/4,format=yuv420p',
+                            '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '17', str(dst)], check=True)
+            parts[i] = dst
     (work / 'list.txt').write_text(''.join(f"file '{p.name}'\n" for p in parts))
     subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'concat', '-safe', '0', '-i', str(work / 'list.txt'), '-c', 'copy', str(work / 'video.mp4')], check=True)
     # 5) Regen + Filmlook + Untertitel + Ton
-    rain_mp4 = work / 'rain.mp4'
-    if not rain_mp4.exists(): rain_layer(rain_mp4)
     segs = []
     for i, s in enumerate(lines[:-1]):
         parts_txt = split_words(s.get('sub', s['say'])); dur = len(clips[i]) / SR; tot = sum(len(p) for p in parts_txt)
@@ -267,14 +308,15 @@ def main(case_path, png_dir, out):
             t1 = t0 + dur * len(ptxt) / tot
             segs.append((t0, t1 + 0.05, ptxt, s.get('keys', []))); t0 = t1
     q = case['question']
-    subtitles(work / 'subs.ass', segs, ('AFTER DARK', case['case_no']), (q_at, q['l1'], q['l2'], q['l3']))
-    vf = (f"[0:v]format=gbrp[a];[1:v]format=gbrp[b];[a][b]blend=all_mode=screen:all_opacity=0.32,format=yuv420p,"
+    cct = [(cuts[i], cuts[i + 1], s['cctv']) for i, s in enumerate(lines) if s.get('cctv')]
+    subtitles(work / 'subs.ass', segs, ('AFTER DARK', case['case_no']), (q_at, q['l1'], q['l2'], q['l3']), cct)
+    vf = (f"[0:v]format=yuv420p,"
           f"eq=contrast=1.04:saturation=0.92,vignette=PI/5,noise=alls=3:allf=t,"
           f"fade=t=in:st=0:d=0.4,"
           f"drawbox=x=0:y=0:w=iw:h=ih:color=black@0.55:t=fill:enable='gte(t,{q_at:.2f})',"
           f"subtitles={work / 'subs.ass'}:fontsdir={FONT_DIR}[v]")
-    subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', str(work / 'video.mp4'), '-stream_loop', '-1', '-i', str(rain_mp4),
-                    '-i', str(work / 'mix.wav'), '-filter_complex', vf, '-map', '[v]', '-map', '2:a',
+    subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', str(work / 'video.mp4'),
+                    '-i', str(work / 'mix.wav'), '-filter_complex', vf, '-map', '[v]', '-map', '1:a',
                     '-t', f'{TOTAL}', '-c:v', 'libx264', '-preset', 'medium', '-crf', '22', '-maxrate', '14M', '-bufsize', '28M', '-pix_fmt', 'yuv420p', '-r', str(FPS),
                     '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', str(out)], check=True)
     dur = float(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', str(out)],

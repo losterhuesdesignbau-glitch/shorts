@@ -1,0 +1,165 @@
+{
+ "case_id": "case_002_en",
+ "case_no": "CASE 002",
+ "case_title": "The Empty Platform",
+ "language": "en",
+ "voice": "kokoro:bm_lewis",
+ "shots_module": "engine/afterdark/shots_002.py",
+ "case_truth": {
+  "culprit_id": "leon_berger",
+  "victim": "nora_stein",
+  "motive": "Nora Stein was about to publish a story proving Leon sold copies of the station's camera footage.",
+  "what_happened": "At 23:58 Leon replaced the live platform feed with a two-minute loop from the control room, met Nora on the platform and took her out through the service door. He went back to the control room minutes before Elias arrived - his umbrella is still dripping.",
+  "timeline": [
+   "22:00 Leon claims he went home",
+   "23:58 Nora walks onto platform 4 (camera)",
+   "23:58-00:00 footage is a loop: the platform clock never moves",
+   "~00:00 Clara hears footsteps, then a door (control room)",
+   "00:04 Keller waiting for the Northgate train",
+   "00:25 Elias finds the wet umbrella in the control room"
+  ],
+  "clues": [
+   "In the footage the clock stays at 11:58 for two minutes -> the video was looped; only the technician can do that",
+   "The umbrella in the control room is still dripping -> someone came in from the rain minutes ago, although Leon says he went home at ten"
+  ],
+  "red_herrings": [
+   "Keller was on the platform at midnight and 'saw no one'",
+   "Clara heard a door and could have been involved"
+  ],
+  "logic_check": {
+   "unique_culprit": true,
+   "motive": true,
+   "timeline_consistent": true,
+   "clues": 2,
+   "red_herring": true
+  }
+ },
+ "suspects": [
+  "leon_berger",
+  "martin_keller",
+  "clara_weiss"
+ ],
+ "question": {
+  "l1": "WHO DID IT?",
+  "l2": "Leon · Martin · Clara",
+  "l3": "Watch the clock."
+ },
+ "shots": [
+  {
+   "shot": "p01",
+   "say": "Eleven fifty-eight. Platform four. A woman walks into view... and never walks out.",
+   "sub": "11:58 PM. Platform four. A woman walks into view… and never walks out.",
+   "keys": [
+    "11:58 PM"
+   ],
+   "anim": true,
+   "dur": 8.676
+  },
+  {
+   "shot": "p02",
+   "say": "The camera saw her arrive. Nora Stein. Then... nothing.",
+   "sub": "The camera saw her arrive. Nora Stein. Then… nothing.",
+   "keys": [
+    "Nora Stein"
+   ],
+   "anim": true,
+   "cctv": "23:58:04",
+   "dur": 6.46,
+   "rain": 0.08
+  },
+  {
+   "shot": "p03",
+   "say": "Detective Elias Voss walks the platform.",
+   "keys": [
+    "Elias Voss"
+   ],
+   "anim": true,
+   "dur": 2.522
+  },
+  {
+   "shot": "p04",
+   "say": "The station clock reads eleven fifty-eight.",
+   "sub": "The station clock reads 11:58.",
+   "keys": [
+    "11:58"
+   ],
+   "move": "in",
+   "sfx": "tick",
+   "dur": 3.084
+  },
+  {
+   "shot": "p05",
+   "say": "Leon Berger, the technician, says: I went home at ten.",
+   "keys": [
+    "Leon Berger"
+   ],
+   "anim": true,
+   "dur": 3.972,
+   "rain": 0.2
+  },
+  {
+   "shot": "p06",
+   "say": "Doctor Martin Keller says: I was waiting for the last train.",
+   "keys": [
+    "Martin Keller"
+   ],
+   "anim": true,
+   "dur": 3.732
+  },
+  {
+   "shot": "p07",
+   "say": "Clara Weiss says: I heard footsteps. Then a door.",
+   "keys": [
+    "Clara Weiss"
+   ],
+   "anim": true,
+   "dur": 4.267
+  },
+  {
+   "shot": "p08",
+   "say": "Elias replays the footage. The clock never moves. Eleven fifty-eight... for two minutes.",
+   "sub": "Elias replays the footage. The clock never moves. 11:58… for two minutes.",
+   "keys": [
+    "never moves"
+   ],
+   "move": "in",
+   "cctv": "23:58:41",
+   "dur": 8.877,
+   "rain": 0.08
+  },
+  {
+   "shot": "p09",
+   "say": "And in the control room... an umbrella. Still dripping.",
+   "sub": "And in the control room… an umbrella. Still dripping.",
+   "keys": [
+    "Still dripping"
+   ],
+   "move": "in",
+   "dur": 5.274,
+   "rain": 0.0
+  },
+  {
+   "shot": "p10",
+   "say": "Someone was here. Minutes ago.",
+   "anim": true,
+   "dur": 3.248,
+   "rain": 0.0
+  },
+  {
+   "shot": "p11",
+   "say": "Someone who knows the cameras. One of them is lying.",
+   "keys": [
+    "lying"
+   ],
+   "anim": true,
+   "dur": 4.339
+  },
+  {
+   "shot": "p12",
+   "say": "Who made Nora disappear? Leon, Martin, or Clara? Watch the clock.",
+   "move": "in",
+   "dur": 5.55
+  }
+ ],
+ "rain": 0.14
+}
