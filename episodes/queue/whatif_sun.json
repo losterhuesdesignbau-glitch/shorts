@@ -1,0 +1,620 @@
+{
+ "title": "What if the Sun disappeared",
+ "engine": "v2",
+ "music": "epic",
+ "tts": {
+  "voice": "kokoro:af_heart",
+  "room": 0.05
+ },
+ "viral": {
+  "hook": "WHAT IF THE SUN\nDISAPPEARED? ☀️",
+  "series": "WHAT IF #3",
+  "cta": "Next what-if? 👇",
+  "mid": "Stay inside or look? 👇",
+  "midAt": 0.38,
+  "share": "Send this to someone who loves space ☀️",
+  "loop": true
+ },
+ "meta": {
+  "title": "What If the Sun Disappeared? ☀️😱",
+  "slot": "20:00",
+  "description": "For 8 minutes and 20 seconds, nobody would notice. Then the Moon goes dark, Earth flies off in a straight line and it gets colder than -18°C in one week. The twist: the last survivors might be tiny sea creatures. Which what-if next? 👇",
+  "hashtags": [
+   "whatif",
+   "science",
+   "space",
+   "sun",
+   "miitown"
+  ],
+  "keywords": [
+   "what if the sun disappeared",
+   "sun",
+   "space what if"
+  ],
+  "question": "Which what-if should we do next? 👇",
+  "language": "en"
+ },
+ "cast": {
+  "gus": "@gus",
+  "pearl": "@pearl",
+  "leo": "@leo",
+  "rex": "@rex"
+ },
+ "shots": [
+  {
+   "say": "What if the Sun just… disappeared?",
+   "set": "patio",
+   "time": "day",
+   "cam": "face:gus",
+   "actors": [
+    {
+     "id": "gus",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "idle",
+     "mood": "surprised",
+     "face": 0
+    }
+   ],
+   "sfx": [
+    [
+     "bassboom",
+     0.05
+    ]
+   ],
+   "pops": [
+    {
+     "text": "☀️❌",
+     "x": 0.5,
+     "y": 0.27,
+     "t": 0.25,
+     "size": 110
+    }
+   ]
+  },
+  {
+   "say": "Here's the creepy part: for eight minutes and twenty seconds, nobody would notice.",
+   "set": "patio",
+   "time": "day",
+   "cam": "medium:gus",
+   "actors": [
+    {
+     "id": "gus",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "point",
+     "mood": "think",
+     "face": 0
+    }
+   ],
+   "pops": [
+    {
+     "text": "8 MIN 20 S ⏱️",
+     "x": 0.5,
+     "y": 0.27,
+     "t": 0.25,
+     "size": 90
+    }
+   ]
+  },
+  {
+   "say": "That's how long sunlight needs to travel to Earth.",
+   "set": "patio",
+   "time": "day",
+   "cam": "close:gus",
+   "actors": [
+    {
+     "id": "gus",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "talk",
+     "mood": "think",
+     "face": 0
+    }
+   ],
+   "pops": [
+    {
+     "text": "☀️➡️🌍",
+     "x": 0.5,
+     "y": 0.27,
+     "t": 0.25,
+     "size": 110
+    }
+   ]
+  },
+  {
+   "say": "And gravity travels at the same speed, so Earth keeps circling for a few more minutes.",
+   "set": "patio",
+   "time": "day",
+   "cam": "medium:gus",
+   "actors": [
+    {
+     "id": "gus",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "wavearms",
+     "mood": "excited",
+     "face": 0
+    }
+   ],
+   "pops": [
+    {
+     "text": "🌍🔄",
+     "x": 0.5,
+     "y": 0.27,
+     "t": 0.25,
+     "size": 110
+    }
+   ]
+  },
+  {
+   "say": "Then: lights out.",
+   "set": "xmasmarket",
+   "time": "night",
+   "cam": "medium:rex",
+   "actors": [
+    {
+     "id": "rex",
+     "at": [
+      0,
+      1.6
+     ],
+     "do": "idle",
+     "mood": "scared",
+     "face": 0
+    }
+   ],
+   "sfx": [
+    [
+     "bassboom",
+     0.1
+    ]
+   ],
+   "pops": [
+    {
+     "text": "🌑",
+     "x": 0.5,
+     "y": 0.27,
+     "t": 0.25,
+     "size": 110
+    }
+   ]
+  },
+  {
+   "say": "Even the Moon goes dark, because it only reflects sunlight.",
+   "set": "xmasmarket",
+   "time": "night",
+   "cam": "close:rex",
+   "actors": [
+    {
+     "id": "rex",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "idle",
+     "mood": "surprised",
+     "face": 0
+    }
+   ],
+   "pops": [
+    {
+     "text": "🌙❌",
+     "x": 0.5,
+     "y": 0.27,
+     "t": 0.25,
+     "size": 110
+    }
+   ]
+  },
+  {
+   "say": "Earth flies off into space in a straight line.",
+   "set": "xmasmarket",
+   "time": "night",
+   "cam": "medium:rex",
+   "actors": [
+    {
+     "id": "rex",
+     "at": [
+      0,
+      1.6
+     ],
+     "do": "wavearms",
+     "mood": "panic",
+     "face": 0
+    }
+   ],
+   "fx": [
+    {
+     "type": "shake",
+     "t": 0.2
+    }
+   ],
+   "sfx": [
+    [
+     "whoosh",
+     0.2
+    ]
+   ],
+   "pops": [
+    {
+     "text": "🌍💨",
+     "x": 0.5,
+     "y": 0.27,
+     "t": 0.25,
+     "size": 110
+    }
+   ]
+  },
+  {
+   "say": "Would YOU stay inside or go out to look? Comment below.",
+   "set": "elevator",
+   "time": "day",
+   "cam": "close:pearl",
+   "actors": [
+    {
+     "id": "pearl",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "think",
+     "mood": "think",
+     "face": 0
+    }
+   ]
+  },
+  {
+   "say": "After one week, it's colder than minus eighteen degrees everywhere.",
+   "set": "patio",
+   "time": "night",
+   "cam": "medium:gus",
+   "actors": [
+    {
+     "id": "gus",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "idle",
+     "mood": "scared",
+     "face": 0
+    }
+   ],
+   "fx": [
+    {
+     "type": "snow",
+     "t": 0
+    }
+   ],
+   "pops": [
+    {
+     "text": "-18°C 🥶",
+     "x": 0.5,
+     "y": 0.27,
+     "t": 0.25,
+     "size": 100
+    }
+   ]
+  },
+  {
+   "say": "Ponds and lakes freeze over.",
+   "set": "patio",
+   "time": "night",
+   "cam": "wide",
+   "actors": [
+    {
+     "id": "leo",
+     "at": [
+      0,
+      1.6
+     ],
+     "do": "idle",
+     "mood": "surprised",
+     "face": 0
+    }
+   ],
+   "fx": [
+    {
+     "type": "snow",
+     "t": 0
+    }
+   ],
+   "pops": [
+    {
+     "text": "🧊",
+     "x": 0.5,
+     "y": 0.27,
+     "t": 0.25,
+     "size": 110
+    }
+   ]
+  },
+  {
+   "say": "After one year, it's around minus seventy-three.",
+   "set": "patio",
+   "time": "night",
+   "cam": "face:gus",
+   "actors": [
+    {
+     "id": "gus",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "idle",
+     "mood": "surprised",
+     "face": 0
+    }
+   ],
+   "fx": [
+    {
+     "type": "snow",
+     "t": 0
+    },
+    {
+     "type": "snow",
+     "t": 0
+    }
+   ],
+   "pops": [
+    {
+     "text": "-73°C 🥶",
+     "x": 0.5,
+     "y": 0.27,
+     "t": 0.25,
+     "size": 100
+    }
+   ]
+  },
+  {
+   "say": "Plants can't make food without light, so most of them die.",
+   "set": "hallway",
+   "time": "day",
+   "cam": "close:leo",
+   "actors": [
+    {
+     "id": "leo",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "idle",
+     "mood": "sad",
+     "face": 0
+    }
+   ],
+   "pops": [
+    {
+     "text": "🌱❌",
+     "x": 0.5,
+     "y": 0.27,
+     "t": 0.25,
+     "size": 110
+    }
+   ]
+  },
+  {
+   "say": "People would need geothermal heat from deep inside the Earth to survive.",
+   "set": "hallway",
+   "time": "day",
+   "cam": "medium:gus",
+   "actors": [
+    {
+     "id": "gus",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "point",
+     "mood": "think",
+     "face": 0
+    }
+   ],
+   "pops": [
+    {
+     "text": "🔥🌍",
+     "x": 0.5,
+     "y": 0.27,
+     "t": 0.25,
+     "size": 100
+    }
+   ]
+  },
+  {
+   "say": "But here's the twist…",
+   "set": "hallway",
+   "time": "day",
+   "cam": "face:gus",
+   "actors": [
+    {
+     "id": "gus",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "idle",
+     "mood": "smug",
+     "face": 0
+    }
+   ],
+   "pause": 0.3,
+   "sfx": [
+    [
+     "riser",
+     0.1
+    ]
+   ]
+  },
+  {
+   "say": "the oceans would only freeze on top. Under the ice, the water stays liquid for a very long time.",
+   "set": "hallway",
+   "time": "day",
+   "cam": "medium:gus",
+   "actors": [
+    {
+     "id": "gus",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "talk",
+     "mood": "happy",
+     "face": 0
+    }
+   ],
+   "pops": [
+    {
+     "text": "🧊🌊",
+     "x": 0.5,
+     "y": 0.27,
+     "t": 0.25,
+     "size": 110
+    }
+   ]
+  },
+  {
+   "say": "And deep down, life around hot volcanic vents doesn't need the Sun at all.",
+   "set": "hallway",
+   "time": "day",
+   "cam": "close:gus",
+   "actors": [
+    {
+     "id": "gus",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "idle",
+     "mood": "happy",
+     "face": 0
+    }
+   ],
+   "pops": [
+    {
+     "text": "🌋🦐",
+     "x": 0.5,
+     "y": 0.27,
+     "t": 0.25,
+     "size": 110
+    }
+   ]
+  },
+  {
+   "say": "So the last survivors on Earth might be tiny sea creatures.",
+   "set": "hallway",
+   "time": "day",
+   "cam": "face:gus",
+   "actors": [
+    {
+     "id": "gus",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "idle",
+     "mood": "grin",
+     "face": 0
+    }
+   ],
+   "pops": [
+    {
+     "text": "🦐👑",
+     "x": 0.5,
+     "y": 0.27,
+     "t": 0.25,
+     "size": 110
+    }
+   ]
+  },
+  {
+   "say": "Luckily, the Sun will keep shining for billions of years.",
+   "set": "school",
+   "time": "day",
+   "cam": "group",
+   "actors": [
+    {
+     "id": "leo",
+     "at": [
+      -1.0,
+      1.4
+     ],
+     "do": "cheer",
+     "mood": "happy",
+     "face": 20
+    },
+    {
+     "id": "pearl",
+     "at": [
+      1.0,
+      1.4
+     ],
+     "do": "cheer",
+     "mood": "happy",
+     "face": 340
+    }
+   ],
+   "sfx": [
+    [
+     "tada",
+     0.2
+    ]
+   ],
+   "pops": [
+    {
+     "text": "☀️😎",
+     "x": 0.5,
+     "y": 0.27,
+     "t": 0.25,
+     "size": 110
+    }
+   ]
+  },
+  {
+   "say": "Which what-if should we do next?",
+   "set": "school",
+   "time": "day",
+   "cam": "group",
+   "actors": [
+    {
+     "id": "pearl",
+     "at": [
+      -1.4,
+      1.2
+     ],
+     "do": "idle",
+     "mood": "happy",
+     "face": 20
+    },
+    {
+     "id": "gus",
+     "at": [
+      0,
+      1.4
+     ],
+     "do": "shrug",
+     "mood": "smile",
+     "face": 0
+    },
+    {
+     "id": "leo",
+     "at": [
+      1.4,
+      1.2
+     ],
+     "do": "idle",
+     "mood": "grin",
+     "face": 340
+    }
+   ]
+  }
+ ]
+}
