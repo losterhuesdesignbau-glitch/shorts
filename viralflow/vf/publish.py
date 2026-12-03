@@ -80,8 +80,8 @@ def run(ids, api=None, storage=None, run_id=None):
             api.report(pid, status='published', run_id=run_id, **res)
             print(f'[{pid}] ✓ veröffentlicht: {res.get("remote_url") or res.get("remote_id")} ({res.get("privacy")})' + (f' – {res["note"]}' if res.get('note') else ''), flush=True)
             results[pid] = 'published'
-            if platform == 'instagram':   # Lukas 03.12.: nach jedem Reel eine Story „NEW VIDEO“
-                _stories(api, video, meta, path, tok, tmp, pid)
+            if platform in ('instagram', 'tiktok'):   # Lukas 03.12.: nach jedem Video eine Story „NEW VIDEO“
+                _stories(api, platform, video, meta, path, tmp, pid, files)
         except (PublishError, InvalidVideo, OrchestratorError) as e:
             retryable = getattr(e, 'retryable', True) and not isinstance(e, InvalidVideo)
             print(f'[{pid}] ✗ {e}', flush=True)
@@ -94,20 +94,29 @@ def run(ids, api=None, storage=None, run_id=None):
     return results
 
 
-def _stories(api, video, meta, path, tok, tmp, pid):
-    """Story-Clip bauen und als Instagram-Story posten. Fehler stoppen nie das Reel."""
+def _stories(api, platform, video, meta, path, tmp, pid, files):
+    """Story-Clip bauen (einmal pro Video) und posten. Fehler stoppen nie das eigentliche Video.
+    Instagram: echte Story über die API. TikTok: API kennt keine Storys -> Entwurf im TikTok-Posteingang."""
     if not story.enabled():
         return
     try:
-        title = (meta.get('youtube') or {}).get('title') or video.get('title') or ''
-        clip = story.make(path, title, tmp / f"{video['id']}_story.mp4")
-        sid = instagram.publish_story(clip, tok)
-        print(f'[{pid}] ✓ Instagram-Story gepostet ({sid})', flush=True)
-        try: api.log('STORY_PUBLISHED', f'instagram story {sid}', video_id=video['id'])
+        ck = f"{video['id']}_story"
+        if ck not in files:
+            title = (meta.get('youtube') or {}).get('title') or video.get('title') or ''
+            files[ck] = story.make(path, title, tmp / f'{ck}.mp4')
+        clip = files[ck]
+        if platform == 'instagram':
+            sid = instagram.publish_story(clip, api.token('instagram'))
+            msg = f'Instagram-Story gepostet ({sid})'
+        else:
+            sid = tiktok.upload_story_draft(clip, api.token('tiktok'))
+            msg = f'TikTok-Story als Entwurf im Posteingang ({sid}) – in der App „Deine Story“ tippen'
+        print(f'[{pid}] ✓ {msg}', flush=True)
+        try: api.log('STORY_PUBLISHED', msg, video_id=video['id'])
         except Exception: pass
     except Exception as e:
-        print(f'[{pid}] ⚠ Story nicht gepostet: {e}', flush=True)
-        try: api.log('STORY_FAILED', str(e)[:300], video_id=video['id'], level='warn')
+        print(f'[{pid}] ⚠ Story ({platform}) nicht gepostet: {e}', flush=True)
+        try: api.log('STORY_FAILED', f'{platform}: {str(e)[:300]}', video_id=video['id'], level='warn')
         except Exception: pass
 
 

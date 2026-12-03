@@ -111,3 +111,18 @@ def publish(path, size, tok, meta, settings, pub_id, attempt):
     _wait(token, j['data']['publish_id'], draft=True)
     return {'remote_id': j['data']['publish_id'], 'remote_url': None, 'privacy': 'DRAFT',
             'note': note or 'Als Entwurf im TikTok-Posteingang – in der App veröffentlichen'}
+
+
+def upload_story_draft(path, tok):
+    """TikTok-API kennt keine Storys (Lukas 03.12.): Story-Clip geht als Entwurf in den TikTok-Posteingang,
+    dort in der App auf „Deine Story“ tippen."""
+    token = tok['access_token']
+    size = os.path.getsize(path)
+    chunk, count = _chunks(size)
+    st, code, j = _call(f'{API}/v2/post/publish/inbox/video/init/', token,
+                        {'source_info': {'source': 'FILE_UPLOAD', 'video_size': size, 'chunk_size': chunk, 'total_chunk_count': count}})
+    if code != 'ok':
+        raise PublishError(f'TikTok-Story-Entwurf: {code} – {(j.get("error") or {}).get("message", "")}', retryable=False)
+    _upload(j['data']['upload_url'], path, size, chunk, count)
+    _wait(token, j['data']['publish_id'], draft=True)
+    return j['data']['publish_id']
