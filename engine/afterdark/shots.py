@@ -109,7 +109,7 @@ def run(SHOTS_):
     durs, case = {}, None
     if a.case:
         case = json.loads(Path(a.case).read_text(encoding='utf-8'))
-        durs = {x['shot']: x['dur'] for x in case['shots'] if x.get('anim') or case.get('all_anim')}
+        durs = {x['shot']: x['dur'] for x in case['shots'] if (x.get('anim') or case.get('all_anim')) and 'dur' in x}
     for sid in (sorted(SHOTS_) if a.which == 'all' else a.which.split(',')):
         S.reset()
         if sid in durs and 'n' in inspect.signature(SHOTS_[sid]).parameters:

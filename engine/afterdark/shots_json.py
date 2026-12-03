@@ -31,6 +31,7 @@ def _prop(p):
     elif t == 'clock':
         hh, mm_ = map(int, p.get('time', '11:58').split(':')); S.clock(at, hh, mm_, p.get('r', 0.32), p.get('rot_z', 0), p.get('double', True))
     elif t == 'droplets': S.droplets(at[:2], p.get('radius', 0.12), p.get('n', 120))
+    elif t == 'puddle': S.puddle(at, p.get('r', 0.25), p.get('sx', 1.3), p.get('sy', 0.8))
     elif t == 'bench': S.bench(S.M(), at, p.get('rot_z', 0))
     elif t == 'umbrella_wet': pass   # im control_room enthalten
     else: print('unbekanntes Requisit', t, flush=True)

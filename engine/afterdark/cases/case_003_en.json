@@ -1,0 +1,669 @@
+{
+ "case_id": "case_003_en",
+ "case_no": "CASE 003",
+ "case_title": "The Last Night",
+ "language": "en",
+ "voice": "kokoro:am_michael",
+ "shots_module": "engine/afterdark/shots_json.py",
+ "rain": 0.0,
+ "train_rumble": false,
+ "case_truth": {
+  "culprit_id": "martin_keller",
+  "event": "Theft of the Stein family portrait during a 3-minute blackout",
+  "motive": "Keller owes a fortune; a collector paid him in advance for the portrait.",
+  "what_happened": "At 11:47 lightning cut the power. Keller took the painting from above the fireplace, carried it through the side door to his car in the rain and was back at the fireplace before the lights returned at 11:50. Helena heard the side door. His coat is still dripping.",
+  "timeline": [
+   "~22:45 Vincent arrives soaked, dries by the fire",
+   "23:47 blackout, clock stops",
+   "23:47-23:50 Keller outside (side door)",
+   "23:50 lights back, frame empty",
+   "23:52 Elias inspects"
+  ],
+  "clues": [
+   "Keller claims he never left the fireplace, but a puddle forms at his feet - his coat is still dripping",
+   "Helena heard the side door during the blackout; Vincent's coat is already dry (came in an hour earlier)"
+  ],
+  "red_herrings": [
+   "Vincent: stranger from the storm, stood alone at the window"
+  ],
+  "logic_check": {
+   "unique_culprit": true,
+   "motive": true,
+   "timeline_consistent": true,
+   "clues": 2,
+   "red_herring": true
+  }
+ },
+ "suspects": [
+  "helena_roth",
+  "martin_keller",
+  "vincent_graf"
+ ],
+ "question": {
+  "l1": "WHO DID IT?",
+  "l2": "Helena · Martin · Vincent",
+  "l3": "Watch the coats."
+ },
+ "shots": [
+  {
+   "shot": "v01",
+   "intent": "hook",
+   "anim": true,
+   "say": "Eleven forty-seven. A storm hits Villa Stein. The lights go out... for three minutes.",
+   "sub": "11:47 PM. A storm hits Villa Stein. The lights go out… for three minutes.",
+   "keys": [
+    "11:47 PM"
+   ],
+   "scene": {
+    "set": "villa_hall",
+    "set_args": {
+     "missing_portrait": true
+    },
+    "atmos": {
+     "dust": [
+      2.5,
+      5.5,
+      2.5,
+      1.5,
+      1.5,
+      1.2,
+      500
+     ]
+    },
+    "camera": {
+     "pos": [
+      -1.0,
+      0.8,
+      1.6
+     ],
+     "target": [
+      4.0,
+      6.5,
+      2.6
+     ],
+     "lens": 24,
+     "fstop": 4.0
+    }
+   },
+   "dur": 8.526
+  },
+  {
+   "shot": "v02",
+   "intent": "arrive",
+   "anim": true,
+   "say": "Detective Elias Voss was a guest that night.",
+   "keys": [
+    "Elias Voss"
+   ],
+   "scene": {
+    "set": "villa_hall",
+    "set_args": {
+     "missing_portrait": true
+    },
+    "actors": [
+     {
+      "id": "elias",
+      "look": "elias",
+      "at": [
+       -0.4,
+       1.6
+      ],
+      "face": 0,
+      "hat": true,
+      "coat": true,
+      "walk": {
+       "to": [
+        0.7,
+        4.6
+       ],
+       "until": 0.85
+      }
+     }
+    ],
+    "subject": "elias",
+    "follow": "elias",
+    "rim": [
+     "elias"
+    ],
+    "camera": {
+     "pos": [
+      1.4,
+      8.6,
+      1.6
+     ],
+     "target": [
+      0.1,
+      3.0,
+      1.6
+     ],
+     "lens": 35,
+     "fstop": 2.2
+    }
+   },
+   "dur": 2.945
+  },
+  {
+   "shot": "v03",
+   "intent": "detail",
+   "anim": true,
+   "say": "Above the fireplace... an empty frame. The painting is gone.",
+   "sub": "Above the fireplace… an empty frame. The painting is gone.",
+   "keys": [
+    "empty frame"
+   ],
+   "scene": {
+    "set": "villa_hall",
+    "set_args": {
+     "missing_portrait": true
+    },
+    "camera": {
+     "pos": [
+      3.3,
+      4.6,
+      2.2
+     ],
+     "target": [
+      5.0,
+      5.5,
+      2.65
+     ],
+     "lens": 40,
+     "fstop": 2.0
+    },
+    "rack": [
+     [
+      4.9,
+      5.5,
+      1.45
+     ],
+     [
+      5.0,
+      5.5,
+      2.7
+     ]
+    ]
+   },
+   "dur": 6.148
+  },
+  {
+   "shot": "v04",
+   "intent": "detail",
+   "anim": true,
+   "say": "The grandfather clock stopped at eleven forty-seven.",
+   "sub": "The grandfather clock stopped at 11:47.",
+   "keys": [
+    "11:47"
+   ],
+   "sfx": "tick",
+   "scene": {
+    "set": "villa_hall",
+    "set_args": {
+     "missing_portrait": true
+    },
+    "camera": {
+     "pos": [
+      -3.35,
+      10.55,
+      1.62
+     ],
+     "target": [
+      -3.6,
+      11.47,
+      1.75
+     ],
+     "lens": 50,
+     "fstop": 2.0
+    },
+    "rack": [
+     [
+      -3.6,
+      11.4,
+      0.9
+     ],
+     [
+      -3.6,
+      11.47,
+      1.75
+     ]
+    ]
+   },
+   "dur": 3.341
+  },
+  {
+   "shot": "v05",
+   "intent": "suspect",
+   "anim": true,
+   "say": "Helena Roth says: I was upstairs. I heard the side door.",
+   "keys": [
+    "Helena Roth"
+   ],
+   "scene": {
+    "set": "villa_hall",
+    "set_args": {
+     "missing_portrait": true
+    },
+    "actors": [
+     {
+      "id": "helena",
+      "look": "silhouette",
+      "at": [
+       3.2,
+       10.8
+      ],
+      "z": 1.26,
+      "face": 200,
+      "hat": false,
+      "coat": true,
+      "look_anim": {
+       "from": 0.25,
+       "to": 0.7,
+       "pitch": [
+        0,
+        6
+       ],
+       "yaw": [
+        0,
+        -25
+       ]
+      }
+     }
+    ],
+    "subject": "helena",
+    "rim": [
+     "helena"
+    ],
+    "camera": {
+     "pos": [
+      1.0,
+      7.0,
+      1.5
+     ],
+     "target": [
+      3.2,
+      10.8,
+      2.3
+     ],
+     "lens": 35,
+     "fstop": 2.2
+    },
+    "lights": [
+     {
+      "kind": "AREA",
+      "at": [
+       4.8,
+       9.4,
+       3.6
+      ],
+      "energy": 120,
+      "color": [
+       1.0,
+       0.7,
+       0.4
+      ],
+      "rot": [
+       60,
+       0,
+       140
+      ],
+      "size": 1.2,
+      "name": "stair_light"
+     }
+    ],
+    "rim_energy": 110
+   },
+   "dur": 4.981
+  },
+  {
+   "shot": "v06",
+   "intent": "statement",
+   "anim": true,
+   "say": "Doctor Martin Keller says: I never left the fireplace.",
+   "keys": [
+    "Martin Keller"
+   ],
+   "scene": {
+    "set": "villa_hall",
+    "set_args": {
+     "missing_portrait": true
+    },
+    "actors": [
+     {
+      "id": "keller",
+      "look": "silhouette",
+      "at": [
+       4.1,
+       5.0
+      ],
+      "face": -34,
+      "hat": false,
+      "coat": true
+     }
+    ],
+    "subject": "keller",
+    "rim": [
+     "keller"
+    ],
+    "camera": {
+     "pos": [
+      2.5,
+      3.0,
+      1.5
+     ],
+     "target": [
+      4.1,
+      5.0,
+      1.6
+     ],
+     "lens": 40,
+     "fstop": 2.2
+    }
+   },
+   "dur": 4.038
+  },
+  {
+   "shot": "v07",
+   "intent": "statement",
+   "anim": true,
+   "say": "And Vincent Graf, a stranger who came in from the rain, says: I stood by the window. I saw nothing.",
+   "keys": [
+    "Vincent Graf"
+   ],
+   "scene": {
+    "set": "villa_hall",
+    "set_args": {
+     "missing_portrait": true
+    },
+    "actors": [
+     {
+      "id": "vincent",
+      "look": "silhouette",
+      "at": [
+       -4.3,
+       5.9
+      ],
+      "face": -90,
+      "hat": true,
+      "coat": true
+     }
+    ],
+    "subject": "vincent",
+    "camera": {
+     "pos": [
+      -2.5,
+      4.1,
+      1.6
+     ],
+     "target": [
+      -4.6,
+      6.0,
+      1.9
+     ],
+     "lens": 35,
+     "fstop": 2.2
+    }
+   },
+   "dur": 7.455
+  },
+  {
+   "shot": "v08",
+   "intent": "tension",
+   "anim": true,
+   "say": "Elias walks to the fireplace.",
+   "scene": {
+    "set": "villa_hall",
+    "set_args": {
+     "missing_portrait": true
+    },
+    "actors": [
+     {
+      "id": "elias",
+      "look": "elias",
+      "at": [
+       0.4,
+       2.9
+      ],
+      "face": 0,
+      "hat": true,
+      "coat": true,
+      "walk": {
+       "to": [
+        3.0,
+        4.4
+       ],
+       "until": 0.9
+      }
+     },
+     {
+      "id": "keller",
+      "look": "silhouette",
+      "at": [
+       4.1,
+       5.0
+      ],
+      "face": -34,
+      "hat": false,
+      "coat": true
+     }
+    ],
+    "subject": "elias",
+    "rim": [
+     "elias",
+     "keller"
+    ],
+    "camera": {
+     "pos": [
+      -4.5,
+      4.0,
+      1.7
+     ],
+     "target": [
+      2.5,
+      4.3,
+      1.4
+     ],
+     "lens": 24,
+     "fstop": 2.8
+    }
+   },
+   "dur": 2.226
+  },
+  {
+   "shot": "v09",
+   "intent": "clue",
+   "anim": true,
+   "say": "At the doctor's feet... a small puddle. His coat is still dripping.",
+   "sub": "At the doctor's feet… a small puddle. His coat is still dripping.",
+   "keys": [
+    "still dripping"
+   ],
+   "scene": {
+    "set": "villa_hall",
+    "set_args": {
+     "missing_portrait": true
+    },
+    "actors": [
+     {
+      "id": "keller",
+      "look": "silhouette",
+      "at": [
+       4.1,
+       5.0
+      ],
+      "face": -34,
+      "hat": false,
+      "coat": true
+     }
+    ],
+    "props": [
+     {
+      "type": "puddle",
+      "at": [
+       4.05,
+       4.85,
+       0
+      ],
+      "r": 0.15
+     },
+     {
+      "type": "droplets",
+      "at": [
+       4.05,
+       4.85
+      ],
+      "radius": 0.18,
+      "n": 70
+     }
+    ],
+    "camera": {
+     "pos": [
+      3.55,
+      4.2,
+      0.32
+     ],
+     "target": [
+      4.05,
+      4.85,
+      0.12
+     ],
+     "lens": 40,
+     "fstop": 2.2
+    },
+    "rack": [
+     [
+      3.7,
+      4.4,
+      0.0
+     ],
+     [
+      4.05,
+      4.85,
+      0.05
+     ]
+    ]
+   },
+   "dur": 5.895
+  },
+  {
+   "shot": "v10",
+   "intent": "statement",
+   "anim": true,
+   "say": "Vincent came in an hour ago. His coat is dry.",
+   "keys": [
+    "dry"
+   ],
+   "scene": {
+    "set": "villa_hall",
+    "set_args": {
+     "missing_portrait": true
+    },
+    "actors": [
+     {
+      "id": "vincent",
+      "look": "silhouette",
+      "at": [
+       -4.3,
+       5.9
+      ],
+      "face": -60,
+      "hat": true,
+      "coat": true
+     }
+    ],
+    "subject": "vincent",
+    "rim": [
+     "vincent"
+    ],
+    "camera": {
+     "pos": [
+      -3.0,
+      7.8,
+      1.7
+     ],
+     "target": [
+      -4.3,
+      5.9,
+      1.6
+     ],
+     "lens": 45,
+     "fstop": 2.0
+    }
+   },
+   "dur": 4.209
+  },
+  {
+   "shot": "v11",
+   "intent": "reveal",
+   "anim": true,
+   "say": "Someone went out into the rain during the blackout. One of them is lying.",
+   "keys": [
+    "lying"
+   ],
+   "scene": {
+    "set": "villa_hall",
+    "set_args": {
+     "missing_portrait": true,
+     "lightning": true
+    },
+    "actors": [
+     {
+      "id": "elias",
+      "look": "elias",
+      "at": [
+       1.5,
+       4.2
+      ],
+      "face": 100,
+      "hat": true,
+      "coat": true
+     }
+    ],
+    "subject": "elias",
+    "rim": [
+     "elias"
+    ],
+    "camera": {
+     "pos": [
+      0.4,
+      2.7,
+      0.65
+     ],
+     "target": [
+      1.5,
+      4.2,
+      1.7
+     ],
+     "lens": 30,
+     "fstop": 2.0
+    }
+   },
+   "dur": 4.914
+  },
+  {
+   "shot": "v12",
+   "intent": "question",
+   "anim": true,
+   "say": "Who took the painting? Helena, Martin, or Vincent? Watch the coats.",
+   "scene": {
+    "set": "villa_hall",
+    "set_args": {
+     "missing_portrait": true
+    },
+    "camera": {
+     "pos": [
+      4.4,
+      11.3,
+      3.6
+     ],
+     "target": [
+      0.0,
+      3.0,
+      1.0
+     ],
+     "lens": 24,
+     "fstop": null
+    }
+   },
+   "dur": 5.324
+  }
+ ]
+}

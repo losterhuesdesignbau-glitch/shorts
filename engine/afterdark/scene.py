@@ -43,7 +43,7 @@ def assign(o, m):
 
 def cube(loc, scale, m=None, name='cube'):
     bpy.ops.mesh.primitive_cube_add(location=loc); o = bpy.context.object; o.name = name; o.scale = scale
-    bpy.ops.object.transform_apply(scale=True)
+    bpy.ops.object.transform_apply(location=False, rotation=False, scale=True)   # nur Größe übernehmen, Ursprung bleibt (Drehungen um die Mitte)
     if m: assign(o, m)
     return o
 
@@ -441,6 +441,13 @@ def pocket_watch(loc, hh=2, mm_=13, rot_deg=(0, 0, -20)):
     for o in objs: o.parent = e
     e.location = loc; e.rotation_euler = [math.radians(a) for a in rot_deg]
     return e
+
+
+def puddle(loc, r=0.25, sx=1.3, sy=0.8):
+    water = mat('puddle', **{'Base Color': (0.02, 0.02, 0.02, 1), 'Roughness': 0.0, 'Coat Weight': 1.0})
+    bpy.ops.mesh.primitive_circle_add(vertices=40, radius=r, fill_type='NGON', location=(loc[0], loc[1], loc[2] + 0.002))
+    o = bpy.context.object; o.scale = (sx, sy, 1); assign(o, water)
+    return o
 
 
 def droplets(center, radius, n=120, seed=5):
@@ -1111,7 +1118,7 @@ def hotel_room(mm, clock_time=(2, 13), glass=True):
     world((0.002, 0.002, 0.003))
 
 
-def villa_hall(mm, lightning=False, fire=True):
+def villa_hall(mm, lightning=False, fire=True, missing_portrait=False):
     """Villa-Eingangshalle: Marmor-Schachbrettboden, Treppe mit Geländer, hohe Fenster mit Regen, Standuhr, Kamin, Porträts.
     Halle x∈[-5, 5], y∈[0, 12], Höhe 6 m. Treppe an der Rückwand (y≈9–12) nach rechts oben."""
     marble = bpy.data.materials.new('marble'); marble.use_nodes = True; nt = marble.node_tree; P = nt.nodes['Principled BSDF']
@@ -1123,6 +1130,8 @@ def villa_hall(mm, lightning=False, fire=True):
     cube((0, 6, 6.05), (5.2, 6.2, 0.05), mat('ceil3', **{'Base Color': (0.08, 0.07, 0.06, 1)}))
     left = cube((-5.1, 6, 3), (0.1, 6.2, 3), wp); cube((5.1, 6, 3), (0.1, 6.2, 3), wp)
     cube((0, 12.1, 3), (5.2, 0.1, 3), wp)
+    cube((0, -0.15, 3), (5.2, 0.1, 3), wp)                       # Eingangswand mit Haustür
+    door(mm, (0, -0.03, 0), 180, None, 0); sconce((1.2, -0.05, 2.2), 1, True, 35); sconce((-1.2, -0.05, 2.2), 1, True, 35)
     for k in range(5):   # hohe Fenster links mit Regen
         y = 1.5 + k * 2.2
         wall_cut = cube((-5.1, y, 3.0), (0.3, 0.52, 1.52), None, 'wc'); wall_cut.hide_render = True
@@ -1144,6 +1153,12 @@ def villa_hall(mm, lightning=False, fire=True):
     for k, y in enumerate((2.5, 7.5)):   # Porträts rechts
         cube((5.0, y, 3.2), (0.04, 0.55, 0.7), mat(f'frame{k}', **{'Base Color': (0.25, 0.17, 0.05, 1), 'Metallic': 0.8, 'Roughness': 0.35}))
         cube((4.96, y, 3.2), (0.01, 0.45, 0.6), mat(f'paint{k}', **{'Base Color': (0.04, 0.03, 0.025, 1), 'Roughness': 0.5}))
+    if missing_portrait:   # leerer Rahmen über dem Kamin – hellerer, nicht verblichener Tapetenfleck, wo das Bild hing
+        fr = mat('frame_empty', **{'Base Color': (0.3, 0.2, 0.06, 1), 'Metallic': 0.85, 'Roughness': 0.3})
+        for (dy, dz, sy, sz) in ((0, 0.62, 0.62, 0.05), (0, -0.62, 0.62, 0.05), (0.6, 0, 0.05, 0.62), (-0.6, 0, 0.05, 0.62)):
+            cube((5.0, 5.5 + dy, 2.7 + dz), (0.05, sy, sz), fr)
+        cube((5.04, 5.5, 2.7), (0.005, 0.55, 0.57), wallpaper_mat('wp_fresh', (0.12, 0.17, 0.13), (0.06, 0.09, 0.07)))
+        cyl((4.98, 5.5, 3.45), 0.006, 0.01, mm.iron, 8)
     # Kronleuchter (gedimmt)
     cyl((0, 5.5, 5.2), 0.02, 1.6, mm.iron, 8)
     bpy.ops.mesh.primitive_torus_add(major_radius=0.6, minor_radius=0.03, location=(0, 5.5, 4.4)); assign(bpy.context.object, mm.iron)
