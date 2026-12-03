@@ -1,0 +1,43 @@
+name: AFTER DARK · Standbilder rendern (Blender)
+# Test-Render für AFTER DARK – lädt nichts hoch, veröffentlicht nichts. Ergebnis: Artefakt „ad-<shot>“.
+on:
+  workflow_dispatch:
+    inputs:
+      shots:
+        description: "Shot-IDs (Komma) – leer = alle"
+        default: ""
+      spp:
+        description: "Samples pro Pixel"
+        default: "64"
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      shots: ${{ steps.p.outputs.shots }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: engine/afterdark }
+      - id: p
+        run: |
+          if [ -n "${{ inputs.shots }}" ]; then S="${{ inputs.shots }}"; else S=$(grep -oE "^def (s[0-9]+)\(" engine/afterdark/shots.py | sed -E 's/def (s[0-9]+)\(/\1/' | paste -sd,); fi
+          echo "shots=$(echo "$S" | python3 -c 'import sys,json;print(json.dumps(sys.stdin.read().strip().split(",")))')" >> "$GITHUB_OUTPUT"
+  render:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        shot: ${{ fromJson(needs.plan.outputs.shots) }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: engine/afterdark }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.13' }
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libsm6 libxkbcommon0 libegl1 >/dev/null
+      - uses: actions/cache@v4
+        with: { path: ~/.cache/pip, key: bpy-5.3.0 }
+      - run: pip install -q bpy==5.3.0
+      - run: python engine/afterdark/shots.py ${{ matrix.shot }} out 100 ${{ inputs.spp }}
+      - uses: actions/upload-artifact@v4
+        with: { name: ad-${{ matrix.shot }}, path: out/*.png, retention-days: 7 }

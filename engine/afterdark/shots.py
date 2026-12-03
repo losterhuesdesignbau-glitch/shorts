@@ -1,0 +1,96 @@
+"""AFTER DARK – Shot-Rezepte für CASE 001 „Die Gasse“ (basiert auf Lukas' Referenzbild hero.jpg).
+
+python3 shots.py <shot_id|all> <out_dir> [pct] [spp]
+"""
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).parent))
+import scene as S  # noqa: E402
+
+HAT = (0.25, 3.0, 0.012)
+WATCH = (0.62, 2.72, 0.0)
+ELIAS = (0.35, 3.6, 0.0)
+
+
+def s01():   # Hook: leere Gasse, Hut in Pfütze
+    mm = S.M(); S.alley(mm); S.hat_on_ground(HAT); S.pocket_watch(WATCH)
+    S.camera((0.1, -0.8, 1.35), (0.2, 7, 1.2), lens=30, fstop=2.8, focus=HAT)
+
+
+def s02():   # Elias in der Gasse (Referenzbild)
+    mm = S.M(); S.alley(mm); S.hat_on_ground(HAT)
+    S.human('elias', (0.45, 5.2, 0), face_deg=8)
+    S.camera((0.15, -0.6, 1.3), (0.4, 5.2, 1.25), lens=32, fstop=2.2)
+
+
+def s03():   # Hut in der Pfütze, Detail
+    mm = S.M(); S.alley(mm); S.hat_on_ground(HAT); S.pocket_watch(WATCH)
+    S.camera((0.62, 2.05, 0.5), (0.25, 3.0, 0.05), lens=45, fstop=2.4)
+
+
+def s04():   # Taschenuhr 02:13
+    mm = S.M(); S.alley(mm); S.hat_on_ground(HAT); S.pocket_watch(WATCH)
+    S.camera((0.66, 2.6, 0.2), (WATCH[0], WATCH[1], 0.012), lens=85, fstop=5.6)
+    S.light('AREA', (0.9, 2.5, 0.4), 6, (1.0, 0.75, 0.5), rot=(55, 0, 60), size=0.3, name='watch_key')
+
+
+def s05():   # Helena Roth hinter Milchglas
+    mm = S.M(); S.wall_with_opening(mm, 'window', energy=700)
+    S.human('helena', (0.1, 0.42, 0.35), face_deg=180, look='silhouette', hat=False, coat=False, head_down=0.05)
+    S.light('AREA', (0, -2, 4), 80, (0.5, 0.6, 0.9), rot=(40, 0, 0), size=3, name='street_fill')
+    S.camera((0.6, -2.8, 1.65), (0, 0, 1.75), lens=40, fstop=2.8)
+
+
+def s06():   # Otto Brandt in der Hoteltür (Gegenlicht)
+    mm = S.M(); S.wall_with_opening(mm, 'door', energy=1400)
+    S.human('otto', (0, 0.55, 0.0), face_deg=180, look='silhouette', hat=False, coat=False, head_down=0.0)
+    S.light('AREA', (0, -2, 4), 60, (0.5, 0.6, 0.9), rot=(40, 0, 0), size=3, name='street_fill')
+    S.fog((0, -1.5, 2), (3, 1.5, 2), 0.02)
+    S.camera((-0.5, -3.6, 0.9), (0, 0.4, 1.2), lens=32, fstop=2.8)
+
+
+def s07():   # Vincent Graf unter der Laterne mit Schirm
+    mm = S.M(); S.alley(mm, fog_density=0.014)
+    S.human('vincent', (-0.85, 7.3, 0), face_deg=200, look='silhouette', hat=True, coat=True, umbrella=True, arms='umbrella')
+    S.camera((0.7, 1.2, 1.5), (-0.85, 7.3, 1.5), lens=40, fstop=2.8)
+
+
+def s08():   # Hotel-Fassade: nur ein Fenster brennt
+    mm = S.M(); S.alley(mm)
+    S.camera((-2.2, 7.0, 1.4), (3.7, 11.0, 6.4), lens=24, fstop=None)
+
+
+def s09():   # Die Uhr ist trocken
+    mm = S.M(); S.alley(mm); S.pocket_watch(WATCH); S.droplets((WATCH[0], WATCH[1]), 0.12)
+    S.camera((0.5, 2.6, 0.14), (WATCH[0], WATCH[1], 0.012), lens=70, fstop=4.0)
+    S.light('AREA', (0.9, 2.5, 0.4), 6, (1.0, 0.75, 0.5), rot=(55, 0, 60), size=0.3, name='watch_key')
+
+
+def s10():   # Elias schaut zum Hotelfenster hoch (über die Schulter)
+    mm = S.M(); S.alley(mm)
+    S.human('elias', (0.6, 7.6, 0), face_deg=135, head_down=-0.3)
+    S.camera((-0.5, 6.4, 1.55), (1.9, 9.6, 3.6), lens=22, fstop=4.0, focus=(0.6, 7.6, 1.6))
+
+
+def s11():   # Elias als Silhouette im Gegenlicht, Untersicht
+    mm = S.M(); S.alley(mm, fog_density=0.016)
+    S.human('elias', (0.3, 6.0, 0), face_deg=4, head_down=0.1)
+    S.light('SPOT', (0.6, 12, 3.2), 9000, (0.6, 0.75, 1.0), rot=(-80, 0, 180), size=0.3, spot=40, name='backlight')
+    S.camera((0.2, 2.2, 0.55), (0.3, 6.0, 1.65), lens=35, fstop=2.8)
+
+
+def s12():   # Ende: leere Gasse, nur die Laterne
+    mm = S.M(); S.alley(mm, lit=0.08, fog_density=0.016); S.hat_on_ground(HAT)
+    S.camera((0.0, -1.5, 1.6), (0.0, 8, 1.8), lens=28, fstop=None)
+
+
+SHOTS = {k: v for k, v in globals().items() if k[:1] == 's' and k[1:].isdigit()}
+
+if __name__ == '__main__':
+    which, out = sys.argv[1], Path(sys.argv[2]); out.mkdir(parents=True, exist_ok=True)
+    pct = int(sys.argv[3]) if len(sys.argv) > 3 else 100
+    spp = int(sys.argv[4]) if len(sys.argv) > 4 else 96
+    for sid in (sorted(SHOTS) if which == 'all' else which.split(',')):
+        S.reset(); SHOTS[sid](); S.render(out / f'{sid}.png', pct, spp)
+        print('OK', sid, flush=True)
