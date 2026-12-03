@@ -53,7 +53,7 @@ def p04(n=1):   # Bahnhofsuhr 11:58 – Schärfe wandert von der Tafel zur Uhr
 def p05(n=1):   # Leon Berger hinter dem Fenster des Kontrollraums (Monitorlicht im Rücken)
     mm = S.M(); S.control_room(mm)
     r = S.human('leon', (-1.0, 1.0, 0), face_deg=0, look='silhouette', hat=False, coat=False, head_down=0.0)
-    S.breathe(r, 1, n, 30); S.look(r, int(n * 0.3), int(n * 0.7), 0, 4, -25, 0)
+    S.breathe(r, 1, n, 30, head=False); S.look(r, int(n * 0.3), int(n * 0.7), 0, 4, -25, 0)
     S.rain3d((-1.0, -1.2, 0), (2.0, 0.9, 2.5), 2500, seed=7)
     S.light('AREA', (-1.0, -3, 3), 30, (0.4, 0.5, 0.8), rot=(50, 0, 0), size=3, name='rain_fill')
     S.camera((-0.85, -2.3, 1.62), (-1.0, 1.0, 1.6), lens=35, fstop=2.4)
@@ -63,7 +63,7 @@ def p05(n=1):   # Leon Berger hinter dem Fenster des Kontrollraums (Monitorlicht
 def p06(n=1):   # Dr. Martin Keller wartet unter der Anzeigetafel
     mm = S.M(); _platform(mm)
     r = S.human('keller', (2.3, 14.8, Z), face_deg=200, look='silhouette', hat=False, coat=True, head_down=0.05)
-    S.breathe(r, 1, n, 30); S.look(r, int(n * 0.2), int(n * 0.65), 0, 6, 0, 40)
+    S.breathe(r, 1, n, 30, head=False); S.look(r, int(n * 0.2), int(n * 0.65), 0, 6, 0, 40)
     S.camera((3.7, 10.6, 1.45), (2.2, 14.7, 2.2), lens=35, fstop=2.2)
     return {'target': (2.2, 14.7, 2.2), 'subject': r, 'rim': [r]}
 

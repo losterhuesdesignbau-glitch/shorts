@@ -3,7 +3,7 @@
  "case_no": "CASE 002",
  "case_title": "The Empty Platform",
  "language": "en",
- "voice": "kokoro:bm_lewis",
+ "voice": "kokoro:am_michael",
  "shots_module": "engine/afterdark/shots_002.py",
  "case_truth": {
   "culprit_id": "leon_berger",

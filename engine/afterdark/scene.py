@@ -281,6 +281,7 @@ def human(name, loc, face_deg=0.0, look='elias', hat=True, coat=True, umbrella=F
         else:
             _aim(rig, f'upperarm01.{s}', (0.13 * sx, 0.06, -1)); _aim(rig, f'lowerarm01.{s}', (0.05 * sx, -0.25, -1))
     _aim(rig, 'head', (0, -head_down, 1))
+    relax_hands(rig)
     bpy.ops.object.mode_set(mode='OBJECT')
     z_knee = J[skel['bones']['lowerleg01.L']['head']].z
     z_hip = J[skel['bones']['upperleg01.L']['head']].z
@@ -343,6 +344,28 @@ def human(name, loc, face_deg=0.0, look='elias', hat=True, coat=True, umbrella=F
     rig.location = loc; rig.rotation_euler = (0, 0, math.radians(face_deg))
     bpy.context.view_layer.update()
     return rig
+
+
+def relax_hands(rig, curl=None):
+    """Entspannte Hände: Finger leicht gekrümmt (statt gestreckter Modellpose), Daumen angelegt, Schultern leicht gesenkt."""
+    from mathutils import Euler
+    curl = curl or {1: 18, 2: 26, 3: 20}
+    for side in ('L', 'R'):
+        for fi in range(2, 6):
+            for seg in (1, 2, 3):
+                bn = f'finger{fi}-{seg}.{side}'
+                if bn in rig.pose.bones:
+                    pb = rig.pose.bones[bn]; pb.rotation_mode = 'QUATERNION'
+                    pb.rotation_quaternion = pb.rotation_quaternion @ Euler((math.radians(curl[seg] + 3 * (fi - 2)), 0, 0)).to_quaternion()
+        for seg in (2, 3):
+            bn = f'finger1-{seg}.{side}'
+            if bn in rig.pose.bones:
+                pb = rig.pose.bones[bn]; pb.rotation_mode = 'QUATERNION'
+                pb.rotation_quaternion = pb.rotation_quaternion @ Euler((math.radians(12), 0, 0)).to_quaternion()
+        bn = f'clavicle.{side}'
+        if bn in rig.pose.bones:
+            pb = rig.pose.bones[bn]; pb.rotation_mode = 'QUATERNION'
+            pb.rotation_quaternion = pb.rotation_quaternion @ Euler((0, 0, math.radians(-4 if side == 'L' else 4))).to_quaternion()
 
 
 def fedora(name, m=None, at=None, tilt=-6):
@@ -523,7 +546,7 @@ def _gait(name, pct):
     return 0.5 * ((2 * y1) + (-y0 + y2) * t + (2 * y0 - 5 * y1 + 4 * y2 - y3) * t * t + (-y0 + 3 * y1 - 3 * y2 + y3) * t ** 3)
 
 
-def walk(rig, a, b, f0, f1, stride=0.72, umbrella=False, settle=0, z=0.0, energy=1.0):
+def walk(rig, a, b, f0, f1, stride=0.58, umbrella=False, settle=0, z=0.0, energy=1.0):
     """Realistischer Gang nach Biomechanik-Kurven: Hüfte/Knie/Sprunggelenk je Phase, Becken hebt sich in der Standphase
     (2 Wellen pro Zyklus), seitliches Verlagern, Becken- und Schulterrotation gegengleich, Arme pendeln locker mit Ellbogen.
     Anlaufen/Abbremsen weich (Ease), am Ende ruhiges Stehen mit Atmung."""
@@ -544,23 +567,26 @@ def walk(rig, a, b, f0, f1, stride=0.72, umbrella=False, settle=0, z=0.0, energy
         cyc_prev = cyc
         amp = min(1.0, 4 * min(u, 1 - u) + 0.35) if settle else min(1.0, 6 * u + 0.4)   # An-/Auslaufen
         amp *= energy
+        ha = amp * min(1.3, max(0.8, stride / 0.55))       # Beinwinkel passend zur Schrittlänge (kein Rutschen)
+        varr = 1.0 + 0.12 * math.sin(len(rig.name) * 1.7)  # jede Figur geht etwas anders
         bob = 0.022 * (0.5 - 0.5 * math.cos(math.radians(cyc * 7.2))) * amp   # 2 Wellen pro Zyklus
         sway = 0.018 * math.sin(math.radians(cyc * 3.6)) * amp
         p = Vector((a[0], a[1], 0)) + fwd * d + side * sway
         rig.location = (p.x, p.y, z + bob - 0.012 * amp); rig.keyframe_insert('location', frame=f); p_prev = p
         for s, off in (('L', 0), ('R', 50)):
             c = cyc + off
-            _key_bone(rig, f'upperleg01.{s}', f, -_gait('hip', c) * amp)
-            _key_bone(rig, f'lowerleg01.{s}', f, _gait('knee', c) * amp + 3)
+            _key_bone(rig, f'upperleg01.{s}', f, -_gait('hip', c) * ha, 0, (1.5 if s == 'L' else -1.5) * amp)
+            _key_bone(rig, f'lowerleg01.{s}', f, _gait('knee', c) * ha + 3)
             _key_bone(rig, f'foot.{s}', f, -_gait('ankle', c) * amp)
             if not (umbrella and s == 'R'):
-                _key_bone(rig, f'upperarm01.{s}', f, -_gait('shoulder', c) * 0.8 * amp)
-                _key_bone(rig, f'lowerarm01.{s}', f, -_gait('elbow', c) * amp - 6)
+                _key_bone(rig, f'upperarm01.{s}', f, -_gait('shoulder', c + 4) * 0.7 * amp * varr, 0, (3 if s == 'L' else -3))
+                _key_bone(rig, f'lowerarm01.{s}', f, -_gait('elbow', c + 8) * amp * varr - 8)
         yaw = 5 * math.sin(math.radians(cyc * 3.6)) * amp
         _key_bone(rig, 'pelvis.L', f, 0, 0, 0); _key_bone(rig, 'pelvis.R', f, 0, 0, 0)
         _key_bone(rig, 'spine05', f, 2, yaw * 0.6, 1.5 * math.sin(math.radians(cyc * 3.6)) * amp)
         _key_bone(rig, 'spine03', f, 3, -yaw, 0)          # Oberkörper leicht vorgeneigt, Schultern gegengleich
-        _key_bone(rig, 'neck01', f, -2, yaw * 0.5, 0)
+        _key_bone(rig, 'neck01', f, -2 - 1.2 * math.cos(math.radians(cyc * 7.2)) * amp, yaw * 0.7, 0)   # Kopf bleibt ruhig
+        _key_bone(rig, 'head', f, 2 * math.sin(f * 0.05 + len(rig.name)) * amp, 2.5 * math.sin(f * 0.031 + 1), 0)
     for k, f in enumerate(range(f1 + 1, f1 + 1 + settle)):   # stehen + atmen
         rig.location = (b[0], b[1], z); rig.keyframe_insert('location', frame=f)
         br = 1.0 * math.sin(2 * math.pi * k / 54)
@@ -579,9 +605,19 @@ def look(rig, f0, f1, pitch0, pitch1, yaw0=0.0, yaw1=0.0):
         _key_bone(rig, 'neck01', f, 0.4 * (pitch0 + (pitch1 - pitch0) * u))
 
 
-def breathe(rig, f0, f1, fps=15):
+def breathe(rig, f0, f1, fps=30, head=True):
+    """Lebendiges Stehen: Atmen, langsame Gewichtsverlagerung von Bein zu Bein, winzige Kopfbewegungen."""
+    sd = len(rig.name) * 0.7
     for f in range(f0, f1 + 1):
-        _key_bone(rig, 'spine03', f, 1.2 * math.sin(2 * math.pi * f / (fps * 3.6)))
+        t = f / fps
+        br = math.sin(2 * math.pi * t / 3.8 + sd)
+        shift = math.sin(2 * math.pi * t / 7.5 + sd)
+        _key_bone(rig, 'spine03', f, 1.0 + 0.9 * br, 0, 0.8 * shift)
+        _key_bone(rig, 'spine05', f, 0, 0, -1.2 * shift)
+        _key_bone(rig, 'upperleg01.L', f, -1, 0, 1.2 * shift); _key_bone(rig, 'upperleg01.R', f, -1, 0, 1.2 * shift)
+        _key_bone(rig, 'lowerleg01.L', f, 3 + 2 * max(0, shift)); _key_bone(rig, 'lowerleg01.R', f, 3 + 2 * max(0, -shift))
+        if head:
+            _key_bone(rig, 'head', f, 1.5 * math.sin(t * 0.9 + sd), 3 * math.sin(t * 0.55 + sd * 2), 0.8 * math.sin(t * 0.7))
 
 
 def anim_render(out_dir, f0, f1, fps=15, pct=75, spp=20, exposure=0.0):
@@ -914,3 +950,209 @@ def rain3d(center, size=(3.5, 12, 7), n=5000, seed=4):
     assign(o, m); o.visible_shadow = False; o['period'] = H
     RAIN3D.append(o)
     return o
+
+
+# ---------------------------------------------------------------- Hotel (Flur + Zimmer) und Villa
+def wallpaper_mat(name='wallpaper', base=(0.16, 0.06, 0.05), dark=(0.09, 0.03, 0.03)):
+    """Tapete mit Damast-artigem Muster (Wellen + Noise), leicht glänzend; unten dunkle Holzvertäfelung separat."""
+    m = bpy.data.materials.new(name); m.use_nodes = True; nt = m.node_tree; P = nt.nodes['Principled BSDF']
+    tc = nt.nodes.new('ShaderNodeTexCoord')
+    wv = nt.nodes.new('ShaderNodeTexWave'); wv.wave_type = 'RINGS'; wv.inputs['Scale'].default_value = 9; wv.inputs['Distortion'].default_value = 6
+    nt.links.new(tc.outputs['Object'], wv.inputs['Vector'])
+    st = nt.nodes.new('ShaderNodeTexWave'); st.inputs['Scale'].default_value = 14; st.bands_direction = 'Z'
+    nt.links.new(tc.outputs['Object'], st.inputs['Vector'])
+    mx = nt.nodes.new('ShaderNodeMath'); mx.operation = 'MULTIPLY'
+    nt.links.new(wv.outputs['Fac'], mx.inputs[0]); nt.links.new(st.outputs['Fac'], mx.inputs[1])
+    col = nt.nodes.new('ShaderNodeMix'); col.data_type = 'RGBA'; col.inputs['A'].default_value = (*dark, 1); col.inputs['B'].default_value = (*base, 1)
+    nt.links.new(mx.outputs['Value'], col.inputs['Factor'])
+    dirt = nt.nodes.new('ShaderNodeTexNoise'); dirt.inputs['Scale'].default_value = 2; nt.links.new(tc.outputs['Object'], dirt.inputs['Vector'])
+    m2 = nt.nodes.new('ShaderNodeMix'); m2.data_type = 'RGBA'; m2.blend_type = 'MULTIPLY'; m2.inputs['Factor'].default_value = 0.5
+    nt.links.new(col.outputs['Result'], m2.inputs['A']); nt.links.new(dirt.outputs['Color'], m2.inputs['B'])
+    nt.links.new(m2.outputs['Result'], P.inputs['Base Color']); P.inputs['Roughness'].default_value = 0.55
+    return m
+
+
+def carpet_mat(name='carpet', c1=(0.12, 0.02, 0.02), c2=(0.05, 0.035, 0.02)):
+    m = bpy.data.materials.new(name); m.use_nodes = True; nt = m.node_tree; P = nt.nodes['Principled BSDF']
+    tc = nt.nodes.new('ShaderNodeTexCoord'); ch = nt.nodes.new('ShaderNodeTexChecker'); ch.inputs['Scale'].default_value = 3.0
+    ch.inputs['Color1'].default_value = (*c1, 1); ch.inputs['Color2'].default_value = (*c2, 1)
+    nt.links.new(tc.outputs['Object'], ch.inputs['Vector'])
+    vo = nt.nodes.new('ShaderNodeTexVoronoi'); vo.inputs['Scale'].default_value = 6; nt.links.new(tc.outputs['Object'], vo.inputs['Vector'])
+    mx = nt.nodes.new('ShaderNodeMix'); mx.data_type = 'RGBA'; mx.blend_type = 'OVERLAY'; mx.inputs['Factor'].default_value = 0.35
+    nt.links.new(ch.outputs['Color'], mx.inputs['A']); nt.links.new(vo.outputs['Color'], mx.inputs['B'])
+    nt.links.new(mx.outputs['Result'], P.inputs['Base Color']); P.inputs['Roughness'].default_value = 0.95
+    bump_noise(m, 900, 0.3, 0.002)
+    return m
+
+
+def sconce(loc, side, on=True, energy=45):
+    brass = mat('brass', **{'Base Color': (0.6, 0.42, 0.18, 1), 'Metallic': 1, 'Roughness': 0.3})
+    shade = mat('shade', **{'Base Color': (1, 0.85, 0.6, 1), 'Emission Color': (1.0, 0.68, 0.35, 1), 'Emission Strength': 5 if on else 0,
+                            'Transmission Weight': 0.3, 'Roughness': 0.6})
+    cube((loc[0], loc[1], loc[2] - 0.12), (0.03, 0.05, 0.12), brass)
+    bpy.ops.mesh.primitive_cone_add(vertices=24, radius1=0.11, radius2=0.07, depth=0.16, end_fill_type='NOTHING',
+                                    location=(loc[0] - side * 0.1, loc[1], loc[2] + 0.05))
+    o = bpy.context.object; assign(o, shade); bpy.ops.object.shade_smooth()
+    if on:
+        light('POINT', (loc[0] - side * 0.12, loc[1], loc[2] + 0.02), energy, (1.0, 0.65, 0.35), size=0.06, name='sconce')
+
+
+def door(mm, loc, rot_z, number=None, ajar=0.0, frame_m=None):
+    """Hoteltür (Holz, Rahmen, Klinke, Nummernschild). ajar: Öffnungswinkel in Grad."""
+    brass = mat('brass2', **{'Base Color': (0.6, 0.42, 0.18, 1), 'Metallic': 1, 'Roughness': 0.28})
+    e = link(bpy.data.objects.new('door', None)); objs = []
+    fr = frame_m or mm.wood
+    objs += [cube((-0.5, 0, 1.05), (0.05, 0.06, 1.08), fr), cube((0.5, 0, 1.05), (0.05, 0.06, 1.08), fr), cube((0, 0, 2.16), (0.55, 0.06, 0.05), fr)]
+    piv = link(bpy.data.objects.new('door_pivot', None)); piv.parent = e; piv.location = (-0.45, 0, 0)
+    leaf = cube((0.45, 0, 1.05), (0.45, 0.025, 1.05), mm.wood); leaf.parent = piv
+    for z in (0.55, 1.5):
+        p_ = cube((0.45, -0.027, z), (0.33, 0.004, 0.32), mat('panel', **{'Base Color': (0.035, 0.02, 0.012, 1), 'Roughness': 0.4})); p_.parent = piv
+    k = cube((0.8, -0.06, 1.0), (0.06, 0.015, 0.012), brass); k.parent = piv
+    if number:
+        pl = cube((0.45, -0.03, 1.72), (0.12, 0.004, 0.05), brass); pl.parent = piv
+        t = text3d(str(number), (0.45, -0.036, 1.72), 0.075, mat('ink2', **{'Base Color': (0.01, 0.01, 0.01, 1)}), rot=(90, 0, 0)); t.parent = piv
+    piv.rotation_euler.z = math.radians(-ajar)
+    for o in objs: o.parent = e
+    e.location = loc; e.rotation_euler.z = math.radians(rot_z)
+    return e
+
+
+def hotel_corridor(mm, length=24, room_ajar=309, ajar_deg=25, lights_off=(), flicker=None, fog_density=0.008):
+    """Hotelflur entlang +Y (x∈[-1.1, 1.1], Decke 2.8 m): Teppich, Tapete, Holzvertäfelung, Türen mit Nummern, Wandleuchten.
+    Zimmer 'room_ajar' (rechts bei y≈7) steht einen Spalt offen, dahinter kaltes Fensterlicht."""
+    wp = wallpaper_mat(); cp = carpet_mat(); panel = mm.wood
+    ceil = mat('ceiling', **{'Base Color': (0.25, 0.22, 0.18, 1), 'Roughness': 0.8})
+    cube((0, length / 2, -0.02), (1.1, length / 2 + 1, 0.02), cp, 'carpet')
+    cube((0, length / 2, 2.82), (1.2, length / 2 + 1, 0.02), ceil)
+    walls = {}
+    for side in (-1, 1):
+        walls[side] = cube((side * 1.15, length / 2, 1.4), (0.05, length / 2 + 1, 1.4), wp, 'wall')
+        cube((side * 1.09, length / 2, 0.5), (0.02, length / 2 + 1, 0.5), panel)
+        cube((side * 1.07, length / 2, 1.0), (0.03, length / 2 + 1, 0.02), panel)
+    nums = [301, 303, 305, 307, 309, 311, 313]
+    for k in range(7):
+        y = 1.5 + k * 3.5
+        for side in (-1, 1):
+            n_ = nums[k] if side > 0 else nums[k] - 1
+            aj = ajar_deg if n_ == room_ajar else 0
+            door(mm, (side * 1.1, y, 0), 90 if side > 0 else -90, n_, aj)
+            if aj:   # kaltes Licht aus dem Zimmer durch den Spalt (Wand dort geöffnet)
+                ct = cube((side * 1.15, y, 1.05), (0.3, 0.45, 1.05), None, 'dcut'); ct.hide_render = True
+                bm_ = walls[side].modifiers.new('door', 'BOOLEAN'); bm_.object = ct; bm_.operation = 'DIFFERENCE'
+                for pside in (-1, 1):
+                    cube((side * 1.11, y + pside * 0.55, 0.5), (0.02, 0.1, 0.5), panel)
+                light('AREA', (side * 2.0, y, 1.6), 120, (0.5, 0.62, 0.9), rot=(0, 90 * side, 0), size=1.2, name='room_light')
+                cube((side * 3.0, y, 1.4), (0.05, 2, 1.4), mat('roomwall', **{'Base Color': (0.1, 0.1, 0.12, 1)}))
+        on = k not in lights_off
+        sconce((1.1, y + 1.75, 1.9), 1, on); sconce((-1.1, y + 1.75, 1.9), -1, on)
+    cube((0, length + 1.1, 1.4), (1.2, 0.05, 1.4), wp)   # Flurende
+    light('AREA', (0, length / 2, 2.75), 25, (1.0, 0.75, 0.5), size=1.0, name='ceiling_fill')
+    fog((0, length / 2, 1.4), (1.1, length / 2, 1.4), fog_density, (1.0, 0.9, 0.8))
+    world((0.002, 0.002, 0.003))
+
+
+def window_rain(mm, loc, rot_z, w=1.2, h=1.6, neon=True):
+    """Fenster mit nassem Glas (Tropfen), draußen Nacht + Regen + farbiges Leuchtreklame-Licht."""
+    e = link(bpy.data.objects.new('window', None)); objs = []
+    glass = mat('wglass', **{'Base Color': (0.9, 0.95, 1, 1), 'Roughness': 0.02, 'Transmission Weight': 1.0, 'IOR': 1.45})
+    objs.append(cube((0, 0, 0), (w / 2, 0.005, h / 2), glass))
+    for x in (-w / 2, 0, w / 2):
+        objs.append(cube((x, 0, 0), (0.025, 0.04, h / 2 + 0.03), mm.wood))
+    for z in (-h / 2, h / 2):
+        objs.append(cube((0, 0, z), (w / 2 + 0.03, 0.05, 0.025), mm.wood))
+    for o in objs: o.parent = e
+    e.location = loc; e.rotation_euler.z = math.radians(rot_z)
+    bpy.context.view_layer.update()
+    out = e.matrix_world @ Vector((0, 1.0, 0))
+    if neon:
+        light('AREA', tuple(e.matrix_world @ Vector((0.3, 2.5, 0.6))), 90, (1.0, 0.12, 0.25), size=1.5, name='neon_out')
+    light('AREA', tuple(e.matrix_world @ Vector((-0.4, 3.0, 1.2))), 60, (0.35, 0.5, 0.9), size=2.0, name='night_out')
+    rain3d(tuple(e.matrix_world @ Vector((0, 1.4, -1.0))), (w, 0.8, 2.5), 2500, seed=12)
+    return e
+
+
+def hotel_room(mm, clock_time=(2, 13), glass=True):
+    """Zimmer 309: Bett, Nachttisch mit Lampe und Wecker, Sessel, Fenster mit Regen. Tür bei y=0 (Kamera dort möglich).
+    Raum x∈[-2.2, 2.2], y∈[0, 5], Decke 2.7 m."""
+    wp = wallpaper_mat('wp_room', (0.12, 0.1, 0.07), (0.06, 0.05, 0.035)); cp = carpet_mat('carpet_room', (0.07, 0.04, 0.03), (0.05, 0.03, 0.025))
+    cube((0, 2.5, -0.02), (2.3, 2.6, 0.02), cp); cube((0, 2.5, 2.72), (2.3, 2.6, 0.02), mat('ceil2', **{'Base Color': (0.2, 0.18, 0.15, 1)}))
+    for x in (-2.25, 2.25): cube((x, 2.5, 1.36), (0.05, 2.6, 1.36), wp)
+    back = cube((0, 5.05, 1.36), (2.3, 0.05, 1.36), wp)
+    cut = cube((0.9, 5.05, 1.45), (0.62, 0.3, 0.82), None, 'wcut'); b = back.modifiers.new('w', 'BOOLEAN'); b.object = cut; b.operation = 'DIFFERENCE'; cut.hide_render = True
+    window_rain(mm, (0.9, 5.05, 1.45), 0, 1.2, 1.6)
+    curtain = bump_noise(mat('curtain', **{'Base Color': (0.18, 0.04, 0.03, 1), 'Roughness': 0.8, 'Sheen Weight': 0.6}), 30, 0.6, 0.02)
+    for x in (0.1, 1.75):
+        bpy.ops.mesh.primitive_plane_add(size=1, location=(x, 4.92, 1.45)); c = bpy.context.object; c.scale = (0.28, 1.4, 1)
+        c.rotation_euler.x = math.radians(90); assign(c, curtain)
+        sub = c.modifiers.new('wave', 'WAVE'); sub.height = 0.025; sub.width = 0.12; sub.narrowness = 1.2
+    sheet = bump_noise(mat('sheet', **{'Base Color': (0.55, 0.52, 0.47, 1), 'Roughness': 0.85, 'Sheen Weight': 0.4}), 40, 0.5, 0.01)
+    cube((-1.0, 3.2, 0.25), (0.95, 1.05, 0.25), mm.wood, 'bed_frame'); cube((-1.0, 3.2, 0.58), (0.92, 1.02, 0.1), sheet, 'mattress')
+    cube((-1.0, 4.2, 0.95), (0.98, 0.06, 0.5), mm.wood, 'headboard')
+    for x in (-1.45, -0.55): cube((x, 3.95, 0.75), (0.32, 0.16, 0.08), sheet)
+    blanket = cube((-1.0, 2.9, 0.7), (0.94, 0.75, 0.04), mat('blanket', **{'Base Color': (0.12, 0.05, 0.04, 1), 'Roughness': 0.9}))
+    blanket.rotation_euler.x = math.radians(-2)
+    cube((0.4, 4.3, 0.3), (0.25, 0.22, 0.3), mm.wood, 'nightstand')
+    cyl((0.4, 4.3, 0.75), 0.04, 0.3, mm.iron, 12)
+    bpy.ops.mesh.primitive_cone_add(vertices=24, radius1=0.17, radius2=0.11, depth=0.22, end_fill_type='NOTHING', location=(0.4, 4.3, 0.98))
+    assign(bpy.context.object, mat('lampshade', **{'Base Color': (1, 0.85, 0.6, 1), 'Emission Color': (1, 0.66, 0.32, 1), 'Emission Strength': 4, 'Transmission Weight': 0.4}))
+    light('POINT', (0.4, 4.3, 0.95), 70, (1.0, 0.62, 0.3), size=0.08, name='bedlamp')
+    clock((0.52, 4.18, 0.68), clock_time[0], clock_time[1], r=0.06, rot_z=0, double=False).children[-1].hide_render = True
+    if glass:   # halbvolles Glas
+        gl = mat('glass2', **{'Base Color': (1, 1, 1, 1), 'Roughness': 0.0, 'Transmission Weight': 1.0, 'IOR': 1.5})
+        wine = mat('wine', **{'Base Color': (0.35, 0.02, 0.03, 1), 'Roughness': 0.05, 'Transmission Weight': 0.9, 'IOR': 1.34})
+        bpy.ops.mesh.primitive_cylinder_add(vertices=32, radius=0.035, depth=0.12, end_fill_type='NOTHING', location=(0.26, 4.36, 0.66))
+        o = bpy.context.object; assign(o, gl); o.modifiers.new('s', 'SOLIDIFY').thickness = 0.002; bpy.ops.object.shade_smooth()
+        cyl((0.26, 4.36, 0.625), 0.033, 0.05, wine, 32)
+    cube((1.6, 1.6, 0.25), (0.42, 0.42, 0.25), mat('chair', **{'Base Color': (0.06, 0.08, 0.06, 1), 'Roughness': 0.7}), 'armchair')
+    cube((1.6, 1.95, 0.7), (0.42, 0.08, 0.45), mat('chair2', **{'Base Color': (0.06, 0.08, 0.06, 1), 'Roughness': 0.7}))
+    door(mm, (-1.2, 0.02, 0), 180, None, 0)
+    light('AREA', (0, 1.0, 2.6), 12, (1.0, 0.8, 0.6), size=1.5, name='room_fill')
+    fog((0, 2.5, 1.35), (2.2, 2.5, 1.35), 0.012, (1.0, 0.92, 0.85))
+    world((0.002, 0.002, 0.003))
+
+
+def villa_hall(mm, lightning=False, fire=True):
+    """Villa-Eingangshalle: Marmor-Schachbrettboden, Treppe mit Geländer, hohe Fenster mit Regen, Standuhr, Kamin, Porträts.
+    Halle x∈[-5, 5], y∈[0, 12], Höhe 6 m. Treppe an der Rückwand (y≈9–12) nach rechts oben."""
+    marble = bpy.data.materials.new('marble'); marble.use_nodes = True; nt = marble.node_tree; P = nt.nodes['Principled BSDF']
+    tc = nt.nodes.new('ShaderNodeTexCoord'); ch = nt.nodes.new('ShaderNodeTexChecker'); ch.inputs['Scale'].default_value = 1.4
+    ch.inputs['Color1'].default_value = (0.32, 0.31, 0.29, 1); ch.inputs['Color2'].default_value = (0.02, 0.02, 0.02, 1)
+    nt.links.new(tc.outputs['Object'], ch.inputs['Vector']); nt.links.new(ch.outputs['Color'], P.inputs['Base Color']); P.inputs['Roughness'].default_value = 0.08
+    wp = wallpaper_mat('wp_villa', (0.06, 0.09, 0.07), (0.03, 0.045, 0.035))
+    cube((0, 6, -0.02), (5.2, 6.2, 0.02), marble, 'floor')
+    cube((0, 6, 6.05), (5.2, 6.2, 0.05), mat('ceil3', **{'Base Color': (0.08, 0.07, 0.06, 1)}))
+    left = cube((-5.1, 6, 3), (0.1, 6.2, 3), wp); cube((5.1, 6, 3), (0.1, 6.2, 3), wp)
+    cube((0, 12.1, 3), (5.2, 0.1, 3), wp)
+    for k in range(5):   # hohe Fenster links mit Regen
+        y = 1.5 + k * 2.2
+        wall_cut = cube((-5.1, y, 3.0), (0.3, 0.52, 1.52), None, 'wc'); wall_cut.hide_render = True
+        bm_ = left.modifiers.new(f'w{k}', 'BOOLEAN'); bm_.object = wall_cut; bm_.operation = 'DIFFERENCE'
+        window_rain(mm, (-5.05, y, 3.0), 90, 1.0, 3.0, neon=False)
+    for i in range(16):   # Treppe
+        cube((1.5 + i * 0.28, 10.8, 0.09 + i * 0.18), (0.14, 1.2, 0.09 + i * 0.0), mm.wood)
+    for i in range(0, 16, 2):
+        cyl((1.5 + i * 0.28, 9.62, 0.55 + i * 0.18), 0.025, 0.9, mm.wood, 10)
+    bpy.ops.mesh.primitive_cylinder_add(vertices=12, radius=0.04, depth=4.8, location=(3.6, 9.62, 2.2), rotation=(0, math.radians(57), 0))
+    assign(bpy.context.object, mm.wood)
+    # Standuhr
+    cube((-3.6, 11.7, 1.1), (0.3, 0.22, 1.1), mm.wood, 'grandfather'); clock((-3.6, 11.47, 1.75), 11, 47, r=0.2, rot_z=0, double=False)
+    # Kamin rechts
+    cube((5.0, 5.5, 0.7), (0.15, 1.0, 0.7), mm.stone); cube((4.9, 5.5, 1.45), (0.25, 1.2, 0.06), mm.stone)
+    if fire:
+        light('POINT', (4.7, 5.5, 0.4), 220, (1.0, 0.45, 0.12), size=0.3, name='fire')
+        cube((4.95, 5.5, 0.3), (0.05, 0.5, 0.25), mat('embers', **{'Base Color': (0, 0, 0, 1), 'Emission Color': (1, 0.35, 0.05, 1), 'Emission Strength': 8}))
+    for k, y in enumerate((2.5, 7.5)):   # Porträts rechts
+        cube((5.0, y, 3.2), (0.04, 0.55, 0.7), mat(f'frame{k}', **{'Base Color': (0.25, 0.17, 0.05, 1), 'Metallic': 0.8, 'Roughness': 0.35}))
+        cube((4.96, y, 3.2), (0.01, 0.45, 0.6), mat(f'paint{k}', **{'Base Color': (0.04, 0.03, 0.025, 1), 'Roughness': 0.5}))
+    # Kronleuchter (gedimmt)
+    cyl((0, 5.5, 5.2), 0.02, 1.6, mm.iron, 8)
+    bpy.ops.mesh.primitive_torus_add(major_radius=0.6, minor_radius=0.03, location=(0, 5.5, 4.4)); assign(bpy.context.object, mm.iron)
+    for a in range(8):
+        x, y = 0.6 * math.cos(a * math.pi / 4), 5.5 + 0.6 * math.sin(a * math.pi / 4)
+        bpy.ops.mesh.primitive_uv_sphere_add(radius=0.04, location=(x, y, 4.5)); assign(bpy.context.object, mat('bulb', **{'Base Color': (1, 1, 1, 1), 'Emission Color': (1, 0.7, 0.4, 1), 'Emission Strength': 10}))
+    light('POINT', (0, 5.5, 4.4), 400, (1.0, 0.7, 0.4), size=0.6, name='chandelier')
+    for y in (3.0, 8.5):
+        sconce((5.0, y + 1.2, 2.4), 1, True, 60); sconce((-5.0, y + 1.0, 2.4), -1, True, 40)
+    light('AREA', (-4.5, 6, 3), 450 if not lightning else 3000, (0.45, 0.55, 0.9), rot=(0, -90, 0), size=6, name='window_moon')
+    fog((0, 6, 3), (5, 6, 3), 0.01, (0.85, 0.88, 1.0))
+    world((0.002, 0.002, 0.004))

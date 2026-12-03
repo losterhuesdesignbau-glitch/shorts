@@ -1,0 +1,63 @@
+# AFTER DARK – THE CASE FILES · Ablauf für neue Fälle
+
+Seit 03.12.2026 die einzige Produktionslinie (Lukas: „komplette Engine auf diesen Stil umbauen“).
+Mii Town (`engine/roblox`) ist archiviert, nicht gelöscht. **Uploads sind pausiert**, bis Lukas sie wieder freigibt.
+
+## Stil (von Lukas abgenommen, CASE 002)
+- Detektiv-Noir, Regen, Nebel, nasse Oberflächen, kühle Schatten / warme Lichter.
+- Figuren bleiben **halb erkennbar**: Silhouetten, Gegenlicht, Hut-Schatten. Gesichter nie groß ausleuchten.
+- Englisch, Erzähler `kokoro:am_michael` (natürlich, ohne Verfremdung), Untertitel dezent.
+- Exakt 60 s, Frage ab ~54 s, Täter wird **nicht** verraten. Ende: „WHO DID IT? A · B · C – Watch the …“.
+
+## Fall schreiben (nur JSON, kein Python nötig)
+Datei `cases/case_NNN_en.json`. Felder wie `case_002_en.json`, Szenen aber als `scene`-JSON (unten) statt Python.
+
+1. `case_truth` **zuerst**: Täter, Motiv, Ablauf, Zeitlinie, ≥2 faire Hinweise, ≥1 falsche Fährte, `logic_check`.
+2. 12 Szenen, Dramaturgie: 0–5 s Hook · 5–15 Tatort · 15–30 Verdächtige (3) · 30–45 Hinweise · 45–55 Wendung · Frage.
+3. ~145–160 Wörter gesamt. Kurze Sätze, `...` für Pausen. Zahlen als Wörter in `say`, als Ziffern in `sub`.
+4. Jede Szene: `intent` (hook, establish, surveillance, arrive, detail, suspect, statement, clue, tension, reveal, question),
+   `anim: true` (alles außer festen Überwachungsbildern), `scene` (siehe unten), optional `keys`, `cctv`, `indoor`, `sfx: "tick"`.
+5. Kein Fall darf einem früheren ähneln: `cases/REGISTER.md` lesen und neuen Eintrag ergänzen (Ort, Täterrolle, Trick, Hinweise).
+
+### `scene`-Vokabular
+```json
+{"set": "hotel_corridor", "set_args": {"lights_off": [3]},
+ "actors": [{"id": "elias", "look": "elias", "at": [0.2, 6.0], "z": 0, "face": 180, "hat": true, "coat": true,
+             "walk": {"to": [0.1, 2.5], "until": 0.85, "stride": 0.58}},
+            {"id": "otto", "look": "silhouette", "at": [1.2, 3.2], "face": 160, "look_anim": {"from": 0.2, "to": 0.7, "pitch": [0, 4], "yaw": [0, 30]}}],
+ "props": [{"type": "pocket_watch", "at": [0.6, 2.7, 0], "time": "2:13"}, {"type": "hat_ground", "at": [0.2, 3, 0.012]},
+           {"type": "clock", "at": [1.8, 9, 3.25], "time": "11:58", "r": 0.32}, {"type": "droplets", "at": [0.6, 2.7]}],
+ "lights": [{"kind": "AREA", "at": [0, -2, 3], "energy": 40, "color": [0.5, 0.6, 0.9], "rot": [50, 0, 0], "size": 2}],
+ "atmos": {"rain3d": [cx, cy, cz, sx, sy, sz, n], "dust": [cx, cy, cz, sx, sy, sz, n]},
+ "camera": {"pos": [x, y, z], "target": [x, y, z], "lens": 35, "fstop": 2.2},
+ "subject": "elias", "follow": "elias", "rack": [[a], [b]], "rim": ["elias"], "surface": "concrete|tiles|carpet"}
+```
+- Figuren-Ruheblick zeigt nach **−Y**; `face` dreht (180 = schaut nach +Y). `walk` setzt die Richtung selbst.
+- `look: "elias"` nur für Elias (Hut, Mantel, Haut dunkel); alle anderen `silhouette`.
+
+### Sets (Koordinaten)
+| Set | Raum | Besonderheiten |
+|---|---|---|
+| `alley` | Gasse entlang +Y, Wände x=±3.75 | Laterne (-1.25, 6.5), Hotel rechts y≈11 (nur ein Fenster hell) |
+| `station` | Bahnsteig x∈[-1, 4.6], Höhe z=1.0 | Gleis x≈-2.6, Uhr (1.8, 9, 3.25), Tafel y=14, Bänke |
+| `control_room` | Raum x∈[-2.5, 2.5], y∈[0, 4.5] | Monitore y=4, nasser Schirm (1.45, 3.35), Tür x=0.9 / Fenster x=-1 bei y=0 |
+| `wall_window` / `wall_door` | Wand bei y=0, Innenraum y>0 | Milchglas-Fenster / offene Tür mit Licht |
+| `hotel_corridor` | Flur entlang +Y, x∈[-1.1, 1.1], Decke 2.8 | Türen alle 3.5 m (rechts 301–313), Zimmer 309 (y≈15.5) angelehnt, Wandleuchten |
+| `hotel_room` | x∈[-2.2, 2.2], y∈[0, 5] | Bett links, Nachttisch (0.4, 4.3) mit Lampe, Wecker, halbvolles Glas, Fenster mit Regen (0.9, 5.05) |
+| `villa_hall` | x∈[-5, 5], y∈[0, 12], Höhe 6 | Treppe rechts hinten (ab x=1.5, y≈10.8), Standuhr (-3.6, 11.5), Kamin rechts, Fenster links |
+
+## Produktion
+```bash
+cd engine/afterdark
+python3 shots_json.py all /tmp/prev_NNN 20 6 --case cases/case_NNN_en.json      # Vorschau (Standbilder, ~2 min) -> Kontaktbogen prüfen
+python3 assemble.py --timing cases/case_NNN_en.json                              # Stimme + Szenendauern ("dur") eintragen
+git add … && git commit && git push
+gh api -X POST repos/losterhuesdesignbau-glitch/shorts/actions/workflows/ad-render.yml/dispatches -f ref=main \
+  -f "inputs[module]=engine/afterdark/shots_json.py" -f "inputs[case]=engine/afterdark/cases/case_NNN_en.json" \
+  -f "inputs[spp]=12" -f "inputs[pct]=67" -f "inputs[chunk]=30"
+# fertig -> ad-collect.yml mit run_id -> Branch ad-renders klonen -> Endschnitt:
+python3 assemble.py cases/case_NNN_en.json <ad-renders-klon> /home/claude/afterdark/AFTER_DARK_CASE_NNN_<Titel>.mp4
+```
+- Rendern: ~80–100 min pro Fall auf GitHub (20 Server parallel). Endschnitt lokal ~10 min (Stimme, Ton, Qualitätsbericht).
+- Qualitätsbericht: `<Ausgabe ohne .mp4>/qualitaet.md` – Befunde ansehen; zu dunkle Szenen werden automatisch korrigiert.
+- MP4 **nicht** ins Repo. Lukas bekommt die Datei per Chat. Hochladen erst, wenn Lukas es wieder erlaubt.

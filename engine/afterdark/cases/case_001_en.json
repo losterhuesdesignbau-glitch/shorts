@@ -3,7 +3,7 @@
  "case_no": "CASE 001",
  "case_title": "The Alley",
  "language": "en",
- "voice": "kokoro:bm_george",
+ "voice": "kokoro:am_michael",
  "case_truth": {
   "culprit_id": "otto_brandt",
   "motive": "Richard Falk was about to report Otto for embezzlement at the hotel.",

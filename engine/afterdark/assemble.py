@@ -28,17 +28,16 @@ def voice(text, length_scale, lang='de', spec=None):
         parts = [p for p in re.split(r'(?<=[.?!…])\s+', text.strip()) if p]
         out = []
         for k, ptxt in enumerate(parts):
-            slow = 0.9 if len(ptxt.split()) <= 4 else 1.0           # kurze Sätze langsamer = mehr Gewicht
-            a, _, _, _ = tts.synth_kokoro(spec or 'kokoro:bm_lewis', [{'raw': w} for w in ptxt.split()], slow / length_scale)
+            slow = 0.92 if len(ptxt.split()) <= 4 else 0.97         # kurze Sätze langsamer = mehr Gewicht
+            a, _, _, _ = tts.synth_kokoro(spec or 'kokoro:am_michael', [{'raw': w} for w in ptxt.split()], slow / length_scale)
             out.append(np.asarray(a, np.float64))
             if k < len(parts) - 1:
                 out.append(np.zeros(int(SR * (0.5 if ptxt.endswith(('…', '...')) else 0.3))))
         y = np.concatenate(out)
-        y = tts.expressive(y, 1.3)                                  # mehr Melodie/Betonung
-        y = tts.pitch_shift(y, -1.2, 0.97)                          # tiefer, dunkler
-        y = tts.polish(y, room=0.16)
+        y = tts.expressive(y, 1.12)                                 # leicht mehr Melodie (keine Vocoder-Verfremdung = natürlich)
+        y = tts.polish(y, room=0.1)
         from scipy.signal import lfilter
-        y = tts._biquad(y, 'peak', 140, 2.5, 0.8)                   # Wärme/Brust
+        y = tts._biquad(y, 'peak', 160, 1.8, 0.8)                   # Wärme/Brust
         y = np.asarray(y, np.float64) / (np.abs(y).max() + 1e-9) * 0.9
     else:
         v, _, sid = tts.load('thorsten')

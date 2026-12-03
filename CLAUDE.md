@@ -1,5 +1,9 @@
 # Hinweise für Claude (Repo `shorts`)
 
+- **Seit 03.12.2026 einzige Produktionslinie: AFTER DARK – THE CASE FILES** (`engine/afterdark/`, Blender/Cycles auf GitHub Actions).
+  Ablauf, Szenen-Vokabular und Sets: `engine/afterdark/ABLAUF.md`. **Uploads pausiert**, bis Lukas sie wieder freigibt –
+  fertige Videos nur per Chat an Lukas schicken. Mii Town (`engine/roblox`) ist archiviert (nicht löschen).
+
 - **Engine 1** = `engine/roblox/` (Block-Studio). Nicht unnötig ändern; neue Funktionen nur rückwärtskompatibel.
 - **Neues Video produzieren:** episode.json (Format siehe `engine/roblox/README.md`) mit `meta`-Block
   (`title`, `description`, `hashtags`, `language`) als `episodes/queue/<kurzer_name>.json` committen und auf `main` pushen.

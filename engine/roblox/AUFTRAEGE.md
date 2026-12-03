@@ -1,3 +1,5 @@
+> **ARCHIVIERT seit 03.12.2026** – Lukas hat die Engine auf AFTER DARK umgestellt (`engine/afterdark/ABLAUF.md`). Das Tages-Paket unten läuft nicht mehr.
+
 # Aufträge der 6 täglichen Sendeplätze (Lukas, 22.11.2026)
 
 Alle Läufe laufen in **Lukas' Haupt-Chat** (eine Claude-Sitzung), nicht in neuen Chats.
