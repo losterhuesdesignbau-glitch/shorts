@@ -40,4 +40,7 @@ jobs:
       - run: pip install -q bpy==5.3.0
       - run: python engine/afterdark/shots.py ${{ matrix.shot }} out 100 ${{ inputs.spp }}
       - uses: actions/upload-artifact@v4
-        with: { name: ad-${{ matrix.shot }}, path: out/*.png, retention-days: 7 }
+        with:
+          name: ad-${{ matrix.shot }}
+          path: out/*.png
+          retention-days: 7
