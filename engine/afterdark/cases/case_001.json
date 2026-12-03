@@ -1,0 +1,31 @@
+{
+ "case_id": "case_001",
+ "case_no": "CASE 001",
+ "case_title": "Die Gasse",
+ "language": "de",
+ "case_truth": {
+  "culprit_id": "otto_brandt",
+  "motive": "Richard Falk wollte Otto wegen Unterschlagung im Hotel anzeigen.",
+  "what_happened": "Otto lockte Falk um 01:40 in die Gasse und brachte ihn durch die Hintertür ins Hotel. Danach legte er Hut und Uhr in die Gasse, die Uhr auf 02:13 gestellt, um sich ein Alibi zu bauen (er 'schliefe seit Mitternacht').",
+  "timeline": ["00:00 Otto angeblich im Bett", "01:40 Falk in der Gasse", "kurz nach 02:00 Licht im Managerbüro an (Helena)", "02:13 Schrei", "~02:50 Otto legt Hut + Uhr hin (Uhr trocken)", "03:00 Elias am Tatort"],
+  "clues": ["Nur das Managerbüro ist hell, obwohl Otto 'seit Mitternacht schläft'", "Die Uhr ist trocken -> erst kurz vor Elias hingelegt, Zeit 02:13 ist gestellt"],
+  "red_herrings": ["Vincent: Fremder mit Schirm in der Nacht, wirkt verdächtig, ist aber trocken angekommen"],
+  "logic_check": {"eindeutiger_taeter": true, "motiv": true, "zeiten_passen": true, "hinweise": 2, "falsche_faehrte": true}
+ },
+ "suspects": ["helena_roth", "otto_brandt", "vincent_graf"],
+ "question": {"l1": "Wer war es?", "l2": "Helena · Otto · Vincent", "l3": "Achte auf das Licht."},
+ "shots": [
+  {"shot": "s01", "say": "Zwei Uhr dreizehn. Ein Schrei hallt durch die Regengasse. Als die Polizei kommt, ist niemand mehr da.", "sub": "02:13. Ein Schrei hallt durch die Regengasse. Als die Polizei kommt, ist niemand mehr da.", "keys": ["02:13"], "move": "in"},
+  {"shot": "s02", "say": "Kommissar Elias Voss übernimmt den Fall.", "keys": ["Elias Voss"], "move": "in"},
+  {"shot": "s03", "say": "In einer Pfütze liegt der Hut von Richard Falk. Von ihm selbst fehlt jede Spur.", "keys": ["Richard Falk"], "move": "left"},
+  {"shot": "s04", "say": "Daneben seine Taschenuhr. Stehen geblieben um zwei Uhr dreizehn.", "sub": "Daneben seine Taschenuhr. Stehen geblieben um 02:13.", "keys": ["02:13"], "move": "in", "sfx": "tick"},
+  {"shot": "s05", "say": "Die Nachbarin Helena Roth sagt: Kurz nach zwei ging im Hotel gegenüber ein Licht an.", "keys": ["Helena Roth"], "move": "in"},
+  {"shot": "s06", "say": "Hotelmanager Otto Brandt sagt: Ich schlafe seit Mitternacht. Ich habe nichts gehört.", "keys": ["Otto Brandt"], "move": "in"},
+  {"shot": "s07", "say": "Und Vincent Graf, ein Fremder mit Schirm, sagt: Ich bin gerade erst angekommen.", "keys": ["Vincent Graf"], "move": "right"},
+  {"shot": "s10", "say": "Elias sieht nach oben. Im ganzen Hotel brennt nur ein einziges Fenster.", "keys": ["ein einziges Fenster"], "move": "in"},
+  {"shot": "s08", "say": "Das Büro des Managers.", "keys": ["Managers"], "move": "out"},
+  {"shot": "s09", "say": "Dann bemerkt Elias etwas: Die Uhr ist trocken. Obwohl es seit Stunden regnet.", "keys": ["trocken"], "move": "in", "sfx": "tick"},
+  {"shot": "s11", "say": "Jemand hat sie erst vor wenigen Minuten hierhergelegt. Einer von ihnen lügt.", "keys": ["lügt"], "move": "in"},
+  {"shot": "s12", "say": "Wer war es? Helena, Otto oder Vincent? Achte auf das Licht.", "move": "in"}
+ ]
+}

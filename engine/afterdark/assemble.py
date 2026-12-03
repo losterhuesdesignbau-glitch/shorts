@@ -1,0 +1,269 @@
+"""AFTER DARK – Endschnitt: Standbilder + Kamerafahrt + Regen + Stimme + Filmmusik + Untertitel -> MP4 (exakt 60 s).
+
+python3 assemble.py case_001.json <png_dir> out.mp4
+"""
+import json
+import subprocess
+import sys
+import wave
+from pathlib import Path
+
+import numpy as np
+
+HERE = Path(__file__).parent
+sys.path.insert(0, str(HERE.parent / 'roblox'))
+SR = 44100
+W, H, FPS, TOTAL = 1080, 1920, 30, 60.0
+FONT_DIR = '/usr/share/fonts/opentype/inter'
+
+
+# ------------------------------------------------------------------ Stimme
+def voice(text, length_scale):
+    import tts
+    v, _, sid = tts.load('thorsten')
+    from piper import SynthesisConfig
+    cfg = SynthesisConfig(length_scale=length_scale, speaker_id=sid)
+    chunks = [np.frombuffer(c.audio_int16_bytes, dtype=np.int16) for c in v.synthesize(text, syn_config=cfg)]
+    y = np.concatenate(chunks).astype(np.float32) / 32768
+    sr = v.config.sample_rate
+    y = np.interp(np.arange(int(len(y) * SR / sr)) * sr / SR, np.arange(len(y)), y)   # -> 44.1 kHz
+    nz = np.where(np.abs(y) > 0.01)[0]
+    return y[max(0, nz[0] - 200): nz[-1] + 2000] if len(nz) else y
+
+
+# ------------------------------------------------------------------ Musik (eigene Komposition, SoundFont-Instrumente)
+class Orchestra:
+    PROG = {'cello': 42, 'contrabass': 43, 'strings': 49, 'tremolo': 44, 'pizz': 45, 'piano': 0, 'timpani': 47, 'choir': 52}
+
+    def __init__(self, dur):
+        import tinysoundfont
+        sf2 = Path.home() / '.cache' / 'block_studio' / 'sf2' / 'GeneralUser-GS.sf2'
+        self.s = tinysoundfont.Synth(samplerate=SR); self.sf = self.s.sfload(str(sf2))
+        self.buf = np.zeros(int((dur + 6) * SR))
+
+    def note(self, inst, keys, t, d, vel=80, g=1.0, rel=1.5):
+        s = self.s; s.sounds_off(); s.program_select(0, self.sf, 0, self.PROG[inst])
+        keys = keys if isinstance(keys, (list, tuple)) else [keys]
+        for k in keys: s.noteon(0, k, vel)
+        a = np.frombuffer(s.generate(int(d * SR)), dtype=np.float32)
+        for k in keys: s.noteoff(0, k)
+        b = np.frombuffer(s.generate(int(rel * SR)), dtype=np.float32)
+        y = np.concatenate([a, b]).reshape(-1, 2).mean(axis=1) * g
+        i = int(t * SR); self.buf[i:i + len(y)] += y[:len(self.buf) - i]
+
+
+def score(cuts, question_at, seed=1):
+    """Dramaturgie: 0–5 sofortige Spannung · 5–15 zurückhaltend · 15–30 leichte Steigerung · 30–45 Streicher + Puls ·
+    45–55 Aufbau · Frage: Schlag, dann Stille."""
+    rng = np.random.default_rng(seed)
+    o = Orchestra(TOTAL)
+    D2, A2, F3, D3, Bb1, G1, C2 = 38, 45, 53, 50, 34, 31, 36
+    # Grundierung: tiefer Orgelpunkt Kontrabass + Celli
+    o.note('timpani', 38, 0.0, 0.8, 110, 1.2)
+    o.note('contrabass', D2 - 12 + 12, 0.0, 15, 70, 0.7, 3)
+    o.note('tremolo', [74, 81], 0.0, 5.5, 45, 0.25, 2)                 # hohe Flageolett-Spannung im Hook
+    o.note('cello', [D2, A2], 5.0, 10.5, 60, 0.55, 3)
+    for t, k in ((6.5, 69), (9.0, 65), (11.5, 62), (13.8, 64)):         # sparsame Klaviernoten
+        o.note('piano', k, t, 1.6, 55, 0.45, 2.5)
+    # 15–30: Pizzicato-Puls + Streicher
+    chords = [[D2, F3, A2 + 12], [Bb1 + 12, F3, D3 + 12], [G1 + 12, D3, Bb1 + 24], [A2, 52, 61]]
+    for i, t in enumerate(np.arange(15.0, 30.0, 3.75)):
+        o.note('strings', chords[i % 4], t, 3.9, 55, 0.5, 2)
+    for t in np.arange(15.0, 30.0, 1.0):
+        o.note('pizz', D2 if int(t) % 4 else A2 - 12, t, 0.4, 70, 0.6, 0.6)
+    # 30–45: dramatische Streicher, Puls doppelt so schnell, Celli-Ostinato
+    for i, t in enumerate(np.arange(30.0, 45.0, 3.75)):
+        o.note('strings', [k + 12 for k in chords[(i + 1) % 4]], t, 3.9, 72, 0.6, 2)
+        o.note('cello', [chords[(i + 1) % 4][0]], t, 3.9, 75, 0.5, 2)
+    for t in np.arange(30.0, 45.0, 0.5):
+        o.note('pizz', D2 if (t * 2) % 2 == 0 else D2 + 12, t, 0.25, 78, 0.55, 0.5)
+    for t in (30.0, 37.5):
+        o.note('timpani', 38, t, 0.8, 100, 0.9)
+    # 45–Frage: Aufbau (Tremolo + Pauke, immer schneller)
+    t = 45.0; step = 0.5
+    o.note('tremolo', [D3, F3, A2 + 12, D3 + 12], 45.0, question_at - 45.0, 85, 0.6, 1)
+    o.note('choir', [D3, A2 + 12, F3 + 12], 47.0, question_at - 47.0, 60, 0.35, 1)
+    while t < question_at - 0.2:
+        o.note('timpani', 38 if t < 50 else 45, t, 0.5, int(70 + (t - 45) * 5), 0.7); t += step; step = max(0.18, step * 0.9)
+    # Frage: großer Schlag, dann Stille + ein einzelner Klavierton
+    o.note('timpani', 38, question_at, 1.0, 127, 1.4); o.note('contrabass', [26, 38], question_at, 1.2, 110, 1.0, 2)
+    o.note('strings', [D2, D3, F3, A2 + 12, D3 + 12], question_at, 0.9, 110, 0.9, 1.2)
+    o.note('piano', [62, 74], question_at + 3.0, 2.0, 50, 0.5, 2)
+    y = o.buf[:int(TOTAL * SR)]
+    return y / (np.abs(y).max() + 1e-9)
+
+
+# ------------------------------------------------------------------ Geräusche
+def rain_bed(n):
+    rng = np.random.default_rng(4)
+    w = rng.standard_normal(n)
+    from scipy.signal import butter, lfilter
+    b, a = butter(2, [400 / (SR / 2), 7000 / (SR / 2)], 'band'); r = lfilter(b, a, w)
+    b, a = butter(2, 180 / (SR / 2), 'low'); rumble = lfilter(b, a, rng.standard_normal(n)) * 3
+    drops = np.zeros(n)
+    for i in rng.integers(0, n - 2000, 900):
+        k = np.arange(600); drops[i:i + 600] += np.sin(2 * np.pi * rng.uniform(1500, 4000) * k / SR) * np.exp(-k / 90) * rng.uniform(0.2, 1)
+    y = r + rumble * 0.4 + drops * 0.5
+    return y / np.abs(y).max()
+
+
+def tick(n, start, end):
+    y = np.zeros(n); k = np.arange(400)
+    for t in np.arange(start, end, 1.0):
+        i = int(t * SR); y[i:i + 400] += np.sin(2 * np.pi * 3200 * k / SR) * np.exp(-k / 40)
+        i2 = int((t + 0.5) * SR); y[i2:i2 + 400] += 0.6 * np.sin(2 * np.pi * 2600 * k / SR) * np.exp(-k / 40)
+    return y
+
+
+def write_wav(path, y):
+    y = np.clip(y, -1, 1); s = (y * 32767).astype(np.int16)
+    with wave.open(str(path), 'wb') as w:
+        w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes(s.tobytes())
+
+
+# ------------------------------------------------------------------ Regen-Ebene (animiert, 2 s Schleife)
+def rain_layer(path, seconds=2.0, n=260, seed=2):
+    from PIL import Image, ImageDraw
+    rng = np.random.default_rng(seed); frames = int(seconds * FPS)
+    xs, ys = rng.uniform(-200, W + 200, n), rng.uniform(0, H, n)
+    ln, sp, br = rng.uniform(60, 180, n), rng.uniform(H / frames * 1.0, H / frames * 1.0, n), rng.uniform(60, 200, n)
+    tmp = Path(path).with_suffix(''); tmp.mkdir(exist_ok=True)
+    for f in range(frames):
+        im = Image.new('L', (W, H), 0); d = ImageDraw.Draw(im)
+        for i in range(n):
+            y = (ys[i] + f * sp[i] * (1 + (i % 3))) % H; x = xs[i] + (y - ys[i]) * 0.08
+            d.line([(x, y), (x + ln[i] * 0.08, y + ln[i])], fill=int(br[i]), width=2 if i % 5 == 0 else 1)
+        im.save(tmp / f'{f:03d}.png')
+    subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-framerate', str(FPS), '-i', str(tmp / '%03d.png'),
+                    '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-crf', '18', str(path)], check=True)
+
+
+# ------------------------------------------------------------------ Untertitel (ASS)
+def ass_time(t):
+    return f'{int(t // 3600)}:{int(t % 3600 // 60):02d}:{t % 60:05.2f}'
+
+
+def subtitles(path, segs, brand, question):
+    hl = '{\\c&H3FB4F2&}'   # Bernstein für Schlüsselwörter (BGR)
+    hdr = f"""[Script Info]
+ScriptType: v4.00+
+PlayResX: {W}
+PlayResY: {H}
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Sub,Inter SemiBold,58,&H00E4EDF2,&H00FFFFFF,&H00101010,&H96000000,0,0,0,0,100,100,0.5,0,1,1.6,3,2,90,90,560,1
+Style: Brand,Inter SemiBold,40,&H00E4EDF2,&H00FFFFFF,&H00000000,&H00000000,0,0,0,0,100,100,9,0,1,0,2,8,60,60,150,1
+Style: Case,Inter Medium,30,&H0099A3AA,&H00FFFFFF,&H00000000,&H00000000,0,0,0,0,100,100,6,0,1,0,2,8,60,60,205,1
+Style: Q,Inter Display Bold,92,&H00F2F2F2,&H00FFFFFF,&H00000000,&H64000000,0,0,0,0,100,100,1,0,1,0,4,5,80,80,0,1
+Style: Q2,Inter SemiBold,52,&H00E4EDF2,&H00FFFFFF,&H00000000,&H64000000,0,0,0,0,100,100,1,0,1,0,3,5,80,80,0,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+"""
+    ev = []
+    b0, b1 = brand
+    ev.append(f'Dialogue: 0,{ass_time(0)},{ass_time(3.2)},Brand,,0,0,0,,{{\\fad(200,400)}}AFTER DARK')
+    ev.append(f'Dialogue: 0,{ass_time(0)},{ass_time(3.2)},Case,,0,0,0,,{{\\fad(200,400)}}THE CASE FILES  ·  {b1}')
+    for t0, t1, txt, keys in segs:
+        for k in keys:
+            txt = txt.replace(k, hl + k + '{\\c&H00E4EDF2&}')
+        ev.append(f'Dialogue: 0,{ass_time(t0)},{ass_time(t1)},Sub,,0,0,0,,{{\\fad(80,80)}}{txt}')
+    qt, l1, l2, l3 = question
+    ev.append(f'Dialogue: 1,{ass_time(qt)},{ass_time(TOTAL)},Q,,0,0,0,,{{\\pos({W // 2},{H // 2 - 170})\\fad(150,0)}}{l1}')
+    ev.append(f'Dialogue: 1,{ass_time(qt + 0.6)},{ass_time(TOTAL)},Q2,,0,0,0,,{{\\pos({W // 2},{H // 2 - 30})\\fad(200,0)}}{l2}')
+    ev.append(f'Dialogue: 1,{ass_time(qt + 1.4)},{ass_time(TOTAL)},Q2,,0,0,0,,{{\\pos({W // 2},{H // 2 + 60})\\fad(200,0)\\c&H3FB4F2&}}{l3}')
+    Path(path).write_text(hdr + '\n'.join(ev) + '\n', encoding='utf-8')
+
+
+def split_words(text, maxw=6):
+    w = text.split(); out = []
+    while w:
+        n = min(maxw, len(w))
+        if len(w) - n in (1, 2) and n > 3: n = len(w) - 3 if len(w) > 6 else len(w)
+        out.append(' '.join(w[:n])); w = w[n:]
+    return out
+
+
+# ------------------------------------------------------------------ Hauptablauf
+def main(case_path, png_dir, out):
+    case = json.loads(Path(case_path).read_text(encoding='utf-8'))
+    png_dir = Path(png_dir); work = Path(out).with_suffix(''); work.mkdir(parents=True, exist_ok=True)
+    lines = case['shots']; gap = 0.38
+    # 1) Stimme; Tempo so wählen, dass die Frage bei ~54 s beginnt
+    for ls in (1.05, 1.0, 0.96, 0.92, 0.88):
+        clips = [voice(s['say'], ls) for s in lines]
+        need = sum(len(c) / SR + gap for c in clips[:-1]) + 0.6
+        if need <= 54.5: break
+    lead = 0.6
+    starts, t = [], lead
+    for c in clips:
+        starts.append(t); t += len(c) / SR + gap
+    q_at = starts[-1]
+    # Dehnen, damit die Frage nicht zu früh kommt (Pausen gleichmäßig verlängern)
+    if q_at < 53.5:
+        extra = (53.5 - q_at) / (len(clips) - 1)
+        starts = [s + i * extra for i, s in enumerate(starts)]; q_at = starts[-1]
+    n = int(TOTAL * SR); vo = np.zeros(n)
+    for s, c in zip(starts, clips):
+        i = int(s * SR); vo[i:i + len(c)] += c[:n - i]
+    # 2) Schnittpunkte: jeder Shot beginnt mit seinem Satz (letzter bis 60 s)
+    cuts = [0.0] + starts[1:] + [TOTAL]
+    cuts[1:-1] = [c - 0.15 for c in cuts[1:-1]]
+    # 3) Musik + Geräusche, Ducking unter der Stimme
+    mus = score(cuts, q_at)
+    env = np.convolve(np.abs(vo), np.ones(4410) / 4410, mode='same'); duck = 1 - 0.55 * np.clip(env / (env.max() * 0.25 + 1e-9), 0, 1)
+    rain = rain_bed(n)
+    ticks = np.zeros(n)
+    for i, s in enumerate(lines):
+        if s.get('sfx') == 'tick': ticks += tick(n, cuts[i], cuts[i + 1])
+    after = np.arange(n) / SR >= q_at
+    mix = vo * 0.95 + mus * 0.30 * duck + rain * np.where(after, 0.025, 0.06) + ticks * 0.25
+    mix = mix / max(1.0, np.abs(mix).max() / 0.95)
+    write_wav(work / 'mix.wav', mix)
+    for name, y in (('voice', vo), ('music', mus), ('fx', rain * 0.06 + ticks * 0.25)):   # getrennte Spuren (Stems)
+        write_wav(work / f'stem_{name}.wav', y / max(1.0, np.abs(y).max()))
+    # 4) Bildspur: pro Shot langsame Kamerafahrt (abwechselnd Push-in / seitlich)
+    parts = []
+    for i, s in enumerate(lines):
+        d = cuts[i + 1] - cuts[i]; nf = int(round(d * FPS)); png = png_dir / f"{s['shot']}.png"
+        mv = s.get('move', ['in', 'left', 'in', 'right'][i % 4])
+        z = "1.0+0.07*on/{n}".format(n=nf)
+        x = {'in': "iw/2-(iw/zoom/2)", 'left': "(iw-iw/zoom)*(0.65-0.3*on/{n})".format(n=nf),
+             'right': "(iw-iw/zoom)*(0.35+0.3*on/{n})".format(n=nf), 'out': "iw/2-(iw/zoom/2)"}[mv]
+        if mv == 'out': z = "1.08-0.07*on/{n}".format(n=nf)
+        p = work / f'p{i:02d}.mp4'
+        subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', str(png), '-filter_complex',
+                        f"[0:v]scale={W * 2}:{H * 2}:flags=lanczos,zoompan=z='{z}':x='{x}':y='ih/2-(ih/zoom/2)':d={nf}:s={W}x{H}:fps={FPS},setsar=1",
+                        '-frames:v', str(nf), '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '16', '-pix_fmt', 'yuv420p', str(p)], check=True)
+        parts.append(p)
+    (work / 'list.txt').write_text(''.join(f"file '{p.name}'\n" for p in parts))
+    subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'concat', '-safe', '0', '-i', str(work / 'list.txt'), '-c', 'copy', str(work / 'video.mp4')], check=True)
+    # 5) Regen + Filmlook + Untertitel + Ton
+    rain_mp4 = work / 'rain.mp4'
+    if not rain_mp4.exists(): rain_layer(rain_mp4)
+    segs = []
+    for i, s in enumerate(lines[:-1]):
+        parts_txt = split_words(s.get('sub', s['say'])); dur = len(clips[i]) / SR; tot = sum(len(p) for p in parts_txt)
+        t0 = starts[i]
+        for ptxt in parts_txt:
+            t1 = t0 + dur * len(ptxt) / tot
+            segs.append((t0, t1 + 0.05, ptxt, s.get('keys', []))); t0 = t1
+    q = case['question']
+    subtitles(work / 'subs.ass', segs, ('AFTER DARK', case['case_no']), (q_at, q['l1'], q['l2'], q['l3']))
+    vf = (f"[0:v]format=gbrp[a];[1:v]format=gbrp[b];[a][b]blend=all_mode=screen:all_opacity=0.32,format=yuv420p,"
+          f"eq=contrast=1.04:saturation=0.92,vignette=PI/5,noise=alls=6:allf=t,"
+          f"fade=t=in:st=0:d=0.4,"
+          f"drawbox=x=0:y=0:w=iw:h=ih:color=black@0.55:t=fill:enable='gte(t,{q_at:.2f})',"
+          f"subtitles={work / 'subs.ass'}:fontsdir={FONT_DIR}[v]")
+    subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', str(work / 'video.mp4'), '-stream_loop', '-1', '-i', str(rain_mp4),
+                    '-i', str(work / 'mix.wav'), '-filter_complex', vf, '-map', '[v]', '-map', '2:a',
+                    '-t', f'{TOTAL}', '-c:v', 'libx264', '-preset', 'medium', '-crf', '18', '-pix_fmt', 'yuv420p', '-r', str(FPS),
+                    '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', str(out)], check=True)
+    dur = float(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', str(out)],
+                               capture_output=True, text=True).stdout)
+    print(f'Fertig: {out}  ({dur:.2f} s, Frage ab {q_at:.1f} s, Shots {len(parts)})')
+
+
+if __name__ == '__main__':
+    main(*sys.argv[1:4])
