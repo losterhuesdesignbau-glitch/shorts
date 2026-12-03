@@ -252,13 +252,13 @@ def main(case_path, png_dir, out):
     q = case['question']
     subtitles(work / 'subs.ass', segs, ('AFTER DARK', case['case_no']), (q_at, q['l1'], q['l2'], q['l3']))
     vf = (f"[0:v]format=gbrp[a];[1:v]format=gbrp[b];[a][b]blend=all_mode=screen:all_opacity=0.32,format=yuv420p,"
-          f"eq=contrast=1.04:saturation=0.92,vignette=PI/5,noise=alls=6:allf=t,"
+          f"eq=contrast=1.04:saturation=0.92,vignette=PI/5,noise=alls=3:allf=t,"
           f"fade=t=in:st=0:d=0.4,"
           f"drawbox=x=0:y=0:w=iw:h=ih:color=black@0.55:t=fill:enable='gte(t,{q_at:.2f})',"
           f"subtitles={work / 'subs.ass'}:fontsdir={FONT_DIR}[v]")
     subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', str(work / 'video.mp4'), '-stream_loop', '-1', '-i', str(rain_mp4),
                     '-i', str(work / 'mix.wav'), '-filter_complex', vf, '-map', '[v]', '-map', '2:a',
-                    '-t', f'{TOTAL}', '-c:v', 'libx264', '-preset', 'medium', '-crf', '18', '-pix_fmt', 'yuv420p', '-r', str(FPS),
+                    '-t', f'{TOTAL}', '-c:v', 'libx264', '-preset', 'medium', '-crf', '22', '-maxrate', '14M', '-bufsize', '28M', '-pix_fmt', 'yuv420p', '-r', str(FPS),
                     '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', str(out)], check=True)
     dur = float(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', str(out)],
                                capture_output=True, text=True).stdout)
