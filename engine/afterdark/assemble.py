@@ -18,17 +18,41 @@ FONT_DIR = '/usr/share/fonts/opentype/inter'
 
 
 # ------------------------------------------------------------------ Stimme
-def voice(text, length_scale):
+def voice(text, length_scale, lang='de', spec=None):
+    """Deutsch: Piper thorsten (length_scale). Englisch: Kokoro britischer Mann (speed = 1/length_scale)."""
     import tts
-    v, _, sid = tts.load('thorsten')
-    from piper import SynthesisConfig
-    cfg = SynthesisConfig(length_scale=length_scale, speaker_id=sid)
-    chunks = [np.frombuffer(c.audio_int16_bytes, dtype=np.int16) for c in v.synthesize(text, syn_config=cfg)]
-    y = np.concatenate(chunks).astype(np.float32) / 32768
-    sr = v.config.sample_rate
-    y = np.interp(np.arange(int(len(y) * SR / sr)) * sr / SR, np.arange(len(y)), y)   # -> 44.1 kHz
+    if lang == 'en':
+        a, _, _, _ = tts.synth_kokoro(spec or 'kokoro:bm_george', [{'raw': w} for w in text.split()], 1.0 / length_scale)
+        y = np.asarray(a, dtype=np.float64)
+    else:
+        v, _, sid = tts.load('thorsten')
+        from piper import SynthesisConfig
+        cfg = SynthesisConfig(length_scale=length_scale, speaker_id=sid)
+        chunks = [np.frombuffer(c.audio_int16_bytes, dtype=np.int16) for c in v.synthesize(text, syn_config=cfg)]
+        y = np.concatenate(chunks).astype(np.float32) / 32768
+        sr = v.config.sample_rate
+        y = np.interp(np.arange(int(len(y) * SR / sr)) * sr / SR, np.arange(len(y)), y)   # -> 44.1 kHz
     nz = np.where(np.abs(y) > 0.01)[0]
     return y[max(0, nz[0] - 200): nz[-1] + 2000] if len(nz) else y
+
+
+def timing(case):
+    """Stimme erzeugen und Schnittpunkte festlegen (Frage bei ~53.5 s). -> clips, starts, cuts, q_at"""
+    lines = case['shots']; gap = 0.38; lang = case.get('language', 'de'); spec = case.get('voice')
+    for ls in (1.05, 1.0, 0.96, 0.92, 0.88):
+        clips = [voice(s['say'], ls, lang, spec) for s in lines]
+        need = sum(len(c) / SR + gap for c in clips[:-1]) + 0.6
+        if need <= 54.5: break
+    starts, t = [], 0.6
+    for c in clips:
+        starts.append(t); t += len(c) / SR + gap
+    q_at = starts[-1]
+    if q_at < 53.5:
+        extra = (53.5 - q_at) / (len(clips) - 1)
+        starts = [s + i * extra for i, s in enumerate(starts)]; q_at = starts[-1]
+    cuts = [0.0] + starts[1:] + [TOTAL]
+    cuts[1:-1] = [c - 0.15 for c in cuts[1:-1]]
+    return clips, starts, cuts, q_at
 
 
 # ------------------------------------------------------------------ Musik (eigene Komposition, SoundFont-Instrumente)
@@ -189,27 +213,11 @@ def split_words(text, maxw=6):
 def main(case_path, png_dir, out):
     case = json.loads(Path(case_path).read_text(encoding='utf-8'))
     png_dir = Path(png_dir); work = Path(out).with_suffix(''); work.mkdir(parents=True, exist_ok=True)
-    lines = case['shots']; gap = 0.38
-    # 1) Stimme; Tempo so wählen, dass die Frage bei ~54 s beginnt
-    for ls in (1.05, 1.0, 0.96, 0.92, 0.88):
-        clips = [voice(s['say'], ls) for s in lines]
-        need = sum(len(c) / SR + gap for c in clips[:-1]) + 0.6
-        if need <= 54.5: break
-    lead = 0.6
-    starts, t = [], lead
-    for c in clips:
-        starts.append(t); t += len(c) / SR + gap
-    q_at = starts[-1]
-    # Dehnen, damit die Frage nicht zu früh kommt (Pausen gleichmäßig verlängern)
-    if q_at < 53.5:
-        extra = (53.5 - q_at) / (len(clips) - 1)
-        starts = [s + i * extra for i, s in enumerate(starts)]; q_at = starts[-1]
+    lines = case['shots']
+    clips, starts, cuts, q_at = timing(case)
     n = int(TOTAL * SR); vo = np.zeros(n)
     for s, c in zip(starts, clips):
         i = int(s * SR); vo[i:i + len(c)] += c[:n - i]
-    # 2) Schnittpunkte: jeder Shot beginnt mit seinem Satz (letzter bis 60 s)
-    cuts = [0.0] + starts[1:] + [TOTAL]
-    cuts[1:-1] = [c - 0.15 for c in cuts[1:-1]]
     # 3) Musik + Geräusche, Ducking unter der Stimme
     mus = score(cuts, q_at)
     env = np.convolve(np.abs(vo), np.ones(4410) / 4410, mode='same'); duck = 1 - 0.55 * np.clip(env / (env.max() * 0.25 + 1e-9), 0, 1)
@@ -227,6 +235,15 @@ def main(case_path, png_dir, out):
     parts = []
     for i, s in enumerate(lines):
         d = cuts[i + 1] - cuts[i]; nf = int(round(d * FPS)); png = png_dir / f"{s['shot']}.png"
+        seq = png_dir / s['shot']
+        if seq.is_dir() and any(seq.glob('*.png')):   # animierter Shot: Bildfolge (15 fps) -> 30 fps, leichter Push-in
+            p = work / f'p{i:02d}.mp4'
+            subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-framerate', str(s.get('fps', 15)), '-pattern_type', 'glob', '-i', str(seq / '*.png'),
+                            '-filter_complex', f"[0:v]scale={W}:{H}:flags=lanczos,minterpolate=fps={FPS}:mi_mode=blend,"
+                            f"tpad=stop_mode=clone:stop_duration=5,trim=end_frame={nf},"
+                            f"scale={W * 2}:{H * 2},zoompan=z='1+0.05*on/{nf}':d=1:x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':s={W}x{H}:fps={FPS},setsar=1",
+                            '-frames:v', str(nf), '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '16', '-pix_fmt', 'yuv420p', str(p)], check=True)
+            parts.append(p); continue
         mv = s.get('move', ['in', 'left', 'in', 'right'][i % 4])
         z = "1.0+0.07*on/{n}".format(n=nf)
         x = {'in': "iw/2-(iw/zoom/2)", 'left': "(iw-iw/zoom)*(0.65-0.3*on/{n})".format(n=nf),
@@ -266,4 +283,11 @@ def main(case_path, png_dir, out):
 
 
 if __name__ == '__main__':
-    main(*sys.argv[1:4])
+    if sys.argv[1] == '--timing':   # Shot-Dauern in die Falldatei schreiben (für das Rendern der Animationen)
+        cp = Path(sys.argv[2]); case = json.loads(cp.read_text(encoding='utf-8'))
+        _, _, cuts, q_at = timing(case)
+        for i, s in enumerate(case['shots']): s['dur'] = round(cuts[i + 1] - cuts[i], 3)
+        cp.write_text(json.dumps(case, ensure_ascii=False, indent=1), encoding='utf-8')
+        print('Dauern:', [s['dur'] for s in case['shots']], 'Frage ab', round(q_at, 1))
+    else:
+        main(*sys.argv[1:4])

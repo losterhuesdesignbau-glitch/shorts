@@ -10,7 +10,7 @@ from pathlib import Path
 
 import bpy
 import bmesh
-from mathutils import Vector
+from mathutils import Vector, Matrix, Quaternion
 
 ASSETS = Path(__file__).parent / 'assets'
 
@@ -310,12 +310,18 @@ def human(name, loc, face_deg=0.0, look='elias', hat=True, coat=True, umbrella=F
         bpy.ops.mesh.primitive_cone_add(vertices=32, radius1=0.085, radius2=0.075, depth=0.09, end_fill_type='NOTHING', location=(hc.x, hc.y, hc.z + 0.03))
         col = bpy.context.object; col.scale = (1.0, 1.1, 1); assign(col, wool); bpy.ops.object.shade_smooth()
         col.modifiers.new('s', 'SOLIDIFY').thickness = 0.01; extra.append(col)
-    if hat:
-        extra += fedora(f'{name}_hat', black if sil else None)
+    hat_parts = fedora(f'{name}_hat', black if sil else None) if hat else []
     if umbrella:
         extra += umbrella_prop(name)
     for o in extra:
         o.parent = rig
+    hb = rig.data.bones['head']
+    for o in hat_parts:   # Hut folgt dem Kopf (Bone-Parent, Ruhelage als Bezug)
+        mw = o.matrix_world.copy()
+        o.parent = rig; o.parent_type = 'BONE'; o.parent_bone = 'head'
+        o.matrix_parent_inverse = (hb.matrix_local @ Matrix.Translation((0, hb.length, 0))).inverted()
+        o.matrix_basis = mw
+    rig['base_q'] = {pb.name: list(pb.rotation_quaternion) for pb in rig.pose.bones if pb.rotation_mode == 'QUATERNION'}
     rig.location = loc; rig.rotation_euler = (0, 0, math.radians(face_deg))
     bpy.context.view_layer.update()
     return rig
@@ -455,3 +461,73 @@ def render(out, pct=100, spp=96, exposure=0.0, w=1080, h=1920):
     sc.view_settings.view_transform = 'AgX'; sc.view_settings.look = 'AgX - Punchy'; sc.view_settings.exposure = exposure
     r.filepath = str(out); r.image_settings.file_format = 'PNG'
     bpy.ops.render.render(write_still=True)
+
+
+# ---------------------------------------------------------------- Animation
+def _q(rig, bn):
+    b = rig.get('base_q', {}).get(bn)
+    return Quaternion(b) if b else Quaternion()
+
+
+def _key_bone(rig, bn, f, ax_deg=0.0, ay_deg=0.0, az_deg=0.0):
+    pb = rig.pose.bones[bn]; pb.rotation_mode = 'QUATERNION'
+    from mathutils import Euler
+    pb.rotation_quaternion = _q(rig, bn) @ Euler((math.radians(ax_deg), math.radians(ay_deg), math.radians(az_deg))).to_quaternion()
+    pb.keyframe_insert('rotation_quaternion', frame=f)
+
+
+def face_angle(a, b):
+    """Rig-Drehung (Grad), damit die Figur von a nach b läuft (Ruhe-Blickrichtung -Y)."""
+    dx, dy = b[0] - a[0], b[1] - a[1]
+    return math.degrees(math.atan2(dx, -dy))
+
+
+def walk(rig, a, b, f0, f1, stride=0.62, umbrella=False, settle=0, z=0.0):
+    """Gehzyklus von a nach b zwischen Frame f0 und f1 (dann stehen bleiben). Becken wippt, Arme pendeln gegengleich."""
+    ang = face_angle(a, b); rig.rotation_euler = (0, 0, math.radians(ang)); rig.keyframe_insert('rotation_euler', frame=f0)
+    dist = math.dist(a, b)
+    for f in range(f0, f1 + 1):
+        u = (f - f0) / max(1, f1 - f0)
+        x, y = a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u
+        ph = 2 * math.pi * (dist * u) / (2 * stride)
+        rig.location = (x, y, z + 0.018 * abs(math.cos(ph)) - 0.01); rig.keyframe_insert('location', frame=f)
+        for s, sg in (('L', 1), ('R', -1)):
+            sw = math.sin(ph) * sg
+            _key_bone(rig, f'upperleg01.{s}', f, -24 * sw)
+            knee = 8 + 38 * max(0.0, math.sin(ph * 1.0 + (0 if sg > 0 else math.pi) - 1.2))
+            _key_bone(rig, f'lowerleg01.{s}', f, knee)
+            _key_bone(rig, f'foot.{s}', f, -8 * sw)
+            if not (umbrella and s == 'R'):
+                _key_bone(rig, f'upperarm01.{s}', f, 14 * sw)
+                _key_bone(rig, f'lowerarm01.{s}', f, -10 - 6 * max(0, sw))
+        _key_bone(rig, 'spine03', f, 0, 4 * math.sin(ph))
+    for f in range(f1 + 1, f1 + 1 + settle):   # stehen
+        rig.location = (b[0], b[1], z); rig.keyframe_insert('location', frame=f)
+        for s in ('L', 'R'):
+            for bn, v in ((f'upperleg01.{s}', 0), (f'lowerleg01.{s}', 4), (f'foot.{s}', 0)):
+                _key_bone(rig, bn, f, v)
+            if not (umbrella and s == 'R'):
+                _key_bone(rig, f'upperarm01.{s}', f, 0); _key_bone(rig, f'lowerarm01.{s}', f, -10)
+        _key_bone(rig, 'spine03', f, 0)
+
+
+def look(rig, f0, f1, pitch0, pitch1, yaw0=0.0, yaw1=0.0):
+    """Kopf hebt/senkt sich bzw. dreht sich langsam (Grad)."""
+    for f in range(f0, f1 + 1):
+        u = (f - f0) / max(1, f1 - f0); u = u * u * (3 - 2 * u)
+        _key_bone(rig, 'head', f, pitch0 + (pitch1 - pitch0) * u, yaw0 + (yaw1 - yaw0) * u)
+        _key_bone(rig, 'neck01', f, 0.4 * (pitch0 + (pitch1 - pitch0) * u))
+
+
+def breathe(rig, f0, f1, fps=15):
+    for f in range(f0, f1 + 1):
+        _key_bone(rig, 'spine03', f, 1.2 * math.sin(2 * math.pi * f / (fps * 3.6)))
+
+
+def anim_render(out_dir, f0, f1, fps=15, pct=75, spp=20, exposure=0.0):
+    sc = bpy.context.scene; sc.render.fps = fps; sc.frame_start, sc.frame_end = f0, f1
+    sc.render.use_persistent_data = True
+    out_dir = Path(out_dir); out_dir.mkdir(parents=True, exist_ok=True)
+    for f in range(f0, f1 + 1):
+        sc.frame_set(f)
+        render(out_dir / f'{f:04d}.png', pct, spp, exposure)

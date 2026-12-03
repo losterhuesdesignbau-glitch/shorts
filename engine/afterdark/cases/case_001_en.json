@@ -1,0 +1,155 @@
+{
+ "case_id": "case_001_en",
+ "case_no": "CASE 001",
+ "case_title": "The Alley",
+ "language": "en",
+ "voice": "kokoro:bm_george",
+ "case_truth": {
+  "culprit_id": "otto_brandt",
+  "motive": "Richard Falk was about to report Otto for embezzlement at the hotel.",
+  "what_happened": "Otto lured Falk into the alley at 1:40 and took him into the hotel through the back door. Later he placed the hat and the watch (set to 2:13) in the alley to build an alibi: he claims he was asleep since midnight.",
+  "timeline": [
+   "00:00 Otto supposedly in bed",
+   "01:40 Falk in the alley",
+   "shortly after 02:00 light on in the manager's office (Helena)",
+   "02:13 scream",
+   "~02:50 Otto places hat + watch (watch is dry)",
+   "03:00 Elias arrives"
+  ],
+  "clues": [
+   "Only the manager's office is lit although Otto claims he has been asleep since midnight",
+   "The watch is dry -> placed minutes ago, 2:13 is staged"
+  ],
+  "red_herrings": [
+   "Vincent: a stranger with an umbrella at night - suspicious, but he only just arrived and is dry"
+  ],
+  "logic_check": {
+   "unique_culprit": true,
+   "motive": true,
+   "timeline_consistent": true,
+   "clues": 2,
+   "red_herring": true
+  }
+ },
+ "suspects": [
+  "helena_roth",
+  "otto_brandt",
+  "vincent_graf"
+ ],
+ "question": {
+  "l1": "WHO DID IT?",
+  "l2": "Helena · Otto · Vincent",
+  "l3": "Watch the light."
+ },
+ "shots": [
+  {
+   "shot": "s01",
+   "say": "Two thirteen at night. A scream echoes through the rainy alley. When the police arrive, no one is there.",
+   "sub": "2:13 AM. A scream echoes through the rainy alley. When the police arrive, no one is there.",
+   "keys": [
+    "2:13 AM"
+   ],
+   "move": "in",
+   "dur": 7.512
+  },
+  {
+   "shot": "s02",
+   "say": "Detective Elias Voss takes the case.",
+   "keys": [
+    "Elias Voss"
+   ],
+   "anim": true,
+   "dur": 2.708
+  },
+  {
+   "shot": "s03",
+   "say": "In a puddle lies the hat of Richard Falk. Of the man himself, there is no trace.",
+   "keys": [
+    "Richard Falk"
+   ],
+   "move": "left",
+   "dur": 5.707
+  },
+  {
+   "shot": "s04",
+   "say": "Next to it, his pocket watch. Stopped at two thirteen.",
+   "sub": "Next to it, his pocket watch. Stopped at 2:13.",
+   "keys": [
+    "2:13"
+   ],
+   "move": "in",
+   "sfx": "tick",
+   "dur": 4.042
+  },
+  {
+   "shot": "s05",
+   "say": "The neighbour, Helena Roth, says: just after two, a light came on in the hotel across the street.",
+   "keys": [
+    "Helena Roth"
+   ],
+   "anim": true,
+   "dur": 6.034
+  },
+  {
+   "shot": "s06",
+   "say": "The hotel manager, Otto Brandt, says: I have been asleep since midnight. I heard nothing.",
+   "keys": [
+    "Otto Brandt"
+   ],
+   "anim": true,
+   "dur": 5.843
+  },
+  {
+   "shot": "s07",
+   "say": "And Vincent Graf, a stranger with an umbrella, says: I just got here.",
+   "keys": [
+    "Vincent Graf"
+   ],
+   "anim": true,
+   "dur": 4.628
+  },
+  {
+   "shot": "s10",
+   "say": "Elias looks up. In the entire hotel, only one window is lit.",
+   "keys": [
+    "only one window"
+   ],
+   "anim": true,
+   "dur": 5.028
+  },
+  {
+   "shot": "s08",
+   "say": "The manager's office.",
+   "keys": [
+    "manager's office"
+   ],
+   "move": "out",
+   "dur": 2.088
+  },
+  {
+   "shot": "s09",
+   "say": "Then Elias notices something. The watch is dry. Even though it has been raining for hours.",
+   "keys": [
+    "dry"
+   ],
+   "move": "in",
+   "sfx": "tick",
+   "dur": 6.119
+  },
+  {
+   "shot": "s11",
+   "say": "Someone put it here only minutes ago. One of them is lying.",
+   "keys": [
+    "lying"
+   ],
+   "anim": true,
+   "dur": 4.287
+  },
+  {
+   "shot": "s12",
+   "say": "Who did it? Helena, Otto, or Vincent? Watch the light.",
+   "move": "in",
+   "dur": 6.003
+  }
+ ]
+}

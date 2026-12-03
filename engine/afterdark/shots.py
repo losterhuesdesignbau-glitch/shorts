@@ -18,9 +18,10 @@ def s01():   # Hook: leere Gasse, Hut in Pfütze
     S.camera((0.1, -0.8, 1.35), (0.2, 7, 1.2), lens=30, fstop=2.8, focus=HAT)
 
 
-def s02():   # Elias in der Gasse (Referenzbild)
+def s02(n=1):   # Elias kommt durch die Gasse auf uns zu (Referenzbild)
     mm = S.M(); S.alley(mm); S.hat_on_ground(HAT)
-    S.human('elias', (0.45, 5.2, 0), face_deg=8)
+    r = S.human('elias', (0.45, 5.2, 0), face_deg=8)
+    S.walk(r, (0.6, 7.9), (0.42, 5.3), 1, n)
     S.camera((0.15, -0.6, 1.3), (0.4, 5.2, 1.25), lens=32, fstop=2.2)
 
 
@@ -35,24 +36,27 @@ def s04():   # Taschenuhr 02:13
     S.light('AREA', (0.9, 2.5, 0.4), 6, (1.0, 0.75, 0.5), rot=(55, 0, 60), size=0.3, name='watch_key')
 
 
-def s05():   # Helena Roth hinter Milchglas
+def s05(n=1):   # Helena Roth geht hinter dem Milchglas vorbei
     mm = S.M(); S.wall_with_opening(mm, 'window', energy=700)
-    S.human('helena', (0.1, 0.42, 0.35), face_deg=180, look='silhouette', hat=False, coat=False, head_down=0.05)
+    r = S.human('helena', (0.1, 0.42, 0.35), face_deg=180, look='silhouette', hat=False, coat=False, head_down=0.05)
+    S.walk(r, (-0.85, 0.42), (0.35, 0.42), 1, max(2, int(n * 0.8)), stride=0.5, settle=n - int(n * 0.8), z=0.35)
     S.light('AREA', (0, -2, 4), 80, (0.5, 0.6, 0.9), rot=(40, 0, 0), size=3, name='street_fill')
     S.camera((0.6, -2.8, 1.65), (0, 0, 1.75), lens=40, fstop=2.8)
 
 
-def s06():   # Otto Brandt in der Hoteltür (Gegenlicht)
+def s06(n=1):   # Otto Brandt tritt in die Hoteltür (Gegenlicht)
     mm = S.M(); S.wall_with_opening(mm, 'door', energy=1400)
-    S.human('otto', (0, 0.55, 0.0), face_deg=180, look='silhouette', hat=False, coat=False, head_down=0.0)
+    r = S.human('otto', (0, 0.55, 0.0), face_deg=180, look='silhouette', hat=False, coat=False, head_down=0.0)
+    S.walk(r, (0.05, 2.3), (0.0, 0.6), 1, max(2, int(n * 0.6)), stride=0.55, settle=n - int(n * 0.6))
     S.light('AREA', (0, -2, 4), 60, (0.5, 0.6, 0.9), rot=(40, 0, 0), size=3, name='street_fill')
     S.fog((0, -1.5, 2), (3, 1.5, 2), 0.02)
     S.camera((-0.5, -3.6, 0.9), (0, 0.4, 1.2), lens=32, fstop=2.8)
 
 
-def s07():   # Vincent Graf unter der Laterne mit Schirm
+def s07(n=1):   # Vincent Graf kommt mit Schirm unter die Laterne
     mm = S.M(); S.alley(mm, fog_density=0.014)
-    S.human('vincent', (-0.85, 7.3, 0), face_deg=200, look='silhouette', hat=True, coat=True, umbrella=True, arms='umbrella')
+    r = S.human('vincent', (-0.85, 7.3, 0), face_deg=200, look='silhouette', hat=True, coat=True, umbrella=True, arms='umbrella')
+    S.walk(r, (-0.55, 9.4), (-0.85, 7.4), 1, n, stride=0.55, umbrella=True)
     S.camera((0.7, 1.2, 1.5), (-0.85, 7.3, 1.5), lens=40, fstop=2.8)
 
 
@@ -67,15 +71,18 @@ def s09():   # Die Uhr ist trocken
     S.light('AREA', (0.9, 2.5, 0.4), 6, (1.0, 0.75, 0.5), rot=(55, 0, 60), size=0.3, name='watch_key')
 
 
-def s10():   # Elias schaut zum Hotelfenster hoch (über die Schulter)
+def s10(n=1):   # Elias schaut zum Hotelfenster hoch (über die Schulter)
     mm = S.M(); S.alley(mm)
-    S.human('elias', (0.6, 7.6, 0), face_deg=135, head_down=-0.3)
+    r = S.human('elias', (0.6, 7.6, 0), face_deg=135, head_down=0.0)
+    S.look(r, 1, max(2, int(n * 0.6)), 14, -24, 0, 0)
+    if n > int(n * 0.6): S.look(r, int(n * 0.6) + 1, n, -24, -26, 0, 0)
     S.camera((-0.5, 6.4, 1.55), (1.9, 9.6, 3.6), lens=22, fstop=4.0, focus=(0.6, 7.6, 1.6))
 
 
-def s11():   # Elias als Silhouette im Gegenlicht, Untersicht
+def s11(n=1):   # Elias kommt als Silhouette im Gegenlicht näher, Untersicht
     mm = S.M(); S.alley(mm, fog_density=0.016)
-    S.human('elias', (0.3, 6.0, 0), face_deg=4, head_down=0.1)
+    r = S.human('elias', (0.3, 6.0, 0), face_deg=4, head_down=0.1)
+    S.walk(r, (0.35, 7.3), (0.3, 6.0), 1, max(2, int(n * 0.7)), settle=n - int(n * 0.7))
     S.light('SPOT', (0.6, 12, 3.2), 9000, (0.6, 0.75, 1.0), rot=(-80, 0, 180), size=0.3, spot=40, name='backlight')
     S.camera((0.2, 2.2, 0.55), (0.3, 6.0, 1.65), lens=35, fstop=2.8)
 
@@ -88,9 +95,24 @@ def s12():   # Ende: leere Gasse, nur die Laterne
 SHOTS = {k: v for k, v in globals().items() if k[:1] == 's' and k[1:].isdigit()}
 
 if __name__ == '__main__':
-    which, out = sys.argv[1], Path(sys.argv[2]); out.mkdir(parents=True, exist_ok=True)
-    pct = int(sys.argv[3]) if len(sys.argv) > 3 else 100
-    spp = int(sys.argv[4]) if len(sys.argv) > 4 else 96
-    for sid in (sorted(SHOTS) if which == 'all' else which.split(',')):
-        S.reset(); SHOTS[sid](); S.render(out / f'{sid}.png', pct, spp)
+    import argparse, inspect, json, math
+    ap = argparse.ArgumentParser()
+    ap.add_argument('which'); ap.add_argument('out'); ap.add_argument('pct', nargs='?', type=int, default=100)
+    ap.add_argument('spp', nargs='?', type=int, default=96)
+    ap.add_argument('--case', help='Falldatei mit "dur" je Shot -> animierte Shots als Bildfolge (15 fps)')
+    ap.add_argument('--range', help='Frames a-b (für Aufteilung auf mehrere Server)')
+    a = ap.parse_args(); out = Path(a.out); out.mkdir(parents=True, exist_ok=True)
+    durs = {}
+    if a.case:
+        c = json.loads(Path(a.case).read_text(encoding='utf-8'))
+        durs = {x['shot']: x['dur'] for x in c['shots'] if x.get('anim')}
+    for sid in (sorted(SHOTS) if a.which == 'all' else a.which.split(',')):
+        S.reset()
+        if sid in durs and 'n' in inspect.signature(SHOTS[sid]).parameters:
+            n = math.ceil(durs[sid] * 15) + 1
+            SHOTS[sid](n)
+            f0, f1 = (map(int, a.range.split('-')) if a.range else (1, n))
+            S.anim_render(out / sid, f0, min(f1, n), 15, a.pct, a.spp)
+        else:
+            SHOTS[sid](); S.render(out / f'{sid}.png', a.pct, a.spp)
         print('OK', sid, flush=True)

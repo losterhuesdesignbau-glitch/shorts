@@ -1,34 +1,61 @@
-name: AFTER DARK · Standbilder rendern (Blender)
-# Test-Render für AFTER DARK – lädt nichts hoch, veröffentlicht nichts. Ergebnis: Artefakt „ad-<shot>“.
+name: AFTER DARK · Rendern (Blender)
+# Test-Render für AFTER DARK – lädt nichts hoch, veröffentlicht nichts. Ergebnis: Artefakte „ad-…“.
+# Standbilder: ein Job pro Shot. Animierte Shots (mit --case): Bildfolge 15 fps, aufgeteilt in Häppchen à <chunk> Frames.
 on:
   workflow_dispatch:
     inputs:
       shots:
         description: "Shot-IDs (Komma) – leer = alle"
         default: ""
+      case:
+        description: "Falldatei (für animierte Shots), z. B. engine/afterdark/cases/case_001_en.json"
+        default: ""
       spp:
         description: "Samples pro Pixel"
         default: "64"
+      pct:
+        description: "Auflösung in % von 1080x1920"
+        default: "100"
+      chunk:
+        description: "Frames pro Job (Animation)"
+        default: "10"
 jobs:
   plan:
     runs-on: ubuntu-latest
     outputs:
-      shots: ${{ steps.p.outputs.shots }}
+      jobs: ${{ steps.p.outputs.jobs }}
     steps:
       - uses: actions/checkout@v4
         with: { sparse-checkout: engine/afterdark }
       - id: p
+        env: { SHOTS: "${{ inputs.shots }}", CASE: "${{ inputs.case }}", CHUNK: "${{ inputs.chunk }}" }
         run: |
-          if [ -n "${{ inputs.shots }}" ]; then S="${{ inputs.shots }}"; else S=$(grep -oE "^def (s[0-9]+)\(" engine/afterdark/shots.py | sed -E 's/def (s[0-9]+)\(/\1/' | paste -sd,); fi
-          echo "shots=$(echo "$S" | python3 -c 'import sys,json;print(json.dumps(sys.stdin.read().strip().split(",")))')" >> "$GITHUB_OUTPUT"
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import json, math, os, re
+          src = open('engine/afterdark/shots.py').read()
+          allshots = re.findall(r'^def (s\d+)\(', src, re.M)
+          shots = [s for s in os.environ['SHOTS'].split(',') if s] or allshots
+          durs = {}
+          if os.environ['CASE']:
+              c = json.load(open(os.environ['CASE']))
+              durs = {x['shot']: x['dur'] for x in c['shots'] if x.get('anim')}
+          ch = int(os.environ['CHUNK'] or 10); jobs = []
+          for s in shots:
+              if s in durs:
+                  n = math.ceil(durs[s] * 15) + 1
+                  jobs += [f'{s}:{a}-{min(n, a + ch - 1)}' for a in range(1, n + 1, ch)]
+              else:
+                  jobs.append(s)
+          print('jobs=' + json.dumps(jobs))
+          PY
   render:
     needs: plan
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 150
     strategy:
       fail-fast: false
       matrix:
-        shot: ${{ fromJson(needs.plan.outputs.shots) }}
+        job: ${{ fromJson(needs.plan.outputs.jobs) }}
     steps:
       - uses: actions/checkout@v4
         with: { sparse-checkout: engine/afterdark }
@@ -38,9 +65,15 @@ jobs:
       - uses: actions/cache@v4
         with: { path: ~/.cache/pip, key: bpy-5.3.0 }
       - run: pip install -q bpy==5.3.0
-      - run: python engine/afterdark/shots.py ${{ matrix.shot }} out 100 ${{ inputs.spp }}
+      - id: r
+        env: { JOB: "${{ matrix.job }}", CASE: "${{ inputs.case }}" }
+        run: |
+          SHOT="${JOB%%:*}"; RANGE=""; [ "$JOB" != "$SHOT" ] && RANGE="--range ${JOB#*:}"
+          C=""; [ -n "$CASE" ] && C="--case $CASE"
+          python engine/afterdark/shots.py "$SHOT" out ${{ inputs.pct }} ${{ inputs.spp }} $C $RANGE
+          echo "name=ad-$(echo "$JOB" | tr ':' '_')" >> "$GITHUB_OUTPUT"
       - uses: actions/upload-artifact@v4
         with:
-          name: ad-${{ matrix.shot }}
-          path: out/*.png
+          name: ${{ steps.r.outputs.name }}
+          path: out/
           retention-days: 7
