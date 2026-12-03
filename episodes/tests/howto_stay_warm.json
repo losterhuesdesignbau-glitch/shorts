@@ -1,0 +1,637 @@
+{
+ "title": "How to stay warm without turning up the heat",
+ "engine": "v2",
+ "music": "happy",
+ "tts": {
+  "voice": "kokoro:af_heart",
+  "room": 0.05
+ },
+ "viral": {
+  "hook": "STILL COLD\nAT HOME? 🥶",
+  "series": "MII TOWN HOW TO #5",
+  "cta": "Next how-to? 👇",
+  "mid": "Did you know this? 👇",
+  "midAt": 0.55,
+  "share": "Send this to someone who's always cold 🥶",
+  "loop": true
+ },
+ "meta": {
+  "title": "How to Keep Your Home Warm WITHOUT Turning Up the Heat 🥶🏠",
+  "slot": "12:30",
+  "description": "Open the curtains when the sun is out and close them at dusk, block the draft under the door, close the doors to empty rooms, keep furniture away from the heater and wear layers. Did you know this? 👇",
+  "hashtags": [
+   "howto",
+   "lifehacks",
+   "winter",
+   "home",
+   "miitown"
+  ],
+  "keywords": [
+   "keep house warm",
+   "winter home tips",
+   "save heating"
+  ],
+  "question": "What should we show next? 👇",
+  "language": "en"
+ },
+ "cast": {
+  "rex": "@rex",
+  "pearl": "@pearl"
+ },
+ "shots": [
+  {
+   "say": "Rex turned the heating way up…",
+   "set": "room",
+   "time": "day",
+   "cam": "close:rex",
+   "actors": [
+    {
+     "id": "rex",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "idle",
+     "mood": "happy",
+     "face": 0
+    }
+   ],
+   "pops": [
+    {
+     "text": "🔥🔥🔥",
+     "x": 0.5,
+     "y": 0.27,
+     "t": 0.25,
+     "size": 110
+    }
+   ]
+  },
+  {
+   "say": "and his house is still freezing.",
+   "set": "room",
+   "time": "day",
+   "cam": "face:rex",
+   "actors": [
+    {
+     "id": "rex",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "idle",
+     "mood": "sad",
+     "face": 0
+    }
+   ],
+   "fx": [
+    {
+     "type": "snow",
+     "t": 0
+    }
+   ],
+   "pops": [
+    {
+     "text": "🥶",
+     "x": 0.5,
+     "y": 0.27,
+     "t": 0.25,
+     "size": 110
+    }
+   ]
+  },
+  {
+   "say": "Grandma Pearl knows how to stay warm without turning it up.",
+   "set": "room",
+   "time": "day",
+   "cam": "group",
+   "actors": [
+    {
+     "id": "rex",
+     "at": [
+      -1.0,
+      1.2
+     ],
+     "do": "idle",
+     "mood": "sad",
+     "face": 30
+    },
+    {
+     "id": "pearl",
+     "at": [
+      1.0,
+      1.2
+     ],
+     "do": "nod",
+     "mood": "confident",
+     "face": 330
+    }
+   ]
+  },
+  {
+   "say": "Step one: open the curtains when the sun is out.",
+   "set": "classroom",
+   "time": "day",
+   "cam": "medium:pearl",
+   "actors": [
+    {
+     "id": "pearl",
+     "at": [
+      1.0,
+      1.4
+     ],
+     "do": "point",
+     "mood": "confident",
+     "face": 330
+    }
+   ],
+   "pops": [
+    {
+     "text": "STEP 1 ☀️",
+     "x": 0.5,
+     "y": 0.25,
+     "t": 0.05,
+     "size": 110,
+     "dur": 3.2,
+     "rise": 0
+    }
+   ],
+   "noCheck": true
+  },
+  {
+   "say": "Sunlight warms your rooms for free.",
+   "set": "classroom",
+   "time": "day",
+   "cam": "close:pearl",
+   "actors": [
+    {
+     "id": "pearl",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "idle",
+     "mood": "happy",
+     "face": 0
+    }
+   ],
+   "pops": [
+    {
+     "text": "☀️🏠",
+     "x": 0.5,
+     "y": 0.27,
+     "t": 0.25,
+     "size": 110
+    }
+   ]
+  },
+  {
+   "say": "Then close them when it gets dark.",
+   "set": "xmasmarket",
+   "time": "dusk",
+   "cam": "medium:pearl",
+   "actors": [
+    {
+     "id": "pearl",
+     "at": [
+      1.0,
+      1.4
+     ],
+     "do": "point",
+     "mood": "think",
+     "face": 330
+    }
+   ],
+   "pops": [
+    {
+     "text": "🌙🪟",
+     "x": 0.5,
+     "y": 0.27,
+     "t": 0.25,
+     "size": 110
+    }
+   ],
+   "noCheck": true
+  },
+  {
+   "say": "The curtains work like an extra blanket for your windows.",
+   "set": "xmasmarket",
+   "time": "dusk",
+   "cam": "close:rex",
+   "actors": [
+    {
+     "id": "rex",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "idle",
+     "mood": "surprised",
+     "face": 0
+    }
+   ],
+   "pops": [
+    {
+     "text": "🪟🛏️",
+     "x": 0.5,
+     "y": 0.27,
+     "t": 0.25,
+     "size": 110
+    }
+   ],
+   "noCheck": true
+  },
+  {
+   "say": "Step two: stop the cold air under the door.",
+   "set": "house",
+   "time": "day",
+   "cam": "medium:pearl",
+   "actors": [
+    {
+     "id": "pearl",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "point",
+     "mood": "confident",
+     "face": 0
+    }
+   ],
+   "props": [
+    {
+     "type": "door",
+     "at": [
+      -1.4,
+      0,
+      -0.2
+     ]
+    }
+   ],
+   "pops": [
+    {
+     "text": "STEP 2 🚪",
+     "x": 0.5,
+     "y": 0.25,
+     "t": 0.05,
+     "size": 110,
+     "dur": 3.2,
+     "rise": 0
+    }
+   ],
+   "noCheck": true
+  },
+  {
+   "say": "A rolled-up towel works great.",
+   "set": "house",
+   "time": "day",
+   "cam": "close:pearl",
+   "actors": [
+    {
+     "id": "pearl",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "hold",
+     "mood": "happy",
+     "face": 0,
+     "hold": "paper"
+    }
+   ],
+   "pops": [
+    {
+     "text": "🧻🚪",
+     "x": 0.5,
+     "y": 0.27,
+     "t": 0.25,
+     "size": 110
+    }
+   ],
+   "noCheck": true
+  },
+  {
+   "say": "Step three: close the doors to rooms you're not using.",
+   "set": "hallway",
+   "time": "day",
+   "cam": "medium:rex",
+   "actors": [
+    {
+     "id": "rex",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "point",
+     "mood": "think",
+     "face": 0
+    }
+   ],
+   "pops": [
+    {
+     "text": "STEP 3 🚪",
+     "x": 0.5,
+     "y": 0.25,
+     "t": 0.05,
+     "size": 110,
+     "dur": 3.2,
+     "rise": 0
+    }
+   ],
+   "noCheck": true
+  },
+  {
+   "say": "A small room is much easier to keep warm.",
+   "set": "hallway",
+   "time": "day",
+   "cam": "close:pearl",
+   "actors": [
+    {
+     "id": "pearl",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "nod",
+     "mood": "smug",
+     "face": 0
+    }
+   ],
+   "pops": [
+    {
+     "text": "🏠🔥",
+     "x": 0.5,
+     "y": 0.27,
+     "t": 0.25,
+     "size": 110
+    }
+   ]
+  },
+  {
+   "say": "Did you know this?",
+   "set": "room",
+   "time": "day",
+   "cam": "face:rex",
+   "actors": [
+    {
+     "id": "rex",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "idle",
+     "mood": "surprised",
+     "face": 0
+    }
+   ]
+  },
+  {
+   "say": "Step four: move furniture away from the heater.",
+   "set": "room",
+   "time": "day",
+   "cam": "medium:pearl",
+   "actors": [
+    {
+     "id": "pearl",
+     "at": [
+      1.0,
+      1.4
+     ],
+     "do": "point",
+     "mood": "confident",
+     "face": 330
+    }
+   ],
+   "pops": [
+    {
+     "text": "STEP 4 🛋️",
+     "x": 0.5,
+     "y": 0.25,
+     "t": 0.05,
+     "size": 110,
+     "dur": 3.2,
+     "rise": 0
+    }
+   ],
+   "noCheck": true
+  },
+  {
+   "say": "A sofa in front of it blocks the warm air.",
+   "set": "room",
+   "time": "day",
+   "cam": "close:rex",
+   "actors": [
+    {
+     "id": "rex",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "facepalm",
+     "mood": "surprised",
+     "face": 0
+    }
+   ],
+   "pops": [
+    {
+     "text": "🛋️🚫🔥",
+     "x": 0.5,
+     "y": 0.27,
+     "t": 0.25,
+     "size": 110
+    }
+   ]
+  },
+  {
+   "say": "Step five: put on layers. Warm socks, a sweater, a blanket.",
+   "set": "room",
+   "time": "day",
+   "cam": "medium:rex",
+   "actors": [
+    {
+     "id": "rex",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "hold",
+     "mood": "happy",
+     "face": 0,
+     "hold": "blanket"
+    }
+   ],
+   "pops": [
+    {
+     "text": "STEP 5 🧦",
+     "x": 0.5,
+     "y": 0.25,
+     "t": 0.05,
+     "size": 110,
+     "dur": 3.2,
+     "rise": 0
+    }
+   ],
+   "noCheck": true
+  },
+  {
+   "say": "Layers keep your own body heat close to you.",
+   "set": "room",
+   "time": "day",
+   "cam": "close:pearl",
+   "actors": [
+    {
+     "id": "pearl",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "nod",
+     "mood": "happy",
+     "face": 0
+    }
+   ],
+   "pops": [
+    {
+     "text": "🧥❤️",
+     "x": 0.5,
+     "y": 0.27,
+     "t": 0.25,
+     "size": 110
+    }
+   ]
+  },
+  {
+   "say": "Pearl's tip: a rug on a cold floor keeps your feet warm too.",
+   "set": "room",
+   "time": "day",
+   "cam": "close:pearl",
+   "actors": [
+    {
+     "id": "pearl",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "point",
+     "mood": "happy",
+     "face": 0
+    }
+   ],
+   "pops": [
+    {
+     "text": "🦶🧶",
+     "x": 0.5,
+     "y": 0.27,
+     "t": 0.25,
+     "size": 110
+    }
+   ]
+  },
+  {
+   "say": "Rex tries everything.",
+   "set": "room",
+   "time": "day",
+   "cam": "medium:rex",
+   "actors": [
+    {
+     "id": "rex",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "cheer",
+     "mood": "excited",
+     "face": 0
+    }
+   ],
+   "fx": [
+    {
+     "type": "sparkle",
+     "t": 0.2
+    }
+   ]
+  },
+  {
+   "say": "Now his house is so warm… he falls asleep on the sofa.",
+   "set": "room",
+   "time": "day",
+   "cam": "medium:rex",
+   "actors": [
+    {
+     "id": "rex",
+     "at": [
+      0,
+      0.6
+     ],
+     "do": "sit",
+     "mood": "sleepy",
+     "face": 0
+    }
+   ],
+   "props": [
+    {
+     "type": "sofa",
+     "at": [
+      0,
+      0,
+      0.6
+     ]
+    }
+   ],
+   "pops": [
+    {
+     "text": "😴🛋️",
+     "x": 0.5,
+     "y": 0.27,
+     "t": 0.25,
+     "size": 110
+    }
+   ],
+   "noActCheck": true
+  },
+  {
+   "say": "Bonus: turning the heating down just one degree can save money on your bill.",
+   "set": "room",
+   "time": "day",
+   "cam": "close:pearl",
+   "actors": [
+    {
+     "id": "pearl",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "wink",
+     "mood": "smug",
+     "face": 0
+    }
+   ],
+   "pops": [
+    {
+     "text": "-1° = 💰",
+     "x": 0.5,
+     "y": 0.27,
+     "t": 0.25,
+     "size": 110
+    }
+   ]
+  },
+  {
+   "say": "What should we show you next?",
+   "set": "room",
+   "time": "day",
+   "cam": "close:pearl",
+   "actors": [
+    {
+     "id": "pearl",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "shrug",
+     "mood": "smile",
+     "face": 0
+    }
+   ]
+  }
+ ]
+}

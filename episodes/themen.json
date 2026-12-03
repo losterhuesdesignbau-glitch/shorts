@@ -588,5 +588,15 @@
   "plot": "kids snow, Pearl sun, Gus rain to nap, tie gives all three at once",
   "twist": "fog wins every day - weather man Noah voted fog to hide from TV",
   "file": "mii_weather_vote.json"
+ },
+ {
+  "date": "2026-12-03",
+  "series": "MII TOWN HOW TO",
+  "title": "How to Keep Your Home Warm WITHOUT Turning Up the Heat",
+  "topic": "keep home warm without heating",
+  "hook": "heating up, still freezing",
+  "plot": "curtains open in sun close at dusk, towel under door, close doors, furniture away from heater, layers, rug",
+  "twist": "Rex so warm he falls asleep; 1 degree down saves money",
+  "file": "howto_stay_warm.json"
  }
 ]
