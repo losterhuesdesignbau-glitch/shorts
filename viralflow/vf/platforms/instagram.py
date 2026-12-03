@@ -65,3 +65,34 @@ def publish(path, size, tok, meta, settings, pub_id, attempt):
     if p.status_code == 200:
         url = p.json().get('permalink')
     return {'remote_id': mid, 'remote_url': url, 'privacy': 'public'}
+
+
+def publish_story(path, tok):
+    """Instagram-Story mit dem „NEW VIDEO“-Clip (Lukas 03.12.). Resumable-Upload der lokalen Datei.
+    Hinweis Meta: Stories über die API gehen nur mit Business-Konto."""
+    token, ig_id, ver = tok['access_token'], tok['account_id'], tok.get('graph_version', 'v24.0')
+    g = f"{tok.get('graph_base') or GRAPH}/{ver}"
+    size = os.path.getsize(path)
+    r = http('POST', f'{g}/{ig_id}/media', data={'media_type': 'STORIES', 'upload_type': 'resumable', 'access_token': token})
+    if r.status_code != 200:
+        raise PublishError(f'Instagram-Story Container: {err_text(r)}', retryable=False)
+    cid = r.json()['id']
+    with open(path, 'rb') as f:
+        data = f.read()
+    r = http('POST', f'{RUPLOAD}/ig-api-upload/{ver}/{cid}', data=data, timeout=300,
+             headers={'authorization': f'OAuth {token}', 'offset': '0', 'file_size': str(size)})
+    if r.status_code != 200:
+        raise PublishError(f'Instagram-Story Upload: {err_text(r)}')
+    deadline = time.time() + 8 * 60
+    while True:
+        s = http('GET', f'{g}/{cid}', params={'fields': 'status_code,status', 'access_token': token})
+        code = s.json().get('status_code') if s.status_code == 200 else None
+        if code == 'FINISHED':
+            break
+        if code in ('ERROR', 'EXPIRED') or time.time() > deadline:
+            raise PublishError(f'Instagram-Story Verarbeitung: {code or "Zeitüberschreitung"}')
+        time.sleep(POLL_S)
+    r = http('POST', f'{g}/{ig_id}/media_publish', data={'creation_id': cid, 'access_token': token}, retries=1)
+    if r.status_code != 200:
+        raise PublishError(f'Instagram-Story Veröffentlichen: {err_text(r)}', retryable=False)
+    return r.json()['id']

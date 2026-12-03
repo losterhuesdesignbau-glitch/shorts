@@ -15,6 +15,7 @@ from pathlib import Path
 
 from .client import Orchestrator, OrchestratorError
 from .platforms import buffer_tiktok, instagram, tiktok, youtube
+from . import story
 from .platforms.base import PublishError
 from .storage import Storage
 from .validate import InvalidVideo, check
@@ -79,6 +80,8 @@ def run(ids, api=None, storage=None, run_id=None):
             api.report(pid, status='published', run_id=run_id, **res)
             print(f'[{pid}] ✓ veröffentlicht: {res.get("remote_url") or res.get("remote_id")} ({res.get("privacy")})' + (f' – {res["note"]}' if res.get('note') else ''), flush=True)
             results[pid] = 'published'
+            if platform == 'instagram':   # Lukas 03.12.: nach jedem Reel eine Story „NEW VIDEO“
+                _stories(api, video, meta, path, tok, tmp, pid)
         except (PublishError, InvalidVideo, OrchestratorError) as e:
             retryable = getattr(e, 'retryable', True) and not isinstance(e, InvalidVideo)
             print(f'[{pid}] ✗ {e}', flush=True)
@@ -89,6 +92,23 @@ def run(ids, api=None, storage=None, run_id=None):
             _report_fail(api, pid, run_id, f'Interner Fehler: {e}', True)
             results[pid] = 'failed'
     return results
+
+
+def _stories(api, video, meta, path, tok, tmp, pid):
+    """Story-Clip bauen und als Instagram-Story posten. Fehler stoppen nie das Reel."""
+    if not story.enabled():
+        return
+    try:
+        title = (meta.get('youtube') or {}).get('title') or video.get('title') or ''
+        clip = story.make(path, title, tmp / f"{video['id']}_story.mp4")
+        sid = instagram.publish_story(clip, tok)
+        print(f'[{pid}] ✓ Instagram-Story gepostet ({sid})', flush=True)
+        try: api.log('STORY_PUBLISHED', f'instagram story {sid}', video_id=video['id'])
+        except Exception: pass
+    except Exception as e:
+        print(f'[{pid}] ⚠ Story nicht gepostet: {e}', flush=True)
+        try: api.log('STORY_FAILED', str(e)[:300], video_id=video['id'], level='warn')
+        except Exception: pass
 
 
 def _report_fail(api, pid, run_id, error, retryable):
