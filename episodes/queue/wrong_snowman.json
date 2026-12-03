@@ -1,0 +1,792 @@
+{
+ "title": "Noah Builds a Snowman",
+ "engine": "v2",
+ "music": "funny",
+ "tts": {
+  "voice": "kokoro:af_heart",
+  "room": 0.05
+ },
+ "viral": {
+  "hook": "HOW HARD\nCAN IT BE? ⛄",
+  "series": "MII TOWN WRONG ANSWERS #3",
+  "cta": "YES or NO? 👇",
+  "mid": "What would YOU do first? 👇",
+  "midAt": 0.45,
+  "share": "Send this to someone who can't build a snowman ⛄",
+  "loop": true
+ },
+ "meta": {
+  "title": "Noah Tries to Build a Snowman… How Hard Can It Be? ⛄😂",
+  "slot": "17:00",
+  "description": "Fluffy snow that won't stick, a ball bigger than his house, a head that falls on him, a dog that steals the carrot… and then the most realistic snowman Mii Town has ever seen. Would YOU let Noah build your snowman? 👇",
+  "hashtags": [
+   "miitown",
+   "funny",
+   "comedy",
+   "snowman",
+   "animation"
+  ],
+  "keywords": [
+   "snowman fail",
+   "mii town",
+   "how hard can it be"
+  ],
+  "question": "Would YOU let Noah build your snowman? 👇",
+  "language": "en"
+ },
+ "cast": {
+  "noah": "@noah",
+  "leo": "@leo",
+  "zoe": "@zoe",
+  "biscuit": {
+   "animal": "dog"
+  }
+ },
+ "shots": [
+  {
+   "say": "First snow day! Noah wants a snowman.",
+   "set": "snowyard",
+   "time": "day",
+   "cam": "medium:noah",
+   "actors": [
+    {
+     "id": "noah",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "cheer",
+     "mood": "excited",
+     "face": 0
+    }
+   ],
+   "fx": [
+    {
+     "type": "snow",
+     "t": 0
+    }
+   ]
+  },
+  {
+   "say": "He has never built one before, and he still thinks it is easy. How hard can it be?",
+   "set": "snowyard",
+   "time": "day",
+   "cam": "face:noah",
+   "actors": [
+    {
+     "id": "noah",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "idle",
+     "mood": "smug",
+     "face": 0
+    }
+   ],
+   "fx": [
+    {
+     "type": "snow",
+     "t": 0
+    }
+   ],
+   "pops": [
+    {
+     "text": "⛄😎",
+     "x": 0.5,
+     "y": 0.27,
+     "t": 0.25,
+     "size": 110
+    }
+   ]
+  },
+  {
+   "say": "Mistake one: he picks the softest, fluffiest snow he can find.",
+   "set": "snow",
+   "time": "day",
+   "cam": "medium:noah",
+   "actors": [
+    {
+     "id": "noah",
+     "at": [
+      0.8,
+      1.4
+     ],
+     "do": "hold",
+     "mood": "happy",
+     "face": 330,
+     "hold": {
+      "type": "ball",
+      "color": "#f4f6fa",
+      "s": 0.4
+     }
+    }
+   ],
+   "fx": [
+    {
+     "type": "snow",
+     "t": 0
+    }
+   ],
+   "pops": [
+    {
+     "text": "1 ❌",
+     "x": 0.5,
+     "y": 0.27,
+     "t": 0.25,
+     "size": 110
+    }
+   ],
+   "noCheck": true
+  },
+  {
+   "say": "It won't stick together. Every snowball just crumbles into powder.",
+   "set": "snow",
+   "time": "day",
+   "cam": "close:noah",
+   "actors": [
+    {
+     "id": "noah",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "idle",
+     "mood": "sad",
+     "face": 0
+    }
+   ],
+   "fx": [
+    {
+     "type": "snow",
+     "t": 0
+    }
+   ],
+   "sfx": [
+    [
+     "poof",
+     0.2
+    ]
+   ],
+   "pops": [
+    {
+     "text": "❄️💨",
+     "x": 0.5,
+     "y": 0.27,
+     "t": 0.25,
+     "size": 110
+    }
+   ]
+  },
+  {
+   "say": "Mistake two: he rolls the first ball for a whole hour without stopping.",
+   "set": "snow",
+   "time": "day",
+   "cam": "wide",
+   "actors": [
+    {
+     "id": "noah",
+     "at": [
+      1.6,
+      1.4
+     ],
+     "do": "walk",
+     "mood": "excited",
+     "face": 90,
+     "path": [
+      [
+       -2.2,
+       1.4
+      ],
+      [
+       1.6,
+       1.4
+      ]
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "type": "snow",
+     "t": 0
+    }
+   ],
+   "props": [
+    {
+     "type": "ball",
+     "color": "#f4f6fa",
+     "at": [
+      2.6,
+      0,
+      1.4
+     ],
+     "s": 2.0
+    }
+   ],
+   "pops": [
+    {
+     "text": "2 ❌",
+     "x": 0.5,
+     "y": 0.27,
+     "t": 0.25,
+     "size": 110
+    }
+   ],
+   "noCheck": true
+  },
+  {
+   "say": "Now it's bigger than his house. He can't move it.",
+   "set": "snow",
+   "time": "day",
+   "cam": "medium:noah",
+   "actors": [
+    {
+     "id": "noah",
+     "at": [
+      1.4,
+      1.6
+     ],
+     "do": "wavearms",
+     "mood": "panic",
+     "face": 320
+    }
+   ],
+   "props": [
+    {
+     "type": "ball",
+     "color": "#f4f6fa",
+     "at": [
+      -1.6,
+      0,
+      -0.6
+     ],
+     "s": 4.0
+    }
+   ],
+   "fx": [
+    {
+     "type": "snow",
+     "t": 0
+    }
+   ],
+   "pops": [
+    {
+     "text": "🏠⚪😱",
+     "x": 0.5,
+     "y": 0.27,
+     "t": 0.25,
+     "size": 110
+    }
+   ],
+   "noCheck": true
+  },
+  {
+   "say": "Mistake three: he puts a giant head on top of a tiny little body.",
+   "set": "snowyard",
+   "time": "day",
+   "cam": "medium:noah",
+   "actors": [
+    {
+     "id": "noah",
+     "at": [
+      1.2,
+      1.6
+     ],
+     "do": "point",
+     "mood": "think",
+     "face": 320
+    }
+   ],
+   "props": [
+    {
+     "type": "snowman",
+     "at": [
+      -1.2,
+      0,
+      0.0
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "type": "snow",
+     "t": 0
+    }
+   ],
+   "pops": [
+    {
+     "text": "3 ❌",
+     "x": 0.5,
+     "y": 0.27,
+     "t": 0.25,
+     "size": 110
+    }
+   ]
+  },
+  {
+   "say": "The whole thing tips over. Right onto Noah.",
+   "set": "snowyard",
+   "time": "day",
+   "cam": "face:noah",
+   "actors": [
+    {
+     "id": "noah",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "idle",
+     "mood": "surprised",
+     "face": 0
+    }
+   ],
+   "fx": [
+    {
+     "type": "snow",
+     "t": 0
+    },
+    {
+     "type": "shake",
+     "t": 0.2
+    }
+   ],
+   "sfx": [
+    [
+     "boing",
+     0.2
+    ]
+   ],
+   "pops": [
+    {
+     "text": "⛄💥",
+     "x": 0.5,
+     "y": 0.27,
+     "t": 0.25,
+     "size": 110
+    }
+   ]
+  },
+  {
+   "say": "What would YOU do first? Comment below.",
+   "set": "school",
+   "time": "day",
+   "cam": "close:leo",
+   "actors": [
+    {
+     "id": "leo",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "shrug",
+     "mood": "grin",
+     "face": 0
+    }
+   ],
+   "fx": [
+    {
+     "type": "snow",
+     "t": 0
+    }
+   ]
+  },
+  {
+   "say": "Mistake four: the carrot nose.",
+   "set": "snowyard",
+   "time": "day",
+   "cam": "medium:noah",
+   "actors": [
+    {
+     "id": "noah",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "hold",
+     "mood": "happy",
+     "face": 0,
+     "hold": "carrot"
+    }
+   ],
+   "fx": [
+    {
+     "type": "snow",
+     "t": 0
+    }
+   ],
+   "pops": [
+    {
+     "text": "4 🥕",
+     "x": 0.5,
+     "y": 0.27,
+     "t": 0.25,
+     "size": 110
+    }
+   ]
+  },
+  {
+   "say": "Biscuit steals it and runs away. Three times in a row.",
+   "set": "snowyard",
+   "time": "day",
+   "cam": "group",
+   "actors": [
+    {
+     "id": "noah",
+     "at": [
+      -1.4,
+      1.0
+     ],
+     "do": "point",
+     "mood": "panic",
+     "face": 40
+    },
+    {
+     "id": "biscuit",
+     "at": [
+      1.0,
+      1.6
+     ],
+     "do": "run",
+     "mood": "excited",
+     "face": 90,
+     "scale": 0.55,
+     "path": [
+      [
+       -0.4,
+       1.8
+      ],
+      [
+       1.4,
+       1.6
+      ]
+     ],
+     "hold": "carrot"
+    }
+   ],
+   "fx": [
+    {
+     "type": "snow",
+     "t": 0
+    }
+   ],
+   "sfx": [
+    [
+     "boing",
+     0.3
+    ]
+   ],
+   "pops": [
+    {
+     "text": "🐶🥕🥕🥕",
+     "x": 0.5,
+     "y": 0.27,
+     "t": 0.25,
+     "size": 110
+    }
+   ]
+  },
+  {
+   "say": "Mistake five: he uses the buttons from his own coat.",
+   "set": "snowyard",
+   "time": "day",
+   "cam": "close:noah",
+   "actors": [
+    {
+     "id": "noah",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "idle",
+     "mood": "happy",
+     "face": 0
+    }
+   ],
+   "fx": [
+    {
+     "type": "snow",
+     "t": 0
+    }
+   ],
+   "pops": [
+    {
+     "text": "5 🧥",
+     "x": 0.5,
+     "y": 0.27,
+     "t": 0.25,
+     "size": 110
+    }
+   ],
+   "noCheck": true
+  },
+  {
+   "say": "Now Noah is freezing, and his teeth are chattering.",
+   "set": "snowyard",
+   "time": "day",
+   "cam": "face:noah",
+   "actors": [
+    {
+     "id": "noah",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "idle",
+     "mood": "surprised",
+     "face": 0
+    }
+   ],
+   "fx": [
+    {
+     "type": "snow",
+     "t": 0
+    },
+    {
+     "type": "snow",
+     "t": 0
+    }
+   ],
+   "pops": [
+    {
+     "text": "🥶",
+     "x": 0.5,
+     "y": 0.27,
+     "t": 0.25,
+     "size": 110
+    }
+   ]
+  },
+  {
+   "say": "So he gives up, lies down in the snow and closes his eyes.",
+   "set": "patio",
+   "time": "day",
+   "cam": "medium:noah",
+   "actors": [
+    {
+     "id": "noah",
+     "at": [
+      0,
+      1.4
+     ],
+     "do": "lie",
+     "mood": "sad",
+     "face": 0
+    }
+   ],
+   "fx": [
+    {
+     "type": "snow",
+     "t": 0
+    },
+    {
+     "type": "snow",
+     "t": 0
+    }
+   ],
+   "noActCheck": true
+  },
+  {
+   "say": "And it snows, and snows, and snows all afternoon.",
+   "set": "patio",
+   "time": "day",
+   "cam": "wide",
+   "actors": [
+    {
+     "id": "noah",
+     "at": [
+      0,
+      1.4
+     ],
+     "do": "lie",
+     "mood": "sleepy",
+     "face": 0
+    }
+   ],
+   "fx": [
+    {
+     "type": "snow",
+     "t": 0
+    },
+    {
+     "type": "snow",
+     "t": 0
+    },
+    {
+     "type": "snow",
+     "t": 0
+    }
+   ],
+   "pops": [
+    {
+     "text": "❄️❄️❄️",
+     "x": 0.5,
+     "y": 0.27,
+     "t": 0.25,
+     "size": 110
+    }
+   ],
+   "noActCheck": true
+  },
+  {
+   "say": "When the kids find him, they can't believe it.",
+   "set": "patio",
+   "time": "day",
+   "cam": "group",
+   "actors": [
+    {
+     "id": "leo",
+     "at": [
+      -1.4,
+      1.4
+     ],
+     "do": "idle",
+     "mood": "surprised",
+     "face": 20
+    },
+    {
+     "id": "zoe",
+     "at": [
+      1.4,
+      1.4
+     ],
+     "do": "idle",
+     "mood": "surprised",
+     "face": 340
+    }
+   ],
+   "fx": [
+    {
+     "type": "snow",
+     "t": 0
+    }
+   ]
+  },
+  {
+   "say": "The most realistic snowman Mii Town has ever seen.",
+   "set": "patio",
+   "time": "day",
+   "cam": "wide",
+   "actors": [
+    {
+     "id": "leo",
+     "at": [
+      -1.6,
+      1.8
+     ],
+     "do": "cheer",
+     "mood": "excited",
+     "face": 20
+    },
+    {
+     "id": "zoe",
+     "at": [
+      1.6,
+      1.8
+     ],
+     "do": "cheer",
+     "mood": "excited",
+     "face": 340
+    }
+   ],
+   "props": [
+    {
+     "type": "snowman",
+     "at": [
+      0,
+      0,
+      0.0
+     ],
+     "s": 1.1
+    }
+   ],
+   "fx": [
+    {
+     "type": "snow",
+     "t": 0
+    },
+    {
+     "type": "confetti",
+     "t": 0.3
+    }
+   ],
+   "sfx": [
+    [
+     "tada",
+     0.3
+    ]
+   ],
+   "pops": [
+    {
+     "text": "🏆⛄",
+     "x": 0.5,
+     "y": 0.27,
+     "t": 0.25,
+     "size": 110
+    }
+   ]
+  },
+  {
+   "say": "It even sneezes.",
+   "set": "patio",
+   "time": "day",
+   "cam": "face:noah",
+   "actors": [
+    {
+     "id": "noah",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "idle",
+     "mood": "surprised",
+     "face": 0
+    }
+   ],
+   "fx": [
+    {
+     "type": "snow",
+     "t": 0
+    }
+   ],
+   "sfx": [
+    [
+     "poof",
+     0.2
+    ]
+   ],
+   "pops": [
+    {
+     "text": "🤧",
+     "x": 0.5,
+     "y": 0.27,
+     "t": 0.25,
+     "size": 110
+    }
+   ]
+  },
+  {
+   "say": "Would YOU let Noah build your snowman?",
+   "set": "school",
+   "time": "day",
+   "cam": "close:leo",
+   "actors": [
+    {
+     "id": "leo",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "wink",
+     "mood": "smug",
+     "face": 0
+    }
+   ],
+   "fx": [
+    {
+     "type": "snow",
+     "t": 0
+    }
+   ]
+  }
+ ]
+}
