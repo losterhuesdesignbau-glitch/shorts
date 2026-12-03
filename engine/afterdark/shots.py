@@ -104,16 +104,32 @@ def run(SHOTS_):
     ap.add_argument('spp', nargs='?', type=int, default=96)
     ap.add_argument('--case', help='Falldatei mit "dur" je Shot -> animierte Shots als Bildfolge (30 fps)')
     ap.add_argument('--range', help='Frames a-b (für Aufteilung auf mehrere Server)')
+    ap.add_argument('--meta-only', action='store_true', help='nur Schritt-/Regie-Daten schreiben, nicht rendern')
     a = ap.parse_args(); out = Path(a.out); out.mkdir(parents=True, exist_ok=True)
-    durs = {}
+    durs, case = {}, None
     if a.case:
-        c = json.loads(Path(a.case).read_text(encoding='utf-8'))
-        durs = {x['shot']: x['dur'] for x in c['shots'] if x.get('anim')}
+        case = json.loads(Path(a.case).read_text(encoding='utf-8'))
+        durs = {x['shot']: x['dur'] for x in case['shots'] if x.get('anim') or case.get('all_anim')}
     for sid in (sorted(SHOTS_) if a.which == 'all' else a.which.split(',')):
         S.reset()
         if sid in durs and 'n' in inspect.signature(SHOTS_[sid]).parameters:
             n = math.ceil(durs[sid] * FPS_ANIM) + 1
-            SHOTS_[sid](n)
+            info = SHOTS_[sid](n) or {}
+            if info and case is not None:   # Kino-Regie: Kamerafahrt, Schärfe, Gegenlicht
+                import director
+                d = director.for_shot(case, sid); cam = S.bpy.context.scene.camera
+                S.direct(cam, d['move'], n, info['target'], d['strength'], d['handheld'], follow=info.get('follow'), seed=len(sid) + n)
+                if d['focus'] == 'rack' and info.get('rack'):
+                    S.rack_focus(cam, max(1, int(n * 0.25)), max(2, int(n * 0.6)), *info['rack'])
+                elif d['focus'] == 'subject' and info.get('subject') is not None:
+                    S.focus_on(cam, S.head_target(info['subject']))
+                for r_ in info.get('rim', []):
+                    S.rim_light(r_, cam, energy=info.get('rim_energy', 70))
+            meta = {'fps': FPS_ANIM, 'frames': n, 'steps': list(S.STEPS), 'surface': info.get('surface', 'concrete') if info else 'concrete'}
+            (out / sid).mkdir(parents=True, exist_ok=True)
+            (out / sid / 'meta.json').write_text(json.dumps(meta))
+            if a.meta_only:
+                print('META', sid, len(S.STEPS), 'Schritte', flush=True); continue
             f0, f1 = (map(int, a.range.split('-')) if a.range else (1, n))
             S.anim_render(out / sid, f0, min(f1, n), FPS_ANIM, a.pct, a.spp)
         else:

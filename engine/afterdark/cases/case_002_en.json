@@ -53,7 +53,8 @@
     "11:58 PM"
    ],
    "anim": true,
-   "dur": 8.676
+   "dur": 8.676,
+   "intent": "hook"
   },
   {
    "shot": "p02",
@@ -65,7 +66,7 @@
    "anim": true,
    "cctv": "23:58:04",
    "dur": 6.46,
-   "rain": 0.08
+   "intent": "surveillance"
   },
   {
    "shot": "p03",
@@ -74,7 +75,8 @@
     "Elias Voss"
    ],
    "anim": true,
-   "dur": 2.522
+   "dur": 2.522,
+   "intent": "arrive"
   },
   {
    "shot": "p04",
@@ -83,9 +85,10 @@
    "keys": [
     "11:58"
    ],
-   "move": "in",
    "sfx": "tick",
-   "dur": 3.084
+   "dur": 3.084,
+   "intent": "detail",
+   "anim": true
   },
   {
    "shot": "p05",
@@ -95,7 +98,7 @@
    ],
    "anim": true,
    "dur": 3.972,
-   "rain": 0.2
+   "intent": "suspect"
   },
   {
    "shot": "p06",
@@ -104,7 +107,8 @@
     "Martin Keller"
    ],
    "anim": true,
-   "dur": 3.732
+   "dur": 3.732,
+   "intent": "statement"
   },
   {
    "shot": "p07",
@@ -113,7 +117,8 @@
     "Clara Weiss"
    ],
    "anim": true,
-   "dur": 4.267
+   "dur": 4.267,
+   "intent": "statement"
   },
   {
    "shot": "p08",
@@ -122,10 +127,9 @@
    "keys": [
     "never moves"
    ],
-   "move": "in",
    "cctv": "23:58:41",
    "dur": 8.877,
-   "rain": 0.08
+   "intent": "surveillance"
   },
   {
    "shot": "p09",
@@ -134,16 +138,18 @@
    "keys": [
     "Still dripping"
    ],
-   "move": "in",
    "dur": 5.274,
-   "rain": 0.0
+   "intent": "clue",
+   "anim": true,
+   "indoor": true
   },
   {
    "shot": "p10",
    "say": "Someone was here. Minutes ago.",
    "anim": true,
    "dur": 3.248,
-   "rain": 0.0
+   "intent": "tension",
+   "indoor": true
   },
   {
    "shot": "p11",
@@ -152,14 +158,17 @@
     "lying"
    ],
    "anim": true,
-   "dur": 4.339
+   "dur": 4.339,
+   "intent": "reveal"
   },
   {
    "shot": "p12",
    "say": "Who made Nora disappear? Leon, Martin, or Clara? Watch the clock.",
-   "move": "in",
-   "dur": 5.55
+   "dur": 5.55,
+   "intent": "question",
+   "anim": true
   }
  ],
- "rain": 0.14
+ "rain": 0.0,
+ "train_rumble": true
 }

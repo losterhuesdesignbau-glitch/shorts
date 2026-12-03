@@ -13,10 +13,13 @@ import bmesh
 from mathutils import Vector, Matrix, Quaternion
 
 ASSETS = Path(__file__).parent / 'assets'
+STEPS = []      # Schritt-Ereignisse der aktuellen Szene (für synchrone Schrittgeräusche)
+RAIN3D = []     # 3D-Regen-Objekte, die pro Frame fallen
 
 
 # ---------------------------------------------------------------- Grundlagen
 def reset():
+    STEPS.clear(); RAIN3D.clear()
     bpy.ops.wm.read_factory_settings(use_empty=True)
     return bpy.context.scene
 
@@ -265,7 +268,7 @@ def human(name, loc, face_deg=0.0, look='elias', hat=True, coat=True, umbrella=F
     d = _mh_data(); J, skel = d['J'], d['skel']
     sil = look == 'silhouette'
     black = mat(f'{name}_black', **{'Base Color': (0.003, 0.003, 0.003, 1), 'Roughness': 0.9})
-    skin = black if sil else mat(f'{name}_skin', **{'Base Color': (0.5, 0.34, 0.27, 1), 'Roughness': 0.5,
+    skin = black if sil else mat(f'{name}_skin', **{'Base Color': (0.26, 0.17, 0.13, 1), 'Roughness': 0.5,
                                                    'Subsurface Weight': 0.3, 'Subsurface Radius': (1.0, 0.35, 0.2)})
     cloth = black if sil else bump_noise(mat(f'{name}_cloth', **{'Base Color': (0.016, 0.016, 0.02, 1), 'Roughness': 0.85}), 300, 0.2)
     wool = black if sil else bump_noise(mat(f'{name}_wool', **{'Base Color': (0.032, 0.03, 0.034, 1), 'Roughness': 0.68,
@@ -472,7 +475,10 @@ def render(out, pct=100, spp=96, exposure=0.0, w=1080, h=1920):
     sc = bpy.context.scene; r = sc.render
     r.engine = 'CYCLES'; r.resolution_x, r.resolution_y = w, h; r.resolution_percentage = pct
     sc.cycles.samples = spp; sc.cycles.use_denoising = True; sc.cycles.device = 'CPU'
-    sc.cycles.max_bounces = 8; sc.cycles.transmission_bounces = 8; sc.cycles.volume_bounces = 1; sc.cycles.volume_step_rate = 4
+    sc.cycles.use_adaptive_sampling = True; sc.cycles.adaptive_threshold = 0.03
+    sc.cycles.denoising_use_gpu = False; sc.cycles.denoiser = 'OPENIMAGEDENOISE'
+    sc.cycles.max_bounces = 6; sc.cycles.diffuse_bounces = 3; sc.cycles.glossy_bounces = 3; sc.cycles.transmission_bounces = 6
+    sc.cycles.transparent_max_bounces = 8; sc.cycles.volume_bounces = 1; sc.cycles.volume_step_rate = float(__import__('os').environ.get('AD_VOLSTEP', 6))
     sc.view_settings.view_transform = 'AgX'; sc.view_settings.look = 'AgX - Punchy'; sc.view_settings.exposure = exposure
     r.filepath = str(out); r.image_settings.file_format = 'PNG'
     bpy.ops.render.render(write_still=True)
@@ -526,19 +532,22 @@ def walk(rig, a, b, f0, f1, stride=0.72, umbrella=False, settle=0, z=0.0, energy
     fwd = Vector((b[0] - a[0], b[1] - a[1], 0)).normalized() if dist > 1e-6 else Vector((0, -1, 0))
     side = Vector((-fwd.y, fwd.x, 0))
     ease = lambda u: u * u * (3 - 2 * u) if settle else u
-    amp_prev = 0.0
+    amp_prev = 0.0; cyc_prev = 0.0; p_prev = None
     for f in range(f0, f1 + 1):
         u = (f - f0) / n
         # Weg mit weichem Abbremsen am Ende, wenn danach gestanden wird
         us = (0.15 * ease(u) + 0.85 * u) if settle else u
         d = dist * us
         cyc = 100 * d / (2 * stride)                     # Gangzyklus in % (linkes Bein Fersenaufsatz bei 0)
+        if f > f0 and int(cyc // 50) != int(cyc_prev // 50):   # Fersenaufsatz -> Schritt-Geräusch
+            STEPS.append({'frame': f, 'who': rig.name, 'x': p_prev.x if p_prev else a[0], 'y': p_prev.y if p_prev else a[1]})
+        cyc_prev = cyc
         amp = min(1.0, 4 * min(u, 1 - u) + 0.35) if settle else min(1.0, 6 * u + 0.4)   # An-/Auslaufen
         amp *= energy
         bob = 0.022 * (0.5 - 0.5 * math.cos(math.radians(cyc * 7.2))) * amp   # 2 Wellen pro Zyklus
         sway = 0.018 * math.sin(math.radians(cyc * 3.6)) * amp
         p = Vector((a[0], a[1], 0)) + fwd * d + side * sway
-        rig.location = (p.x, p.y, z + bob - 0.012 * amp); rig.keyframe_insert('location', frame=f)
+        rig.location = (p.x, p.y, z + bob - 0.012 * amp); rig.keyframe_insert('location', frame=f); p_prev = p
         for s, off in (('L', 0), ('R', 50)):
             c = cyc + off
             _key_bone(rig, f'upperleg01.{s}', f, -_gait('hip', c) * amp)
@@ -581,6 +590,11 @@ def anim_render(out_dir, f0, f1, fps=15, pct=75, spp=20, exposure=0.0):
     sc.render.use_motion_blur = True; sc.render.motion_blur_shutter = 0.45
     out_dir = Path(out_dir); out_dir.mkdir(parents=True, exist_ok=True)
     for f in range(f0, f1 + 1):
+        sc.frame_set(f)
+        for r_ in RAIN3D:   # fallender Regen (9 m/s), nahtlos wiederholt; Bewegungsunschärfe macht echte Schlieren
+            step = 9.0 / fps; z0 = -((f * step) % r_['period'])
+            for df in (-1, 0, 1):
+                r_.location.z = z0 - df * step; r_.keyframe_insert('location', index=2, frame=f + df)
         sc.frame_set(f)
         render(out_dir / f'{f:04d}.png', pct, spp, exposure)
 
@@ -774,3 +788,129 @@ def control_room(mm, monitors=3, umbrella_wet=True):
     cube((-1.0, -0.02, 1.7), (0.7, 0.004, 0.5), mat('cwin', **{'Base Color': (1, 1, 1, 1), 'Roughness': 0.05, 'Transmission Weight': 1.0}))
     cube((0, -3, -0.02), (3, 3, 0.02), concrete_mat('outside'))
     world((0.002, 0.003, 0.006))
+
+
+
+# ---------------------------------------------------------------- Kino-Werkzeuge (Kamera, Fokus, Atmosphäre)
+def _ease(u):
+    return u * u * (3 - 2 * u)
+
+
+def _noise1(t, seed):
+    """Glattes Pseudo-Rauschen (Summe weniger Sinus) für Handkamera."""
+    return (math.sin(t * 1.7 + seed) * 0.5 + math.sin(t * 3.1 + seed * 2.3) * 0.3 + math.sin(t * 7.3 + seed * 0.7) * 0.2)
+
+
+def focus_on(cam_obj, target):
+    """Fokus folgt einem Objekt (z. B. Kopf einer Figur): echtes Nachführen der Schärfe."""
+    cam_obj.data.dof.use_dof = True; cam_obj.data.dof.focus_object = target
+
+
+def head_target(rig):
+    """Leeres Objekt am Kopf (Fokus-/Blickziel), folgt allen Bewegungen."""
+    e = link(bpy.data.objects.new(rig.name + '_headfocus', None))
+    hb = rig.data.bones['head']
+    e.parent = rig; e.parent_type = 'BONE'; e.parent_bone = 'head'
+    e.location = (0, -hb.length * 0.5, 0.03)
+    return e
+
+
+def rack_focus(cam_obj, f0, f1, a, b):
+    """Schärfeverlagerung zwischen zwei Punkten (Weltkoordinaten) – Kamera-Fokusdistanz wird pro Frame animiert."""
+    cam_obj.data.dof.use_dof = True; cam_obj.data.dof.focus_object = None
+    for f in range(f0, f1 + 1):
+        u = _ease((f - f0) / max(1, f1 - f0))
+        bpy.context.scene.frame_set(f)
+        p = Vector(a).lerp(Vector(b), u)
+        cam_obj.data.dof.focus_distance = (p - cam_obj.matrix_world.translation).length
+        cam_obj.data.keyframe_insert('dof.focus_distance', frame=f)
+
+
+def direct(cam_obj, move, n, target, strength=1.0, handheld=0.0, follow=None, seed=1.0):
+    """Kamerabewegung um die Grundeinstellung (aktuelle Kameraposition/-blick):
+    push_in (langsam ran), pull_out, dolly_left/right (seitlich), crane_up/down (steigen/sinken mit Neigung),
+    orbit_left/right (Bogen um das Ziel), track (folgt 'follow' parallel), hold (fast still, atmet).
+    handheld: 0..1 Handkamera-Unruhe. Alles echte 3D-Kamerabewegung, pro Frame verschlüsselt."""
+    base = cam_obj.location.copy(); tgt = Vector(target)
+    fwd = (tgt - base); dist = fwd.length; fwd.normalize()
+    side = fwd.cross(Vector((0, 0, 1))).normalized(); up = side.cross(fwd).normalized()
+    follow_start = follow.matrix_world.translation.copy() if follow else None
+    for f in range(1, n + 1):
+        u = _ease((f - 1) / max(1, n - 1)) if move != 'track' else (f - 1) / max(1, n - 1)
+        k = strength; pos = base.copy(); look = tgt.copy()
+        if move == 'push_in': pos = base + fwd * dist * 0.16 * k * u
+        elif move == 'pull_out': pos = base - fwd * dist * 0.14 * k * u
+        elif move in ('dolly_left', 'dolly_right'):
+            sg = -1 if move == 'dolly_left' else 1; pos = base + side * sg * (0.7 * k) * (u - 0.5)
+            look = tgt + side * sg * (0.25 * k) * (u - 0.5)
+        elif move in ('crane_up', 'crane_down'):
+            sg = 1 if move == 'crane_up' else -1; pos = base + up * sg * 0.9 * k * (u - 0.5) - fwd * 0.2 * k * u
+        elif move in ('orbit_left', 'orbit_right'):
+            sg = -1 if move == 'orbit_left' else 1; ang = math.radians(14 * k) * sg * (u - 0.5)
+            rel = base - tgt; c, s_ = math.cos(ang), math.sin(ang)
+            pos = tgt + Vector((rel.x * c - rel.y * s_, rel.x * s_ + rel.y * c, rel.z))
+        elif move == 'track' and follow:
+            bpy.context.scene.frame_set(f)
+            dlt = follow.matrix_world.translation - follow_start
+            pos = base + Vector((dlt.x, dlt.y, 0)) * 0.85; look = tgt + Vector((dlt.x, dlt.y, 0)) * 0.95
+        elif move == 'hold':
+            pos = base + fwd * dist * 0.03 * u
+        if handheld:
+            t = f / 30.0
+            pos = pos + side * 0.012 * handheld * _noise1(t, seed) + up * 0.01 * handheld * _noise1(t, seed + 5)
+        cam_obj.location = pos
+        q = (look - pos).to_track_quat('-Z', 'Y')
+        if handheld:
+            from mathutils import Euler
+            q = q @ Euler((math.radians(0.35 * handheld * _noise1(f / 30, seed + 9)), math.radians(0.25 * handheld * _noise1(f / 30, seed + 3)),
+                           math.radians(0.3 * handheld * _noise1(f / 30, seed + 1)))).to_quaternion()
+        cam_obj.rotation_mode = 'QUATERNION'; cam_obj.rotation_quaternion = q
+        cam_obj.keyframe_insert('location', frame=f); cam_obj.keyframe_insert('rotation_quaternion', frame=f)
+
+
+def rim_light(rig_or_point, cam_obj, energy=60, color=(0.6, 0.75, 1.0), height=2.2, name='rim_char'):
+    """Gegenlicht hinter der Figur (von der Kamera aus gesehen) – zeichnet die Silhouette aus dem Dunkel."""
+    p = rig_or_point.matrix_world.translation.copy() if hasattr(rig_or_point, 'matrix_world') else Vector(rig_or_point)
+    away = (p - cam_obj.location); away.z = 0; away.normalize()
+    side = Vector((-away.y, away.x, 0))
+    loc = p + away * 1.6 + side * 0.6 + Vector((0, 0, height))
+    o = light('AREA', tuple(loc), energy, color, size=0.8, name=name)
+    o.rotation_mode = 'QUATERNION'; o.rotation_quaternion = (p + Vector((0, 0, 1.3)) - loc).to_track_quat('-Z', 'Y')
+    return o
+
+
+def dust(center, size=(1.5, 1.5, 1.5), n=500, seed=3, drift=(0.04, 0.02, -0.03), frames=150):
+    """Schwebende Staubteilchen (winzige Kugeln), die im Lichtkegel aufleuchten; die Wolke treibt langsam."""
+    rnd = random.Random(seed); V, F = [], []
+    for _ in range(n):
+        c = Vector((center[0] + rnd.uniform(-size[0], size[0]), center[1] + rnd.uniform(-size[1], size[1]), center[2] + rnd.uniform(-size[2], size[2])))
+        r = rnd.uniform(0.0007, 0.0017); b = len(V)
+        V += [tuple(c + Vector(v) * r) for v in ((1, 0, 0), (-1, 0, 0), (0, 1, 0), (0, -1, 0), (0, 0, 1), (0, 0, -1))]
+        F += [(b, b + 2, b + 4), (b + 2, b + 1, b + 4), (b + 1, b + 3, b + 4), (b + 3, b, b + 4),
+              (b + 2, b, b + 5), (b + 1, b + 2, b + 5), (b + 3, b + 1, b + 5), (b, b + 3, b + 5)]
+    me = bpy.data.meshes.new('dust'); me.from_pydata(V, [], F); o = link(bpy.data.objects.new('dust', me))
+    assign(o, mat('dustm', **{'Base Color': (0.5, 0.5, 0.47, 1), 'Roughness': 0.9, 'Alpha': 0.7}))
+    o.visible_shadow = False
+    for f, k in ((1, 0), (frames, 1)):
+        o.location = (drift[0] * k * frames / 30, drift[1] * k * frames / 30, drift[2] * k * frames / 30); o.keyframe_insert('location', frame=f)
+    for fc in (o.animation_data.action.fcurves if o.animation_data and o.animation_data.action and hasattr(o.animation_data.action, 'fcurves') else []):
+        for kp in fc.keyframe_points: kp.interpolation = 'LINEAR'
+    return o
+
+
+def rain3d(center, size=(3.5, 12, 7), n=5000, seed=4):
+    """Echter Regen: dünne Tropfen-Streifen im 3D-Raum, fallen pro Frame (siehe anim_render), mit Bewegungsunschärfe."""
+    rnd = random.Random(seed); V, F = [], []
+    H = size[2] * 2
+    for copy in (0, 1):   # zwei übereinander -> nahtlose Wiederholung
+        for _ in range(n // 2):
+            x = center[0] + rnd.uniform(-size[0], size[0]); y = center[1] + rnd.uniform(-size[1], size[1])
+            z = rnd.uniform(0, size[2] * 2) + copy * H; w = 0.0016; ln = rnd.uniform(0.08, 0.16); b = len(V)
+            V += [(x - w, y, z), (x + w, y, z), (x + w, y, z + ln), (x - w, y, z + ln)]; F.append((b, b + 1, b + 2, b + 3))
+    me = bpy.data.meshes.new('rain3d'); me.from_pydata(V, [], F); o = link(bpy.data.objects.new('rain3d', me))
+    m = bpy.data.materials.new('rain3dm'); m.use_nodes = True; nt = m.node_tree; P = nt.nodes['Principled BSDF']
+    P.inputs['Base Color'].default_value = (0.8, 0.85, 0.9, 1); P.inputs['Roughness'].default_value = 0.05
+    P.inputs['Alpha'].default_value = 0.5; P.inputs['Specular IOR Level'].default_value = 1.0; P.inputs['Emission Color'].default_value = (0.6, 0.65, 0.75, 1); P.inputs['Emission Strength'].default_value = 0.15
+    assign(o, m); o.visible_shadow = False; o['period'] = H
+    RAIN3D.append(o)
+    return o

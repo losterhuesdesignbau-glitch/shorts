@@ -3,6 +3,7 @@
 python3 assemble.py case_001.json <png_dir> out.mp4
 """
 import json
+import shutil
 import subprocess
 import sys
 import wave
@@ -157,9 +158,33 @@ def tick(n, start, end):
 
 
 def write_wav(path, y):
-    y = np.clip(y, -1, 1); s = (y * 32767).astype(np.int16)
+    y = np.clip(y, -1, 1); ch = 1 if y.ndim == 1 else 2
+    s = (y.T.reshape(-1) if ch == 2 else y) * 32767
     with wave.open(str(path), 'wb') as w:
-        w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes(s.tobytes())
+        w.setnchannels(ch); w.setsampwidth(2); w.setframerate(SR); w.writeframes(s.astype(np.int16).tobytes())
+
+
+def step_sound(rng, surface='concrete', loud=1.0):
+    """Schritt: Absatz (dumpfer Schlag) + Schaben + bei Nässe ein kleines Platschen."""
+    from scipy.signal import butter, lfilter
+    k = np.arange(int(0.22 * SR)); y = np.zeros(len(k))
+    heel = np.sin(2 * np.pi * rng.uniform(90, 140) * k / SR) * np.exp(-k / (0.018 * SR))
+    b, a = butter(2, [1800 / (SR / 2), 6000 / (SR / 2)], 'band')
+    scuff = lfilter(b, a, rng.standard_normal(len(k))) * np.exp(-k / (0.035 * SR)) * 0.5
+    y += heel * 0.9 + scuff
+    if surface in ('concrete', 'cobble'):   # nass
+        b, a = butter(2, 2500 / (SR / 2), 'high')
+        sp = lfilter(b, a, rng.standard_normal(len(k))) * np.exp(-np.maximum(0, k - 0.02 * SR) / (0.05 * SR)) * (k > 0.02 * SR) * 0.35
+        y += sp
+    if surface == 'tiles':
+        y += np.sin(2 * np.pi * 2400 * k / SR) * np.exp(-k / (0.006 * SR)) * 0.25
+    return y / (np.abs(y).max() + 1e-9) * loud
+
+
+def pan(y, p):
+    """Mono -> Stereo mit Panorama p ∈ [-1, 1] (gleiche Lautheit)."""
+    a = (p + 1) * np.pi / 4
+    return np.stack([y * np.cos(a), y * np.sin(a)])
 
 
 # ------------------------------------------------------------------ Regen-Ebene (animiert, 2 s Schleife)
@@ -251,43 +276,77 @@ def main(case_path, png_dir, out):
     for i, s in enumerate(lines):
         if s.get('sfx') == 'tick': ticks += tick(n, cuts[i], cuts[i + 1])
     after = np.arange(n) / SR >= q_at
-    mix = vo * 0.95 + mus * 0.30 * duck + rain * np.where(after, 0.025, 0.06) + ticks * 0.25
+    rng = np.random.default_rng(11)
+    rainL, rainR = rain, rain_bed(n)[::-1].copy()            # zwei unkorrelierte Regenkanäle = Raum
+    indoor = np.zeros(n)
+    for i, s in enumerate(lines):
+        if s.get('indoor'): indoor[int(cuts[i] * SR):int(cuts[i + 1] * SR)] = 1
+    from scipy.signal import butter, lfilter
+    b, a = butter(2, 600 / (SR / 2), 'low')                   # drinnen: Regen gedämpft, dazu Raumton (Brummen)
+    rain_in = lfilter(b, a, rain)
+    hum = (np.sin(2 * np.pi * 50 * np.arange(n) / SR) * 0.4 + np.sin(2 * np.pi * 100 * np.arange(n) / SR) * 0.2) * 0.03
+    steps = np.zeros((2, n)); n_steps = 0
+    for i, s in enumerate(lines):   # Schritte exakt auf den Fersenaufsätzen der gerenderten Figuren
+        mp = Path(png_dir) / s['shot'] / 'meta.json'
+        if not mp.exists(): continue
+        meta = json.loads(mp.read_text())
+        for ev in meta.get('steps', []):
+            t = cuts[i] + (ev['frame'] - 1) / meta.get('fps', 30)
+            if t >= cuts[i + 1]: continue
+            loud = 0.9 if ev['who'].startswith('elias') else 0.55
+            y = step_sound(rng, 'tiles' if s.get('indoor') else meta.get('surface', 'concrete'), loud)
+            j = int(t * SR); st = pan(y, rng.uniform(-0.25, 0.25))[:, :n - j]
+            steps[:, j:j + st.shape[1]] += st; n_steps += 1
+    rumble = np.zeros(n)
+    if case.get('train_rumble'):   # ferner Zug zum Ende hin (anschwellend)
+        b, a = butter(2, 70 / (SR / 2), 'low'); rm = lfilter(b, a, rng.standard_normal(n)) * 4
+        env_t = np.clip((np.arange(n) / SR - (q_at - 8)) / 8, 0, 1); rumble = rm * env_t * 0.25
+    rain_mix = lambda r: r * np.where(after, 0.025, 0.06) * (1 - indoor) + lfilter(b, a, r) * 0 + rain_in * 0.05 * indoor
+    dry = vo * 0.95 + mus * 0.30 * duck + ticks * 0.25 + hum * indoor + rumble
+    mix = np.stack([dry + rain_mix(rainL), dry + rain_mix(rainR)]) + steps * 0.35 * (1 - 0.3 * after)
     mix = mix / max(1.0, np.abs(mix).max() / 0.95)
     write_wav(work / 'mix.wav', mix)
-    for name, y in (('voice', vo), ('music', mus), ('fx', rain * 0.06 + ticks * 0.25)):   # getrennte Spuren (Stems)
+    print(f'Ton: Stereo, {n_steps} Schritte synchron, Regen innen/außen, Raumton', flush=True)
+    for name, y in (('voice', vo), ('music', mus), ('fx', np.stack([rain_mix(rainL), rain_mix(rainR)]) + steps * 0.35)):   # Stems
         write_wav(work / f'stem_{name}.wav', y / max(1.0, np.abs(y).max()))
-    # 4) Bildspur: pro Shot langsame Kamerafahrt (abwechselnd Push-in / seitlich)
-    parts = []
+    # 4) Bildspur. Kino-Fassung (Fall mit 'intent'): echte Kamerafahrten aus Blender, Übergänge nach Regie-Plan.
+    cine = any('intent' in s for s in lines)
+    if cine:
+        import director
+        dplan = director.plan(case)
+    else:
+        dplan = [{'trans': 'cut'} for _ in lines]
+    TD = {'dissolve': 0.5, 'fade': 0.0, 'cut': 2 / FPS}
+    Dn = [0.0] + [TD.get(dplan[i]['trans'], 2 / FPS) for i in range(1, len(lines))]   # Übergangsdauer in Shot i hinein
+    parts, plens = [], []
     for i, s in enumerate(lines):
-        d = cuts[i + 1] - cuts[i]; nf = int(round(d * FPS)); png = png_dir / f"{s['shot']}.png"
-        seq = png_dir / s['shot']
-        if seq.is_dir() and any(seq.glob('*.png')):   # animierter Shot: Bildfolge (15 fps) -> 30 fps, leichter Push-in
-            p = work / f'p{i:02d}.mp4'
+        d = cuts[i + 1] - cuts[i]
+        head = Dn[i] / 2; tail = Dn[i + 1] / 2 if i + 1 < len(lines) else 0.0
+        L = head + d + tail; nf = int(round(L * FPS)); plens.append(L)
+        png = png_dir / f"{s['shot']}.png"; seq = png_dir / s['shot']; p = work / f'p{i:02d}.mp4'
+        if seq.is_dir() and any(seq.glob('*.png')):   # animierter Shot: Bildfolge
+            zoom = '' if cine else f",scale={W * 2}:{H * 2},zoompan=z='1+0.05*on/{nf}':d=1:x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':s={W}x{H}:fps={FPS}"
             subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-framerate', str(s.get('fps', 30)), '-pattern_type', 'glob', '-i', str(seq / '*.png'),
                             '-filter_complex', f"[0:v]scale={W}:{H}:flags=lanczos," + (f"minterpolate=fps={FPS}:mi_mode=blend," if s.get('fps', 30) != FPS else '') +
-                            f"tpad=stop_mode=clone:stop_duration=5,trim=end_frame={nf},"
-                            f"scale={W * 2}:{H * 2},zoompan=z='1+0.05*on/{nf}':d=1:x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':s={W}x{H}:fps={FPS},setsar=1",
-                            '-frames:v', str(nf), '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '16', '-pix_fmt', 'yuv420p', str(p)], check=True)
-            parts.append(p); continue
-        mv = s.get('move', ['in', 'left', 'in', 'right'][i % 4])
-        z = "1.0+0.07*on/{n}".format(n=nf)
-        x = {'in': "iw/2-(iw/zoom/2)", 'left': "(iw-iw/zoom)*(0.65-0.3*on/{n})".format(n=nf),
-             'right': "(iw-iw/zoom)*(0.35+0.3*on/{n})".format(n=nf), 'out': "iw/2-(iw/zoom/2)"}[mv]
-        if mv == 'out': z = "1.08-0.07*on/{n}".format(n=nf)
-        p = work / f'p{i:02d}.mp4'
-        subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', str(png), '-filter_complex',
-                        f"[0:v]scale={W * 2}:{H * 2}:flags=lanczos,zoompan=z='{z}':x='{x}':y='ih/2-(ih/zoom/2)':d={nf}:s={W}x{H}:fps={FPS},setsar=1",
-                        '-frames:v', str(nf), '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '16', '-pix_fmt', 'yuv420p', str(p)], check=True)
+                            f"tpad=start_mode=clone:start_duration={head:.3f}:stop_mode=clone:stop_duration=5,trim=end_frame={nf}{zoom},setsar=1,fps={FPS}",
+                            '-frames:v', str(nf), '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '15', '-pix_fmt', 'yuv420p', str(p)], check=True)
+        else:
+            mv = 'hold' if s.get('cctv') else s.get('move', ['in', 'left', 'in', 'right'][i % 4])
+            z = {'hold': '1.0', 'out': f"1.08-0.07*on/{nf}"}.get(mv, f"1.0+0.07*on/{nf}")
+            x = {'left': f"(iw-iw/zoom)*(0.65-0.3*on/{nf})", 'right': f"(iw-iw/zoom)*(0.35+0.3*on/{nf})"}.get(mv, "iw/2-(iw/zoom/2)")
+            subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', str(png), '-filter_complex',
+                            f"[0:v]scale={W * 2}:{H * 2}:flags=lanczos,zoompan=z='{z}':x='{x}':y='ih/2-(ih/zoom/2)':d={nf}:s={W}x{H}:fps={FPS},setsar=1",
+                            '-frames:v', str(nf), '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '15', '-pix_fmt', 'yuv420p', str(p)], check=True)
         parts.append(p)
     rain_mp4 = work / 'rain.mp4'
-    if not rain_mp4.exists(): rain_layer(rain_mp4)
-    for i, s in enumerate(lines):   # Regen je Shot (Stärke 'rain', 0 = innen)
+    for i, s in enumerate(lines):   # 2D-Regen nur noch für alte Fälle ohne 3D-Regen (Stärke 'rain', 0 = aus)
         op = float(s.get('rain', case.get('rain', 0.32)))
         if op <= 0: continue
+        if not rain_mp4.exists(): rain_layer(rain_mp4)
         src = parts[i]; dst = work / f'r{i:02d}.mp4'
         subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', str(src), '-stream_loop', '-1', '-i', str(rain_mp4), '-filter_complex',
-                        f'[0:v]format=gbrp[a];[1:v]format=gbrp[b];[a][b]blend=all_mode=screen:all_opacity={op},format=yuv420p',
-                        '-shortest', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '16', str(dst)], check=True)
+                        f'[0:v]format=gbrp[a];[1:v]format=gbrp[b];[a][b]blend=all_mode=screen:all_opacity={op}:shortest=1,format=yuv420p',
+                        '-shortest', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '15', str(dst)], check=True)
         parts[i] = dst
     for i, s in enumerate(lines):   # Überwachungskamera-Look: s/w, Rauschen, Zeilen, ruckelig
         if s.get('cctv'):
@@ -295,10 +354,34 @@ def main(case_path, png_dir, out):
             subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', str(src), '-vf',
                             'fps=12,fps=30,format=gray,eq=contrast=1.25:brightness=0.02:gamma=1.15,noise=alls=26:allf=t,'
                             'drawgrid=w=iw:h=4:t=1:c=black@0.28,vignette=PI/4,format=yuv420p',
-                            '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '17', str(dst)], check=True)
+                            '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '15', str(dst)], check=True)
             parts[i] = dst
-    (work / 'list.txt').write_text(''.join(f"file '{p.name}'\n" for p in parts))
-    subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'concat', '-safe', '0', '-i', str(work / 'list.txt'), '-c', 'copy', str(work / 'video.mp4')], check=True)
+    # 4b) Qualitätskontrolle je Szene (+ automatische Belichtungskorrektur in der Nachbearbeitung)
+    import quality
+    report = []
+    for i, s in enumerate(lines):
+        q_ = quality.analyse(parts[i])
+        fix = quality.correction(q_) if not s.get('cctv') else None
+        if fix:
+            dst = work / f'q{i:02d}.mp4'
+            subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', str(parts[i]), '-vf', fix + ',format=yuv420p',
+                            '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '15', str(dst)], check=True)
+            parts[i] = dst; q_['korrektur'] = fix
+        q_['shot'] = s['shot']; q_['uebergang'] = dplan[i]['trans']; report.append(q_)
+    quality.write_report(work / 'qualitaet.md', report, case)
+    # 4c) Zusammenschnitt mit Übergängen (harte Schnitte / Überblendungen), Schnittpunkte bleiben exakt
+    if len(parts) == 1:
+        shutil.copy(parts[0], work / 'video.mp4')
+    else:
+        inputs = []
+        for p in parts: inputs += ['-i', str(p)]
+        fc, prev = [], '0:v'
+        for i in range(1, len(parts)):
+            dur = max(Dn[i], 1 / FPS); off = cuts[i] - Dn[i] / 2
+            lab = f'v{i}'
+            fc.append(f"[{prev}][{i}:v]xfade=transition=fade:duration={dur:.3f}:offset={off:.3f}[{lab}]"); prev = lab
+        subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', *inputs, '-filter_complex', ';'.join(fc), '-map', f'[{prev}]',
+                        '-t', f'{TOTAL}', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '15', '-pix_fmt', 'yuv420p', str(work / 'video.mp4')], check=True)
     # 5) Regen + Filmlook + Untertitel + Ton
     segs = []
     for i, s in enumerate(lines[:-1]):
@@ -310,9 +393,13 @@ def main(case_path, png_dir, out):
     q = case['question']
     cct = [(cuts[i], cuts[i + 1], s['cctv']) for i, s in enumerate(lines) if s.get('cctv')]
     subtitles(work / 'subs.ass', segs, ('AFTER DARK', case['case_no']), (q_at, q['l1'], q['l2'], q['l3']), cct)
-    vf = (f"[0:v]format=yuv420p,"
-          f"eq=contrast=1.04:saturation=0.92,vignette=PI/5,noise=alls=3:allf=t,"
-          f"fade=t=in:st=0:d=0.4,"
+    grade = (case.get('grade') or
+             "colorbalance=rs=-0.03:gs=-0.005:bs=0.045:rm=0.0:bm=0.01:rh=0.045:gh=0.012:bh=-0.035,"
+             "curves=master='0/0.012 0.3/0.265 0.7/0.72 1/0.955',eq=saturation=0.9")
+    vf = (f"[0:v]format=gbrp,split[m][h];[h]colorlevels=rimin=0.72:gimin=0.72:bimin=0.72,gblur=sigma=22[hb];"
+          f"[m][hb]blend=all_mode=screen:all_opacity=0.2,format=yuv420p,{grade},"
+          f"vignette=PI/5.5,noise=alls=4:allf=t,"
+          f"fade=t=in:st=0:d=0.6,"
           f"drawbox=x=0:y=0:w=iw:h=ih:color=black@0.55:t=fill:enable='gte(t,{q_at:.2f})',"
           f"subtitles={work / 'subs.ass'}:fontsdir={FONT_DIR}[v]")
     subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', str(work / 'video.mp4'),
