@@ -578,5 +578,15 @@
   "plot": "1600 km/h at equator, day lasts a year, oceans to poles, giant equator continent",
   "twist": "earth is slowing down a few ms per century (moon brake)",
   "file": "whatif_earth_spin.json"
+ },
+ {
+  "date": "2026-12-03",
+  "series": "IN MII TOWN",
+  "title": "In Mii Town, the Weather Is Decided by a VOTE Every Morning",
+  "topic": "weather decided by vote",
+  "hook": "weather is a vote",
+  "plot": "kids snow, Pearl sun, Gus rain to nap, tie gives all three at once",
+  "twist": "fog wins every day - weather man Noah voted fog to hide from TV",
+  "file": "mii_weather_vote.json"
  }
 ]

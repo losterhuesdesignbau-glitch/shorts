@@ -1,0 +1,730 @@
+{
+ "title": "Weather Vote",
+ "engine": "v2",
+ "music": "mystery",
+ "tts": {
+  "voice": "kokoro:af_heart",
+  "room": 0.05
+ },
+ "viral": {
+  "hook": "THE WEATHER\nIS A VOTE?! 🗳️",
+  "series": "IN MII TOWN #7",
+  "cta": "Snow, sun or rain? 👇",
+  "mid": "Which weather would YOU pick? 👇",
+  "midAt": 0.5,
+  "share": "Send this to someone who hates the cold ❄️",
+  "loop": true
+ },
+ "meta": {
+  "title": "In Mii Town, the Weather Is Decided by a VOTE Every Morning 🗳️☀️❄️",
+  "slot": "08:00",
+  "description": "Every morning, Mii Town votes for the weather. The kids want snow, Grandma Pearl wants sun, Gus wants rain so he can nap. Then a tie… and then FOG. Nobody voted for fog. Snow, sun or rain? 👇",
+  "hashtags": [
+   "miitown",
+   "weirdrules",
+   "weather",
+   "funny",
+   "animation"
+  ],
+  "keywords": [
+   "mii town",
+   "weather vote",
+   "weird town rules"
+  ],
+  "question": "Would YOU vote for snow, sun or rain? 👇",
+  "language": "en"
+ },
+ "cast": {
+  "noah": "@noah",
+  "leo": "@leo",
+  "pearl": "@pearl",
+  "gus": "@gus",
+  "rex": "@rex"
+ },
+ "shots": [
+  {
+   "say": "In Mii Town, weather is a *vote*.",
+   "set": "field",
+   "time": "day",
+   "cam": "medium:noah",
+   "actors": [
+    {
+     "id": "noah",
+     "at": [
+      -0.6,
+      1.4
+     ],
+     "do": "point",
+     "mood": "smug",
+     "face": 20
+    }
+   ],
+   "props": [
+    {
+     "type": "box",
+     "at": [
+      1.4,
+      0,
+      0.4
+     ],
+     "s": 0.8
+    }
+   ],
+   "sfx": [
+    [
+     "bassboom",
+     0.05
+    ]
+   ],
+   "pops": [
+    {
+     "text": "🗳️☀️❄️",
+     "x": 0.5,
+     "y": 0.27,
+     "t": 0.25,
+     "size": 120
+    }
+   ]
+  },
+  {
+   "say": "Every morning. One vote per person.",
+   "set": "field",
+   "time": "day",
+   "cam": "close:noah",
+   "actors": [
+    {
+     "id": "noah",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "hold",
+     "mood": "happy",
+     "face": 0,
+     "hold": "paper"
+    }
+   ],
+   "props": [
+    {
+     "type": "box",
+     "at": [
+      1.4,
+      0,
+      0.4
+     ],
+     "s": 0.8
+    }
+   ],
+   "noCheck": true
+  },
+  {
+   "say": "Noah, the weather man, counts every single vote.",
+   "set": "school",
+   "time": "day",
+   "cam": "medium:noah",
+   "actors": [
+    {
+     "id": "noah",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "hold",
+     "mood": "think",
+     "face": 0,
+     "hold": "paper"
+    }
+   ],
+   "noCheck": true
+  },
+  {
+   "say": "The kids always vote for snow.",
+   "set": "snow",
+   "time": "day",
+   "cam": "wide",
+   "actors": [
+    {
+     "id": "leo",
+     "at": [
+      0,
+      1.6
+     ],
+     "do": "cheer",
+     "mood": "excited",
+     "face": 0
+    }
+   ],
+   "fx": [
+    {
+     "type": "snow",
+     "t": 0
+    }
+   ],
+   "pops": [
+    {
+     "text": "❄️⛄",
+     "x": 0.5,
+     "y": 0.27,
+     "t": 0.25,
+     "size": 120
+    }
+   ]
+  },
+  {
+   "say": "Grandma Pearl always votes for sunshine.",
+   "set": "beach",
+   "time": "day",
+   "cam": "medium:pearl",
+   "actors": [
+    {
+     "id": "pearl",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "cheer",
+     "mood": "happy",
+     "face": 0
+    }
+   ],
+   "pops": [
+    {
+     "text": "☀️😎",
+     "x": 0.5,
+     "y": 0.27,
+     "t": 0.25,
+     "size": 120
+    }
+   ]
+  },
+  {
+   "say": "And Gus votes for rain, so nobody comes to his bakery and he can nap.",
+   "set": "backyard",
+   "time": "day",
+   "cam": "close:gus",
+   "actors": [
+    {
+     "id": "gus",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "yawn",
+     "mood": "sleepy",
+     "face": 0
+    }
+   ],
+   "fx": [
+    {
+     "type": "rain",
+     "t": 0
+    }
+   ],
+   "pops": [
+    {
+     "text": "🌧️😴",
+     "x": 0.5,
+     "y": 0.27,
+     "t": 0.25,
+     "size": 120
+    }
+   ]
+  },
+  {
+   "say": "Today, the vote is a perfect tie.",
+   "set": "stadium",
+   "time": "day",
+   "cam": "medium:noah",
+   "actors": [
+    {
+     "id": "noah",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "idle",
+     "mood": "surprised",
+     "face": 0
+    }
+   ],
+   "pause": 0.2,
+   "sfx": [
+    [
+     "dun",
+     0.2
+    ]
+   ],
+   "pops": [
+    {
+     "text": "⚖️",
+     "x": 0.5,
+     "y": 0.27,
+     "t": 0.25,
+     "size": 120
+    }
+   ]
+  },
+  {
+   "say": "So Mii Town gets all three. At once.",
+   "set": "field",
+   "time": "day",
+   "cam": "wide",
+   "actors": [
+    {
+     "id": "rex",
+     "at": [
+      0,
+      1.6
+     ],
+     "do": "wavearms",
+     "mood": "panic",
+     "face": 0
+    }
+   ],
+   "fx": [
+    {
+     "type": "snow",
+     "t": 0
+    },
+    {
+     "type": "rain",
+     "t": 0
+    }
+   ],
+   "pops": [
+    {
+     "text": "☀️🌧️❄️",
+     "x": 0.5,
+     "y": 0.27,
+     "t": 0.25,
+     "size": 120
+    }
+   ]
+  },
+  {
+   "say": "Sunny snow. Rainy sunshine. Snowmen wearing sunglasses.",
+   "set": "snow",
+   "time": "day",
+   "cam": "medium:leo",
+   "actors": [
+    {
+     "id": "leo",
+     "at": [
+      0.8,
+      1.4
+     ],
+     "do": "laugh",
+     "mood": "laugh",
+     "face": 330
+    }
+   ],
+   "props": [
+    {
+     "type": "snowman",
+     "at": [
+      -1.4,
+      0,
+      0.2
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "type": "snow",
+     "t": 0
+    }
+   ],
+   "pops": [
+    {
+     "text": "⛄😎",
+     "x": 0.5,
+     "y": 0.27,
+     "t": 0.25,
+     "size": 120
+    }
+   ],
+   "noCheck": true
+  },
+  {
+   "say": "Rex wears shorts and a snow jacket at the same time.",
+   "set": "field",
+   "time": "day",
+   "cam": "medium:rex",
+   "actors": [
+    {
+     "id": "rex",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "shrug",
+     "mood": "confused",
+     "face": 0
+    }
+   ],
+   "fx": [
+    {
+     "type": "snow",
+     "t": 0
+    },
+    {
+     "type": "rain",
+     "t": 0
+    }
+   ],
+   "pops": [
+    {
+     "text": "🩳🧥",
+     "x": 0.5,
+     "y": 0.27,
+     "t": 0.25,
+     "size": 120
+    }
+   ]
+  },
+  {
+   "say": "Which weather would YOU vote for?",
+   "set": "beach",
+   "time": "day",
+   "cam": "close:pearl",
+   "actors": [
+    {
+     "id": "pearl",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "think",
+     "mood": "think",
+     "face": 0
+    }
+   ]
+  },
+  {
+   "say": "The next morning, there's a surprise winner.",
+   "set": "school",
+   "time": "day",
+   "cam": "medium:noah",
+   "actors": [
+    {
+     "id": "noah",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "hold",
+     "mood": "smug",
+     "face": 0,
+     "hold": "paper"
+    }
+   ],
+   "pause": 0.2,
+   "noCheck": true
+  },
+  {
+   "say": "Fog.",
+   "set": "field",
+   "time": "day",
+   "cam": "face:noah",
+   "actors": [
+    {
+     "id": "noah",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "idle",
+     "mood": "smug",
+     "face": 0
+    }
+   ],
+   "fx": [
+    {
+     "type": "dark",
+     "t": 0
+    }
+   ],
+   "sfx": [
+    [
+     "whoosh",
+     0.1
+    ]
+   ],
+   "pops": [
+    {
+     "text": "🌫️",
+     "x": 0.5,
+     "y": 0.27,
+     "t": 0.25,
+     "size": 120
+    }
+   ]
+  },
+  {
+   "say": "Nobody voted for fog.",
+   "set": "field",
+   "time": "day",
+   "cam": "close:rex",
+   "actors": [
+    {
+     "id": "rex",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "shrug",
+     "mood": "confused",
+     "face": 0
+    }
+   ]
+  },
+  {
+   "say": "Not the kids. Not Pearl. Not even Gus.",
+   "set": "field",
+   "time": "day",
+   "cam": "group",
+   "actors": [
+    {
+     "id": "leo",
+     "at": [
+      -1.5,
+      1.2
+     ],
+     "do": "no",
+     "mood": "confused",
+     "face": 20
+    },
+    {
+     "id": "pearl",
+     "at": [
+      0,
+      1.4
+     ],
+     "do": "no",
+     "mood": "confused",
+     "face": 0
+    },
+    {
+     "id": "gus",
+     "at": [
+      1.5,
+      1.2
+     ],
+     "do": "no",
+     "mood": "confused",
+     "face": 340
+    }
+   ],
+   "fx": [
+    {
+     "type": "dark",
+     "t": 0
+    }
+   ],
+   "noActCheck": true
+  },
+  {
+   "say": "Thick, grey fog. All day. Every day. For a whole week.",
+   "set": "field",
+   "time": "day",
+   "cam": "wide",
+   "actors": [
+    {
+     "id": "rex",
+     "at": [
+      0,
+      1.6
+     ],
+     "do": "idle",
+     "mood": "sad",
+     "face": 0
+    }
+   ],
+   "fx": [
+    {
+     "type": "dark",
+     "t": 0
+    }
+   ],
+   "pops": [
+    {
+     "text": "🌫️🌫️🌫️",
+     "x": 0.5,
+     "y": 0.27,
+     "t": 0.25,
+     "size": 120
+    }
+   ]
+  },
+  {
+   "say": "So Rex checks the voting box himself.",
+   "set": "field",
+   "time": "day",
+   "cam": "medium:rex",
+   "actors": [
+    {
+     "id": "rex",
+     "at": [
+      0.6,
+      1.4
+     ],
+     "do": "point",
+     "mood": "think",
+     "face": 330
+    }
+   ],
+   "props": [
+    {
+     "type": "box",
+     "at": [
+      1.4,
+      0,
+      0.4
+     ],
+     "s": 0.8
+    }
+   ]
+  },
+  {
+   "say": "Every single vote says… fog.",
+   "set": "field",
+   "time": "day",
+   "cam": "face:rex",
+   "actors": [
+    {
+     "id": "rex",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "hold",
+     "mood": "surprised",
+     "face": 0,
+     "hold": "paper"
+    }
+   ],
+   "props": [
+    {
+     "type": "box",
+     "at": [
+      1.4,
+      0,
+      0.4
+     ],
+     "s": 0.8
+    }
+   ],
+   "sfx": [
+    [
+     "dun",
+     0.2
+    ]
+   ],
+   "noCheck": true
+  },
+  {
+   "say": "All in Noah's handwriting.",
+   "set": "field",
+   "time": "day",
+   "cam": "close:rex",
+   "actors": [
+    {
+     "id": "rex",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "hold",
+     "mood": "angry",
+     "face": 0,
+     "hold": "paper"
+    }
+   ],
+   "noCheck": true
+  },
+  {
+   "say": "Turns out, the weather man was tired of being on TV every day.",
+   "set": "school",
+   "time": "day",
+   "cam": "medium:noah",
+   "actors": [
+    {
+     "id": "noah",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "shrug",
+     "mood": "nervous",
+     "face": 0
+    }
+   ],
+   "pops": [
+    {
+     "text": "📺😩",
+     "x": 0.5,
+     "y": 0.27,
+     "t": 0.25,
+     "size": 120
+    }
+   ]
+  },
+  {
+   "say": "In the fog… nobody can see him.",
+   "set": "field",
+   "time": "day",
+   "cam": "face:noah",
+   "actors": [
+    {
+     "id": "noah",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "idle",
+     "mood": "smug",
+     "face": 0
+    }
+   ],
+   "fx": [
+    {
+     "type": "dark",
+     "t": 0
+    }
+   ],
+   "pops": [
+    {
+     "text": "🌫️🤫",
+     "x": 0.5,
+     "y": 0.27,
+     "t": 0.25,
+     "size": 120
+    }
+   ]
+  },
+  {
+   "say": "Would YOU vote for snow, sun or rain?",
+   "set": "snow",
+   "time": "day",
+   "cam": "close:leo",
+   "actors": [
+    {
+     "id": "leo",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "wink",
+     "mood": "grin",
+     "face": 0
+    }
+   ],
+   "fx": [
+    {
+     "type": "snow",
+     "t": 0
+    }
+   ]
+  }
+ ]
+}
