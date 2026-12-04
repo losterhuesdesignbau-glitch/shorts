@@ -26,13 +26,15 @@ def voice(text, length_scale, lang='de', spec=None):
         # Düsterer Erzähler: Satz für Satz sprechen (dramatische Pausen), Betonung verstärken, etwas tiefer, warmer Raum
         import re
         parts = [p for p in re.split(r'(?<=[.?!…])\s+', text.strip()) if p]
-        out = []
+        out = []; pos = 0; words = []
         for k, ptxt in enumerate(parts):
             slow = 0.92 if len(ptxt.split()) <= 4 else 0.97         # kurze Sätze langsamer = mehr Gewicht
-            a, _, _, _ = tts.synth_kokoro(spec or 'kokoro:am_michael', [{'raw': w} for w in ptxt.split()], slow / length_scale)
-            out.append(np.asarray(a, np.float64))
+            a, wt, _, _ = tts.synth_kokoro(spec or 'kokoro:am_michael', [{'raw': w} for w in ptxt.split()], slow / length_scale)
+            for w_, t_ in zip(ptxt.split(), wt):
+                if t_: words.append((w_, pos / SR + float(t_[0])))
+            out.append(np.asarray(a, np.float64)); pos += len(a)
             if k < len(parts) - 1:
-                out.append(np.zeros(int(SR * (0.5 if ptxt.endswith(('…', '...')) else 0.3))))
+                pz = int(SR * (0.5 if ptxt.endswith(('…', '...')) else 0.3)); out.append(np.zeros(pz)); pos += pz
         y = np.concatenate(out)
         y = tts.expressive(y, 1.12)                                 # leicht mehr Melodie (keine Vocoder-Verfremdung = natürlich)
         y = tts.polish(y, room=0.1)
@@ -48,7 +50,12 @@ def voice(text, length_scale, lang='de', spec=None):
         sr = v.config.sample_rate
         y = np.interp(np.arange(int(len(y) * SR / sr)) * sr / SR, np.arange(len(y)), y)   # -> 44.1 kHz
     nz = np.where(np.abs(y) > 0.01)[0]
-    return y[max(0, nz[0] - 200): nz[-1] + 2000] if len(nz) else y
+    cut0 = max(0, nz[0] - 200) if len(nz) else 0
+    if lang == 'en':
+        voice.last_words = [(w_, max(0.0, t_ - cut0 / SR)) for w_, t_ in words]
+    else:
+        voice.last_words = []
+    return y[cut0: nz[-1] + 2000] if len(nz) else y
 
 
 def timing(case):
@@ -56,7 +63,10 @@ def timing(case):
     lines = case['shots']; gap = 0.38; lang = case.get('language', 'de'); spec = case.get('voice')
     ls = 1.0
     for _ in range(2):   # einmal messen, dann Tempo passend setzen (max. 18 % schneller / 8 % langsamer)
-        clips = [voice(s['say'], ls, lang, spec) for s in lines]
+        clips, wlists = [], []
+        for s_ in lines:
+            clips.append(voice(s_['say'], ls, lang, spec)); wlists.append(getattr(voice, 'last_words', []))
+        timing.words = wlists
         need = sum(len(c) / SR + gap for c in clips[:-1]) + 0.6
         if 51.5 <= need <= 54.5: break
         ls = max(0.85, min(1.08, ls * 53.5 / need)); print(f'Sprechtempo: {1 / ls:.2f}x', flush=True)
@@ -69,6 +79,7 @@ def timing(case):
         starts = [s + i * extra for i, s in enumerate(starts)]; q_at = starts[-1]
     cuts = [0.0] + starts[1:] + [TOTAL]
     cuts[1:-1] = [c - 0.15 for c in cuts[1:-1]]
+    timing.starts = starts
     return clips, starts, cuts, q_at
 
 
@@ -322,7 +333,7 @@ def main(case_path, png_dir, out):
         for ev in meta.get('steps', []):
             t = cuts[i] + (ev['frame'] - 1) / meta.get('fps', 30)
             if t >= cuts[i + 1]: continue
-            loud = 1.0 if ev['who'].startswith('elias') else 0.7
+            loud = (1.0 if ev['who'].startswith('elias') else 0.7) * (1.35 if ev.get('run') else 1.0)
             surf = s.get('surface') or case.get('surface') or meta.get('surface') or ('wood' if s.get('indoor') else 'concrete')
             if surf == 'concrete' and s.get('indoor') and not s.get('surface'): surf = 'wood'
             y = step_sound(rng, surf, loud)
@@ -455,7 +466,10 @@ if __name__ == '__main__':
     if sys.argv[1] == '--timing':   # Shot-Dauern in die Falldatei schreiben (für das Rendern der Animationen)
         cp = Path(sys.argv[2]); case = json.loads(cp.read_text(encoding='utf-8'))
         _, _, cuts, q_at = timing(case)
-        for i, s in enumerate(case['shots']): s['dur'] = round(cuts[i + 1] - cuts[i], 3)
+        for i, s in enumerate(case['shots']):
+            s['dur'] = round(cuts[i + 1] - cuts[i], 3)
+            # Wortzeiten relativ zum Szenenbeginn (für Aktionen genau auf dem gesprochenen Wort: "at_word")
+            s['words'] = [[w_, round(timing.starts[i] - cuts[i] + t_, 3)] for w_, t_ in getattr(timing, 'words', [[]] * 99)[i]]
         cp.write_text(json.dumps(case, ensure_ascii=False, indent=1), encoding='utf-8')
         print('Dauern:', [s['dur'] for s in case['shots']], 'Frage ab', round(q_at, 1))
     else:

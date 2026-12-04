@@ -43,14 +43,27 @@ def _prop(p):
             o.rotation_mode = 'QUATERNION'; o.rotation_quaternion = d_.to_track_quat('Z', 'Y')
     elif t == 'boat':
         wood = S.mat('hull', **{'Base Color': (0.03, 0.02, 0.015, 1), 'Roughness': 0.4, 'Coat Weight': 0.6})
-        S.cube(at, (0.9, 2.6, 0.3), wood, 'hull'); S.cube((at[0], at[1] - 0.6, at[2] + 0.55), (0.55, 0.8, 0.35), wood, 'cabin')
-        S.light('POINT', (at[0] + 0.4, at[1] - 1.2, at[2] + 1.0), p.get('lantern', 25), (1.0, 0.6, 0.25), size=0.05, name='boat_lantern')
+        e = S.link(S.bpy.data.objects.new('boat', None)); e.location = at
+        parts_ = [S.cube((0, 0, 0), (0.9, 2.6, 0.3), wood, 'hull'), S.cube((0, -0.6, 0.55), (0.55, 0.8, 0.35), wood, 'cabin'),
+                  S.light('POINT', (0.4, -1.2, 1.0), p.get('lantern', 25), (1.0, 0.6, 0.25), size=0.05, name='boat_lantern')]
+        for q in parts_: q.parent = e
     elif t == 'bench': S.bench(S.M(), at, p.get('rot_z', 0))
     elif t == 'umbrella_wet': pass   # im control_room enthalten
     else: print('unbekanntes Requisit', t, flush=True)
 
 
-def build(spec, n):
+def _frame(item, n, words, default=0.0):
+    """Zeitpunkt einer Handlung -> Frame: "word" (auf dem gesprochenen Wort), sonst "at" (Anteil der Szene)."""
+    if item.get('word') and words:
+        key = item['word'].lower().strip('.,!?…:;')
+        for w_, t_ in words:
+            if w_.lower().strip('.,!?…:;"\'').startswith(key):
+                return max(1, min(n, 1 + int(round((t_ + item.get('offset', 0.0)) * 30))))
+    return max(1, min(n, 1 + int(round(item.get('at', default) * (n - 1)))))
+
+
+def build(spec, n, shot=None):
+    shot = shot or {}; words = shot.get('words', [])
     mm = S.M()
     SETS[spec['set']](mm, spec.get('set_args', {}))
     atm = spec.get('atmos', {})
@@ -70,13 +83,28 @@ def build(spec, n):
         w = a.get('walk')
         if w and n > 1:
             until = max(2, int(n * w.get('until', 1.0)))
-            S.walk(r, tuple(at), tuple(w['to']), max(1, int(n * w.get('start', 0.0))) if w.get('start') else 1, until,
-                   stride=w.get('stride', 0.58), umbrella=a.get('umbrella', False), settle=n - until, z=z)
+            fs = _frame(w, n, words, w.get('start', 0.0)) if (w.get('word') or w.get('start')) else 1
+            S.walk(r, tuple(at), tuple(w['to']), fs, until, umbrella=a.get('umbrella', False), settle=n - until, z=z,
+                   speed=w.get('speed'), mode=w.get('mode', 'walk'))
         elif n > 1 and a.get('idle', True):
             lk = a.get('look_anim')
             S.breathe(r, 1, n, 30, head=not lk)
             if lk:
                 S.look(r, max(1, int(n * lk.get('from', 0.2))), max(2, int(n * lk.get('to', 0.7))), *lk.get('pitch', (0, 0)), *lk.get('yaw', (0, 0)))
+    # Handlungen der Figuren (Gesten, Hocken, Drehen) – genau auf dem passenden Wort
+    for a in spec.get('actors', []):
+        r = rigs[a['id']]; acts = list(a.get('actions', []))
+        if not acts and not a.get('walk') and shot.get('intent') in ('statement', 'suspect') and a.get('look') == 'silhouette':
+            acts = [{'do': 'talk', 'at': 0.2, 'dur': max(1.0, 0.7 * n / 30)}]   # wer etwas sagt, bewegt sich dabei
+        for ac in acts:
+            f0 = _frame(ac, n, words); f1 = min(n, f0 + int(ac.get('dur', 1.6) * 30))
+            if ac['do'] == 'turn_to': S.turn_to(r, tuple(ac['target']), f0, f1)
+            else: S.act(r, ac['do'], f0, f1, hold_end=ac.get('hold', False))
+    for ev in spec.get('events', []):   # Ereignisse in der Szene (Licht aus/an/flackern, Objekt bewegt sich, Tür geht auf)
+        f0 = _frame(ev, n, words); f1 = min(n, f0 + int(ev.get('dur', 1.0) * 30))
+        if ev['do'] in ('light_off', 'light_on', 'flicker'): S.light_switch(ev['target'], f0, f1 if ev['do'] == 'flicker' else n, ev['do'].replace('light_', ''))
+        elif ev['do'] == 'move': S.move_object(ev['target'], f0, f1, ev['path'])
+        elif ev['do'] == 'door_open': S.door_swing(tuple(ev['near']), f0, f1, ev.get('deg', 70))
     c = spec['camera']
     S.camera(tuple(c['pos']), tuple(c['target']), lens=c.get('lens', 35), fstop=c.get('fstop', 2.2))
     info = {'target': tuple(c['target']), 'surface': spec.get('surface', 'concrete')}
@@ -94,9 +122,9 @@ def shots_from_case(case_path):
     for sh in case['shots']:
         spec = sh['scene']
         if sh.get('anim'):
-            out[sh['shot']] = (lambda spec_: (lambda n=1: build(spec_, n)))(spec)
+            out[sh['shot']] = (lambda spec_, sh_: (lambda n=1: build(spec_, n, sh_)))(spec, sh)
         else:
-            out[sh['shot']] = (lambda spec_: (lambda: build(spec_, 1)))(spec)
+            out[sh['shot']] = (lambda spec_, sh_: (lambda: build(spec_, 1, sh_)))(spec, sh)
     return out
 
 

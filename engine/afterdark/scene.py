@@ -151,13 +151,14 @@ def fog(loc, scale, density=0.01, color=(0.8, 0.85, 1.0)):
     return o
 
 
-def street_lamp(mm, x, y, energy=2600):
+def street_lamp(mm, x, y, energy=2600, name='lamp'):
     cyl((x, y, 1.8), 0.06, 3.6, mm.iron, 16)
     cyl((x, y, 0.12), 0.12, 0.24, mm.iron, 16)
-    cyl((x, y, 3.85), 0.2, 0.42, mm.lantern, 6)
+    lan = mm.lantern.copy(); lan.name = f'{name}_lantern'
+    cyl((x, y, 3.85), 0.2, 0.42, lan, 6)
     bpy.ops.mesh.primitive_cone_add(vertices=6, radius1=0.28, depth=0.2, location=(x, y, 4.15)); assign(bpy.context.object, mm.iron)
-    light('SPOT', (x, y, 3.7), energy, (1.0, 0.72, 0.42), rot=(14, -12, 0), size=0.15, spot=95, name='lamp')
-    light('POINT', (x, y, 3.85), 180, (1.0, 0.7, 0.4), size=0.2, name='lamp_glow')
+    light('SPOT', (x, y, 3.7), energy, (1.0, 0.72, 0.42), rot=(14, -12, 0), size=0.15, spot=95, name=name)
+    light('POINT', (x, y, 3.85), 180, (1.0, 0.7, 0.4), size=0.2, name=f'{name}_glow')
 
 
 def alley(mm, seed=3, hotel_y=11.0, lit=0.22, lamp=(-1.25, 6.5), fog_density=0.01, far_lights=True):
@@ -545,9 +546,19 @@ GAIT = {
 }
 
 
+GAIT_RUN = {   # Laufen/Rennen (Novacheck 1998, genähert): Standphase ~40 %, danach Flugphase
+    'hip':   [(0, 32), (15, 22), (40, -12), (50, -14), (65, 18), (85, 44), (100, 32)],
+    'knee':  [(0, 22), (15, 42), (40, 16), (55, 62), (70, 105), (85, 62), (100, 22)],
+    'ankle': [(0, 4), (15, 18), (40, -22), (55, -12), (75, 4), (100, 4)],
+    'shoulder': [(0, -38), (50, 34), (100, -38)],
+    'elbow': [(0, 82), (50, 98), (100, 82)],
+}
+_MODE = {'curves': None}
+
+
 def _gait(name, pct):
     """Periodische Catmull-Rom-Interpolation der Gangkurve."""
-    pts = GAIT[name]; pct %= 100
+    pts = (_MODE['curves'] or GAIT)[name]; pct %= 100
     xs = [p[0] for p in pts]; ys = [p[1] for p in pts]
     i = max(k for k in range(len(xs) - 1) if xs[k] <= pct)
     t = (pct - xs[i]) / (xs[i + 1] - xs[i])
@@ -555,7 +566,7 @@ def _gait(name, pct):
     return 0.5 * ((2 * y1) + (-y0 + y2) * t + (2 * y0 - 5 * y1 + 4 * y2 - y3) * t * t + (-y0 + 3 * y1 - 3 * y2 + y3) * t ** 3)
 
 
-def walk(rig, a, b, f0, f1, stride=0.58, umbrella=False, settle=0, z=0.0, energy=1.0):
+def _walk_core(rig, a, b, f0, f1, stride=0.58, umbrella=False, settle=0, z=0.0, energy=1.0, mode='walk'):
     """Realistischer Gang nach Biomechanik-Kurven: Hüfte/Knie/Sprunggelenk je Phase, Becken hebt sich in der Standphase
     (2 Wellen pro Zyklus), seitliches Verlagern, Becken- und Schulterrotation gegengleich, Arme pendeln locker mit Ellbogen.
     Anlaufen/Abbremsen weich (Ease), am Ende ruhiges Stehen mit Atmung."""
@@ -565,6 +576,7 @@ def walk(rig, a, b, f0, f1, stride=0.58, umbrella=False, settle=0, z=0.0, energy
     side = Vector((-fwd.y, fwd.x, 0))
     ease = lambda u: u * u * (3 - 2 * u) if settle else u
     amp_prev = 0.0; cyc_prev = 0.0; p_prev = None
+    run = mode == 'run'; _MODE['curves'] = GAIT_RUN if run else None
     for f in range(f0, f1 + 1):
         u = (f - f0) / n
         # Weg mit weichem Abbremsen am Ende, wenn danach gestanden wird
@@ -572,13 +584,13 @@ def walk(rig, a, b, f0, f1, stride=0.58, umbrella=False, settle=0, z=0.0, energy
         d = dist * us
         cyc = 100 * d / (2 * stride)                     # Gangzyklus in % (linkes Bein Fersenaufsatz bei 0)
         if f > f0 and int(cyc // 50) != int(cyc_prev // 50):   # Fersenaufsatz -> Schritt-Geräusch
-            STEPS.append({'frame': f, 'who': rig.name, 'x': p_prev.x if p_prev else a[0], 'y': p_prev.y if p_prev else a[1]})
+            STEPS.append({'frame': f, 'who': rig.name, 'run': run, 'x': p_prev.x if p_prev else a[0], 'y': p_prev.y if p_prev else a[1]})
         cyc_prev = cyc
         amp = min(1.0, 4 * min(u, 1 - u) + 0.35) if settle else min(1.0, 6 * u + 0.4)   # An-/Auslaufen
         amp *= energy
         ha = amp * min(1.3, max(0.8, stride / 0.55))       # Beinwinkel passend zur Schrittlänge (kein Rutschen)
         varr = 1.0 + 0.12 * math.sin(len(rig.name) * 1.7)  # jede Figur geht etwas anders
-        bob = 0.022 * (0.5 - 0.5 * math.cos(math.radians(cyc * 7.2))) * amp   # 2 Wellen pro Zyklus
+        bob = (0.055 if run else 0.022) * (0.5 - 0.5 * math.cos(math.radians(cyc * 7.2))) * amp   # 2 Wellen pro Zyklus
         sway = 0.018 * math.sin(math.radians(cyc * 3.6)) * amp
         p = Vector((a[0], a[1], 0)) + fwd * d + side * sway
         rig.location = (p.x, p.y, z + bob - 0.012 * amp); rig.keyframe_insert('location', frame=f); p_prev = p
@@ -593,7 +605,7 @@ def walk(rig, a, b, f0, f1, stride=0.58, umbrella=False, settle=0, z=0.0, energy
         yaw = 5 * math.sin(math.radians(cyc * 3.6)) * amp
         _key_bone(rig, 'pelvis.L', f, 0, 0, 0); _key_bone(rig, 'pelvis.R', f, 0, 0, 0)
         _key_bone(rig, 'spine05', f, 2, yaw * 0.6, 1.5 * math.sin(math.radians(cyc * 3.6)) * amp)
-        _key_bone(rig, 'spine03', f, 3, -yaw, 0)          # Oberkörper leicht vorgeneigt, Schultern gegengleich
+        _key_bone(rig, 'spine03', f, 10 if run else 3, -yaw * (1.5 if run else 1), 0)   # Oberkörper vorgeneigt, Schultern gegengleich
         _key_bone(rig, 'neck01', f, -2 - 1.2 * math.cos(math.radians(cyc * 7.2)) * amp, yaw * 0.7, 0)   # Kopf bleibt ruhig
         _key_bone(rig, 'head', f, 2 * math.sin(f * 0.05 + len(rig.name)) * amp, 2.5 * math.sin(f * 0.031 + 1), 0)
     for k, f in enumerate(range(f1 + 1, f1 + 1 + settle)):   # stehen + atmen
@@ -604,6 +616,21 @@ def walk(rig, a, b, f0, f1, stride=0.58, umbrella=False, settle=0, z=0.0, energy
             if not (umbrella and s == 'R'):
                 _key_bone(rig, f'upperarm01.{s}', f, 2); _key_bone(rig, f'lowerarm01.{s}', f, -12)
         _key_bone(rig, 'spine05', f, 1 + br * 0.5); _key_bone(rig, 'spine03', f, 2 + br); _key_bone(rig, 'neck01', f, -1)
+
+
+def walk(rig, a, b, f0, f1, stride=None, umbrella=False, settle=0, z=0.0, energy=1.0, speed=None, mode='walk', fps=30):
+    """Gehen/Rennen mit NATÜRLICHEM Tempo (Lukas 04.12.: „nicht so schnell“): Standard langsames Gehen 1,0 m/s,
+    Rennen 4,2 m/s. Reicht die Zeit nicht, wird der Weg gekürzt (statt schneller zu laufen); bleibt Zeit übrig, bleibt die Figur stehen."""
+    speed = speed or (4.2 if mode == 'run' else 1.0)
+    stride = stride or (1.45 if mode == 'run' else 0.62)
+    dist = math.dist(a, b); avail = max(1, f1 - f0)
+    need = max(2, int(round(dist / speed * fps)))
+    if need > avail:
+        k = avail * speed / fps / max(dist, 1e-6); b = (a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k); need = avail
+    f1n = f0 + need
+    _walk_core(rig, a, b, f0, f1n, stride, umbrella, settle + (f1 - f1n), z, energy, mode)
+    _MODE['curves'] = None
+    return b
 
 
 def look(rig, f0, f1, pitch0, pitch1, yaw0=0.0, yaw1=0.0):
@@ -1208,7 +1235,7 @@ def bridge(mm, lamps_off=(), fog_density=0.014, city=True):
         if k in lamps_off:
             cyl((side * 2.3, y, 1.8), 0.06, 3.6, mm.iron, 16); cyl((side * 2.3, y, 3.85), 0.2, 0.42, mm.glass, 6)
         else:
-            street_lamp(mm, side * 2.3, y, energy=1800)
+            street_lamp(mm, side * 2.3, y, energy=1800, name=f'lamp{k}')
     cube((0, 20, -7.2), (60, 60, 0.05), water_mat(), 'river')
     if city:   # ferne Stadtlichter am Ufer (warme und kalte Punkte), Spiegelung im Wasser
         rnd = random.Random(21)
@@ -1221,3 +1248,142 @@ def bridge(mm, lamps_off=(), fog_density=0.014, city=True):
     light('AREA', (0, 60, 8), 1500, (0.4, 0.5, 0.8), rot=(70, 0, 180), size=20, name='sky_far')
     fog((0, 25, 1), (12, 35, 8), fog_density, (0.75, 0.82, 1.0))
     world((0.004, 0.006, 0.012))
+
+
+
+# ---------------------------------------------------------------- Handlungen (Lukas 04.12.: „es muss mehr passieren, was gerade gesagt wird“)
+POSES = {   # Bone: (X, Y, Z) in Grad relativ zur Grundhaltung. X negativ = nach vorn (Arme/Beine), Kopf X positiv = nach unten
+    'point':       {'spine03': (0, -8, 0), 'head': (0, -6, 0)},
+    'raise_hand':  {'head': (-3, 0, 0)},
+    'look_watch':  {'head': (24, 10, 0), 'neck01': (8, 0, 0)},
+    'shrug':       {'head': (0, 0, 8)},
+    'arms_crossed': {},
+    'hands_face':  {'head': (20, 0, 0)},
+    'crouch':      {'upperleg01.L': (-100, 0, 4), 'upperleg01.R': (-85, 0, -4), 'lowerleg01.L': (125, 0, 0), 'lowerleg01.R': (115, 0, 0),
+                    'foot.L': (-28, 0, 0), 'foot.R': (-25, 0, 0), 'spine03': (28, 0, 0), 'spine05': (10, 0, 0), 'head': (25, 0, 0),
+                    },
+    'look_up':     {'head': (-28, 0, 0), 'neck01': (-10, 0, 0)},
+    'look_down':   {'head': (30, 0, 0), 'neck01': (10, 0, 0)},
+    'look_left':   {'head': (0, 35, 0), 'neck01': (0, 12, 0)},
+    'look_right':  {'head': (0, -35, 0), 'neck01': (0, -12, 0)},
+    'flinch':      {'spine03': (-10, 0, 0), 'head': (-12, 0, 0), },
+}
+ARM_DIRS = {   # Armhaltungen als Richtungen im Figurenraum (Blick −Y, +X = linke Seite der Figur), Reihenfolge: Oberarm, Unterarm
+    'point':        {'upperarm01.R': (-0.18, -1.0, 0.08), 'lowerarm01.R': (-0.12, -1.0, 0.12)},
+    'raise_hand':   {'upperarm01.R': (-0.4, -0.35, -0.85), 'lowerarm01.R': (-0.15, -0.25, 1.0)},
+    'look_watch':   {'upperarm01.L': (0.3, -0.35, -0.9), 'lowerarm01.L': (-0.55, -0.85, 0.1)},
+    'arms_crossed': {'upperarm01.L': (0.25, -0.45, -0.85), 'lowerarm01.L': (-0.95, -0.3, 0.15),
+                     'upperarm01.R': (-0.25, -0.45, -0.85), 'lowerarm01.R': (0.95, -0.25, 0.2)},
+    'hands_face':   {'upperarm01.L': (0.2, -0.65, -0.6), 'lowerarm01.L': (-0.35, -0.3, 0.9),
+                     'upperarm01.R': (-0.2, -0.65, -0.6), 'lowerarm01.R': (0.35, -0.3, 0.9)},
+    'shrug':        {'upperarm01.L': (0.35, -0.25, -0.9), 'lowerarm01.L': (0.55, -0.85, 0.0),
+                     'upperarm01.R': (-0.35, -0.25, -0.9), 'lowerarm01.R': (-0.55, -0.85, 0.0)},
+    'crouch':       {'upperarm01.R': (-0.2, -0.7, -0.7), 'lowerarm01.R': (-0.05, -0.9, -0.4)},
+    'flinch':       {'upperarm01.L': (0.3, -0.6, -0.6), 'lowerarm01.L': (-0.2, -0.4, 0.9),
+                     'upperarm01.R': (-0.3, -0.6, -0.6), 'lowerarm01.R': (0.2, -0.4, 0.9)},
+}
+
+
+def _arm_targets(rig, kind, f):
+    """Ziel-Quaternionen der Armknochen für eine Haltung (bei Frame f berechnet, Eltern zuerst)."""
+    dirs = ARM_DIRS.get(kind, {})
+    if not dirs: return {}
+    bpy.context.scene.frame_set(f)
+    saved, out = {}, {}
+    for bn, d in dirs.items():
+        pb = rig.pose.bones[bn]; saved[bn] = pb.rotation_quaternion.copy()
+        _aim(rig, bn, d); out[bn] = pb.rotation_quaternion.copy()
+    for bn, q in saved.items(): rig.pose.bones[bn].rotation_quaternion = q
+    return out
+
+
+OSC = {   # Bewegungen, die schwingen: Bone, Achse, Amplitude (Grad), Frequenz (Hz)
+    'nod': [('head', 0, 9, 2.0)],
+    'head_shake': [('head', 1, 14, 2.4)],
+    'talk': [('head', 0, 4, 1.3), ('lowerarm01.R', 0, 14, 0.9), ('upperarm01.R', 0, 6, 0.9), ('head', 1, 5, 0.7)],
+}
+
+
+def act(rig, kind, f0, f1, ramp=8, fps=30, hold_end=False):
+    """Handlung zwischen f0 und f1 mit weichem Ein-/Ausblenden (ramp Frames). Überschreibt in diesem Bereich die Knochen."""
+    pose = POSES.get(kind, {}); osc = OSC.get(kind, [])
+    drop = 0.42 if kind == 'crouch' else 0.0
+    base_loc = {}
+    if drop:
+        for f in range(f0, f1 + 1):
+            bpy.context.scene.frame_set(f); base_loc[f] = rig.location.copy()
+    arm_t = _arm_targets(rig, kind, f0)
+    for f in range(f0, f1 + 1):
+        w = min(1.0, (f - f0) / ramp) if f - f0 < ramp else (1.0 if (hold_end or f1 - f >= ramp) else (f1 - f) / ramp)
+        w = w * w * (3 - 2 * w)
+        if arm_t:
+            bpy.context.scene.frame_set(f)
+            for bn, qt in arm_t.items():
+                pb = rig.pose.bones[bn]; pb.rotation_quaternion = pb.rotation_quaternion.slerp(qt, w); pb.keyframe_insert('rotation_quaternion', frame=f)
+        rot = {bn: [v * w for v in ang] for bn, ang in pose.items()}
+        for bn, ax, amp, hz in osc:
+            r = rot.setdefault(bn, [0.0, 0.0, 0.0]); r[ax] += amp * w * math.sin(2 * math.pi * hz * (f - f0) / fps)
+        for bn, (x, y, z) in rot.items():
+            if bn in rig.pose.bones:
+                _key_bone(rig, bn, f, x, y, z)
+        if drop:
+            l = base_loc[f]; rig.location = (l.x, l.y, l.z - drop * w); rig.keyframe_insert('location', frame=f)
+
+
+def turn_to(rig, point, f0, f1):
+    """Figur dreht sich zu einem Punkt (Ruheblick −Y)."""
+    bpy.context.scene.frame_set(f0)
+    a0 = math.degrees(rig.rotation_euler.z); p = rig.matrix_world.translation
+    a1 = face_angle((p.x, p.y), point)
+    while a1 - a0 > 180: a1 -= 360
+    while a1 - a0 < -180: a1 += 360
+    for f in range(f0, f1 + 1):
+        u = _ease((f - f0) / max(1, f1 - f0))
+        rig.rotation_euler.z = math.radians(a0 + (a1 - a0) * u); rig.keyframe_insert('rotation_euler', index=2, frame=f)
+
+
+def light_switch(name, f0, f1, mode='off', fps=30):
+    """Licht (und zugehörige Laterne) aus/an/flackern ab f0 (bis f1 bei 'flicker'). Echte Lichtänderung im Render."""
+    lights = [o for o in bpy.context.scene.objects if o.type == 'LIGHT' and (o.name == name or o.name.startswith(name + '_'))]
+    mats = [m for m in bpy.data.materials if m.name.startswith(name + '_lantern')]
+    rnd = random.Random(len(name))
+    for o in lights:
+        e0 = o.data.energy
+        for f in range(max(1, f0 - 1), f1 + 1):
+            if mode == 'off': v = e0 if f < f0 else 0.0
+            elif mode == 'on': v = 0.0 if f < f0 else e0
+            else: v = e0 * (1.0 if rnd.random() > 0.35 else rnd.uniform(0.0, 0.2))
+            o.data.energy = v; o.data.keyframe_insert('energy', frame=f)
+    for m in mats:
+        P = m.node_tree.nodes['Principled BSDF']; s0 = P.inputs['Emission Strength'].default_value
+        for f in range(max(1, f0 - 1), f1 + 1):
+            on = (f < f0) if mode == 'off' else ((f >= f0) if mode == 'on' else rnd.random() > 0.35)
+            P.inputs['Emission Strength'].default_value = s0 if on else 0.0
+            P.inputs['Emission Strength'].keyframe_insert('default_value', frame=f)
+
+
+def move_object(name, f0, f1, path):
+    """Objekt (oder leeres Elternobjekt) entlang eines Weges bewegen: path = Liste von Punkten (Welt)."""
+    objs = [o for o in bpy.context.scene.objects if o.name == name or o.name.startswith(name + '.')]
+    for o in objs:
+        pts = [o.location.copy()] + [Vector(p_) for p_ in path]
+        seg = [ (pts[i + 1] - pts[i]).length for i in range(len(pts) - 1) ]; tot = sum(seg) or 1
+        for f in range(f0, f1 + 1):
+            u = _ease((f - f0) / max(1, f1 - f0)) * tot; acc = 0
+            for i, L in enumerate(seg):
+                if u <= acc + L or i == len(seg) - 1:
+                    t = (u - acc) / max(L, 1e-6); o.location = pts[i].lerp(pts[i + 1], min(1, t)); break
+                acc += L
+            o.keyframe_insert('location', frame=f)
+
+
+def door_swing(near, f0, f1, deg=70):
+    """Nächstgelegene Tür (Drehpunkt) öffnet sich um deg Grad."""
+    piv = [o for o in bpy.context.scene.objects if o.name.startswith('door_pivot')]
+    if not piv: return
+    bpy.context.view_layer.update()
+    o = min(piv, key=lambda q: (q.matrix_world.translation - Vector(near)).length)
+    z0 = o.rotation_euler.z
+    for f in range(f0, f1 + 1):
+        u = _ease((f - f0) / max(1, f1 - f0)); o.rotation_euler.z = z0 - math.radians(deg) * u
+        o.keyframe_insert('rotation_euler', index=2, frame=f)

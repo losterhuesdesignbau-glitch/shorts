@@ -19,6 +19,15 @@ Mii Town (`engine/roblox`) ist archiviert, nicht gelöscht. **Uploads sind pausi
   `wood`, `carpet` (Hotelflur). Großer Hall: Fall-Feld `"indoor_hall": true`.
 - Stimme bleibt `kokoro:am_michael`. Mantel unten weiter, Arme etwas vom Körper (Hände nicht im Mantel).
 
+## Lukas-Feedback 04.12. morgens: BILD = TEXT, natürliches Tempo
+- **Was gesagt wird, muss passieren** – genau auf dem Wort. Jede Szene braucht mindestens eine sichtbare Handlung:
+  - Figuren: `"actions": [{"do": "point|raise_hand|look_watch|shrug|arms_crossed|hands_face|crouch|look_up|look_down|look_left|look_right|flinch|nod|head_shake|talk|turn_to", "word": "dark", "dur": 1.5}]`
+    (`turn_to` braucht `"target": [x, y]`; `"hold": true` = Haltung bleiben). Wer in `statement`/`suspect` spricht, bekommt automatisch `talk`.
+  - Szene: `"events": [{"do": "light_off|light_on|flicker", "target": "lamp2", "word": "dark"}, {"do": "move", "target": "envelope|boat", "word": "…", "dur": 1, "path": [[x,y,z], …]}, {"do": "door_open", "near": [x,y,z], "word": "opens"}]`
+    Laternen heißen `lamp0…lamp6` (Brücke) bzw. `lamp` (Gasse). `"word"` = erstes Wort, das so beginnt; sonst `"at": 0.4` (Anteil der Szene).
+  - Wortzeiten schreibt `assemble.py --timing` in jede Szene (`words`) – danach rendern.
+- **Gehen ist langsam und natürlich** (1,0 m/s); reicht die Zeit nicht, wird der Weg kürzer. **Rennen:** `"walk": {"to": […], "mode": "run", "word": "…"}`.
+
 ## Fall schreiben (nur JSON, kein Python nötig)
 Datei `cases/case_NNN_en.json`. Felder wie `case_002_en.json`, Szenen aber als `scene`-JSON (unten) statt Python.
 
