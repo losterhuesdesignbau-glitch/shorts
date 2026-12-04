@@ -1,0 +1,1762 @@
+{
+ "case_id": "case_007_en",
+ "case_no": "CASE 007",
+ "case_title": "Four Seconds",
+ "language": "en",
+ "voice": "kokoro:am_michael",
+ "shots_module": "engine/afterdark/shots_json.py",
+ "surface": "tiles",
+ "hook": "FOUR SECONDS OF DARKNESS.",
+ "meta": {
+  "title": "Who did it? 🕵️ Four Seconds – Case 007",
+  "description": "The lights go out for four seconds. A suitcase full of diamonds turns into old newspapers. Three suspects. Can you solve it?",
+  "hashtags": [
+   "mystery",
+   "detective",
+   "whodunit",
+   "noir",
+   "puzzle"
+  ],
+  "language": "en",
+  "question": "Who did it – Paul, Ingrid or Tom?",
+  "tiktok": {
+   "caption": "Detective mystery: 4 seconds of darkness – and the diamonds are gone 🕵️‍♂️💎\nWho did it – Paul, Ingrid or Tom? Comment your answer 👇\n#mystery #detective #whodunit #noir #fyp"
+  }
+ },
+ "case_truth": {
+  "culprit_id": "ingrid_hale",
+  "event": "Diamond courier's suitcase swapped on platform 4 during a 4-second blackout",
+  "motive": "Ingrid is a professional thief who followed the courier.",
+  "what_happened": "Ingrid brought an identical suitcase filled with old newspapers. When the lights failed at 23:58 she walked to the wet platform edge, swapped it for Felix's case and was back at her bench before the lights returned. The real case stood in the rain at the edge for a moment, so it is wet underneath.",
+  "timeline": [
+   "23:50 Ingrid waits at the bench with an identical case",
+   "23:58 lights fail for 4 s",
+   "Ingrid swaps the cases at the platform edge",
+   "lights return: Felix holds the decoy",
+   "00:12 Elias arrives"
+  ],
+  "clues": [
+   "Platform edge is soaking wet (rain blows in) – the bench is under the dry roof",
+   "Ingrid's suitcase, supposedly at the dry bench all night, is wet underneath"
+  ],
+  "red_herrings": [
+   "Paul: the light switches are in his booth",
+   "Tom: near the far end, heard footsteps"
+  ],
+  "logic_check": {
+   "unique_culprit": true,
+   "motive": true,
+   "timeline_consistent": true,
+   "clues": 2,
+   "red_herring": true
+  }
+ },
+ "suspects": [
+  "paul_weber",
+  "ingrid_hale",
+  "tom_carter"
+ ],
+ "question": {
+  "l1": "WHO DID IT?",
+  "l2": "Paul · Ingrid · Tom",
+  "l3": "Watch the suitcase."
+ },
+ "shots": [
+  {
+   "shot": "c01",
+   "intent": "hook",
+   "anim": true,
+   "say": "Eleven fifty-eight, platform four. Courier Felix Brandt waits with a suitcase full of diamonds. Then the lights go out.",
+   "keys": [
+    "Felix Brandt",
+    "diamonds"
+   ],
+   "scene": {
+    "set": "station",
+    "set_args": {},
+    "surface": "tiles",
+    "atmos": {
+     "rain3d": [
+      -3.2,
+      12,
+      0,
+      1.6,
+      12,
+      5,
+      5000
+     ]
+    },
+    "props": [
+     {
+      "type": "suitcase",
+      "at": [
+       0.42,
+       10.75,
+       1.0
+      ],
+      "rot_z": 10,
+      "seed": 3,
+      "col": [
+       0.16,
+       0.03,
+       0.025
+      ]
+     },
+     {
+      "type": "puddle",
+      "at": [
+       -0.45,
+       8.5,
+       1.0
+      ],
+      "r": 0.16,
+      "sx": 1.0,
+      "sy": 1.8
+     },
+     {
+      "type": "puddle",
+      "at": [
+       -0.45,
+       10.6,
+       1.0
+      ],
+      "r": 0.16,
+      "sx": 1.0,
+      "sy": 1.8
+     },
+     {
+      "type": "puddle",
+      "at": [
+       -0.45,
+       12.8,
+       1.0
+      ],
+      "r": 0.16,
+      "sx": 1.0,
+      "sy": 1.8
+     },
+     {
+      "type": "suitcase",
+      "at": [
+       3.75,
+       14.9,
+       1.0
+      ],
+      "rot_z": 95,
+      "seed": 3,
+      "col": [
+       0.16,
+       0.03,
+       0.025
+      ]
+     },
+     {
+      "type": "puddle",
+      "at": [
+       3.75,
+       14.9,
+       1.0
+      ],
+      "r": 0.16,
+      "sx": 1.7,
+      "sy": 1.2
+     }
+    ],
+    "actors": [
+     {
+      "id": "felix",
+      "look": "silhouette",
+      "at": [
+       0.1,
+       10.5
+      ],
+      "z": 1.0,
+      "face": 90,
+      "hat": true,
+      "coat": true,
+      "actions": [
+       {
+        "do": "look_watch",
+        "word": "waits",
+        "dur": 1.5
+       },
+       {
+        "do": "flinch",
+        "word": "out",
+        "dur": 1.0
+       }
+      ]
+     }
+    ],
+    "events": [
+     {
+      "do": "light_off",
+      "target": "tube1",
+      "word": "out"
+     },
+     {
+      "do": "light_off",
+      "target": "tube2",
+      "word": "out"
+     },
+     {
+      "do": "light_off",
+      "target": "tube3",
+      "word": "out"
+     },
+     {
+      "do": "light_off",
+      "target": "tube4",
+      "word": "out"
+     }
+    ],
+    "subject": "felix",
+    "rim": [
+     "felix"
+    ],
+    "camera": {
+     "pos": [
+      3.0,
+      4.0,
+      2.0
+     ],
+     "target": [
+      0.2,
+      10.5,
+      1.8
+     ],
+     "lens": 30,
+     "fstop": 2.8
+    }
+   },
+   "sub": "11:58 PM, platform 4. Courier Felix Brandt waits with a suitcase full of diamonds. Then the lights go out.",
+   "dur": 9.293,
+   "words": [
+    [
+     "Eleven",
+     0.3
+    ],
+    [
+     "fifty-eight,",
+     0.725
+    ],
+    [
+     "platform",
+     1.45
+    ],
+    [
+     "four.",
+     2.075
+    ],
+    [
+     "Courier",
+     3.35
+    ],
+    [
+     "Felix",
+     3.8
+    ],
+    [
+     "Brandt",
+     4.225
+    ],
+    [
+     "waits",
+     4.65
+    ],
+    [
+     "with",
+     5.0
+    ],
+    [
+     "a",
+     5.125
+    ],
+    [
+     "suitcase",
+     5.275
+    ],
+    [
+     "full",
+     5.95
+    ],
+    [
+     "of",
+     6.15
+    ],
+    [
+     "diamonds.",
+     6.3
+    ],
+    [
+     "Then",
+     7.85
+    ],
+    [
+     "the",
+     8.1
+    ],
+    [
+     "lights",
+     8.25
+    ],
+    [
+     "go",
+     8.6
+    ],
+    [
+     "out.",
+     8.8
+    ]
+   ]
+  },
+  {
+   "shot": "c02",
+   "intent": "tension",
+   "anim": true,
+   "say": "Four seconds of darkness. When the lights return, Felix still has his suitcase.",
+   "keys": [
+    "Four seconds"
+   ],
+   "scene": {
+    "set": "station",
+    "set_args": {},
+    "surface": "tiles",
+    "atmos": {
+     "rain3d": [
+      -3.2,
+      12,
+      0,
+      1.6,
+      12,
+      5,
+      5000
+     ]
+    },
+    "props": [
+     {
+      "type": "suitcase",
+      "at": [
+       0.42,
+       10.75,
+       1.0
+      ],
+      "rot_z": 10,
+      "seed": 3,
+      "col": [
+       0.16,
+       0.03,
+       0.025
+      ]
+     },
+     {
+      "type": "puddle",
+      "at": [
+       -0.45,
+       8.5,
+       1.0
+      ],
+      "r": 0.16,
+      "sx": 1.0,
+      "sy": 1.8
+     },
+     {
+      "type": "puddle",
+      "at": [
+       -0.45,
+       10.6,
+       1.0
+      ],
+      "r": 0.16,
+      "sx": 1.0,
+      "sy": 1.8
+     },
+     {
+      "type": "puddle",
+      "at": [
+       -0.45,
+       12.8,
+       1.0
+      ],
+      "r": 0.16,
+      "sx": 1.0,
+      "sy": 1.8
+     }
+    ],
+    "actors": [
+     {
+      "id": "felix",
+      "look": "silhouette",
+      "at": [
+       0.1,
+       10.5
+      ],
+      "z": 1.0,
+      "face": -150,
+      "hat": true,
+      "coat": true,
+      "actions": [
+       {
+        "do": "look_down",
+        "word": "suitcase",
+        "dur": 1.6,
+        "hold": true
+       }
+      ]
+     }
+    ],
+    "events": [
+     {
+      "do": "light_off",
+      "target": "tube1",
+      "at": 0.0
+     },
+     {
+      "do": "light_off",
+      "target": "tube2",
+      "at": 0.0
+     },
+     {
+      "do": "light_off",
+      "target": "tube3",
+      "at": 0.0
+     },
+     {
+      "do": "light_off",
+      "target": "tube4",
+      "at": 0.0
+     },
+     {
+      "do": "light_on",
+      "target": "tube1",
+      "word": "return"
+     },
+     {
+      "do": "light_on",
+      "target": "tube2",
+      "word": "return"
+     },
+     {
+      "do": "light_on",
+      "target": "tube3",
+      "word": "return"
+     },
+     {
+      "do": "light_on",
+      "target": "tube4",
+      "word": "return"
+     }
+    ],
+    "subject": "felix",
+    "camera": {
+     "pos": [
+      -0.6,
+      15.5,
+      1.9
+     ],
+     "target": [
+      0.2,
+      10.5,
+      1.6
+     ],
+     "lens": 35,
+     "fstop": 2.8
+    }
+   },
+   "dur": 6.082,
+   "words": [
+    [
+     "Four",
+     0.2
+    ],
+    [
+     "seconds",
+     0.625
+    ],
+    [
+     "of",
+     1.0
+    ],
+    [
+     "darkness.",
+     1.175
+    ],
+    [
+     "When",
+     2.7
+    ],
+    [
+     "the",
+     2.825
+    ],
+    [
+     "lights",
+     2.95
+    ],
+    [
+     "return,",
+     3.275
+    ],
+    [
+     "Felix",
+     4.175
+    ],
+    [
+     "still",
+     4.55
+    ],
+    [
+     "has",
+     4.825
+    ],
+    [
+     "his",
+     5.025
+    ],
+    [
+     "suitcase.",
+     5.225
+    ]
+   ]
+  },
+  {
+   "shot": "c03",
+   "intent": "detail",
+   "anim": true,
+   "say": "Inside: old newspapers. The diamonds are gone.",
+   "keys": [
+    "old newspapers"
+   ],
+   "scene": {
+    "set": "station",
+    "set_args": {},
+    "surface": "tiles",
+    "atmos": {
+     "rain3d": [
+      -3.2,
+      12,
+      0,
+      1.6,
+      12,
+      5,
+      5000
+     ]
+    },
+    "props": [
+     {
+      "type": "suitcase",
+      "at": [
+       0.42,
+       10.75,
+       1.0
+      ],
+      "rot_z": 10,
+      "open": true,
+      "seed": 3,
+      "col": [
+       0.16,
+       0.03,
+       0.025
+      ]
+     }
+    ],
+    "actors": [
+     {
+      "id": "felix",
+      "look": "silhouette",
+      "at": [
+       0.45,
+       11.45
+      ],
+      "z": 1.0,
+      "face": 180,
+      "hat": true,
+      "coat": true,
+      "actions": [
+       {
+        "do": "crouch",
+        "at": 0.0,
+        "dur": 6.0,
+        "hold": true
+       }
+      ]
+     }
+    ],
+    "lights": [
+     {
+      "kind": "AREA",
+      "at": [
+       0.9,
+       10.2,
+       2.2
+      ],
+      "energy": 25,
+      "color": [
+       0.85,
+       0.92,
+       1.0
+      ],
+      "rot": [
+       30,
+       0,
+       30
+      ],
+      "size": 0.6,
+      "name": "case_key"
+     }
+    ],
+    "camera": {
+     "pos": [
+      1.2,
+      9.85,
+      2.0
+     ],
+     "target": [
+      0.42,
+      10.75,
+      1.1
+     ],
+     "lens": 32,
+     "fstop": 4.0
+    }
+   },
+   "dur": 4.456,
+   "words": [
+    [
+     "Inside:",
+     0.2
+    ],
+    [
+     "old",
+     0.9
+    ],
+    [
+     "newspapers.",
+     1.175
+    ],
+    [
+     "The",
+     2.85
+    ],
+    [
+     "diamonds",
+     3.025
+    ],
+    [
+     "are",
+     3.65
+    ],
+    [
+     "gone.",
+     3.825
+    ]
+   ]
+  },
+  {
+   "shot": "c04",
+   "intent": "establish",
+   "anim": true,
+   "say": "Detective Elias Voss arrives.",
+   "keys": [
+    "Elias Voss"
+   ],
+   "scene": {
+    "set": "station",
+    "set_args": {},
+    "surface": "tiles",
+    "atmos": {
+     "rain3d": [
+      -3.2,
+      12,
+      0,
+      1.6,
+      12,
+      5,
+      5000
+     ]
+    },
+    "props": [
+     {
+      "type": "suitcase",
+      "at": [
+       0.42,
+       10.75,
+       1.0
+      ],
+      "rot_z": 10,
+      "seed": 3,
+      "col": [
+       0.16,
+       0.03,
+       0.025
+      ]
+     },
+     {
+      "type": "suitcase",
+      "at": [
+       3.75,
+       14.9,
+       1.0
+      ],
+      "rot_z": 95,
+      "seed": 3,
+      "col": [
+       0.16,
+       0.03,
+       0.025
+      ]
+     },
+     {
+      "type": "puddle",
+      "at": [
+       3.75,
+       14.9,
+       1.0
+      ],
+      "r": 0.16,
+      "sx": 1.7,
+      "sy": 1.2
+     }
+    ],
+    "actors": [
+     {
+      "id": "elias",
+      "look": "elias",
+      "at": [
+       2.6,
+       19.5
+      ],
+      "z": 1.0,
+      "hat": true,
+      "coat": true,
+      "walk": {
+       "to": [
+        2.4,
+        13.0
+       ]
+      }
+     }
+    ],
+    "subject": "elias",
+    "follow": "elias",
+    "rim": [
+     "elias"
+    ],
+    "camera": {
+     "pos": [
+      2.4,
+      6.0,
+      1.9
+     ],
+     "target": [
+      2.5,
+      14.0,
+      1.6
+     ],
+     "lens": 32,
+     "fstop": 2.4
+    }
+   },
+   "dur": 2.413,
+   "words": [
+    [
+     "Detective",
+     0.2
+    ],
+    [
+     "Elias",
+     0.725
+    ],
+    [
+     "Voss",
+     1.175
+    ],
+    [
+     "arrives.",
+     1.55
+    ]
+   ]
+  },
+  {
+   "shot": "c05",
+   "intent": "statement",
+   "anim": true,
+   "say": "The guard, Paul Weber: the light switches are in my booth. I never touched them.",
+   "keys": [
+    "Paul Weber"
+   ],
+   "scene": {
+    "set": "control_room",
+    "set_args": {
+     "umbrella_wet": false
+    },
+    "surface": "tiles",
+    "actors": [
+     {
+      "id": "paul",
+      "look": "silhouette",
+      "at": [
+       -1.0,
+       1.0
+      ],
+      "face": 180,
+      "hat": true,
+      "coat": false,
+      "actions": [
+       {
+        "do": "point",
+        "word": "booth",
+        "dur": 1.3
+       },
+       {
+        "do": "head_shake",
+        "word": "never",
+        "dur": 1.3
+       }
+      ]
+     }
+    ],
+    "camera": {
+     "pos": [
+      -0.85,
+      -2.3,
+      1.62
+     ],
+     "target": [
+      -1.0,
+      1.0,
+      1.6
+     ],
+     "lens": 35,
+     "fstop": 2.4
+    }
+   },
+   "dur": 6.205,
+   "words": [
+    [
+     "The",
+     0.2
+    ],
+    [
+     "guard,",
+     0.375
+    ],
+    [
+     "Paul",
+     0.8
+    ],
+    [
+     "Weber:",
+     1.1
+    ],
+    [
+     "the",
+     1.825
+    ],
+    [
+     "light",
+     1.975
+    ],
+    [
+     "switches",
+     2.3
+    ],
+    [
+     "are",
+     2.875
+    ],
+    [
+     "in",
+     3.0
+    ],
+    [
+     "my",
+     3.125
+    ],
+    [
+     "booth.",
+     3.35
+    ],
+    [
+     "I",
+     4.625
+    ],
+    [
+     "never",
+     4.95
+    ],
+    [
+     "touched",
+     5.325
+    ],
+    [
+     "them.",
+     5.7
+    ]
+   ]
+  },
+  {
+   "shot": "c06",
+   "intent": "statement",
+   "anim": true,
+   "say": "The traveller, Ingrid Hale: I sat on my bench the whole time.",
+   "keys": [
+    "Ingrid Hale"
+   ],
+   "scene": {
+    "set": "station",
+    "set_args": {},
+    "surface": "tiles",
+    "atmos": {
+     "rain3d": [
+      -3.2,
+      12,
+      0,
+      1.6,
+      12,
+      5,
+      5000
+     ]
+    },
+    "props": [
+     {
+      "type": "suitcase",
+      "at": [
+       3.75,
+       14.9,
+       1.0
+      ],
+      "rot_z": 95,
+      "seed": 3,
+      "col": [
+       0.16,
+       0.03,
+       0.025
+      ]
+     },
+     {
+      "type": "puddle",
+      "at": [
+       3.75,
+       14.9,
+       1.0
+      ],
+      "r": 0.16,
+      "sx": 1.7,
+      "sy": 1.2
+     }
+    ],
+    "actors": [
+     {
+      "id": "ingrid",
+      "look": "silhouette",
+      "at": [
+       3.7,
+       16.7
+      ],
+      "z": 1.0,
+      "face": 153,
+      "hat": false,
+      "coat": true,
+      "actions": [
+       {
+        "do": "point",
+        "word": "bench",
+        "dur": 1.2
+       },
+       {
+        "do": "nod",
+        "word": "whole",
+        "dur": 1.2
+       }
+      ]
+     }
+    ],
+    "subject": "ingrid",
+    "rim": [
+     "ingrid"
+    ],
+    "camera": {
+     "pos": [
+      1.6,
+      12.6,
+      1.95
+     ],
+     "target": [
+      3.7,
+      16.5,
+      1.75
+     ],
+     "lens": 38,
+     "fstop": 2.8
+    }
+   },
+   "dur": 4.488,
+   "words": [
+    [
+     "The",
+     0.2
+    ],
+    [
+     "traveller,",
+     0.375
+    ],
+    [
+     "Ingrid",
+     1.05
+    ],
+    [
+     "Hale:",
+     1.525
+    ],
+    [
+     "I",
+     2.3
+    ],
+    [
+     "sat",
+     2.525
+    ],
+    [
+     "on",
+     2.75
+    ],
+    [
+     "my",
+     2.85
+    ],
+    [
+     "bench",
+     3.05
+    ],
+    [
+     "the",
+     3.4
+    ],
+    [
+     "whole",
+     3.55
+    ],
+    [
+     "time.",
+     3.825
+    ]
+   ]
+  },
+  {
+   "shot": "c07",
+   "intent": "suspect",
+   "anim": true,
+   "say": "The cleaner, Tom Carter: I was sweeping the far end. I only heard footsteps.",
+   "keys": [
+    "Tom Carter"
+   ],
+   "scene": {
+    "set": "station",
+    "set_args": {},
+    "surface": "tiles",
+    "atmos": {
+     "rain3d": [
+      -3.2,
+      12,
+      0,
+      1.6,
+      12,
+      5,
+      5000
+     ]
+    },
+    "actors": [
+     {
+      "id": "tom",
+      "look": "silhouette",
+      "at": [
+       1.2,
+       25.0
+      ],
+      "z": 1.0,
+      "hat": false,
+      "coat": false,
+      "walk": {
+       "to": [
+        1.4,
+        22.0
+       ],
+       "until": 0.6
+      },
+      "actions": [
+       {
+        "do": "look_right",
+        "word": "footsteps",
+        "dur": 1.5
+       }
+      ]
+     }
+    ],
+    "subject": "tom",
+    "rim": [
+     "tom"
+    ],
+    "camera": {
+     "pos": [
+      2.6,
+      16.8,
+      1.85
+     ],
+     "target": [
+      1.3,
+      23.0,
+      1.6
+     ],
+     "lens": 38,
+     "fstop": 2.8
+    }
+   },
+   "dur": 6.346,
+   "words": [
+    [
+     "The",
+     0.2
+    ],
+    [
+     "cleaner,",
+     0.375
+    ],
+    [
+     "Tom",
+     0.85
+    ],
+    [
+     "Carter:",
+     1.175
+    ],
+    [
+     "I",
+     2.0
+    ],
+    [
+     "was",
+     2.225
+    ],
+    [
+     "sweeping",
+     2.375
+    ],
+    [
+     "the",
+     2.775
+    ],
+    [
+     "far",
+     2.925
+    ],
+    [
+     "end.",
+     3.25
+    ],
+    [
+     "I",
+     4.55
+    ],
+    [
+     "only",
+     4.85
+    ],
+    [
+     "heard",
+     5.15
+    ],
+    [
+     "footsteps.",
+     5.45
+    ]
+   ]
+  },
+  {
+   "shot": "c08",
+   "intent": "reveal",
+   "anim": true,
+   "say": "Elias checks the platform edge. Soaking wet. The rain blows in.",
+   "keys": [
+    "Soaking wet"
+   ],
+   "scene": {
+    "set": "station",
+    "set_args": {},
+    "surface": "tiles",
+    "atmos": {
+     "rain3d": [
+      -3.2,
+      12,
+      0,
+      1.6,
+      12,
+      5,
+      5000
+     ]
+    },
+    "props": [
+     {
+      "type": "puddle",
+      "at": [
+       -0.45,
+       8.5,
+       1.0
+      ],
+      "r": 0.16,
+      "sx": 1.0,
+      "sy": 1.8
+     },
+     {
+      "type": "puddle",
+      "at": [
+       -0.45,
+       10.6,
+       1.0
+      ],
+      "r": 0.16,
+      "sx": 1.0,
+      "sy": 1.8
+     },
+     {
+      "type": "puddle",
+      "at": [
+       -0.45,
+       12.8,
+       1.0
+      ],
+      "r": 0.16,
+      "sx": 1.0,
+      "sy": 1.8
+     }
+    ],
+    "actors": [
+     {
+      "id": "elias",
+      "look": "elias",
+      "at": [
+       0.35,
+       11.8
+      ],
+      "z": 1.0,
+      "face": 110,
+      "hat": true,
+      "coat": true,
+      "actions": [
+       {
+        "do": "look_down",
+        "word": "edge",
+        "dur": 2.0,
+        "hold": true
+       }
+      ]
+     }
+    ],
+    "subject": "elias",
+    "rim": [
+     "elias"
+    ],
+    "camera": {
+     "pos": [
+      0.9,
+      14.2,
+      1.9
+     ],
+     "target": [
+      0.0,
+      11.6,
+      1.2
+     ],
+     "lens": 30,
+     "fstop": 2.8
+    }
+   },
+   "dur": 6.058,
+   "words": [
+    [
+     "Elias",
+     0.2
+    ],
+    [
+     "checks",
+     0.7
+    ],
+    [
+     "the",
+     0.975
+    ],
+    [
+     "platform",
+     1.1
+    ],
+    [
+     "edge.",
+     1.725
+    ],
+    [
+     "Soaking",
+     2.975
+    ],
+    [
+     "wet.",
+     3.4
+    ],
+    [
+     "The",
+     4.6
+    ],
+    [
+     "rain",
+     4.775
+    ],
+    [
+     "blows",
+     5.15
+    ],
+    [
+     "in.",
+     5.625
+    ]
+   ]
+  },
+  {
+   "shot": "c09",
+   "intent": "clue",
+   "anim": true,
+   "say": "Ingrid's suitcase stood under the dry roof. But underneath, it's wet.",
+   "keys": [
+    "underneath"
+   ],
+   "scene": {
+    "set": "station",
+    "set_args": {},
+    "surface": "tiles",
+    "atmos": {
+     "rain3d": [
+      -3.2,
+      12,
+      0,
+      1.6,
+      12,
+      5,
+      5000
+     ]
+    },
+    "props": [
+     {
+      "type": "suitcase",
+      "at": [
+       3.75,
+       14.9,
+       1.0
+      ],
+      "rot_z": 95,
+      "seed": 3,
+      "col": [
+       0.16,
+       0.03,
+       0.025
+      ]
+     },
+     {
+      "type": "puddle",
+      "at": [
+       3.75,
+       14.9,
+       1.0
+      ],
+      "r": 0.16,
+      "sx": 1.7,
+      "sy": 1.2
+     }
+    ],
+    "lights": [
+     {
+      "kind": "AREA",
+      "at": [
+       3.1,
+       13.9,
+       2.1
+      ],
+      "energy": 20,
+      "color": [
+       0.85,
+       0.92,
+       1.0
+      ],
+      "rot": [
+       40,
+       0,
+       -60
+      ],
+      "size": 0.6,
+      "name": "case_key"
+     }
+    ],
+    "camera": {
+     "pos": [
+      2.55,
+      13.1,
+      1.75
+     ],
+     "target": [
+      3.75,
+      14.9,
+      1.2
+     ],
+     "lens": 28,
+     "fstop": 4.0
+    }
+   },
+   "dur": 5.063,
+   "words": [
+    [
+     "Ingrid's",
+     0.2
+    ],
+    [
+     "suitcase",
+     0.725
+    ],
+    [
+     "stood",
+     1.3
+    ],
+    [
+     "under",
+     1.55
+    ],
+    [
+     "the",
+     1.725
+    ],
+    [
+     "dry",
+     1.875
+    ],
+    [
+     "roof.",
+     2.2
+    ],
+    [
+     "But",
+     3.45
+    ],
+    [
+     "underneath,",
+     3.6
+    ],
+    [
+     "it's",
+     4.275
+    ],
+    [
+     "wet.",
+     4.5
+    ]
+   ]
+  },
+  {
+   "shot": "c10",
+   "intent": "reveal",
+   "anim": true,
+   "say": "Someone on this platform swapped the cases in the dark.",
+   "keys": [
+    "swapped"
+   ],
+   "scene": {
+    "set": "station",
+    "set_args": {
+     "fog_density": 0.016
+    },
+    "surface": "tiles",
+    "atmos": {
+     "rain3d": [
+      -3.2,
+      12,
+      0,
+      1.6,
+      12,
+      5,
+      5000
+     ]
+    },
+    "props": [
+     {
+      "type": "suitcase",
+      "at": [
+       0.42,
+       10.75,
+       1.0
+      ],
+      "rot_z": 10,
+      "seed": 3,
+      "col": [
+       0.16,
+       0.03,
+       0.025
+      ]
+     },
+     {
+      "type": "suitcase",
+      "at": [
+       3.75,
+       14.9,
+       1.0
+      ],
+      "rot_z": 95,
+      "seed": 3,
+      "col": [
+       0.16,
+       0.03,
+       0.025
+      ]
+     },
+     {
+      "type": "puddle",
+      "at": [
+       3.75,
+       14.9,
+       1.0
+      ],
+      "r": 0.16,
+      "sx": 1.7,
+      "sy": 1.2
+     }
+    ],
+    "lights": [
+     {
+      "kind": "SPOT",
+      "at": [
+       1.4,
+       14.5,
+       3.6
+      ],
+      "energy": 7000,
+      "color": [
+       0.6,
+       0.75,
+       1.0
+      ],
+      "rot": [
+       -75,
+       0,
+       180
+      ],
+      "size": 0.3,
+      "spot": 40,
+      "name": "backlight"
+     }
+    ],
+    "actors": [
+     {
+      "id": "elias",
+      "look": "elias",
+      "at": [
+       1.3,
+       10.6
+      ],
+      "z": 1.0,
+      "hat": true,
+      "coat": true,
+      "head_down": 0.1,
+      "walk": {
+       "to": [
+        1.3,
+        9.4
+       ],
+       "until": 0.45
+      },
+      "actions": [
+       {
+        "do": "turn_to",
+        "word": "swapped",
+        "dur": 1.0,
+        "target": [
+         3.75,
+         14.9
+        ]
+       }
+      ]
+     }
+    ],
+    "subject": "elias",
+    "camera": {
+     "pos": [
+      1.3,
+      5.6,
+      1.55
+     ],
+     "target": [
+      1.3,
+      9.4,
+      2.6
+     ],
+     "lens": 35,
+     "fstop": 2.8
+    }
+   },
+   "dur": 3.449,
+   "words": [
+    [
+     "Someone",
+     0.2
+    ],
+    [
+     "on",
+     0.525
+    ],
+    [
+     "this",
+     0.65
+    ],
+    [
+     "platform",
+     0.825
+    ],
+    [
+     "swapped",
+     1.65
+    ],
+    [
+     "the",
+     2.0
+    ],
+    [
+     "cases",
+     2.15
+    ],
+    [
+     "in",
+     2.6
+    ],
+    [
+     "the",
+     2.675
+    ],
+    [
+     "dark.",
+     2.825
+    ]
+   ]
+  },
+  {
+   "shot": "c11",
+   "intent": "question",
+   "anim": true,
+   "say": "Who did it? Paul, Ingrid, or Tom? Watch the suitcase.",
+   "keys": [],
+   "scene": {
+    "set": "station",
+    "set_args": {
+     "fog_density": 0.016
+    },
+    "surface": "tiles",
+    "atmos": {
+     "rain3d": [
+      -3.2,
+      12,
+      0,
+      1.6,
+      12,
+      5,
+      5000
+     ]
+    },
+    "props": [
+     {
+      "type": "suitcase",
+      "at": [
+       3.75,
+       14.9,
+       1.0
+      ],
+      "rot_z": 95,
+      "seed": 3,
+      "col": [
+       0.16,
+       0.03,
+       0.025
+      ]
+     },
+     {
+      "type": "puddle",
+      "at": [
+       3.75,
+       14.9,
+       1.0
+      ],
+      "r": 0.16,
+      "sx": 1.7,
+      "sy": 1.2
+     }
+    ],
+    "events": [
+     {
+      "do": "flicker",
+      "target": "tube3",
+      "word": "suitcase",
+      "dur": 1.2
+     }
+    ],
+    "camera": {
+     "pos": [
+      2.3,
+      8.0,
+      2.0
+     ],
+     "target": [
+      4.0,
+      15.5,
+      1.3
+     ],
+     "lens": 28,
+     "fstop": 8.0
+    }
+   },
+   "dur": 6.146,
+   "words": [
+    [
+     "Who",
+     0.2
+    ],
+    [
+     "did",
+     0.475
+    ],
+    [
+     "it?",
+     0.75
+    ],
+    [
+     "Paul,",
+     1.8
+    ],
+    [
+     "Ingrid,",
+     2.2
+    ],
+    [
+     "or",
+     2.725
+    ],
+    [
+     "Tom?",
+     2.9
+    ],
+    [
+     "Watch",
+     4.25
+    ],
+    [
+     "the",
+     4.575
+    ],
+    [
+     "suitcase.",
+     4.775
+    ]
+   ]
+  }
+ ]
+}

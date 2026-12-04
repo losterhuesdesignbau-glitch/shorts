@@ -61,6 +61,18 @@ def _prop(p):
         filt = S.mat('cigf', **{'Base Color': (0.55, 0.33, 0.15, 1), 'Roughness': 0.6})
         S.cyl((at[0], at[1], at[2] + 0.004), 0.0045, 0.06, paper, 12, rot=(0, S.math.radians(90), rz))
         S.cyl((at[0] + 0.035 * S.math.cos(rz), at[1] + 0.035 * S.math.sin(rz), at[2] + 0.004), 0.0047, 0.022, filt, 12, rot=(0, S.math.radians(90), rz))
+    elif t == 'suitcase':   # Koffer; open=True: Deckel auf, innen alte Zeitungen
+        rnd = S.random.Random(p.get('seed', 1)); col = tuple(p.get('col', (0.12, 0.07, 0.04)))
+        if not p.get('open'): S.suitcase(at, rnd, p.get('rot_z', 0), col)
+        else:
+            rz = S.math.radians(p.get('rot_z', 0)); m = S._rmat('suitcase', col, 0.45, 0.0, 0.3, (20, 0.3, 0.004))
+            b = S.cube((at[0], at[1], at[2] + 0.06), (0.25, 0.35, 0.06), m, 'case_open'); b.rotation_euler.z = rz
+            paper = S.bump_noise(S.mat('oldpaper', **{'Base Color': (0.42, 0.4, 0.34, 1), 'Roughness': 0.9}), 12, 0.9, 0.01)
+            for k in range(4):
+                o = S.cube((at[0] + rnd.uniform(-0.08, 0.08), at[1] + rnd.uniform(-0.12, 0.12), at[2] + 0.115 + k * 0.006), (0.18, 0.26, 0.003), paper)
+                o.rotation_euler = (rnd.uniform(-0.08, 0.08), rnd.uniform(-0.08, 0.08), rz + rnd.uniform(-0.3, 0.3))
+            lid = S.cube((at[0] - 0.25 * S.math.cos(rz) - 0.03, at[1] - 0.25 * S.math.sin(rz), at[2] + 0.3), (0.012, 0.35, 0.25), m)
+            lid.rotation_euler = (0, S.math.radians(-12), rz)
     elif t == 'umbrella_wet': pass   # im control_room enthalten
     else: print('unbekanntes Requisit', t, flush=True)
 

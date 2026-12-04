@@ -954,7 +954,8 @@ def station(mm, flicker_off=(), fog_density=0.012, train_lights=True):
         cyl((1.8, y, 2.15), 0.09, 4.3, mm.iron, 16)
         cube((1.8, y, 4.15), (0.08, 0.6, 0.12), mm.iron)
         on = k not in flicker_off
-        t = cube((1.0, y + 2.7, 4.05), (0.05, 0.75, 0.03), tube if on else mm.glass, 'tube')
+        tube_k = mat(f'tube{k}_lantern', **{'Base Color': (1, 1, 1, 1), 'Emission Color': (0.82, 0.92, 1.0, 1), 'Emission Strength': 22})
+        t = cube((1.0, y + 2.7, 4.05), (0.05, 0.75, 0.03), tube_k if on else mm.glass, 'tube')
         if on:
             light('AREA', (1.0, y + 2.7, 3.98), 140, (0.82, 0.92, 1.0), rot=(0, 0, 0), size=1.2, name=f'tube{k}')
         if k % 3 == 1:   # Plakate an der Wand
@@ -1579,6 +1580,13 @@ def suitcase(loc, rnd, rot_z=0, col=None):
     w, d, h = rnd.uniform(0.42, 0.55), 0.2, rnd.uniform(0.55, 0.7)
     o = cube((loc[0], loc[1], loc[2] + h / 2), (d / 2, w / 2, h / 2), m, 'suitcase'); o.rotation_euler.z = math.radians(rot_z)
     hd = cube((loc[0], loc[1], loc[2] + h + 0.03), (0.015, 0.08, 0.02), _rmat('handle', (0.02, 0.02, 0.02), 0.4, 0.8)); hd.rotation_euler.z = o.rotation_euler.z
+    strap = _rmat('strap', (0.03, 0.022, 0.015), 0.5)
+    for dy in (-w * 0.28, w * 0.28):   # Lederriemen + Metallecken, damit er als Koffer lesbar ist
+        off = Vector((0, dy, 0)); off.rotate(Matrix.Rotation(o.rotation_euler.z, 3, 'Z'))
+        st = cube((loc[0] + off.x, loc[1] + off.y, loc[2] + h / 2), (d / 2 + 0.006, 0.025, h / 2 + 0.006), strap); st.rotation_euler.z = o.rotation_euler.z
+    rim = _rmat('rim', (0.5, 0.45, 0.3), 0.3, 1.0)
+    for dz in (0.01, h - 0.01):
+        rr = cube((loc[0], loc[1], loc[2] + dz), (d / 2 + 0.004, w / 2 + 0.004, 0.012), rim); rr.rotation_euler.z = o.rotation_euler.z
 
 
 def vending_machine(loc, rot_z=0, col=(0.6, 0.85, 1.0)):
@@ -1664,7 +1672,7 @@ def dress_station(mm, seed=4):
     for y in (5.0, 18.5): _lift(1.0, vending_machine, (4.25, y, 0), 0)
     for y in (2.6, 10.6, 22.8):
         for k in range(rnd.randint(1, 2)): _lift(1.0, suitcase, (4.2 - k * 0.25, y + k * 0.5, 0), rnd, rnd.uniform(-20, 20))
-    for y in (8.4, 15.5, 24.0): _lift(1.0, cardboard, (4.3, y), rnd)
+    for y in (8.4, 12.0, 24.0): _lift(1.0, cardboard, (4.3, y), rnd)
     for k in range(12):
         yy = rnd.uniform(-3, 30)
         if all(abs(yy - (-4 + j * 5.5 + 2.7)) > 0.8 for j in range(9)): poster((4.585, yy, rnd.uniform(1.6, 2.6)), 0, rnd, 0.6, 0.85)
