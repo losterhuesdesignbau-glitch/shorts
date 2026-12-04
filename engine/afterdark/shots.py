@@ -115,16 +115,36 @@ def run(SHOTS_):
         if sid in durs and 'n' in inspect.signature(SHOTS_[sid]).parameters:
             n = math.ceil(durs[sid] * FPS_ANIM) + 1
             info = SHOTS_[sid](n) or {}
-            if info and case is not None:   # Kino-Regie: Kamerafahrt, Schärfe, Gegenlicht
+            if info and case is not None:   # Kino-Regie: Kamerafahrt, Schärfe, Gegenlicht – mit Schnitten innerhalb der Szene
                 import director
-                d = director.for_shot(case, sid); cam = S.bpy.context.scene.camera
-                S.direct(cam, d['move'], n, info['target'], d['strength'], d['handheld'], follow=info.get('follow'), seed=len(sid) + n)
-                if d['focus'] == 'rack' and info.get('rack'):
-                    S.rack_focus(cam, max(1, int(n * 0.25)), max(2, int(n * 0.6)), *info['rack'])
-                elif d['focus'] == 'subject' and info.get('subject') is not None:
-                    S.focus_on(cam, S.head_target(info['subject']))
+                from mathutils import Vector
+                d = director.for_shot(case, sid); cam0 = S.bpy.context.scene.camera
+                first = case['shots'][0]['shot'] == sid
+                spec_cov = next((x.get('coverage', True) for x in case['shots'] if x['shot'] == sid), True)
+                segs = director.coverage(n, FPS_ANIM, first) if (spec_cov and d['move'] != 'hold') else [(0.0, 1.0, 'base')]
+                tgt = Vector(info['target']); base = cam0.location.copy()
+                head = S.head_target(info['subject']) if info.get('subject') is not None else None
+                for k, (u0, u1, kind) in enumerate(segs):
+                    fa = 1 + int(round(u0 * (n - 1))); fb = n if k == len(segs) - 1 else int(round(u1 * (n - 1)))
+                    frac, lat, lensf, mv = director.VARIANT[kind]
+                    S.bpy.context.scene.frame_set(fa if info.get('follow') else (fa + fb) // 2); S.bpy.context.view_layer.update()
+                    aim = (head.matrix_world.translation.copy() if head else tgt)
+                    if kind == 'base':
+                        cam = cam0
+                    else:
+                        fwd = (aim - base); side = fwd.normalized().cross(Vector((0, 0, 1))).normalized()
+                        pos = base + fwd * frac + side * lat
+                        cam = S.camera(tuple(pos), tuple(aim), lens=cam0.data.lens * lensf, fstop=cam0.data.dof.aperture_fstop if cam0.data.dof.use_dof else None, active=False)
+                    move = d['move'] if (kind == 'base' or not mv) else ('track' if info.get('follow') else mv)
+                    S.direct(cam, move, n, info['target'] if kind == 'base' else tuple(aim),
+                             d['strength'] * (1.6 if first and k == 0 else 1.0), d['handheld'], follow=info.get('follow'), seed=len(sid) + n + k, f_start=fa, f_end=fb)
+                    if d['focus'] == 'rack' and info.get('rack') and kind in ('base', 'close'):
+                        S.rack_focus(cam, fa + int((fb - fa) * 0.2), fa + int((fb - fa) * 0.7), *info['rack'])
+                    elif head is not None and cam.data.dof.use_dof:
+                        S.focus_on(cam, head)
+                    S.CAMSEG.append((fa, fb, cam))
                 for r_ in info.get('rim', []):
-                    S.rim_light(r_, cam, energy=info.get('rim_energy', 70))
+                    S.rim_light(r_, cam0, energy=info.get('rim_energy', 70))
             meta = {'fps': FPS_ANIM, 'frames': n, 'steps': list(S.STEPS), 'surface': info.get('surface', 'concrete') if info else 'concrete'}
             (out / sid).mkdir(parents=True, exist_ok=True)
             (out / sid / 'meta.json').write_text(json.dumps(meta))

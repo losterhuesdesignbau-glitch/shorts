@@ -60,7 +60,7 @@ def timing(case):
         need = sum(len(c) / SR + gap for c in clips[:-1]) + 0.6
         if 51.5 <= need <= 54.5: break
         ls = max(0.85, min(1.08, ls * 53.5 / need)); print(f'Sprechtempo: {1 / ls:.2f}x', flush=True)
-    starts, t = [], 0.6
+    starts, t = [], (0.25 if case.get('hook') else 0.6)
     for c in clips:
         starts.append(t); t += len(c) / SR + gap
     q_at = starts[-1]
@@ -164,20 +164,46 @@ def write_wav(path, y):
 
 
 def step_sound(rng, surface='concrete', loud=1.0):
-    """Schritt: Absatz (dumpfer Schlag) + Schaben + bei Nässe ein kleines Platschen."""
+    """Realistischer Schritt (Lederschuh): Ferse (Klick + dumpfer Körper) und ~90 ms später Abrollen/Spitze,
+    Oberfläche färbt den Klang (nasser Asphalt platscht, Marmor/Fliesen klicken hell, Holz klingt hohl/knarzt), plus Raumhall."""
     from scipy.signal import butter, lfilter
-    k = np.arange(int(0.22 * SR)); y = np.zeros(len(k))
-    heel = np.sin(2 * np.pi * rng.uniform(90, 140) * k / SR) * np.exp(-k / (0.018 * SR))
-    b, a = butter(2, [1800 / (SR / 2), 6000 / (SR / 2)], 'band')
-    scuff = lfilter(b, a, rng.standard_normal(len(k))) * np.exp(-k / (0.035 * SR)) * 0.5
-    y += heel * 0.9 + scuff
-    if surface in ('concrete', 'cobble'):   # nass
-        b, a = butter(2, 2500 / (SR / 2), 'high')
-        sp = lfilter(b, a, rng.standard_normal(len(k))) * np.exp(-np.maximum(0, k - 0.02 * SR) / (0.05 * SR)) * (k > 0.02 * SR) * 0.35
-        y += sp
-    if surface == 'tiles':
-        y += np.sin(2 * np.pi * 2400 * k / SR) * np.exp(-k / (0.006 * SR)) * 0.25
-    return y / (np.abs(y).max() + 1e-9) * loud
+    L = int(0.45 * SR); y = np.zeros(L); k = np.arange(L)
+
+    def burst(t0, f_lo, f_hi, dec, amp):
+        b, a = butter(2, [f_lo / (SR / 2), min(0.99, f_hi / (SR / 2))], 'band')
+        nz = lfilter(b, a, rng.standard_normal(L)); i0 = int(t0 * SR)
+        env = np.zeros(L); env[i0:] = np.exp(-(k[:L - i0]) / (dec * SR)); return nz * env * amp
+
+    def body(t0, f, dec, amp):
+        i0 = int(t0 * SR); out = np.zeros(L); kk = k[:L - i0]
+        out[i0:] = np.sin(2 * np.pi * f * kk / SR) * np.exp(-kk / (dec * SR)) * amp; return out
+
+    roll = rng.uniform(0.075, 0.11)
+    if surface in ('marble', 'tiles'):
+        y += burst(0, 1500, 9000, 0.006, 1.0) + body(0, rng.uniform(140, 190), 0.025, 0.5)
+        y += burst(roll, 2500, 10000, 0.004, 0.45) + burst(roll, 400, 2000, 0.03, 0.25)
+    elif surface in ('wood', 'carpet'):
+        soft = 0.35 if surface == 'carpet' else 1.0
+        y += burst(0, 200, 2500, 0.012, 0.8 * soft) + body(0, rng.uniform(95, 130), 0.06, 0.9 * soft)
+        y += burst(roll, 300, 3000, 0.02, 0.35 * soft)
+        if surface == 'wood' and rng.random() < 0.25:   # Dielen knarzen ab und zu
+            t = np.arange(int(0.18 * SR)); cr = np.sin(2 * np.pi * (380 + 120 * np.sin(t / SR * 30)) * t / SR) * np.exp(-t / (0.06 * SR)) * 0.15
+            i0 = int(0.12 * SR); y[i0:i0 + len(cr)] += cr[:L - i0]
+    else:   # nasser Stein/Asphalt draußen
+        y += burst(0, 800, 7000, 0.01, 0.9) + body(0, rng.uniform(70, 100), 0.04, 0.7)
+        y += burst(roll, 1500, 9000, 0.05, 0.4)                        # Platschen beim Abrollen
+        y += burst(roll + 0.02, 3000, 11000, 0.09, 0.18)
+    y /= (np.abs(y).max() + 1e-9)
+    return y * loud
+
+
+def reverb(y, seconds=0.9, mix=0.25, seed=3):
+    """Einfacher Raumhall (abklingendes Rauschen als Impulsantwort)."""
+    from scipy.signal import fftconvolve
+    rng = np.random.default_rng(seed); n = int(seconds * SR)
+    ir = rng.standard_normal(n) * np.exp(-np.arange(n) / (seconds * SR / 6)); ir[:int(0.012 * SR)] = 0; ir /= np.abs(ir).sum() ** 0.5 * 8
+    wet = fftconvolve(y, ir)[:len(y)]
+    return y * (1 - mix) + wet * mix * 3
 
 
 def pan(y, p):
@@ -208,7 +234,7 @@ def ass_time(t):
     return f'{int(t // 3600)}:{int(t % 3600 // 60):02d}:{t % 60:05.2f}'
 
 
-def subtitles(path, segs, brand, question, cctv=()):
+def subtitles(path, segs, brand, question, cctv=(), hook=None):
     hl = '{\\c&H6FA8C8&}'   # Bernstein für Schlüsselwörter (BGR)
     hdr = f"""[Script Info]
 ScriptType: v4.00+
@@ -221,6 +247,7 @@ Style: Sub,Inter Medium,50,&H58D6DCE0,&H00FFFFFF,&H00101010,&HB4000000,0,0,0,0,1
 Style: Brand,Inter SemiBold,40,&H00E4EDF2,&H00FFFFFF,&H00000000,&H00000000,0,0,0,0,100,100,9,0,1,0,2,8,60,60,150,1
 Style: Case,Inter Medium,30,&H0099A3AA,&H00FFFFFF,&H00000000,&H00000000,0,0,0,0,100,100,6,0,1,0,2,8,60,60,205,1
 Style: Cam,DejaVu Sans Mono,34,&H00E8E8E8,&H00FFFFFF,&H00000000,&H00000000,0,0,0,0,100,100,1,0,1,0,1,7,70,70,330,1
+Style: Hook,Inter Display Bold,86,&H00F4F4F4,&H00FFFFFF,&H00000000,&H78000000,0,0,0,0,100,100,1.5,0,1,0,6,5,70,70,0,1
 Style: Q,Inter Display Bold,92,&H00F2F2F2,&H00FFFFFF,&H00000000,&H64000000,0,0,0,0,100,100,1,0,1,0,4,5,80,80,0,1
 Style: Q2,Inter SemiBold,52,&H00E4EDF2,&H00FFFFFF,&H00000000,&H64000000,0,0,0,0,100,100,1,0,1,0,3,5,80,80,0,1
 
@@ -229,8 +256,11 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 """
     ev = []
     b0, b1 = brand
-    ev.append(f'Dialogue: 0,{ass_time(0)},{ass_time(3.2)},Brand,,0,0,0,,{{\\fad(200,400)}}AFTER DARK')
-    ev.append(f'Dialogue: 0,{ass_time(0)},{ass_time(3.2)},Case,,0,0,0,,{{\\fad(200,400)}}THE CASE FILES  ·  {b1}')
+    b0t = 2.1 if hook else 0.0
+    if hook:   # Hook: großer Satz sofort im Bild (0–2 s), kommt mit einem Ruck
+        ev.append(f'Dialogue: 3,{ass_time(0)},{ass_time(2.1)},Hook,,0,0,0,,{{\\pos({W // 2},{H // 2 - 260})\\fscx118\\fscy118\\t(0,180,\\fscx100\\fscy100)\\fad(0,250)}}{hook}')
+    ev.append(f'Dialogue: 0,{ass_time(b0t)},{ass_time(b0t + 3.0)},Brand,,0,0,0,,{{\\fad(200,400)}}AFTER DARK')
+    ev.append(f'Dialogue: 0,{ass_time(b0t)},{ass_time(b0t + 3.0)},Case,,0,0,0,,{{\\fad(200,400)}}THE CASE FILES  ·  {b1}')
     for t0, t1, txt, keys in segs:
         for k in keys:
             txt = txt.replace(k, hl + k + '{\\c&HD6DCE0&}')
@@ -292,8 +322,10 @@ def main(case_path, png_dir, out):
         for ev in meta.get('steps', []):
             t = cuts[i] + (ev['frame'] - 1) / meta.get('fps', 30)
             if t >= cuts[i + 1]: continue
-            loud = 0.9 if ev['who'].startswith('elias') else 0.55
-            y = step_sound(rng, 'tiles' if s.get('indoor') else meta.get('surface', 'concrete'), loud)
+            loud = 1.0 if ev['who'].startswith('elias') else 0.7
+            surf = s.get('surface') or case.get('surface') or meta.get('surface') or ('wood' if s.get('indoor') else 'concrete')
+            if surf == 'concrete' and s.get('indoor') and not s.get('surface'): surf = 'wood'
+            y = step_sound(rng, surf, loud)
             j = int(t * SR); st = pan(y, rng.uniform(-0.25, 0.25))[:, :n - j]
             steps[:, j:j + st.shape[1]] += st; n_steps += 1
     rumble = np.zeros(n)
@@ -302,7 +334,14 @@ def main(case_path, png_dir, out):
         env_t = np.clip((np.arange(n) / SR - (q_at - 8)) / 8, 0, 1); rumble = rm * env_t * 0.25
     rain_mix = lambda r: r * np.where(after, 0.025, 0.06) * (1 - indoor) + lfilter(b, a, r) * 0 + rain_in * 0.05 * indoor
     dry = vo * 0.95 + mus * 0.30 * duck + ticks * 0.25 + hum * indoor + rumble
-    mix = np.stack([dry + rain_mix(rainL), dry + rain_mix(rainR)]) + steps * 0.35 * (1 - 0.3 * after)
+    steps = np.stack([reverb(steps[0], 1.1 if case.get('indoor_hall') else 0.6, 0.3), reverb(steps[1], 1.1 if case.get('indoor_hall') else 0.6, 0.3, seed=5)])
+    hook_fx = np.zeros(n)
+    if case.get('hook'):   # Aufmerksamkeit in den ersten 2 s: tiefer Schlag + Zischen
+        t = np.arange(int(1.6 * SR)); boom = np.sin(2 * np.pi * (55 - 20 * t / len(t)) * t / SR) * np.exp(-t / (0.35 * SR))
+        hit = rng.standard_normal(len(t)) * np.exp(-t / (0.05 * SR)) * 0.4
+        hook_fx[int(0.05 * SR):int(0.05 * SR) + len(t)] = (boom + hit)[:n]
+    dry = dry + hook_fx * 0.55
+    mix = np.stack([dry + rain_mix(rainL), dry + rain_mix(rainR)]) + steps * 0.6 * (1 - 0.3 * after)
     mix = mix / max(1.0, np.abs(mix).max() / 0.95)
     write_wav(work / 'mix.wav', mix)
     print(f'Ton: Stereo, {n_steps} Schritte synchron, Regen innen/außen, Raumton', flush=True)
@@ -391,14 +430,14 @@ def main(case_path, png_dir, out):
             segs.append((t0, t1 + 0.05, ptxt, s.get('keys', []))); t0 = t1
     q = case['question']
     cct = [(cuts[i], cuts[i + 1], s['cctv']) for i, s in enumerate(lines) if s.get('cctv')]
-    subtitles(work / 'subs.ass', segs, ('AFTER DARK', case['case_no']), (q_at, q['l1'], q['l2'], q['l3']), cct)
+    subtitles(work / 'subs.ass', segs, ('AFTER DARK', case['case_no']), (q_at, q['l1'], q['l2'], q['l3']), cct, case.get('hook'))
     grade = (case.get('grade') or
              "colorbalance=rs=-0.03:gs=-0.005:bs=0.045:rm=0.0:bm=0.01:rh=0.045:gh=0.012:bh=-0.035,"
              "curves=master='0/0.012 0.3/0.265 0.7/0.72 1/0.955',eq=saturation=0.9")
     vf = (f"[0:v]format=gbrp,split[m][h];[h]colorlevels=rimin=0.72:gimin=0.72:bimin=0.72,gblur=sigma=22[hb];"
           f"[m][hb]blend=all_mode=screen:all_opacity=0.2,format=yuv420p,{grade},"
           f"vignette=PI/5.5,noise=alls=4:allf=t,"
-          f"fade=t=in:st=0:d=0.6,"
+          f"fade=t=in:st=0:d={0.12 if case.get('hook') else 0.6},"
           f"drawbox=x=0:y=0:w=iw:h=ih:color=black@0.55:t=fill:enable='gte(t,{q_at:.2f})',"
           f"subtitles={work / 'subs.ass'}:fontsdir={FONT_DIR}[v]")
     subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', str(work / 'video.mp4'),

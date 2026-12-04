@@ -13,13 +13,14 @@ import bmesh
 from mathutils import Vector, Matrix, Quaternion
 
 ASSETS = Path(__file__).parent / 'assets'
+CAMSEG = []     # [(f0, f1, Kamera)] – Schnitte zwischen Kameras innerhalb einer Szene
 STEPS = []      # Schritt-Ereignisse der aktuellen Szene (für synchrone Schrittgeräusche)
 RAIN3D = []     # 3D-Regen-Objekte, die pro Frame fallen
 
 
 # ---------------------------------------------------------------- Grundlagen
 def reset():
-    STEPS.clear(); RAIN3D.clear()
+    STEPS.clear(); RAIN3D.clear(); CAMSEG.clear()
     bpy.ops.wm.read_factory_settings(use_empty=True)
     return bpy.context.scene
 
@@ -279,7 +280,7 @@ def human(name, loc, face_deg=0.0, look='elias', hat=True, coat=True, umbrella=F
         if arms == 'umbrella' and s == 'R':
             _aim(rig, f'upperarm01.{s}', (0.25 * sx, -0.35, -1)); _aim(rig, f'lowerarm01.{s}', (0.1 * sx, -1, 0.35))
         else:
-            _aim(rig, f'upperarm01.{s}', (0.13 * sx, 0.06, -1)); _aim(rig, f'lowerarm01.{s}', (0.05 * sx, -0.25, -1))
+            _aim(rig, f'upperarm01.{s}', (0.2 * sx, 0.04, -1)); _aim(rig, f'lowerarm01.{s}', (0.12 * sx, -0.28, -1))
     _aim(rig, 'head', (0, -head_down, 1))
     relax_hands(rig)
     bpy.ops.object.mode_set(mode='OBJECT')
@@ -305,9 +306,9 @@ def human(name, loc, face_deg=0.0, look='elias', hat=True, coat=True, umbrella=F
         p.modifiers.move(len(p.modifiers) - 1, 0)
     extra = []
     if coat:   # langer Mantelschoß vom Becken bis unters Knie (gerade, leicht ausgestellt)
-        bpy.ops.mesh.primitive_cone_add(vertices=48, radius1=0.235, radius2=0.205, depth=z_hip - z_knee + 0.2, end_fill_type='NOTHING',
+        bpy.ops.mesh.primitive_cone_add(vertices=48, radius1=0.33, radius2=0.215, depth=z_hip - z_knee + 0.2, end_fill_type='NOTHING',
                                         location=(0, 0.01, (z_hip + z_knee) / 2 - 0.08))
-        sk = bpy.context.object; sk.scale = (1.0, 0.66, 1); bpy.ops.object.transform_apply(scale=True); assign(sk, wool)
+        sk = bpy.context.object; sk.scale = (1.0, 0.72, 1); bpy.ops.object.transform_apply(location=False, rotation=False, scale=True); assign(sk, wool)
         bm = bmesh.new(); bm.from_mesh(sk.data)
         vert_edges = [e for e in bm.edges if abs(e.verts[0].co.z - e.verts[1].co.z) > 0.05]
         bmesh.ops.subdivide_edges(bm, edges=vert_edges, cuts=8, use_grid_fill=False)
@@ -491,10 +492,11 @@ def wall_with_opening(mm, kind='window', glass='frosted', interior=(1.0, 0.62, 0
 
 
 # ---------------------------------------------------------------- Kamera / Render
-def camera(loc, target, lens=35, fstop=2.0, focus=None):
+def camera(loc, target, lens=35, fstop=2.0, focus=None, active=True):
     cam = bpy.data.cameras.new('cam'); cam.lens = lens; cam.dof.use_dof = fstop is not None
     if fstop: cam.dof.aperture_fstop = fstop
-    co = link(bpy.data.objects.new('cam', cam)); bpy.context.scene.camera = co
+    co = link(bpy.data.objects.new('cam', cam))
+    if active: bpy.context.scene.camera = co
     co.location = loc; t = Vector(target)
     co.rotation_euler = (t - co.location).to_track_quat('-Z', 'Y').to_euler()
     cam.dof.focus_distance = (Vector(focus) - co.location).length if focus else (t - co.location).length
@@ -638,6 +640,8 @@ def anim_render(out_dir, f0, f1, fps=15, pct=75, spp=20, exposure=0.0):
             step = 9.0 / fps; z0 = -((f * step) % r_['period'])
             for df in (-1, 0, 1):
                 r_.location.z = z0 - df * step; r_.keyframe_insert('location', index=2, frame=f + df)
+        for a_, b_, c_ in CAMSEG:   # aktive Kamera für diesen Frame (harter Schnitt)
+            if a_ <= f <= b_: sc.camera = c_
         sc.frame_set(f)
         render(out_dir / f'{f:04d}.png', pct, spp, exposure)
 
@@ -869,7 +873,7 @@ def rack_focus(cam_obj, f0, f1, a, b):
         cam_obj.data.keyframe_insert('dof.focus_distance', frame=f)
 
 
-def direct(cam_obj, move, n, target, strength=1.0, handheld=0.0, follow=None, seed=1.0):
+def direct(cam_obj, move, n, target, strength=1.0, handheld=0.0, follow=None, seed=1.0, f_start=1, f_end=None):
     """Kamerabewegung um die Grundeinstellung (aktuelle Kameraposition/-blick):
     push_in (langsam ran), pull_out, dolly_left/right (seitlich), crane_up/down (steigen/sinken mit Neigung),
     orbit_left/right (Bogen um das Ziel), track (folgt 'follow' parallel), hold (fast still, atmet).
@@ -877,9 +881,12 @@ def direct(cam_obj, move, n, target, strength=1.0, handheld=0.0, follow=None, se
     base = cam_obj.location.copy(); tgt = Vector(target)
     fwd = (tgt - base); dist = fwd.length; fwd.normalize()
     side = fwd.cross(Vector((0, 0, 1))).normalized(); up = side.cross(fwd).normalized()
+    f_end = f_end or n
+    if follow:
+        bpy.context.scene.frame_set(f_start)
     follow_start = follow.matrix_world.translation.copy() if follow else None
-    for f in range(1, n + 1):
-        u = _ease((f - 1) / max(1, n - 1)) if move != 'track' else (f - 1) / max(1, n - 1)
+    for f in range(f_start, f_end + 1):
+        u = (f - f_start) / max(1, f_end - f_start); u = _ease(u) if move != 'track' else u
         k = strength; pos = base.copy(); look = tgt.copy()
         if move == 'push_in': pos = base + fwd * dist * 0.16 * k * u
         elif move == 'pull_out': pos = base - fwd * dist * 0.14 * k * u

@@ -9,6 +9,16 @@ Mii Town (`engine/roblox`) ist archiviert, nicht gelöscht. **Uploads sind pausi
 - Englisch, Erzähler `kokoro:am_michael` (natürlich, ohne Verfremdung), Untertitel dezent.
 - Exakt 60 s, Frage ab ~54 s, Täter wird **nicht** verraten. Ende: „WHO DID IT? A · B · C – Watch the …“.
 
+## Lukas-Feedback 04.12. (gilt ab jetzt)
+- **Hook in den ersten 2 s:** Feld `"hook"` im Fall (kurzer, harter Satz in GROSSBUCHSTABEN, z. B. `"THE DOOR WAS LOCKED FROM THE INSIDE."`).
+  Erscheint sofort groß im Bild mit tiefem Schlag; Stimme startet nach 0,25 s; erste Szene = stärkstes Bild (Intent `hook`).
+- **Viele Kamerawechsel:** passiert automatisch – jede Szene wird in Einstellungen à ~2 s zerlegt (eng/Grund/nah/seitlich).
+  Pro Szene abschaltbar mit `"coverage": false` (z. B. Überwachungsbild). Kameras nicht durch Wände: Grundkamera so setzen,
+  dass zwischen Kamera und Ziel nichts steht (die Zusatzkameras liegen auf dieser Linie bzw. 0,55 m seitlich).
+- **Schritte:** `"surface"` je Szene oder im Fall setzen: `concrete` (nass, draußen), `marble`/`tiles` (Villa/Bahnhof innen),
+  `wood`, `carpet` (Hotelflur). Großer Hall: Fall-Feld `"indoor_hall": true`.
+- Stimme bleibt `kokoro:am_michael`. Mantel unten weiter, Arme etwas vom Körper (Hände nicht im Mantel).
+
 ## Fall schreiben (nur JSON, kein Python nötig)
 Datei `cases/case_NNN_en.json`. Felder wie `case_002_en.json`, Szenen aber als `scene`-JSON (unten) statt Python.
 
