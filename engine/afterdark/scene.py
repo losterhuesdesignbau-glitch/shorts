@@ -1212,12 +1212,12 @@ def bridge(mm, lamps_off=(), fog_density=0.014, city=True):
     cube((0, 20, -7.2), (60, 60, 0.05), water_mat(), 'river')
     if city:   # ferne Stadtlichter am Ufer (warme und kalte Punkte), Spiegelung im Wasser
         rnd = random.Random(21)
-        for _ in range(140):
-            x = rnd.choice((-1, 1)) * rnd.uniform(8, 40); y = rnd.uniform(-5, 70); z = rnd.uniform(-5, 6)
+        for _ in range(260):
+            x = rnd.choice((-1, 1)) * rnd.uniform(25, 70); y = rnd.uniform(-10, 110); z = rnd.uniform(-5, 9)
             warm = rnd.random() < 0.75
             m = mat('citylight', **{'Base Color': (0, 0, 0, 1), 'Emission Color': ((1.0, 0.6, 0.25) if warm else (0.5, 0.7, 1.0)) + (1,),
                                     'Emission Strength': rnd.uniform(8, 25)})
-            cube((x, y, z), (0.25, 0.25, 0.4), m)
+            cube((x, y, z), (0.1, 0.1, 0.16), m)
     light('AREA', (0, 60, 8), 1500, (0.4, 0.5, 0.8), rot=(70, 0, 180), size=20, name='sky_far')
     fog((0, 25, 1), (12, 35, 8), fog_density, (0.75, 0.82, 1.0))
     world((0.004, 0.006, 0.012))

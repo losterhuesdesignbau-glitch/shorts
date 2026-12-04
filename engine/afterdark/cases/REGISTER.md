@@ -9,3 +9,5 @@
 > Hinweis für den Morgen-Auftrag 04.12.: „The Last Night“ in der Villa ist bereits CASE 003 (03.12. abends). Morgen daher
 > CASE 004 im Hotel (hotel_corridor + hotel_room, „Room 309“) und CASE 005 mit einer anderen Kombination
 > (z. B. alley + wall_door/wall_window oder station bei Nacht – aber neue Geschichte, neuer Trick). Villa nicht direkt wiederholen.
+| 004 | Room 309 | hotel_corridor, hotel_room | Kunsthändlerin Clara Weiss vergiftet, Tür von innen verschlossen | Journalistin (Nora Stein) | über den Sims vom Nachbarzimmer | erfundene Beobachtung „unter der Lampe“ (Lampe kaputt), nasser Teppich am Fenster | Manager mit Generalschlüssel, Zimmerservice brachte Wein |
+| 005 | The Bridge | bridge | Erpressergeld vom Bank verschwunden (Lampe 10 s aus) | Fährenbesitzer (Richard Falk) | Umschlag an Leine über die Brüstung ins Boot | nasse Leine über Brüstung, Fährboot treibt weg | Polizistin außer Dienst an der Brüstung, Zeugin am nächsten |

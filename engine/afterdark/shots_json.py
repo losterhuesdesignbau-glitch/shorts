@@ -37,9 +37,9 @@ def _prop(p):
         S.cube(at, (0.11, 0.075, 0.004), S.mat('env', **{'Base Color': (0.75, 0.7, 0.6, 1), 'Roughness': 0.7}), 'envelope')
     elif t == 'rope':   # dünne nasse Leine zwischen Punkten (Liste 'points')
         pts = [S.Vector(v) for v in p['points']]
-        rm = S.mat('rope', **{'Base Color': (0.25, 0.22, 0.18, 1), 'Roughness': 0.3, 'Coat Weight': 0.8})
+        rm = S.mat('rope', **{'Base Color': (0.55, 0.5, 0.42, 1), 'Roughness': 0.3, 'Coat Weight': 0.8})
         for a_, b_ in zip(pts, pts[1:]):
-            d_ = b_ - a_; o = S.cyl(tuple((a_ + b_) / 2), 0.004, d_.length, rm, 8)
+            d_ = b_ - a_; o = S.cyl(tuple((a_ + b_) / 2), 0.007, d_.length, rm, 8)
             o.rotation_mode = 'QUATERNION'; o.rotation_quaternion = d_.to_track_quat('Z', 'Y')
     elif t == 'boat':
         wood = S.mat('hull', **{'Base Color': (0.03, 0.02, 0.015, 1), 'Roughness': 0.4, 'Coat Weight': 0.6})
