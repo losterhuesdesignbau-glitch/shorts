@@ -283,6 +283,9 @@ def human(name, loc, face_deg=0.0, look='elias', hat=True, coat=True, umbrella=F
         else:
             _aim(rig, f'upperarm01.{s}', (0.2 * sx, 0.04, -1)); _aim(rig, f'lowerarm01.{s}', (0.12 * sx, -0.28, -1))
     _aim(rig, 'head', (0, -head_down, 1))
+    for s_, sx in (('L', 1), ('R', -1)):   # Beine näher zusammen (Modell steht breitbeinig): Oberschenkel/Schienbein fast senkrecht
+        _aim(rig, f'upperleg02.{s_}', (0.018 * sx, -0.015, -1)); _aim(rig, f'lowerleg01.{s_}', (0.004 * sx, 0.03, -1))
+        _aim(rig, f'lowerleg02.{s_}', (0.004 * sx, 0.03, -1))
     relax_hands(rig)
     bpy.ops.object.mode_set(mode='OBJECT')
     z_knee = J[skel['bones']['lowerleg01.L']['head']].z
@@ -504,7 +507,7 @@ def camera(loc, target, lens=35, fstop=2.0, focus=None, active=True):
     return co
 
 
-def render(out, pct=100, spp=96, exposure=0.0, w=1080, h=1920):
+def render(out, pct=100, spp=96, exposure=0.3, w=1080, h=1920):
     sc = bpy.context.scene; r = sc.render
     r.engine = 'CYCLES'; r.resolution_x, r.resolution_y = w, h; r.resolution_percentage = pct
     sc.cycles.samples = spp; sc.cycles.use_denoising = True; sc.cycles.device = 'CPU'
@@ -596,7 +599,7 @@ def _walk_core(rig, a, b, f0, f1, stride=0.58, umbrella=False, settle=0, z=0.0, 
         rig.location = (p.x, p.y, z + bob - 0.012 * amp); rig.keyframe_insert('location', frame=f); p_prev = p
         for s, off in (('L', 0), ('R', 50)):
             c = cyc + off
-            _key_bone(rig, f'upperleg01.{s}', f, -_gait('hip', c) * ha, 0, (1.5 if s == 'L' else -1.5) * amp)
+            _key_bone(rig, f'upperleg01.{s}', f, -_gait('hip', c) * ha, 0, (0.4 if s == 'L' else -0.4) * amp)
             _key_bone(rig, f'lowerleg01.{s}', f, _gait('knee', c) * ha + 3)
             _key_bone(rig, f'foot.{s}', f, -_gait('ankle', c) * amp)
             if not (umbrella and s == 'R'):
@@ -656,7 +659,7 @@ def breathe(rig, f0, f1, fps=30, head=True):
             _key_bone(rig, 'head', f, 1.5 * math.sin(t * 0.9 + sd), 3 * math.sin(t * 0.55 + sd * 2), 0.8 * math.sin(t * 0.7))
 
 
-def anim_render(out_dir, f0, f1, fps=15, pct=75, spp=20, exposure=0.0):
+def anim_render(out_dir, f0, f1, fps=15, pct=75, spp=20, exposure=0.3):
     sc = bpy.context.scene; sc.render.fps = fps; sc.frame_start, sc.frame_end = f0, f1
     sc.render.use_persistent_data = True
     sc.render.use_motion_blur = True; sc.render.motion_blur_shutter = 0.45

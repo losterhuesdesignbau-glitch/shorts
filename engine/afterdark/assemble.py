@@ -446,7 +446,7 @@ def main(case_path, png_dir, out):
     subtitles(work / 'subs.ass', segs, ('AFTER DARK', case['case_no']), (q_at, q['l1'], q['l2'], q['l3']), cct, case.get('hook'))
     grade = (case.get('grade') or
              "colorbalance=rs=-0.03:gs=-0.005:bs=0.045:rm=0.0:bm=0.01:rh=0.045:gh=0.012:bh=-0.035,"
-             "curves=master='0/0.012 0.3/0.265 0.7/0.72 1/0.955',eq=saturation=0.9")
+             "curves=master='0/0.018 0.3/0.285 0.7/0.735 1/0.96',eq=saturation=0.9")
     vf = (f"[0:v]format=gbrp,split[m][h];[h]colorlevels=rimin=0.72:gimin=0.72:bimin=0.72,gblur=sigma=22[hb];"
           f"[m][hb]blend=all_mode=screen:all_opacity=0.2,format=yuv420p,{grade},"
           f"vignette=PI/5.5,noise=alls=4:allf=t,"
