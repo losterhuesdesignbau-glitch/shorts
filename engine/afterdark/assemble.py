@@ -399,6 +399,8 @@ def main(case_path, png_dir, out):
     report = []
     for i, s in enumerate(lines):
         q_ = quality.analyse(parts[i])
+        if cine and s.get('coverage', True) and 'flackert' in q_.get('probleme', []):   # Helligkeitssprünge = gewollte Schnitte
+            q_['probleme'].remove('flackert'); q_['ok'] = not q_['probleme']
         fix = quality.correction(q_) if not s.get('cctv') else None
         if fix:
             dst = work / f'q{i:02d}.mp4'
