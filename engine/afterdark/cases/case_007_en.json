@@ -1075,8 +1075,8 @@
        25.0
       ],
       "z": 1.0,
-      "hat": false,
-      "coat": false,
+      "hat": true,
+      "coat": true,
       "walk": {
        "to": [
         1.4,
