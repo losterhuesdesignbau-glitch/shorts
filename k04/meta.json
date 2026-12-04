@@ -1,1 +1,1 @@
-{"fps": 30, "frames": 125, "steps": [], "surface": "concrete"}
+{"fps": 30, "frames": 125, "steps": [{"frame": 37, "who": "elias_rig", "run": true, "x": 0.21752676367759705, "y": 8.394281387329102}, {"frame": 46, "who": "elias_rig", "run": true, "x": -0.12592382729053497, "y": 9.667222023010254}, {"frame": 56, "who": "elias_rig", "run": true, "x": -0.5296900868415833, "y": 11.106755256652832}, {"frame": 66, "who": "elias_rig", "run": true, "x": -0.8954680562019348, "y": 12.470412254333496}], "surface": "concrete"}
