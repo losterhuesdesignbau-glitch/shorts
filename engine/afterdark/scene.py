@@ -161,7 +161,7 @@ def street_lamp(mm, x, y, energy=2600, name='lamp'):
     light('POINT', (x, y, 3.85), 180, (1.0, 0.7, 0.4), size=0.2, name=f'{name}_glow')
 
 
-def alley(mm, seed=3, hotel_y=11.0, lit=0.22, lamp=(-1.25, 6.5), fog_density=0.01, far_lights=True):
+def alley(mm, seed=3, hotel_y=11.0, lit=0.22, lamp=(-1.25, 6.5), fog_density=0.01, far_lights=True, dress=True):
     """Regengasse entlang +Y, Wände bei x=±3.75. Rechts bei hotel_y das Hotel (nur 1 Fenster hell: Managerbüro)."""
     rnd = random.Random(seed)
     st = cube((0, 20, -0.05), (3.8, 30, 0.05), mm.cobble, 'street')
@@ -187,7 +187,168 @@ def alley(mm, seed=3, hotel_y=11.0, lit=0.22, lamp=(-1.25, 6.5), fog_density=0.0
     light('AREA', (1.5, 9.5, 3.0), 260, (0.55, 0.7, 1.0), rot=(-60, 0, 160), size=2, name='rim')
     fog((0, 15, 4), (3.7, 18, 4), fog_density)
     world()
+    if dress:
+        dress_alley(mm, seed, hotel_y)
     return st
+
+
+# ---------------------------------------------------------------- Requisiten-Bibliothek (Lukas 04.12.: „mehr Gegenstände im Hintergrund/Raum“)
+def _rmat(name, col, rough=0.5, metal=0.0, coat=0.0, bump=None):
+    m = mat(name, **{'Base Color': (*col, 1), 'Roughness': rough, 'Metallic': metal, 'Coat Weight': coat})
+    return bump_noise(m, *bump) if bump else m
+
+
+def trash_bin(loc, rnd, lid_open=False):
+    m = _rmat('bin', (0.05, 0.07, 0.05), 0.35, 0.6, 0.4, (40, 0.3, 0.004))
+    b = cyl((loc[0], loc[1], 0.45), 0.27, 0.9, m, 24); b.rotation_euler.z = rnd.uniform(0, 6)
+    lid = cyl((loc[0], loc[1], 0.92), 0.29, 0.04, m, 24)
+    if lid_open: lid.rotation_euler.x = math.radians(70); lid.location.y += 0.25; lid.location.z += 0.2
+    for z in (0.25, 0.65): cyl((loc[0], loc[1], z), 0.275, 0.03, m, 24)
+
+
+def crate(loc, rnd, s=0.5, m=None):
+    m = m or _rmat('crate', (0.11, 0.07, 0.04), 0.7, bump=(25, 0.6, 0.01))
+    o = cube((loc[0], loc[1], loc[2] + s / 2), (s / 2, s / 2, s / 2), m, 'crate'); o.rotation_euler.z = math.radians(rnd.uniform(-15, 15))
+    dark = _rmat('crate_gap', (0.02, 0.015, 0.01), 0.8)
+    for dz in (-0.17, 0.0, 0.17):   # Lattenfugen
+        g = cube((loc[0], loc[1], loc[2] + s / 2 + dz * s * 2), (s / 2 + 0.003, s / 2 + 0.003, 0.006), dark); g.rotation_euler.z = o.rotation_euler.z
+    return o
+
+
+def barrel(loc, rnd):
+    m = _rmat('barrel', (0.12, 0.04, 0.03), 0.45, 0.7, 0.3, (30, 0.4, 0.005))
+    cyl((loc[0], loc[1], 0.45), 0.29, 0.9, m, 24)
+    for z in (0.15, 0.75): cyl((loc[0], loc[1], z), 0.3, 0.04, _rmat('rib', (0.05, 0.05, 0.05), 0.4, 0.8), 24)
+
+
+def cardboard(loc, rnd):
+    m = _rmat('cardboard', (0.16, 0.11, 0.06), 0.85, bump=(15, 0.5, 0.01))
+    o = cube((loc[0], loc[1], 0.18), (rnd.uniform(0.2, 0.32), rnd.uniform(0.2, 0.3), 0.18), m, 'box')
+    o.rotation_euler = (math.radians(rnd.uniform(-6, 6)), math.radians(rnd.uniform(-8, 8)), math.radians(rnd.uniform(0, 90)))
+
+
+def poster(loc, rot_z, rnd, w=0.45, h=0.65):
+    tint = tuple(c * 0.7 for c in rnd.choice(((0.45, 0.1, 0.06), (0.1, 0.14, 0.26), (0.5, 0.42, 0.25), (0.35, 0.33, 0.3), (0.55, 0.5, 0.42))))
+    m = bump_noise(mat('poster', **{'Base Color': (*tint, 1), 'Roughness': 0.6}), 6, 0.8, 0.01)
+    o = cube(loc, (0.004, w / 2, h / 2), m, 'poster'); o.rotation_euler.z = math.radians(rot_z)
+    o.rotation_euler.x = math.radians(rnd.uniform(-3, 3))
+
+
+def drainpipe(x, y, h):
+    m = _rmat('pipe', (0.05, 0.05, 0.05), 0.4, 0.8, 0.3)
+    cyl((x, y, h / 2), 0.05, h, m, 12)
+    for z in range(1, int(h), 2): cyl((x, y, z), 0.065, 0.05, m, 12)
+
+
+def fire_escape(mm, x, y, levels=3):
+    """Feuertreppe (Eisen) an der Hauswand: Podeste mit Geländer und schräge Treppen."""
+    side = 1 if x > 0 else -1; m = mm.iron
+    for lv in range(levels):
+        z = 3.2 + lv * 3.1
+        cube((x - side * 0.6, y, z), (0.6, 1.4, 0.03), m)
+        for yy in (-1.4, 1.4): cube((x - side * 1.18, y + yy * 0.98, z + 0.5), (0.02, 0.02, 0.5), m)
+        cube((x - side * 1.18, y, z + 1.0), (0.02, 1.4, 0.02), m)
+        for k in range(14): cube((x - side * 1.18, y - 1.3 + k * 0.2, z + 0.5), (0.008, 0.008, 0.5), m)
+        st = cube((x - side * 0.6, y - 0.5, z - 1.55), (0.35, 1.9, 0.025), m); st.rotation_euler.x = math.radians(-50)
+
+
+def wires(y, x0=-3.7, x1=3.7, z=6.5, sag=0.6, n=24):
+    m = _rmat('wire', (0.01, 0.01, 0.01), 0.5)
+    pts = [Vector((x0 + (x1 - x0) * i / n, y, z - sag * (1 - (2 * i / n - 1) ** 2))) for i in range(n + 1)]
+    for a_, b_ in zip(pts, pts[1:]):
+        d_ = b_ - a_; o = cyl(tuple((a_ + b_) / 2), 0.008, d_.length, m, 6)
+        o.rotation_mode = 'QUATERNION'; o.rotation_quaternion = d_.to_track_quat('Z', 'Y')
+
+
+def shop_sign(x, y, text, rnd):
+    side = 1 if x > 0 else -1
+    cube((x - side * 0.4, y, 3.2), (0.4, 0.02, 0.02), _rmat('signbar', (0.02, 0.02, 0.02), 0.4, 0.9))
+    board = _rmat('signboard', (0.06, 0.04, 0.025), 0.6, bump=(20, 0.4, 0.004))
+    cube((x - side * 0.6, y, 2.82), (0.32, 0.025, 0.2), board)
+    glow = mat('signglow', **{'Base Color': (0.8, 0.75, 0.6, 1), 'Emission Color': (1.0, 0.75, 0.4, 1), 'Emission Strength': 4.0})
+    for sgn in (-1, 1):
+        text3d(text, (x - side * 0.6, y + sgn * 0.03, 2.82), 0.11, glow, rot=(90, 0, 0 if sgn < 0 else 180))
+
+
+def awning(x, y, w=1.6):
+    side = 1 if x > 0 else -1
+    m = bump_noise(mat('awning', **{'Base Color': (0.18, 0.04, 0.03, 1), 'Roughness': 0.6, 'Coat Weight': 0.4}), 8, 0.6, 0.01)
+    bpy.ops.mesh.primitive_plane_add(size=1, location=(x - side * 0.5, y, 2.55)); o = bpy.context.object
+    o.scale = (1.0, w, 1); o.rotation_euler.y = math.radians(-22 * side); assign(o, m)
+    o.modifiers.new('s', 'SOLIDIFY').thickness = 0.01
+
+
+def newspaper(loc, rnd):
+    m = bump_noise(mat('paper', **{'Base Color': (0.45, 0.43, 0.38, 1), 'Roughness': 0.9}), 12, 0.9, 0.006)
+    bpy.ops.mesh.primitive_plane_add(size=1, location=(loc[0], loc[1], 0.004)); o = bpy.context.object
+    o.scale = (0.28, 0.4, 1); o.rotation_euler.z = rnd.uniform(0, 6); assign(o, m)
+
+
+def grate_steam(x, y):
+    """Gullydeckel mit aufsteigendem Dampf (dichter Nebel über dem Gitter)."""
+    cyl((x, y, 0.005), 0.32, 0.01, _rmat('grate', (0.02, 0.02, 0.02), 0.35, 0.9), 24)
+    fog((x, y, 1.0), (0.45, 0.45, 1.0), 0.18, (0.85, 0.88, 0.9))
+
+
+def mailbox(loc, rot_z):
+    m = _rmat('mailbox', (0.18, 0.02, 0.02), 0.35, 0.3, 0.5)
+    o = cube((loc[0], loc[1], 0.75), (0.2, 0.25, 0.32), m); o.rotation_euler.z = math.radians(rot_z)
+    cyl((loc[0], loc[1], 0.22), 0.04, 0.44, _rmat('post', (0.02, 0.02, 0.02), 0.5, 0.8), 8)
+
+
+def trash_bag(loc, rnd, s=0.32):
+    m = _rmat('bag', (0.015, 0.015, 0.018), 0.25, 0.0, 0.8, (5, 0.7, 0.03))
+    bpy.ops.mesh.primitive_uv_sphere_add(segments=16, ring_count=10, radius=s, location=(loc[0], loc[1], s * 0.75)); o = bpy.context.object
+    o.scale = (rnd.uniform(0.9, 1.2), rnd.uniform(0.8, 1.1), rnd.uniform(0.7, 0.95)); o.rotation_euler.z = rnd.uniform(0, 6)
+    d = o.modifiers.new('d', 'DISPLACE'); t = bpy.data.textures.new('bagn', 'CLOUDS'); t.noise_scale = 0.25; d.texture = t; d.strength = 0.08
+    assign(o, m); bpy.ops.object.shade_smooth()
+
+
+def pallet(loc, rnd, side):
+    m = _rmat('pallet', (0.2, 0.15, 0.09), 0.8, bump=(30, 0.5, 0.006))
+    e_rot = math.radians(rnd.uniform(70, 80)) * -side
+    for k in range(5):
+        o = cube((loc[0], loc[1] - 0.48 + k * 0.24, 0.6), (0.02, 0.07, 0.6), m, 'pallet'); o.rotation_euler.y = e_rot * 0.2
+    for z in (0.15, 1.05): o = cube((loc[0] + side * 0.03, loc[1], z), (0.03, 0.55, 0.05), m)
+
+
+def dress_alley(mm, seed=3, hotel_y=11.0):
+    """Gasse beleben: Müll-Ecken (Tonnen, Säcke, Kartons), Kisten, Fässer, Paletten, Plakate, Fallrohre, Feuertreppen,
+    Leitungen, Ladenschilder, Markisen, Zeitungen, Briefkästen, dampfende Gullys. Mitte bleibt frei (|x| < 2.5)."""
+    rnd = random.Random(seed * 7 + 1)
+    doors = [-2 + k * 6.5 + 2.6 for k in range(9)]
+    def free(y): return all(abs(y - d) > 0.85 for d in doors)
+    for side in (-1, 1):
+        y = -2.5
+        while y < 38:
+            y += rnd.uniform(0.9, 1.7)
+            if not free(y): continue
+            x = side * rnd.uniform(3.05, 3.35); r = rnd.random()
+            if r < 0.25:     # Müll-Ecke
+                trash_bin((x, y), rnd, rnd.random() < 0.35)
+                for _ in range(rnd.randint(1, 3)): trash_bag((x - side * rnd.uniform(0.3, 0.6), y + rnd.uniform(-0.6, 0.6)), rnd, rnd.uniform(0.22, 0.34))
+            elif r < 0.45:   # Kistenstapel
+                crate((x, y, 0), rnd, rnd.uniform(0.5, 0.62))
+                if rnd.random() < 0.6: crate((x, y + 0.05, 0.55), rnd, 0.45)
+                if rnd.random() < 0.5: crate((x - side * 0.05, y + 0.62, 0), rnd, 0.48)
+            elif r < 0.57:
+                barrel((x, y), rnd)
+                if rnd.random() < 0.5: barrel((x, y + 0.62), rnd)
+            elif r < 0.72:
+                for _ in range(rnd.randint(2, 4)): cardboard((x - side * rnd.uniform(0, 0.4), y + rnd.uniform(-0.4, 0.4)), rnd)
+            elif r < 0.82: pallet((side * 3.62, y), rnd, side)
+            elif r < 0.9: trash_bag((x, y), rnd)
+            elif r < 0.95: mailbox((x, y), 90)
+        for k in range(22):   # Plakate
+            yy = rnd.uniform(-3, 38)
+            if free(yy): poster((side * 3.735, yy, rnd.uniform(1.2, 2.1)), 0, rnd, rnd.uniform(0.4, 0.7), rnd.uniform(0.55, 0.9))
+        for k in range(9): drainpipe(side * 3.66, -2 + k * 6.5 - 3.05, rnd.uniform(9, 12))
+    fire_escape(mm, -3.75, 17.5, 3); fire_escape(mm, 3.75, 30.5, 3)
+    for y in (2.5, 8.0, 12.5, 17.0, 21.0, 26.0, 30.0): wires(y, z=rnd.uniform(5.8, 7.8), sag=rnd.uniform(0.3, 0.9))
+    shop_sign(-3.72, 9.0, 'PAWN', rnd); shop_sign(3.72, 22.0, 'BAR', rnd); shop_sign(-3.72, 27.5, 'CLOCKS', rnd); shop_sign(3.72, 3.5, 'LAUNDRY', rnd)
+    awning(-3.72, 13.6); awning(3.72, 20.1, 1.4); awning(-3.72, 33.0, 1.4)
+    for _ in range(10): newspaper((rnd.uniform(-2.4, 2.4), rnd.uniform(2, 32)), rnd)
+    grate_steam(1.6, 9.5); grate_steam(-1.2, 24.0)
 
 
 def hotel_sign(mm, x, y):
@@ -1390,3 +1551,14 @@ def door_swing(near, f0, f1, deg=70):
     for f in range(f0, f1 + 1):
         u = _ease((f - f0) / max(1, f1 - f0)); o.rotation_euler.z = z0 - math.radians(deg) * u
         o.keyframe_insert('rotation_euler', index=2, frame=f)
+
+
+def dress_wall(mm, seed=5):
+    # Straßenseite vor der Wand (Wand bei y=0, Kamera bei -y): Mülltonne, Säcke, Kisten, Plakate, Fallrohr, Zeitung
+    rnd = random.Random(seed)
+    trash_bin((-1.75, -0.45), rnd, True); trash_bag((-1.25, -0.55), rnd, 0.28); trash_bag((-2.15, -0.75), rnd, 0.24)
+    crate((1.6, -0.45, 0), rnd, 0.55); crate((1.62, -0.42, 0.55), rnd, 0.45); cardboard((2.2, -0.6), rnd)
+    for x, z in ((-2.6, 1.6), (2.5, 1.9), (-1.2, 2.6)): poster((x, -0.005, z), 90, rnd, rnd.uniform(0.45, 0.65), rnd.uniform(0.6, 0.85))
+    drainpipe(-3.0, -0.08, 8); drainpipe(3.0, -0.08, 8)
+    newspaper((0.9, -1.2), rnd)
+    cube((0, -0.9, -0.03), (4, 1.0, 0.03), mm.cobble, 'sidewalk')

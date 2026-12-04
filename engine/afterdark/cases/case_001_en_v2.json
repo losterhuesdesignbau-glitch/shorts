@@ -1,0 +1,1665 @@
+{
+ "case_id": "case_001_en_v2",
+ "case_no": "CASE 001",
+ "case_title": "The Alley",
+ "language": "en",
+ "voice": "kokoro:am_michael",
+ "case_truth": {
+  "culprit_id": "otto_brandt",
+  "motive": "Richard Falk was about to report Otto for embezzlement at the hotel.",
+  "what_happened": "Otto lured Falk into the alley at 1:40 and took him into the hotel through the back door. Later he placed the hat and the watch (set to 2:13) in the alley to build an alibi: he claims he was asleep since midnight.",
+  "timeline": [
+   "00:00 Otto supposedly in bed",
+   "01:40 Falk in the alley",
+   "shortly after 02:00 light on in the manager's office (Helena)",
+   "02:13 scream",
+   "~02:50 Otto places hat + watch (watch is dry)",
+   "03:00 Elias arrives"
+  ],
+  "clues": [
+   "Only the manager's office is lit although Otto claims he has been asleep since midnight",
+   "The watch is dry -> placed minutes ago, 2:13 is staged"
+  ],
+  "red_herrings": [
+   "Vincent: a stranger with an umbrella at night - suspicious, but he only just arrived and is dry"
+  ],
+  "logic_check": {
+   "unique_culprit": true,
+   "motive": true,
+   "timeline_consistent": true,
+   "clues": 2,
+   "red_herring": true
+  }
+ },
+ "suspects": [
+  "helena_roth",
+  "otto_brandt",
+  "vincent_graf"
+ ],
+ "question": {
+  "l1": "WHO DID IT?",
+  "l2": "Helena · Otto · Vincent",
+  "l3": "Watch the light."
+ },
+ "shots_module": "engine/afterdark/shots_json.py",
+ "surface": "concrete",
+ "hook": "A SCREAM. THEN NOTHING.",
+ "shots": [
+  {
+   "shot": "a01",
+   "intent": "hook",
+   "anim": true,
+   "say": "Two thirteen at night. A scream echoes through the rainy alley. When the police arrive, no one is there.",
+   "sub": "2:13 AM. A scream echoes through the rainy alley. When the police arrive, no one is there.",
+   "keys": [
+    "2:13 AM"
+   ],
+   "scene": {
+    "set": "alley",
+    "set_args": {},
+    "surface": "concrete",
+    "atmos": {
+     "rain3d": [
+      0,
+      8,
+      0,
+      3.6,
+      10,
+      5,
+      6000
+     ]
+    },
+    "props": [
+     {
+      "type": "hat_ground",
+      "at": [
+       0.25,
+       3.0,
+       0.012
+      ]
+     },
+     {
+      "type": "pocket_watch",
+      "at": [
+       0.62,
+       2.72,
+       0.0
+      ],
+      "time": "2:13"
+     }
+    ],
+    "actors": [
+     {
+      "id": "shadow",
+      "look": "silhouette",
+      "at": [
+       1.4,
+       15.5
+      ],
+      "coat": true,
+      "hat": true,
+      "walk": {
+       "to": [
+        2.2,
+        24.0
+       ],
+       "mode": "run",
+       "word": "scream"
+      }
+     }
+    ],
+    "events": [
+     {
+      "do": "flicker",
+      "target": "lamp",
+      "word": "scream",
+      "dur": 1.4
+     }
+    ],
+    "camera": {
+     "pos": [
+      0.1,
+      -0.8,
+      1.35
+     ],
+     "target": [
+      0.2,
+      7,
+      1.2
+     ],
+     "lens": 30,
+     "fstop": 2.8
+    },
+    "rack": [
+     [
+      0.25,
+      3.0,
+      0.012
+     ],
+     [
+      1.4,
+      15.5,
+      1.6
+     ]
+    ]
+   },
+   "dur": 7.481,
+   "words": [
+    [
+     "Two",
+     0.3
+    ],
+    [
+     "thirteen",
+     0.55
+    ],
+    [
+     "at",
+     1.025
+    ],
+    [
+     "night.",
+     1.15
+    ],
+    [
+     "A",
+     2.3
+    ],
+    [
+     "scream",
+     2.375
+    ],
+    [
+     "echoes",
+     2.8
+    ],
+    [
+     "through",
+     3.3
+    ],
+    [
+     "the",
+     3.475
+    ],
+    [
+     "rainy",
+     3.6
+    ],
+    [
+     "alley.",
+     3.975
+    ],
+    [
+     "When",
+     5.15
+    ],
+    [
+     "the",
+     5.275
+    ],
+    [
+     "police",
+     5.4
+    ],
+    [
+     "arrive,",
+     5.775
+    ],
+    [
+     "no",
+     6.5
+    ],
+    [
+     "one",
+     6.7
+    ],
+    [
+     "is",
+     6.85
+    ],
+    [
+     "there.",
+     7.0
+    ]
+   ]
+  },
+  {
+   "shot": "a02",
+   "intent": "establish",
+   "anim": true,
+   "say": "Detective Elias Voss takes the case.",
+   "keys": [
+    "Elias Voss"
+   ],
+   "scene": {
+    "set": "alley",
+    "set_args": {},
+    "surface": "concrete",
+    "atmos": {
+     "rain3d": [
+      0,
+      8,
+      0,
+      3.6,
+      10,
+      5,
+      6000
+     ]
+    },
+    "props": [
+     {
+      "type": "hat_ground",
+      "at": [
+       0.25,
+       3.0,
+       0.012
+      ]
+     },
+     {
+      "type": "pocket_watch",
+      "at": [
+       0.62,
+       2.72,
+       0.0
+      ],
+      "time": "2:13"
+     }
+    ],
+    "actors": [
+     {
+      "id": "elias",
+      "look": "elias",
+      "at": [
+       0.6,
+       8.6
+      ],
+      "face": 8,
+      "hat": true,
+      "coat": true,
+      "walk": {
+       "to": [
+        0.42,
+        4.6
+       ]
+      }
+     }
+    ],
+    "subject": "elias",
+    "follow": "elias",
+    "rim": [
+     "elias"
+    ],
+    "camera": {
+     "pos": [
+      0.15,
+      -0.6,
+      1.3
+     ],
+     "target": [
+      0.4,
+      5.2,
+      1.25
+     ],
+     "lens": 32,
+     "fstop": 2.2
+    }
+   },
+   "dur": 2.518,
+   "words": [
+    [
+     "Detective",
+     0.2
+    ],
+    [
+     "Elias",
+     0.725
+    ],
+    [
+     "Voss",
+     1.175
+    ],
+    [
+     "takes",
+     1.525
+    ],
+    [
+     "the",
+     1.8
+    ],
+    [
+     "case.",
+     1.925
+    ]
+   ]
+  },
+  {
+   "shot": "a03",
+   "intent": "detail",
+   "anim": true,
+   "say": "In a puddle lies the hat of Richard Falk. Of the man himself, there is no trace.",
+   "keys": [
+    "Richard Falk"
+   ],
+   "scene": {
+    "set": "alley",
+    "set_args": {},
+    "surface": "concrete",
+    "atmos": {
+     "rain3d": [
+      0,
+      8,
+      0,
+      3.6,
+      10,
+      5,
+      6000
+     ]
+    },
+    "props": [
+     {
+      "type": "hat_ground",
+      "at": [
+       0.25,
+       3.0,
+       0.012
+      ]
+     },
+     {
+      "type": "pocket_watch",
+      "at": [
+       0.62,
+       2.72,
+       0.0
+      ],
+      "time": "2:13"
+     }
+    ],
+    "actors": [
+     {
+      "id": "elias",
+      "look": "elias",
+      "at": [
+       0.45,
+       3.75
+      ],
+      "face": 0,
+      "hat": true,
+      "coat": true,
+      "actions": [
+       {
+        "do": "crouch",
+        "word": "puddle",
+        "dur": 3.0,
+        "hold": true
+       }
+      ]
+     }
+    ],
+    "camera": {
+     "pos": [
+      0.62,
+      2.05,
+      0.5
+     ],
+     "target": [
+      0.25,
+      3.0,
+      0.05
+     ],
+     "lens": 45,
+     "fstop": 2.4
+    },
+    "rack": [
+     [
+      0.25,
+      3.0,
+      0.012
+     ],
+     [
+      0.45,
+      3.75,
+      1.0
+     ]
+    ],
+    "lights": [
+     {
+      "kind": "AREA",
+      "at": [
+       0.75,
+       2.45,
+       0.7
+      ],
+      "energy": 10,
+      "color": [
+       1.0,
+       0.75,
+       0.5
+      ],
+      "rot": [
+       50,
+       0,
+       40
+      ],
+      "size": 0.4,
+      "name": "hat_key"
+     }
+    ]
+   },
+   "dur": 5.919,
+   "words": [
+    [
+     "In",
+     0.2
+    ],
+    [
+     "a",
+     0.3
+    ],
+    [
+     "puddle",
+     0.4
+    ],
+    [
+     "lies",
+     0.875
+    ],
+    [
+     "the",
+     1.2
+    ],
+    [
+     "hat",
+     1.375
+    ],
+    [
+     "of",
+     1.675
+    ],
+    [
+     "Richard",
+     1.825
+    ],
+    [
+     "Falk.",
+     2.2
+    ],
+    [
+     "Of",
+     3.5
+    ],
+    [
+     "the",
+     3.6
+    ],
+    [
+     "man",
+     3.75
+    ],
+    [
+     "himself,",
+     4.0
+    ],
+    [
+     "there",
+     4.675
+    ],
+    [
+     "is",
+     4.85
+    ],
+    [
+     "no",
+     5.0
+    ],
+    [
+     "trace.",
+     5.225
+    ]
+   ]
+  },
+  {
+   "shot": "a04",
+   "intent": "detail",
+   "anim": true,
+   "say": "Next to it, his pocket watch. Stopped at two thirteen.",
+   "sub": "Next to it, his pocket watch. Stopped at 2:13.",
+   "keys": [
+    "2:13"
+   ],
+   "sfx": "tick",
+   "scene": {
+    "set": "alley",
+    "set_args": {},
+    "surface": "concrete",
+    "atmos": {
+     "rain3d": [
+      0,
+      8,
+      0,
+      3.6,
+      10,
+      5,
+      6000
+     ]
+    },
+    "props": [
+     {
+      "type": "hat_ground",
+      "at": [
+       0.25,
+       3.0,
+       0.012
+      ]
+     },
+     {
+      "type": "pocket_watch",
+      "at": [
+       0.62,
+       2.72,
+       0.0
+      ],
+      "time": "2:13"
+     }
+    ],
+    "lights": [
+     {
+      "kind": "AREA",
+      "at": [
+       0.9,
+       2.5,
+       0.4
+      ],
+      "energy": 6,
+      "color": [
+       1.0,
+       0.75,
+       0.5
+      ],
+      "rot": [
+       55,
+       0,
+       60
+      ],
+      "size": 0.3,
+      "name": "watch_key"
+     }
+    ],
+    "camera": {
+     "pos": [
+      0.66,
+      2.6,
+      0.2
+     ],
+     "target": [
+      0.62,
+      2.72,
+      0.012
+     ],
+     "lens": 85,
+     "fstop": 5.6
+    }
+   },
+   "dur": 4.108,
+   "words": [
+    [
+     "Next",
+     0.2
+    ],
+    [
+     "to",
+     0.525
+    ],
+    [
+     "it,",
+     0.675
+    ],
+    [
+     "his",
+     0.8
+    ],
+    [
+     "pocket",
+     1.025
+    ],
+    [
+     "watch.",
+     1.45
+    ],
+    [
+     "Stopped",
+     2.6
+    ],
+    [
+     "at",
+     2.925
+    ],
+    [
+     "two",
+     3.025
+    ],
+    [
+     "thirteen.",
+     3.25
+    ]
+   ]
+  },
+  {
+   "shot": "a05",
+   "intent": "statement",
+   "anim": true,
+   "say": "The neighbour, Helena Roth, says: just after two, a light came on in the hotel across the street.",
+   "keys": [
+    "Helena Roth"
+   ],
+   "scene": {
+    "set": "wall_window",
+    "set_args": {
+     "energy": 700
+    },
+    "surface": "concrete",
+    "lights": [
+     {
+      "kind": "AREA",
+      "at": [
+       0,
+       -2,
+       4
+      ],
+      "energy": 80,
+      "color": [
+       0.5,
+       0.6,
+       0.9
+      ],
+      "rot": [
+       40,
+       0,
+       0
+      ],
+      "size": 3,
+      "name": "street_fill"
+     }
+    ],
+    "actors": [
+     {
+      "id": "helena",
+      "look": "silhouette",
+      "at": [
+       -0.85,
+       0.42
+      ],
+      "z": 0.35,
+      "face": 180,
+      "hat": false,
+      "coat": false,
+      "walk": {
+       "to": [
+        0.1,
+        0.42
+       ],
+       "until": 0.45
+      },
+      "actions": [
+       {
+        "do": "point",
+        "word": "light",
+        "dur": 1.6
+       }
+      ]
+     }
+    ],
+    "camera": {
+     "pos": [
+      0.6,
+      -2.8,
+      1.65
+     ],
+     "target": [
+      0,
+      0,
+      1.75
+     ],
+     "lens": 40,
+     "fstop": 2.8
+    }
+   },
+   "dur": 6.099,
+   "words": [
+    [
+     "The",
+     0.2
+    ],
+    [
+     "neighbour,",
+     0.35
+    ],
+    [
+     "Helena",
+     0.775
+    ],
+    [
+     "Roth,",
+     1.15
+    ],
+    [
+     "says:",
+     1.575
+    ],
+    [
+     "just",
+     2.45
+    ],
+    [
+     "after",
+     2.675
+    ],
+    [
+     "two,",
+     3.0
+    ],
+    [
+     "a",
+     3.5
+    ],
+    [
+     "light",
+     3.625
+    ],
+    [
+     "came",
+     3.925
+    ],
+    [
+     "on",
+     4.175
+    ],
+    [
+     "in",
+     4.375
+    ],
+    [
+     "the",
+     4.45
+    ],
+    [
+     "hotel",
+     4.55
+    ],
+    [
+     "across",
+     5.025
+    ],
+    [
+     "the",
+     5.375
+    ],
+    [
+     "street.",
+     5.55
+    ]
+   ]
+  },
+  {
+   "shot": "a06",
+   "intent": "statement",
+   "anim": true,
+   "say": "The hotel manager, Otto Brandt, says: I have been asleep since midnight. I heard nothing.",
+   "keys": [
+    "Otto Brandt"
+   ],
+   "scene": {
+    "set": "wall_door",
+    "set_args": {
+     "energy": 1400
+    },
+    "surface": "concrete",
+    "lights": [
+     {
+      "kind": "AREA",
+      "at": [
+       0,
+       -2,
+       4
+      ],
+      "energy": 60,
+      "color": [
+       0.5,
+       0.6,
+       0.9
+      ],
+      "rot": [
+       40,
+       0,
+       0
+      ],
+      "size": 3,
+      "name": "street_fill"
+     }
+    ],
+    "actors": [
+     {
+      "id": "otto",
+      "look": "silhouette",
+      "at": [
+       0.05,
+       2.3
+      ],
+      "face": 180,
+      "hat": false,
+      "coat": false,
+      "head_down": 0.0,
+      "walk": {
+       "to": [
+        0.0,
+        0.6
+       ],
+       "until": 0.55
+      },
+      "actions": [
+       {
+        "do": "shrug",
+        "word": "heard",
+        "dur": 1.5
+       }
+      ]
+     }
+    ],
+    "camera": {
+     "pos": [
+      -0.5,
+      -3.6,
+      0.9
+     ],
+     "target": [
+      0,
+      0.4,
+      1.2
+     ],
+     "lens": 32,
+     "fstop": 2.8
+    }
+   },
+   "dur": 6.313,
+   "words": [
+    [
+     "The",
+     0.2
+    ],
+    [
+     "hotel",
+     0.35
+    ],
+    [
+     "manager,",
+     0.75
+    ],
+    [
+     "Otto",
+     1.375
+    ],
+    [
+     "Brandt,",
+     1.65
+    ],
+    [
+     "says:",
+     2.025
+    ],
+    [
+     "I",
+     2.75
+    ],
+    [
+     "have",
+     2.9
+    ],
+    [
+     "been",
+     3.025
+    ],
+    [
+     "asleep",
+     3.175
+    ],
+    [
+     "since",
+     3.65
+    ],
+    [
+     "midnight.",
+     3.9
+    ],
+    [
+     "I",
+     5.125
+    ],
+    [
+     "heard",
+     5.375
+    ],
+    [
+     "nothing.",
+     5.65
+    ]
+   ]
+  },
+  {
+   "shot": "a07",
+   "intent": "suspect",
+   "anim": true,
+   "say": "And Vincent Graf, a stranger with an umbrella, says: I just got here.",
+   "keys": [
+    "Vincent Graf"
+   ],
+   "scene": {
+    "set": "alley",
+    "set_args": {
+     "fog_density": 0.014
+    },
+    "surface": "concrete",
+    "atmos": {
+     "rain3d": [
+      0,
+      8,
+      0,
+      3.6,
+      10,
+      5,
+      6000
+     ]
+    },
+    "actors": [
+     {
+      "id": "vincent",
+      "look": "silhouette",
+      "at": [
+       -0.55,
+       9.4
+      ],
+      "face": 200,
+      "hat": true,
+      "coat": true,
+      "umbrella": true,
+      "walk": {
+       "to": [
+        -0.85,
+        7.4
+       ],
+       "until": 0.7
+      },
+      "actions": [
+       {
+        "do": "look_watch",
+        "word": "just",
+        "dur": 1.4
+       }
+      ]
+     }
+    ],
+    "subject": "vincent",
+    "rim": [
+     "vincent"
+    ],
+    "camera": {
+     "pos": [
+      0.7,
+      1.2,
+      1.5
+     ],
+     "target": [
+      -0.85,
+      7.3,
+      1.5
+     ],
+     "lens": 40,
+     "fstop": 2.8
+    }
+   },
+   "dur": 4.44,
+   "words": [
+    [
+     "And",
+     0.2
+    ],
+    [
+     "Vincent",
+     0.325
+    ],
+    [
+     "Graf,",
+     0.7
+    ],
+    [
+     "a",
+     1.175
+    ],
+    [
+     "stranger",
+     1.3
+    ],
+    [
+     "with",
+     1.8
+    ],
+    [
+     "an",
+     1.925
+    ],
+    [
+     "umbrella,",
+     2.025
+    ],
+    [
+     "says:",
+     2.6
+    ],
+    [
+     "I",
+     3.35
+    ],
+    [
+     "just",
+     3.55
+    ],
+    [
+     "got",
+     3.75
+    ],
+    [
+     "here.",
+     4.0
+    ]
+   ]
+  },
+  {
+   "shot": "a08",
+   "intent": "reveal",
+   "anim": true,
+   "say": "Elias looks up. In the entire hotel, only one window is lit.",
+   "keys": [
+    "only one window"
+   ],
+   "scene": {
+    "set": "alley",
+    "set_args": {},
+    "surface": "concrete",
+    "atmos": {
+     "rain3d": [
+      0,
+      8,
+      0,
+      3.6,
+      10,
+      5,
+      6000
+     ]
+    },
+    "actors": [
+     {
+      "id": "elias",
+      "look": "elias",
+      "at": [
+       0.6,
+       7.6
+      ],
+      "face": 135,
+      "head_down": 0.0,
+      "hat": true,
+      "coat": true,
+      "actions": [
+       {
+        "do": "look_up",
+        "word": "looks",
+        "dur": 3.0,
+        "hold": true
+       }
+      ]
+     }
+    ],
+    "subject": "elias",
+    "rim": [
+     "elias"
+    ],
+    "camera": {
+     "pos": [
+      -0.5,
+      6.4,
+      1.55
+     ],
+     "target": [
+      1.9,
+      9.6,
+      3.6
+     ],
+     "lens": 22,
+     "fstop": 4.0
+    }
+   },
+   "dur": 5.05,
+   "words": [
+    [
+     "Elias",
+     0.2
+    ],
+    [
+     "looks",
+     0.675
+    ],
+    [
+     "up.",
+     0.95
+    ],
+    [
+     "In",
+     1.95
+    ],
+    [
+     "the",
+     2.05
+    ],
+    [
+     "entire",
+     2.2
+    ],
+    [
+     "hotel,",
+     2.65
+    ],
+    [
+     "only",
+     3.4
+    ],
+    [
+     "one",
+     3.725
+    ],
+    [
+     "window",
+     3.975
+    ],
+    [
+     "is",
+     4.375
+    ],
+    [
+     "lit.",
+     4.55
+    ]
+   ]
+  },
+  {
+   "shot": "a09",
+   "intent": "clue",
+   "anim": true,
+   "say": "The manager's office.",
+   "keys": [
+    "manager's office"
+   ],
+   "scene": {
+    "set": "alley",
+    "set_args": {},
+    "surface": "concrete",
+    "atmos": {
+     "rain3d": [
+      0,
+      8,
+      0,
+      3.6,
+      10,
+      5,
+      6000
+     ]
+    },
+    "camera": {
+     "pos": [
+      -2.2,
+      7.0,
+      1.4
+     ],
+     "target": [
+      3.7,
+      11.0,
+      6.4
+     ],
+     "lens": 24,
+     "fstop": 8.0
+    }
+   },
+   "dur": 1.728,
+   "words": [
+    [
+     "The",
+     0.2
+    ],
+    [
+     "manager's",
+     0.35
+    ],
+    [
+     "office.",
+     0.975
+    ]
+   ]
+  },
+  {
+   "shot": "a10",
+   "intent": "clue",
+   "anim": true,
+   "say": "Then Elias notices something. The watch is dry. Even though it has been raining for hours.",
+   "keys": [
+    "dry"
+   ],
+   "sfx": "tick",
+   "scene": {
+    "set": "alley",
+    "set_args": {},
+    "surface": "concrete",
+    "atmos": {
+     "rain3d": [
+      0,
+      8,
+      0,
+      3.6,
+      10,
+      5,
+      6000
+     ]
+    },
+    "props": [
+     {
+      "type": "pocket_watch",
+      "at": [
+       0.62,
+       2.72,
+       0.0
+      ],
+      "time": "2:13"
+     },
+     {
+      "type": "droplets",
+      "at": [
+       0.62,
+       2.72,
+       0.0
+      ],
+      "radius": 0.12
+     }
+    ],
+    "lights": [
+     {
+      "kind": "AREA",
+      "at": [
+       0.9,
+       2.5,
+       0.4
+      ],
+      "energy": 6,
+      "color": [
+       1.0,
+       0.75,
+       0.5
+      ],
+      "rot": [
+       55,
+       0,
+       60
+      ],
+      "size": 0.3,
+      "name": "watch_key"
+     }
+    ],
+    "actors": [
+     {
+      "id": "elias",
+      "look": "elias",
+      "at": [
+       0.95,
+       3.4
+      ],
+      "face": 20,
+      "hat": true,
+      "coat": true,
+      "actions": [
+       {
+        "do": "crouch",
+        "at": 0.0,
+        "dur": 6.5,
+        "hold": true
+       }
+      ]
+     }
+    ],
+    "camera": {
+     "pos": [
+      0.5,
+      2.6,
+      0.14
+     ],
+     "target": [
+      0.62,
+      2.72,
+      0.012
+     ],
+     "lens": 70,
+     "fstop": 4.0
+    }
+   },
+   "dur": 7.109,
+   "words": [
+    [
+     "Then",
+     0.2
+    ],
+    [
+     "Elias",
+     0.475
+    ],
+    [
+     "notices",
+     1.0
+    ],
+    [
+     "something.",
+     1.525
+    ],
+    [
+     "The",
+     2.875
+    ],
+    [
+     "watch",
+     3.05
+    ],
+    [
+     "is",
+     3.375
+    ],
+    [
+     "dry.",
+     3.55
+    ],
+    [
+     "Even",
+     4.8
+    ],
+    [
+     "though",
+     5.125
+    ],
+    [
+     "it",
+     5.325
+    ],
+    [
+     "has",
+     5.4
+    ],
+    [
+     "been",
+     5.575
+    ],
+    [
+     "raining",
+     5.8
+    ],
+    [
+     "for",
+     6.175
+    ],
+    [
+     "hours.",
+     6.375
+    ]
+   ]
+  },
+  {
+   "shot": "a11",
+   "intent": "reveal",
+   "anim": true,
+   "say": "Someone put it here only minutes ago. One of them is lying.",
+   "keys": [
+    "lying"
+   ],
+   "scene": {
+    "set": "alley",
+    "set_args": {
+     "fog_density": 0.016
+    },
+    "surface": "concrete",
+    "atmos": {
+     "rain3d": [
+      0,
+      8,
+      0,
+      3.6,
+      10,
+      5,
+      6000
+     ]
+    },
+    "lights": [
+     {
+      "kind": "SPOT",
+      "at": [
+       0.6,
+       12,
+       3.2
+      ],
+      "energy": 9000,
+      "color": [
+       0.6,
+       0.75,
+       1.0
+      ],
+      "rot": [
+       -80,
+       0,
+       180
+      ],
+      "size": 0.3,
+      "spot": 40,
+      "name": "backlight"
+     }
+    ],
+    "actors": [
+     {
+      "id": "elias",
+      "look": "elias",
+      "at": [
+       0.35,
+       7.3
+      ],
+      "face": 4,
+      "head_down": 0.1,
+      "hat": true,
+      "coat": true,
+      "walk": {
+       "to": [
+        0.3,
+        6.0
+       ],
+       "until": 0.6
+      },
+      "actions": [
+       {
+        "do": "turn_to",
+        "word": "lying",
+        "dur": 1.0,
+        "target": [
+         3.7,
+         11.0
+        ]
+       }
+      ]
+     }
+    ],
+    "subject": "elias",
+    "camera": {
+     "pos": [
+      0.2,
+      2.2,
+      0.55
+     ],
+     "target": [
+      0.3,
+      6.0,
+      1.65
+     ],
+     "lens": 35,
+     "fstop": 2.8
+    }
+   },
+   "dur": 4.288,
+   "words": [
+    [
+     "Someone",
+     0.2
+    ],
+    [
+     "put",
+     0.575
+    ],
+    [
+     "it",
+     0.725
+    ],
+    [
+     "here",
+     0.825
+    ],
+    [
+     "only",
+     1.125
+    ],
+    [
+     "minutes",
+     1.425
+    ],
+    [
+     "ago.",
+     1.75
+    ],
+    [
+     "One",
+     2.95
+    ],
+    [
+     "of",
+     3.1
+    ],
+    [
+     "them",
+     3.2
+    ],
+    [
+     "is",
+     3.475
+    ],
+    [
+     "lying.",
+     3.65
+    ]
+   ]
+  },
+  {
+   "shot": "a12",
+   "intent": "question",
+   "anim": true,
+   "say": "Who did it? Helena, Otto, or Vincent? Watch the light.",
+   "scene": {
+    "set": "alley",
+    "set_args": {
+     "lit": 0.08,
+     "fog_density": 0.016
+    },
+    "surface": "concrete",
+    "atmos": {
+     "rain3d": [
+      0,
+      8,
+      0,
+      3.6,
+      10,
+      5,
+      6000
+     ]
+    },
+    "props": [
+     {
+      "type": "hat_ground",
+      "at": [
+       0.25,
+       3.0,
+       0.012
+      ]
+     }
+    ],
+    "events": [
+     {
+      "do": "flicker",
+      "target": "lamp",
+      "word": "light",
+      "dur": 1.2
+     }
+    ],
+    "camera": {
+     "pos": [
+      0.0,
+      -1.5,
+      1.6
+     ],
+     "target": [
+      0.0,
+      8,
+      1.8
+     ],
+     "lens": 28,
+     "fstop": 8.0
+    }
+   },
+   "dur": 4.946,
+   "words": [
+    [
+     "Who",
+     0.2
+    ],
+    [
+     "did",
+     0.475
+    ],
+    [
+     "it?",
+     0.725
+    ],
+    [
+     "Helena,",
+     1.675
+    ],
+    [
+     "Otto,",
+     2.2
+    ],
+    [
+     "or",
+     2.6
+    ],
+    [
+     "Vincent?",
+     2.75
+    ],
+    [
+     "Watch",
+     4.05
+    ],
+    [
+     "the",
+     4.375
+    ],
+    [
+     "light.",
+     4.525
+    ]
+   ]
+  }
+ ]
+}
