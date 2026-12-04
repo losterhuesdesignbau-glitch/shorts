@@ -20,6 +20,7 @@ SETS = {
     'hotel_corridor': lambda mm, a: S.hotel_corridor(mm, **a),
     'hotel_room': lambda mm, a: S.hotel_room(mm, **{k: (tuple(v) if k == 'clock_time' else v) for k, v in a.items()}),
     'villa_hall': lambda mm, a: S.villa_hall(mm, **a),
+    'bridge': lambda mm, a: S.bridge(mm, **a),
 }
 
 
@@ -32,6 +33,18 @@ def _prop(p):
         hh, mm_ = map(int, p.get('time', '11:58').split(':')); S.clock(at, hh, mm_, p.get('r', 0.32), p.get('rot_z', 0), p.get('double', True))
     elif t == 'droplets': S.droplets(at[:2], p.get('radius', 0.12), p.get('n', 120))
     elif t == 'puddle': S.puddle(at, p.get('r', 0.25), p.get('sx', 1.3), p.get('sy', 0.8))
+    elif t == 'envelope':
+        S.cube(at, (0.11, 0.075, 0.004), S.mat('env', **{'Base Color': (0.75, 0.7, 0.6, 1), 'Roughness': 0.7}), 'envelope')
+    elif t == 'rope':   # dünne nasse Leine zwischen Punkten (Liste 'points')
+        pts = [S.Vector(v) for v in p['points']]
+        rm = S.mat('rope', **{'Base Color': (0.25, 0.22, 0.18, 1), 'Roughness': 0.3, 'Coat Weight': 0.8})
+        for a_, b_ in zip(pts, pts[1:]):
+            d_ = b_ - a_; o = S.cyl(tuple((a_ + b_) / 2), 0.004, d_.length, rm, 8)
+            o.rotation_mode = 'QUATERNION'; o.rotation_quaternion = d_.to_track_quat('Z', 'Y')
+    elif t == 'boat':
+        wood = S.mat('hull', **{'Base Color': (0.03, 0.02, 0.015, 1), 'Roughness': 0.4, 'Coat Weight': 0.6})
+        S.cube(at, (0.9, 2.6, 0.3), wood, 'hull'); S.cube((at[0], at[1] - 0.6, at[2] + 0.55), (0.55, 0.8, 0.35), wood, 'cabin')
+        S.light('POINT', (at[0] + 0.4, at[1] - 1.2, at[2] + 1.0), p.get('lantern', 25), (1.0, 0.6, 0.25), size=0.05, name='boat_lantern')
     elif t == 'bench': S.bench(S.M(), at, p.get('rot_z', 0))
     elif t == 'umbrella_wet': pass   # im control_room enthalten
     else: print('unbekanntes Requisit', t, flush=True)

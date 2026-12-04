@@ -1,0 +1,703 @@
+{
+ "case_id": "case_004_en",
+ "case_no": "CASE 004",
+ "case_title": "Room 309",
+ "language": "en",
+ "voice": "kokoro:am_michael",
+ "shots_module": "engine/afterdark/shots_json.py",
+ "rain": 0.0,
+ "surface": "carpet",
+ "hook": "THE DOOR WAS LOCKED FROM THE INSIDE.",
+ "case_truth": {
+  "culprit_id": "nora_stein",
+  "victim": "clara_weiss",
+  "motive": "Clara Weiss was about to expose Nora's forged art reviews that ruined other dealers.",
+  "what_happened": "At about 2:00 Nora climbed from her room 311 over the wet ledge into 309 through the open window, poisoned the wine Leon had brought at 1:30, and left the same way. The door stayed locked from inside. To point at someone else she invented 'a tall man leaving 309 under the lamp' - but that lamp has been broken all night.",
+  "timeline": [
+   "01:30 Leon brings wine, Clara alive",
+   "~02:00 Nora over the ledge into 309",
+   "02:13 glass breaks, Clara collapses",
+   "02:20 Otto opens with master key",
+   "03:00 Elias arrives"
+  ],
+  "clues": [
+   "Nora claims she saw a man 'right under the lamp' outside 309 - the lamp has been broken all night",
+   "The carpet under the open window is soaked -> entry over the ledge from the next room, 311 = Nora's room"
+  ],
+  "red_herrings": [
+   "Otto holds the only master key (locked-room suspicion)",
+   "Leon brought the wine"
+  ],
+  "logic_check": {
+   "unique_culprit": true,
+   "motive": true,
+   "timeline_consistent": true,
+   "clues": 2,
+   "red_herring": true
+  }
+ },
+ "suspects": [
+  "otto_brandt",
+  "nora_stein",
+  "leon_berger"
+ ],
+ "question": {
+  "l1": "WHO DID IT?",
+  "l2": "Otto · Nora · Leon",
+  "l3": "Watch the lamp."
+ },
+ "shots": [
+  {
+   "shot": "h01",
+   "intent": "hook",
+   "anim": true,
+   "indoor": true,
+   "say": "Two thirteen at night. Room three-oh-nine. The door is locked from the inside.",
+   "sub": "2:13 AM. Room 309. The door is locked from the inside.",
+   "keys": [
+    "2:13 AM",
+    "locked from the inside"
+   ],
+   "scene": {
+    "set": "hotel_room",
+    "surface": "carpet",
+    "atmos": {
+     "dust": [
+      0.4,
+      4.0,
+      1.2,
+      0.6,
+      0.6,
+      0.6,
+      300
+     ]
+    },
+    "camera": {
+     "pos": [
+      -0.12,
+      3.45,
+      0.98
+     ],
+     "target": [
+      0.42,
+      4.3,
+      0.72
+     ],
+     "lens": 40,
+     "fstop": 2.2
+    },
+    "rack": [
+     [
+      0.26,
+      4.36,
+      0.66
+     ],
+     [
+      0.52,
+      4.18,
+      0.68
+     ]
+    ]
+   },
+   "dur": 6.129
+  },
+  {
+   "shot": "h02",
+   "intent": "establish",
+   "anim": true,
+   "indoor": true,
+   "say": "The manager, Otto Brandt, opens it with his master key.",
+   "keys": [
+    "Otto Brandt"
+   ],
+   "scene": {
+    "set": "hotel_corridor",
+    "set_args": {
+     "lights_off": [
+      4
+     ]
+    },
+    "surface": "carpet",
+    "actors": [
+     {
+      "id": "otto",
+      "look": "silhouette",
+      "at": [
+       0.55,
+       14.6
+      ],
+      "face": -60,
+      "coat": false,
+      "look_anim": {
+       "from": 0.1,
+       "to": 0.6,
+       "pitch": [
+        0,
+        3
+       ],
+       "yaw": [
+        0,
+        -30
+       ]
+      }
+     }
+    ],
+    "subject": "otto",
+    "rim": [
+     "otto"
+    ],
+    "camera": {
+     "pos": [
+      0.0,
+      7.5,
+      1.6
+     ],
+     "target": [
+      0.6,
+      15.2,
+      1.4
+     ],
+     "lens": 35,
+     "fstop": 2.4
+    }
+   },
+   "dur": 3.823
+  },
+  {
+   "shot": "h03",
+   "intent": "detail",
+   "anim": true,
+   "indoor": true,
+   "say": "Inside lies Clara Weiss, an art dealer. Dead. Beside the bed... a half-full glass of wine.",
+   "sub": "Inside lies Clara Weiss, an art dealer. Dead. Beside the bed… a half-full glass of wine.",
+   "keys": [
+    "Clara Weiss"
+   ],
+   "scene": {
+    "set": "hotel_room",
+    "surface": "carpet",
+    "camera": {
+     "pos": [
+      1.5,
+      0.9,
+      1.75
+     ],
+     "target": [
+      -0.6,
+      3.6,
+      0.6
+     ],
+     "lens": 28,
+     "fstop": 2.8
+    },
+    "rack": [
+     [
+      -1.0,
+      3.0,
+      0.7
+     ],
+     [
+      0.26,
+      4.36,
+      0.66
+     ]
+    ]
+   },
+   "dur": 8.349
+  },
+  {
+   "shot": "h04",
+   "intent": "arrive",
+   "anim": true,
+   "indoor": true,
+   "say": "Detective Elias Voss walks the corridor.",
+   "keys": [
+    "Elias Voss"
+   ],
+   "scene": {
+    "set": "hotel_corridor",
+    "set_args": {
+     "lights_off": [
+      4
+     ]
+    },
+    "surface": "carpet",
+    "actors": [
+     {
+      "id": "elias",
+      "look": "elias",
+      "at": [
+       0.15,
+       5.5
+      ],
+      "face": 180,
+      "hat": true,
+      "coat": true,
+      "walk": {
+       "to": [
+        0.25,
+        11.5
+       ],
+       "until": 0.95
+      }
+     }
+    ],
+    "subject": "elias",
+    "follow": "elias",
+    "rim": [
+     "elias"
+    ],
+    "camera": {
+     "pos": [
+      0.35,
+      2.6,
+      1.65
+     ],
+     "target": [
+      0.2,
+      10,
+      1.5
+     ],
+     "lens": 32,
+     "fstop": 2.2
+    }
+   },
+   "dur": 2.789
+  },
+  {
+   "shot": "h05",
+   "intent": "suspect",
+   "anim": true,
+   "indoor": true,
+   "say": "Otto has the only master key. He says: I was at the front desk all night.",
+   "keys": [
+    "master key"
+   ],
+   "scene": {
+    "set": "hotel_corridor",
+    "set_args": {
+     "lights_off": [
+      4
+     ]
+    },
+    "surface": "carpet",
+    "actors": [
+     {
+      "id": "otto",
+      "look": "silhouette",
+      "at": [
+       0.4,
+       13.8
+      ],
+      "face": 200,
+      "coat": false
+     }
+    ],
+    "subject": "otto",
+    "rim": [
+     "otto"
+    ],
+    "camera": {
+     "pos": [
+      -0.55,
+      10.6,
+      1.45
+     ],
+     "target": [
+      0.4,
+      13.8,
+      1.65
+     ],
+     "lens": 40,
+     "fstop": 2.0
+    }
+   },
+   "dur": 5.095
+  },
+  {
+   "shot": "h06",
+   "intent": "statement",
+   "anim": true,
+   "indoor": true,
+   "say": "Nora Stein, from room three-eleven, says: At ten past two, I saw a tall man leave three-oh-nine. Right under the lamp.",
+   "sub": "Nora Stein, from room 311, says: At 2:10, I saw a tall man leave 309. Right under the lamp.",
+   "keys": [
+    "Nora Stein"
+   ],
+   "scene": {
+    "set": "hotel_corridor",
+    "set_args": {
+     "lights_off": [
+      4
+     ]
+    },
+    "surface": "carpet",
+    "actors": [
+     {
+      "id": "nora",
+      "look": "silhouette",
+      "at": [
+       -0.35,
+       19.6
+      ],
+      "face": 160,
+      "coat": true,
+      "look_anim": {
+       "from": 0.3,
+       "to": 0.7,
+       "pitch": [
+        0,
+        0
+       ],
+       "yaw": [
+        0,
+        25
+       ]
+      }
+     }
+    ],
+    "subject": "nora",
+    "rim": [
+     "nora"
+    ],
+    "camera": {
+     "pos": [
+      0.55,
+      15.0,
+      1.5
+     ],
+     "target": [
+      -0.35,
+      19.6,
+      1.6
+     ],
+     "lens": 40,
+     "fstop": 2.0
+    }
+   },
+   "dur": 8.416
+  },
+  {
+   "shot": "h07",
+   "intent": "statement",
+   "anim": true,
+   "indoor": true,
+   "say": "Leon Berger, room service, says: I brought her the wine at one thirty. She was alive.",
+   "sub": "Leon Berger, room service, says: I brought her the wine at 1:30. She was alive.",
+   "keys": [
+    "Leon Berger"
+   ],
+   "scene": {
+    "set": "hotel_corridor",
+    "set_args": {
+     "lights_off": [
+      4
+     ]
+    },
+    "surface": "carpet",
+    "actors": [
+     {
+      "id": "leon",
+      "look": "silhouette",
+      "at": [
+       0.0,
+       23.5
+      ],
+      "face": 180,
+      "coat": false,
+      "walk": {
+       "to": [
+        -0.1,
+        20.0
+       ],
+       "until": 0.8
+      }
+     }
+    ],
+    "subject": "leon",
+    "rim": [
+     "leon"
+    ],
+    "camera": {
+     "pos": [
+      0.3,
+      15.5,
+      1.55
+     ],
+     "target": [
+      0.0,
+      21.5,
+      1.5
+     ],
+     "lens": 38,
+     "fstop": 2.2
+    }
+   },
+   "dur": 6.343
+  },
+  {
+   "shot": "h08",
+   "intent": "clue",
+   "anim": true,
+   "indoor": true,
+   "say": "Elias looks at the lamp outside three-oh-nine. It has been broken all night.",
+   "sub": "Elias looks at the lamp outside 309. It has been broken all night.",
+   "keys": [
+    "broken all night"
+   ],
+   "scene": {
+    "set": "hotel_corridor",
+    "set_args": {
+     "lights_off": [
+      4
+     ]
+    },
+    "surface": "carpet",
+    "camera": {
+     "pos": [
+      0.0,
+      13.2,
+      1.6
+     ],
+     "target": [
+      0.9,
+      17.25,
+      1.9
+     ],
+     "lens": 32,
+     "fstop": 2.2
+    },
+    "rack": [
+     [
+      1.1,
+      15.5,
+      1.72
+     ],
+     [
+      1.05,
+      17.25,
+      1.95
+     ]
+    ]
+   },
+   "dur": 5.149
+  },
+  {
+   "shot": "h09",
+   "intent": "tension",
+   "anim": true,
+   "indoor": true,
+   "say": "Then he walks to the window.",
+   "scene": {
+    "set": "hotel_room",
+    "surface": "carpet",
+    "actors": [
+     {
+      "id": "elias",
+      "look": "elias",
+      "at": [
+       -0.1,
+       1.4
+      ],
+      "face": 0,
+      "hat": true,
+      "coat": true,
+      "walk": {
+       "to": [
+        0.55,
+        3.9
+       ],
+       "until": 0.85
+      }
+     }
+    ],
+    "subject": "elias",
+    "follow": "elias",
+    "rim": [
+     "elias"
+    ],
+    "camera": {
+     "pos": [
+      -0.4,
+      0.4,
+      1.6
+     ],
+     "target": [
+      0.7,
+      4.6,
+      1.5
+     ],
+     "lens": 28,
+     "fstop": 2.4
+    }
+   },
+   "dur": 1.695
+  },
+  {
+   "shot": "h10",
+   "intent": "clue",
+   "anim": true,
+   "indoor": true,
+   "say": "The carpet beneath it is soaked. Someone came in over the ledge... from the room next door.",
+   "sub": "The carpet beneath it is soaked. Someone came in over the ledge… from the room next door.",
+   "keys": [
+    "soaked",
+    "room next door"
+   ],
+   "scene": {
+    "set": "hotel_room",
+    "surface": "carpet",
+    "props": [
+     {
+      "type": "puddle",
+      "at": [
+       0.95,
+       4.55,
+       0
+      ],
+      "r": 0.3,
+      "sx": 1.4,
+      "sy": 0.6
+     },
+     {
+      "type": "droplets",
+      "at": [
+       0.95,
+       4.55
+      ],
+      "radius": 0.3,
+      "n": 90
+     }
+    ],
+    "camera": {
+     "pos": [
+      0.6,
+      3.75,
+      0.45
+     ],
+     "target": [
+      0.95,
+      4.55,
+      0.03
+     ],
+     "lens": 40,
+     "fstop": 2.2
+    },
+    "rack": [
+     [
+      0.6,
+      4.0,
+      0.0
+     ],
+     [
+      0.95,
+      4.55,
+      0.02
+     ]
+    ],
+    "lights": [
+     {
+      "kind": "AREA",
+      "at": [
+       0.9,
+       4.75,
+       1.5
+      ],
+      "energy": 45,
+      "color": [
+       0.5,
+       0.6,
+       0.9
+      ],
+      "rot": [
+       -25,
+       0,
+       0
+      ],
+      "size": 1.0,
+      "name": "window_spill"
+     }
+    ]
+   },
+   "dur": 6.589
+  },
+  {
+   "shot": "h11",
+   "intent": "reveal",
+   "anim": true,
+   "indoor": true,
+   "say": "One of them is lying.",
+   "keys": [
+    "lying"
+   ],
+   "scene": {
+    "set": "hotel_room",
+    "surface": "carpet",
+    "actors": [
+     {
+      "id": "elias",
+      "look": "elias",
+      "at": [
+       0.6,
+       3.9
+      ],
+      "face": 180,
+      "hat": true,
+      "coat": true
+     }
+    ],
+    "subject": "elias",
+    "rim": [
+     "elias"
+    ],
+    "rim_energy": 110,
+    "camera": {
+     "pos": [
+      -0.6,
+      1.8,
+      0.9
+     ],
+     "target": [
+      0.6,
+      3.9,
+      1.4
+     ],
+     "lens": 30,
+     "fstop": 2.0
+    }
+   },
+   "dur": 1.539
+  },
+  {
+   "shot": "h12",
+   "intent": "question",
+   "anim": true,
+   "indoor": true,
+   "say": "Who killed Clara Weiss? Otto, Nora, or Leon? Watch the lamp.",
+   "scene": {
+    "set": "hotel_corridor",
+    "set_args": {
+     "lights_off": [
+      4
+     ]
+    },
+    "surface": "carpet",
+    "camera": {
+     "pos": [
+      0.0,
+      23.0,
+      1.75
+     ],
+     "target": [
+      0.4,
+      13.0,
+      1.3
+     ],
+     "lens": 28,
+     "fstop": null
+    }
+   },
+   "dur": 4.083
+  }
+ ]
+}

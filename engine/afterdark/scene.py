@@ -1178,3 +1178,46 @@ def villa_hall(mm, lightning=False, fire=True, missing_portrait=False):
     light('AREA', (-4.5, 6, 3), 450 if not lightning else 3000, (0.45, 0.55, 0.9), rot=(0, -90, 0), size=6, name='window_moon')
     fog((0, 6, 3), (5, 6, 3), 0.01, (0.85, 0.88, 1.0))
     world((0.002, 0.002, 0.004))
+
+
+# ---------------------------------------------------------------- Steinbrücke über dem Fluss (CASE 005)
+def water_mat(name='river'):
+    m = bpy.data.materials.new(name); m.use_nodes = True; nt = m.node_tree; P = nt.nodes['Principled BSDF']
+    P.inputs['Base Color'].default_value = (0.005, 0.008, 0.012, 1); P.inputs['Roughness'].default_value = 0.04
+    tc = nt.nodes.new('ShaderNodeTexCoord'); wv = nt.nodes.new('ShaderNodeTexNoise'); wv.inputs['Scale'].default_value = 3.5
+    wv.inputs['Detail'].default_value = 6; nt.links.new(tc.outputs['Object'], wv.inputs['Vector'])
+    b = nt.nodes.new('ShaderNodeBump'); b.inputs['Strength'].default_value = 0.25; b.inputs['Distance'].default_value = 0.05
+    nt.links.new(wv.outputs['Fac'], b.inputs['Height']); nt.links.new(b.outputs['Normal'], P.inputs['Normal'])
+    return m
+
+
+def bridge(mm, lamps_off=(), fog_density=0.014, city=True):
+    """Alte Steinbrücke entlang +Y: Fahrbahn/Gehweg x∈[-2.5, 2.5] auf z=0, Brüstungen bei x=±2.6 (Höhe 1.05 m),
+    Laternen alle 8 m abwechselnd links/rechts, Fluss 7 m tiefer, ferne Stadtlichter, Nebel, Regen."""
+    stone = mm.stone; cob = mm.cobble
+    cube((0, 20, -0.25), (2.6, 30, 0.25), cob, 'deck')
+    for side in (-1, 1):
+        cube((side * 2.62, 20, 0.95), (0.18, 30, 0.08), stone, 'rail_top')           # Handlauf
+        cube((side * 2.62, 20, 0.12), (0.2, 30, 0.12), stone, 'rail_base')
+        for k in range(150):                                                        # Balustersäulen
+            cyl((side * 2.62, -10 + k * 0.4, 0.5), 0.06, 0.8, stone, 10)
+        for k in range(8):                                                          # Pfeilerköpfe
+            cube((side * 2.62, -6 + k * 8, 0.6), (0.3, 0.3, 0.62), stone)
+    for k in range(7):
+        y = -2 + k * 8; side = -1 if k % 2 == 0 else 1
+        if k in lamps_off:
+            cyl((side * 2.3, y, 1.8), 0.06, 3.6, mm.iron, 16); cyl((side * 2.3, y, 3.85), 0.2, 0.42, mm.glass, 6)
+        else:
+            street_lamp(mm, side * 2.3, y, energy=1800)
+    cube((0, 20, -7.2), (60, 60, 0.05), water_mat(), 'river')
+    if city:   # ferne Stadtlichter am Ufer (warme und kalte Punkte), Spiegelung im Wasser
+        rnd = random.Random(21)
+        for _ in range(140):
+            x = rnd.choice((-1, 1)) * rnd.uniform(8, 40); y = rnd.uniform(-5, 70); z = rnd.uniform(-5, 6)
+            warm = rnd.random() < 0.75
+            m = mat('citylight', **{'Base Color': (0, 0, 0, 1), 'Emission Color': ((1.0, 0.6, 0.25) if warm else (0.5, 0.7, 1.0)) + (1,),
+                                    'Emission Strength': rnd.uniform(8, 25)})
+            cube((x, y, z), (0.25, 0.25, 0.4), m)
+    light('AREA', (0, 60, 8), 1500, (0.4, 0.5, 0.8), rot=(70, 0, 180), size=20, name='sky_far')
+    fog((0, 25, 1), (12, 35, 8), fog_density, (0.75, 0.82, 1.0))
+    world((0.004, 0.006, 0.012))

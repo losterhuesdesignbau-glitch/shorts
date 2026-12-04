@@ -1,0 +1,1067 @@
+{
+ "case_id": "case_005_en",
+ "case_no": "CASE 005",
+ "case_title": "The Bridge",
+ "language": "en",
+ "voice": "kokoro:am_michael",
+ "shots_module": "engine/afterdark/shots_json.py",
+ "rain": 0.0,
+ "surface": "concrete",
+ "train_rumble": false,
+ "hook": "THE MONEY VANISHED IN TEN SECONDS.",
+ "case_truth": {
+  "culprit_id": "richard_falk",
+  "event": "Blackmail money taken from a bench on the bridge",
+  "motive": "Richard Falk is the blackmailer: Margot Stein knows his ferries smuggle goods.",
+  "what_happened": "At 23:50 Richard 'crossed the bridge' and tied a thin line to the bench, dropping its end over the railing. At 12:04 he waited in his ferry boat below, cut the lamp's power at the pier junction box and pulled the envelope over the railing in the dark. Then he drifted away into the fog without lights.",
+  "timeline": [
+   "23:50 Richard crosses, ties line",
+   "00:00 Margot leaves envelope",
+   "00:04 lamp out for 10 s, envelope pulled over railing",
+   "00:05 ferry boat drifts away"
+  ],
+  "clues": [
+   "A thin wet line runs from the bench over the railing down to the river - the money went down, not along the bridge",
+   "A ferry boat drifts away below; Richard owns the river ferries and was on the bridge at 23:50"
+  ],
+  "red_herrings": [
+   "Sarah: off-duty officer standing alone at the railing",
+   "Helena: closest to the bench"
+  ],
+  "logic_check": {
+   "unique_culprit": true,
+   "motive": true,
+   "timeline_consistent": true,
+   "clues": 2,
+   "red_herring": true
+  }
+ },
+ "suspects": [
+  "richard_falk",
+  "helena_roth",
+  "sarah_neumann"
+ ],
+ "question": {
+  "l1": "WHO DID IT?",
+  "l2": "Richard · Helena · Sarah",
+  "l3": "Watch the railing."
+ },
+ "shots": [
+  {
+   "shot": "k01",
+   "intent": "hook",
+   "anim": true,
+   "say": "Midnight. Margot Stein leaves an envelope full of cash on a bench. Just as the blackmailer ordered.",
+   "keys": [
+    "Margot Stein"
+   ],
+   "scene": {
+    "set": "bridge",
+    "set_args": {},
+    "surface": "concrete",
+    "atmos": {
+     "rain3d": [
+      0,
+      14,
+      0,
+      3.2,
+      14,
+      5,
+      6000
+     ]
+    },
+    "props": [
+     {
+      "type": "bench",
+      "at": [
+       -1.95,
+       14.6,
+       0
+      ],
+      "rot_z": 90
+     },
+     {
+      "type": "envelope",
+      "at": [
+       -1.85,
+       14.6,
+       0.49
+      ]
+     },
+     {
+      "type": "rope",
+      "points": [
+       [
+        -1.85,
+        14.65,
+        0.5
+       ],
+       [
+        -2.3,
+        14.75,
+        0.5
+       ],
+       [
+        -2.62,
+        14.8,
+        1.04
+       ],
+       [
+        -2.85,
+        14.9,
+        -7.0
+       ]
+      ]
+     }
+    ],
+    "camera": {
+     "pos": [
+      -0.9,
+      13.4,
+      0.95
+     ],
+     "target": [
+      -1.9,
+      14.6,
+      0.5
+     ],
+     "lens": 35,
+     "fstop": 2.0
+    },
+    "rack": [
+     [
+      -2.3,
+      14.0,
+      1.8
+     ],
+     [
+      -1.85,
+      14.6,
+      0.5
+     ]
+    ]
+   }
+  },
+  {
+   "shot": "k02",
+   "intent": "establish",
+   "anim": true,
+   "say": "Detective Elias Voss watches from the end of the bridge.",
+   "keys": [
+    "Elias Voss"
+   ],
+   "scene": {
+    "set": "bridge",
+    "set_args": {},
+    "surface": "concrete",
+    "atmos": {
+     "rain3d": [
+      0,
+      14,
+      0,
+      3.2,
+      14,
+      5,
+      6000
+     ]
+    },
+    "props": [
+     {
+      "type": "bench",
+      "at": [
+       -1.95,
+       14.6,
+       0
+      ],
+      "rot_z": 90
+     },
+     {
+      "type": "envelope",
+      "at": [
+       -1.85,
+       14.6,
+       0.49
+      ]
+     },
+     {
+      "type": "rope",
+      "points": [
+       [
+        -1.85,
+        14.65,
+        0.5
+       ],
+       [
+        -2.3,
+        14.75,
+        0.5
+       ],
+       [
+        -2.62,
+        14.8,
+        1.04
+       ],
+       [
+        -2.85,
+        14.9,
+        -7.0
+       ]
+      ]
+     }
+    ],
+    "actors": [
+     {
+      "id": "elias",
+      "look": "elias",
+      "at": [
+       0.7,
+       2.0
+      ],
+      "face": 180,
+      "hat": true,
+      "coat": true
+     },
+     {
+      "id": "margot",
+      "look": "silhouette",
+      "at": [
+       -1.0,
+       14.0
+      ],
+      "coat": true,
+      "walk": {
+       "to": [
+        0.4,
+        26.0
+       ]
+      }
+     }
+    ],
+    "subject": "margot",
+    "rim": [
+     "margot"
+    ],
+    "camera": {
+     "pos": [
+      1.1,
+      -0.6,
+      1.7
+     ],
+     "target": [
+      0.0,
+      14.0,
+      1.4
+     ],
+     "lens": 32,
+     "fstop": 2.8
+    }
+   }
+  },
+  {
+   "shot": "k03",
+   "intent": "tension",
+   "anim": true,
+   "say": "At four minutes past twelve, the lamp above the bench goes dark. For ten seconds.",
+   "sub": "At 12:04, the lamp above the bench goes dark. For ten seconds.",
+   "keys": [
+    "12:04"
+   ],
+   "scene": {
+    "set": "bridge",
+    "set_args": {
+     "lamps_off": [
+      2
+     ]
+    },
+    "surface": "concrete",
+    "atmos": {
+     "rain3d": [
+      0,
+      14,
+      0,
+      3.2,
+      14,
+      5,
+      6000
+     ]
+    },
+    "props": [
+     {
+      "type": "bench",
+      "at": [
+       -1.95,
+       14.6,
+       0
+      ],
+      "rot_z": 90
+     },
+     {
+      "type": "envelope",
+      "at": [
+       -1.85,
+       14.6,
+       0.49
+      ]
+     },
+     {
+      "type": "rope",
+      "points": [
+       [
+        -1.85,
+        14.65,
+        0.5
+       ],
+       [
+        -2.3,
+        14.75,
+        0.5
+       ],
+       [
+        -2.62,
+        14.8,
+        1.04
+       ],
+       [
+        -2.85,
+        14.9,
+        -7.0
+       ]
+      ]
+     }
+    ],
+    "camera": {
+     "pos": [
+      0.8,
+      11.0,
+      1.4
+     ],
+     "target": [
+      -2.0,
+      14.6,
+      0.8
+     ],
+     "lens": 30,
+     "fstop": 2.4
+    }
+   }
+  },
+  {
+   "shot": "k04",
+   "intent": "reveal",
+   "anim": true,
+   "say": "When the light comes back... the envelope is gone.",
+   "sub": "When the light comes back… the envelope is gone.",
+   "keys": [
+    "gone"
+   ],
+   "scene": {
+    "set": "bridge",
+    "set_args": {},
+    "surface": "concrete",
+    "atmos": {
+     "rain3d": [
+      0,
+      14,
+      0,
+      3.2,
+      14,
+      5,
+      6000
+     ]
+    },
+    "props": [
+     {
+      "type": "bench",
+      "at": [
+       -1.95,
+       14.6,
+       0
+      ],
+      "rot_z": 90
+     },
+     {
+      "type": "rope",
+      "points": [
+       [
+        -1.85,
+        14.65,
+        0.5
+       ],
+       [
+        -2.3,
+        14.75,
+        0.5
+       ],
+       [
+        -2.62,
+        14.8,
+        1.04
+       ],
+       [
+        -2.85,
+        14.9,
+        -7.0
+       ]
+      ]
+     }
+    ],
+    "camera": {
+     "pos": [
+      0.8,
+      11.0,
+      1.4
+     ],
+     "target": [
+      -2.0,
+      14.6,
+      0.8
+     ],
+     "lens": 30,
+     "fstop": 2.4
+    }
+   }
+  },
+  {
+   "shot": "k05",
+   "intent": "suspect",
+   "anim": true,
+   "say": "Richard Falk, owner of the river ferries, says: I crossed at ten to twelve and went home.",
+   "sub": "Richard Falk, owner of the river ferries, says: I crossed at 11:50 and went home.",
+   "keys": [
+    "Richard Falk"
+   ],
+   "scene": {
+    "set": "bridge",
+    "set_args": {},
+    "surface": "concrete",
+    "atmos": {
+     "rain3d": [
+      0,
+      14,
+      0,
+      3.2,
+      14,
+      5,
+      6000
+     ]
+    },
+    "props": [
+     {
+      "type": "bench",
+      "at": [
+       -1.95,
+       14.6,
+       0
+      ],
+      "rot_z": 90
+     },
+     {
+      "type": "envelope",
+      "at": [
+       -1.85,
+       14.6,
+       0.49
+      ]
+     }
+    ],
+    "actors": [
+     {
+      "id": "richard",
+      "look": "silhouette",
+      "at": [
+       0.8,
+       24.0
+      ],
+      "hat": true,
+      "coat": true,
+      "walk": {
+       "to": [
+        0.6,
+        15.5
+       ],
+       "until": 0.9
+      }
+     }
+    ],
+    "subject": "richard",
+    "follow": "richard",
+    "rim": [
+     "richard"
+    ],
+    "camera": {
+     "pos": [
+      0.2,
+      9.5,
+      1.5
+     ],
+     "target": [
+      0.6,
+      18.0,
+      1.6
+     ],
+     "lens": 35,
+     "fstop": 2.2
+    }
+   }
+  },
+  {
+   "shot": "k06",
+   "intent": "statement",
+   "anim": true,
+   "say": "Helena Roth says: Nobody touched that bench. I'm sure.",
+   "keys": [
+    "Helena Roth"
+   ],
+   "scene": {
+    "set": "bridge",
+    "set_args": {},
+    "surface": "concrete",
+    "atmos": {
+     "rain3d": [
+      0,
+      14,
+      0,
+      3.2,
+      14,
+      5,
+      6000
+     ]
+    },
+    "actors": [
+     {
+      "id": "helena",
+      "look": "silhouette",
+      "at": [
+       1.6,
+       7.5
+      ],
+      "face": 200,
+      "umbrella": true,
+      "coat": true
+     }
+    ],
+    "subject": "helena",
+    "rim": [
+     "helena"
+    ],
+    "camera": {
+     "pos": [
+      0.0,
+      4.8,
+      1.6
+     ],
+     "target": [
+      1.6,
+      7.5,
+      1.7
+     ],
+     "lens": 35,
+     "fstop": 2.0
+    }
+   }
+  },
+  {
+   "shot": "k07",
+   "intent": "statement",
+   "anim": true,
+   "say": "And Sarah Neumann, an officer off duty, says: I was on the other side.",
+   "keys": [
+    "Sarah Neumann"
+   ],
+   "scene": {
+    "set": "bridge",
+    "set_args": {},
+    "surface": "concrete",
+    "atmos": {
+     "rain3d": [
+      0,
+      14,
+      0,
+      3.2,
+      14,
+      5,
+      6000
+     ]
+    },
+    "actors": [
+     {
+      "id": "sarah",
+      "look": "silhouette",
+      "at": [
+       2.1,
+       21.5
+      ],
+      "face": 90,
+      "coat": true,
+      "look_anim": {
+       "from": 0.3,
+       "to": 0.7,
+       "pitch": [
+        0,
+        0
+       ],
+       "yaw": [
+        0,
+        -35
+       ]
+      }
+     }
+    ],
+    "subject": "sarah",
+    "rim": [
+     "sarah"
+    ],
+    "camera": {
+     "pos": [
+      0.0,
+      16.5,
+      1.6
+     ],
+     "target": [
+      2.1,
+      21.5,
+      1.5
+     ],
+     "lens": 38,
+     "fstop": 2.0
+    }
+   }
+  },
+  {
+   "shot": "k08",
+   "intent": "arrive",
+   "anim": true,
+   "say": "Elias walks to the bench.",
+   "scene": {
+    "set": "bridge",
+    "set_args": {},
+    "surface": "concrete",
+    "atmos": {
+     "rain3d": [
+      0,
+      14,
+      0,
+      3.2,
+      14,
+      5,
+      6000
+     ]
+    },
+    "props": [
+     {
+      "type": "bench",
+      "at": [
+       -1.95,
+       14.6,
+       0
+      ],
+      "rot_z": 90
+     },
+     {
+      "type": "rope",
+      "points": [
+       [
+        -1.85,
+        14.65,
+        0.5
+       ],
+       [
+        -2.3,
+        14.75,
+        0.5
+       ],
+       [
+        -2.62,
+        14.8,
+        1.04
+       ],
+       [
+        -2.85,
+        14.9,
+        -7.0
+       ]
+      ]
+     }
+    ],
+    "actors": [
+     {
+      "id": "elias",
+      "look": "elias",
+      "at": [
+       0.4,
+       9.5
+      ],
+      "face": 0,
+      "hat": true,
+      "coat": true,
+      "walk": {
+       "to": [
+        -1.2,
+        13.8
+       ],
+       "until": 0.9
+      }
+     }
+    ],
+    "subject": "elias",
+    "follow": "elias",
+    "rim": [
+     "elias"
+    ],
+    "camera": {
+     "pos": [
+      1.2,
+      8.0,
+      1.6
+     ],
+     "target": [
+      -1.2,
+      13.5,
+      1.2
+     ],
+     "lens": 30,
+     "fstop": 2.4
+    }
+   }
+  },
+  {
+   "shot": "k09",
+   "intent": "clue",
+   "anim": true,
+   "say": "Over the railing... a thin, wet line.",
+   "sub": "Over the railing… a thin, wet line.",
+   "keys": [
+    "wet line"
+   ],
+   "scene": {
+    "set": "bridge",
+    "set_args": {},
+    "surface": "concrete",
+    "atmos": {
+     "rain3d": [
+      0,
+      14,
+      0,
+      3.2,
+      14,
+      5,
+      6000
+     ]
+    },
+    "props": [
+     {
+      "type": "bench",
+      "at": [
+       -1.95,
+       14.6,
+       0
+      ],
+      "rot_z": 90
+     },
+     {
+      "type": "rope",
+      "points": [
+       [
+        -1.85,
+        14.65,
+        0.5
+       ],
+       [
+        -2.3,
+        14.75,
+        0.5
+       ],
+       [
+        -2.62,
+        14.8,
+        1.04
+       ],
+       [
+        -2.85,
+        14.9,
+        -7.0
+       ]
+      ]
+     }
+    ],
+    "camera": {
+     "pos": [
+      -1.6,
+      14.1,
+      1.3
+     ],
+     "target": [
+      -2.62,
+      14.8,
+      1.0
+     ],
+     "lens": 45,
+     "fstop": 2.0
+    },
+    "rack": [
+     [
+      -1.9,
+      14.6,
+      0.5
+     ],
+     [
+      -2.62,
+      14.8,
+      1.04
+     ]
+    ]
+   }
+  },
+  {
+   "shot": "k10",
+   "intent": "clue",
+   "anim": true,
+   "coverage": false,
+   "say": "And far below, a ferry boat drifts away into the fog.",
+   "keys": [
+    "ferry boat"
+   ],
+   "scene": {
+    "set": "bridge",
+    "set_args": {},
+    "surface": "concrete",
+    "atmos": {
+     "rain3d": [
+      0,
+      14,
+      0,
+      3.2,
+      14,
+      5,
+      6000
+     ]
+    },
+    "props": [
+     {
+      "type": "bench",
+      "at": [
+       -1.95,
+       14.6,
+       0
+      ],
+      "rot_z": 90
+     },
+     {
+      "type": "rope",
+      "points": [
+       [
+        -1.85,
+        14.65,
+        0.5
+       ],
+       [
+        -2.3,
+        14.75,
+        0.5
+       ],
+       [
+        -2.62,
+        14.8,
+        1.04
+       ],
+       [
+        -2.85,
+        14.9,
+        -7.0
+       ]
+      ]
+     },
+     {
+      "type": "boat",
+      "at": [
+       -5.5,
+       16.5,
+       -7.0
+      ],
+      "lantern": 18
+     }
+    ],
+    "camera": {
+     "pos": [
+      -2.3,
+      15.0,
+      1.6
+     ],
+     "target": [
+      -5.5,
+      16.8,
+      -7.0
+     ],
+     "lens": 35,
+     "fstop": null
+    }
+   }
+  },
+  {
+   "shot": "k11",
+   "intent": "reveal",
+   "anim": true,
+   "say": "Nobody touched the bench. Someone was waiting below. One of them is lying.",
+   "keys": [
+    "lying"
+   ],
+   "scene": {
+    "set": "bridge",
+    "set_args": {},
+    "surface": "concrete",
+    "atmos": {
+     "rain3d": [
+      0,
+      14,
+      0,
+      3.2,
+      14,
+      5,
+      6000
+     ]
+    },
+    "props": [
+     {
+      "type": "bench",
+      "at": [
+       -1.95,
+       14.6,
+       0
+      ],
+      "rot_z": 90
+     },
+     {
+      "type": "rope",
+      "points": [
+       [
+        -1.85,
+        14.65,
+        0.5
+       ],
+       [
+        -2.3,
+        14.75,
+        0.5
+       ],
+       [
+        -2.62,
+        14.8,
+        1.04
+       ],
+       [
+        -2.85,
+        14.9,
+        -7.0
+       ]
+      ]
+     }
+    ],
+    "actors": [
+     {
+      "id": "elias",
+      "look": "elias",
+      "at": [
+       -2.05,
+       15.3
+      ],
+      "face": -90,
+      "hat": true,
+      "coat": true,
+      "head_down": 0.4
+     }
+    ],
+    "subject": "elias",
+    "rim": [
+     "elias"
+    ],
+    "rim_energy": 110,
+    "camera": {
+     "pos": [
+      0.3,
+      13.2,
+      0.8
+     ],
+     "target": [
+      -2.05,
+      15.3,
+      1.5
+     ],
+     "lens": 30,
+     "fstop": 2.0
+    }
+   }
+  },
+  {
+   "shot": "k12",
+   "intent": "question",
+   "anim": true,
+   "say": "Who took the money? Richard, Helena, or Sarah? Watch the railing.",
+   "scene": {
+    "set": "bridge",
+    "set_args": {},
+    "surface": "concrete",
+    "atmos": {
+     "rain3d": [
+      0,
+      14,
+      0,
+      3.2,
+      14,
+      5,
+      6000
+     ]
+    },
+    "props": [
+     {
+      "type": "bench",
+      "at": [
+       -1.95,
+       14.6,
+       0
+      ],
+      "rot_z": 90
+     },
+     {
+      "type": "rope",
+      "points": [
+       [
+        -1.85,
+        14.65,
+        0.5
+       ],
+       [
+        -2.3,
+        14.75,
+        0.5
+       ],
+       [
+        -2.62,
+        14.8,
+        1.04
+       ],
+       [
+        -2.85,
+        14.9,
+        -7.0
+       ]
+      ]
+     }
+    ],
+    "camera": {
+     "pos": [
+      0.0,
+      -1.5,
+      1.8
+     ],
+     "target": [
+      0.0,
+      25.0,
+      1.2
+     ],
+     "lens": 28,
+     "fstop": null
+    }
+   }
+  }
+ ]
+}
