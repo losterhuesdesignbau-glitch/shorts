@@ -1,7 +1,7 @@
 # AFTER DARK – THE CASE FILES · Ablauf für neue Fälle
 
 Seit 03.12.2026 die einzige Produktionslinie (Lukas: „komplette Engine auf diesen Stil umbauen“).
-Mii Town (`engine/roblox`) ist archiviert, nicht gelöscht. **Uploads sind pausiert**, bis Lukas sie wieder freigibt.
+Mii Town (`engine/roblox`) ist archiviert, nicht gelöscht. **Uploads nur nach Lukas' Freigabe je Video** (04.12.: CASE 006 für TikTok freigegeben) – über `ad-publish.yml`, siehe unten.
 
 ## Stil (von Lukas abgenommen, CASE 002)
 - Detektiv-Noir, Regen, Nebel, nasse Oberflächen, kühle Schatten / warme Lichter.
@@ -65,6 +65,21 @@ Datei `cases/case_NNN_en.json`. Felder wie `case_002_en.json`, Szenen aber als `
 | `hotel_room` | x∈[-2.2, 2.2], y∈[0, 5] | Bett links, Nachttisch (0.4, 4.3) mit Lampe, Wecker, halbvolles Glas, Fenster mit Regen (0.9, 5.05) |
 | `villa_hall` | x∈[-5, 5], y∈[0, 12], Höhe 6 | Treppe rechts hinten (ab x=1.5, y≈10.8), Standuhr (-3.6, 11.5), Kamin rechts, Fenster links |
 
+## Requisiten (seit 04.12.: „genau so“)
+- Jedes Set wird automatisch dekoriert (Mitte bleibt frei für Figuren): Gasse (Tonnen, Säcke, Kisten, Fässer, Paletten, Kartons,
+  Plakate, Fallrohre, Feuertreppen, Leitungen, Schilder PAWN/BAR/CLOCKS/LAUNDRY, Markisen, Zeitungen, dampfende Gullys),
+  Hauswand (Tonne, Säcke, Kisten, Plakate, Fallrohre), Bahnhof (Tonnen, Automaten, Koffer, Plakate, Zeitungen), Hotelflur
+  (Beistelltische mit Vasen, Pflanzen, Bilder, Zimmerservice-Tabletts, Feuerlöscher), Zimmer (Koffer, Schreibtisch, Schrank,
+  Bilder, Tablett), Villa (Teppich, Sessel am Kamin, Bücherregal, Pflanzen, Kommode, Garderobe), Brücke (Tonnen, Kisten, Zeitungen).
+- Abschalten: `"set_args": {"dress": false}`. Zusätzliche Requisiten: `cigarette`, `hat_ground`, `pocket_watch`, `envelope`, `rope`, …
+- Gasse: `"set_args": {"lamp": [x, y]}` setzt die Laterne um. Hintertür der Bar rechts bei (3.74, 20.1) unter der Markise, BAR-Schild y=22.
+
+## Veröffentlichen (nur mit Lukas' Freigabe)
+- Falldatei bekommt einen `meta`-Block: `title`, `description`, `hashtags`, `language`, `question`, `keywords`, `tiktok.caption`.
+- Nach Render + ad-collect: Workflow `ad-publish.yml` (case, run_id, platforms=tiktok, when=sofort|HH:MM|nein).
+  Er schneidet das Video in der Cloud (gleiches `assemble.py`), legt es nach R2, meldet es beim Orchestrator an, lässt nicht
+  gewählte Plattformen aus und reiht die gewählten ein. Hochladen macht Engine 2 (`vf-publish`). `when=nein` = nur Endschnitt-Test.
+
 ## Produktion
 ```bash
 cd engine/afterdark
@@ -85,4 +100,4 @@ python3 assemble.py cases/case_NNN_en.json <ad-renders-klon> /home/claude/afterd
 - Innenräume: in jeder Szene `"indoor": true` (Regen gedämpft).
 - Rendern: ~80–100 min pro Fall auf GitHub (20 Server parallel). Endschnitt lokal ~10 min (Stimme, Ton, Qualitätsbericht).
 - Qualitätsbericht: `<Ausgabe ohne .mp4>/qualitaet.md` – Befunde ansehen; zu dunkle Szenen werden automatisch korrigiert.
-- MP4 **nicht** ins Repo. Lukas bekommt die Datei per Chat. Hochladen erst, wenn Lukas es wieder erlaubt.
+- MP4 **nicht** ins Repo. Lukas bekommt die Datei per Chat. Hochladen nur nach seiner Freigabe (ad-publish.yml).
