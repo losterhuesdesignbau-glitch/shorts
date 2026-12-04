@@ -1562,3 +1562,158 @@ def dress_wall(mm, seed=5):
     drainpipe(-3.0, -0.08, 8); drainpipe(3.0, -0.08, 8)
     newspaper((0.9, -1.2), rnd)
     cube((0, -0.9, -0.03), (4, 1.0, 0.03), mm.cobble, 'sidewalk')
+
+
+# ---------------------------------------------------------------- Requisiten für alle übrigen Sets (Lukas 04.12.: „genau so“ – jede Umgebung belebt)
+def _lift(dz, fn, *a, **kw):
+    """Requisit auf eine erhöhte Fläche stellen (z. B. Bahnsteig z=1.0): alle neu erzeugten Objekte um dz anheben."""
+    before = set(bpy.data.objects.keys()); r = fn(*a, **kw)
+    for o in bpy.data.objects:
+        if o.name not in before and o.parent is None: o.location.z += dz
+    return r
+
+
+def suitcase(loc, rnd, rot_z=0, col=None):
+    col = col or rnd.choice(((0.12, 0.07, 0.04), (0.05, 0.05, 0.06), (0.15, 0.03, 0.02)))
+    m = _rmat('suitcase', col, 0.45, 0.0, 0.3, (20, 0.3, 0.004))
+    w, d, h = rnd.uniform(0.42, 0.55), 0.2, rnd.uniform(0.55, 0.7)
+    o = cube((loc[0], loc[1], loc[2] + h / 2), (d / 2, w / 2, h / 2), m, 'suitcase'); o.rotation_euler.z = math.radians(rot_z)
+    hd = cube((loc[0], loc[1], loc[2] + h + 0.03), (0.015, 0.08, 0.02), _rmat('handle', (0.02, 0.02, 0.02), 0.4, 0.8)); hd.rotation_euler.z = o.rotation_euler.z
+
+
+def vending_machine(loc, rot_z=0, col=(0.6, 0.85, 1.0)):
+    body = _rmat('vend', (0.12, 0.02, 0.02), 0.35, 0.3, 0.4)
+    o = cube((loc[0], loc[1], loc[2] + 0.95), (0.4, 0.45, 0.95), body, 'vending'); o.rotation_euler.z = math.radians(rot_z)
+    glow = mat('vendglow', **{'Base Color': (0.8, 0.9, 1, 1), 'Emission Color': (*col, 1), 'Emission Strength': 3.0})
+    g = cube((loc[0], loc[1], loc[2] + 1.15), (0.41, 0.36, 0.55), glow); g.rotation_euler.z = o.rotation_euler.z
+    light('AREA', (loc[0] - 0.6 * math.cos(math.radians(rot_z)), loc[1] - 0.6 * math.sin(math.radians(rot_z)), loc[2] + 1.2), 25, col,
+          rot=(0, -90, rot_z), size=0.8, name='vend_glow')
+
+
+def side_table(loc, rnd, side, mm):
+    t = cube((loc[0], loc[1], 0.72), (0.18, 0.35, 0.025), mm.wood)
+    for dy in (-0.3, 0.3):
+        for dx in (-0.14, 0.14): cube((loc[0] + dx, loc[1] + dy, 0.36), (0.015, 0.015, 0.36), mm.wood)
+    vase = _rmat('vase', rnd.choice(((0.25, 0.22, 0.18), (0.08, 0.12, 0.2), (0.3, 0.05, 0.04))), 0.15, 0.0, 0.8)
+    cyl((loc[0], loc[1] + 0.12, 0.86), 0.06, 0.26, vase, 20)
+    for k in range(5):   # trockene Blumen
+        s = cyl((loc[0], loc[1] + 0.12, 1.1), 0.004, 0.35, _rmat('stem', (0.1, 0.08, 0.04), 0.8), 6)
+        s.rotation_euler = (rnd.uniform(-0.3, 0.3), rnd.uniform(-0.3, 0.3), 0)
+    cube((loc[0], loc[1] - 0.18, 0.76), (0.1, 0.13, 0.015), _rmat('book', (0.2, 0.05, 0.03), 0.6))
+
+
+def picture(loc, rot_z, rnd, w=0.5, h=0.65):
+    fr = _rmat('frame', (0.25, 0.17, 0.05), 0.35, 0.8)
+    o = cube(loc, (0.02, w / 2 + 0.04, h / 2 + 0.04), fr, 'picture'); o.rotation_euler.z = math.radians(rot_z)
+    tint = rnd.choice(((0.08, 0.1, 0.06), (0.12, 0.08, 0.05), (0.05, 0.07, 0.1)))
+    off = Vector((-0.022, 0, 0)); off.rotate(Matrix.Rotation(math.radians(rot_z), 3, 'Z'))
+    p = cube(tuple(Vector(loc) + off), (0.004, w / 2, h / 2), bump_noise(mat('painting', **{'Base Color': (*tint, 1), 'Roughness': 0.5}), 6, 0.8, 0.01))
+    p.rotation_euler.z = math.radians(rot_z)
+
+
+def tray(loc, rnd):
+    m = _rmat('silver', (0.6, 0.6, 0.62), 0.2, 1.0)
+    cyl((loc[0], loc[1], loc[2] + 0.01), 0.22, 0.015, m, 32)
+    bpy.ops.mesh.primitive_uv_sphere_add(segments=24, ring_count=12, radius=0.13, location=(loc[0] + 0.04, loc[1], loc[2] + 0.02))
+    o = bpy.context.object; o.scale.z = 0.7; assign(o, m); bpy.ops.object.shade_smooth()
+    bpy.ops.mesh.primitive_plane_add(size=0.3, location=(loc[0] + 0.05, loc[1], loc[2] + 0.02)); o = bpy.context.object
+    o.scale.y = 0.6; assign(o, mat('napkin', **{'Base Color': (0.7, 0.68, 0.62, 1), 'Roughness': 0.9}))
+    cyl((loc[0] - 0.12, loc[1] + 0.08, loc[2] + 0.09), 0.03, 0.18, mat('bottle', **{'Base Color': (0.02, 0.1, 0.04, 1), 'Roughness': 0.05, 'Transmission Weight': 0.6}), 16)
+
+
+def plant(loc, rnd, h=1.0):
+    cyl((loc[0], loc[1], loc[2] + 0.2), 0.2, 0.4, _rmat('pot', (0.2, 0.09, 0.05), 0.6), 20)
+    leaf = _rmat('leaf', (0.02, 0.06, 0.025), 0.5, 0.0, 0.3)
+    for k in range(7):
+        bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=2, radius=rnd.uniform(0.18, 0.28),
+                                              location=(loc[0] + rnd.uniform(-0.15, 0.15), loc[1] + rnd.uniform(-0.15, 0.15), loc[2] + 0.4 + rnd.uniform(0.1, h - 0.2)))
+        o = bpy.context.object; o.scale.z = 1.3; assign(o, leaf)
+
+
+def extinguisher(loc):
+    cyl((loc[0], loc[1], 0.75), 0.08, 0.5, _rmat('ext', (0.5, 0.02, 0.02), 0.3, 0.0, 0.6), 16)
+    cyl((loc[0], loc[1], 1.03), 0.03, 0.08, _rmat('extt', (0.05, 0.05, 0.05), 0.3, 0.9), 10)
+
+
+def armchair(loc, rot_z, col=(0.12, 0.04, 0.03)):
+    m = _rmat('arm', col, 0.65, bump=(30, 0.4, 0.005)); r = math.radians(rot_z)
+    e = link(bpy.data.objects.new('armchair', None))
+    for (x, y, z, sx, sy, sz) in ((0, 0, 0.22, 0.4, 0.38, 0.22), (0, 0.32, 0.6, 0.4, 0.08, 0.38), (-0.36, 0, 0.45, 0.06, 0.38, 0.12), (0.36, 0, 0.45, 0.06, 0.38, 0.12)):
+        cube((x, y, z), (sx, sy, sz), m).parent = e
+    e.location = loc; e.rotation_euler.z = r
+
+
+def bookcase(loc, rot_z, rnd, mm, w=1.2, h=2.2):
+    e = link(bpy.data.objects.new('bookcase', None))
+    cube((0, 0, h / 2), (w / 2, 0.18, h / 2), mm.wood).parent = e
+    for k in range(5):
+        z = 0.25 + k * (h - 0.3) / 5
+        x = -w / 2 + 0.06
+        while x < w / 2 - 0.08:
+            bw = rnd.uniform(0.025, 0.06); bh = rnd.uniform(0.22, 0.3)
+            c = rnd.choice(((0.25, 0.05, 0.03), (0.05, 0.1, 0.06), (0.3, 0.25, 0.15), (0.05, 0.05, 0.12)))
+            cube((x + bw / 2, -0.17, z + bh / 2), (bw / 2, 0.02, bh / 2), _rmat('bk', c, 0.6)).parent = e
+            x += bw + 0.004
+    e.location = loc; e.rotation_euler.z = math.radians(rot_z)
+
+
+def dress_station(mm, seed=4):
+    rnd = random.Random(seed)
+    for y in (1.0, 7.5, 13.0, 20.5, 26.0):
+        _lift(1.0, trash_bin, (4.35, y), rnd, False)
+    for y in (5.0, 18.5): _lift(1.0, vending_machine, (4.25, y, 0), 0)
+    for y in (2.6, 10.6, 22.8):
+        for k in range(rnd.randint(1, 2)): _lift(1.0, suitcase, (4.2 - k * 0.25, y + k * 0.5, 0), rnd, rnd.uniform(-20, 20))
+    for y in (8.4, 15.5, 24.0): _lift(1.0, cardboard, (4.3, y), rnd)
+    for k in range(12):
+        yy = rnd.uniform(-3, 30)
+        if all(abs(yy - (-4 + j * 5.5 + 2.7)) > 0.8 for j in range(9)): poster((4.585, yy, rnd.uniform(1.6, 2.6)), 0, rnd, 0.6, 0.85)
+    for _ in range(7): _lift(1.0, newspaper, (rnd.uniform(0.0, 3.6), rnd.uniform(-2, 28)), rnd)
+    for _ in range(8): newspaper((rnd.uniform(-3.5, -1.7), rnd.uniform(-5, 30)), rnd)
+
+
+def dress_corridor(mm, length=24, seed=6):
+    rnd = random.Random(seed)
+    for k in range(7):
+        y = 1.5 + k * 3.5 + 1.75; side = 1 if k % 2 else -1
+        if y > length: break
+        if k % 3 != 2: side_table((side * 0.88, y), rnd, side, mm)
+        else: plant((side * 0.82, y, 0), rnd, 1.1)
+        picture((-side * 1.085, y, 1.55), 0, rnd, 0.55, 0.42)
+    for (x, y) in ((0.75, 2.4), (-0.75, 12.9), (0.75, 19.4)): tray((x, y, 0.0), rnd)
+    extinguisher((-1.03, 9.0))
+
+
+def dress_room(mm, seed=8):
+    rnd = random.Random(seed)
+    suitcase((1.75, 0.6, 0), rnd, 90, (0.12, 0.07, 0.04))
+    cube((2.0, 3.2, 0.74), (0.22, 0.55, 0.025), mm.wood, 'desk')
+    for dy in (-0.5, 0.5): cube((2.0, 3.2 + dy, 0.37), (0.2, 0.025, 0.37), mm.wood)
+    cube((2.0, 3.1, 0.78), (0.15, 0.2, 0.006), mat('papers', **{'Base Color': (0.6, 0.58, 0.52, 1), 'Roughness': 0.9}))
+    cyl((2.05, 3.55, 0.85), 0.05, 0.2, _rmat('desklamp', (0.1, 0.25, 0.1), 0.3, 0.3), 16)
+    picture((-2.185, 1.9, 1.65), 0, rnd, 0.6, 0.45); picture((2.185, 1.4, 1.6), 180, rnd, 0.45, 0.6)
+    cube((-1.95, 1.6, 1.0), (0.25, 0.5, 1.0), mm.wood, 'wardrobe')
+    tray((-0.4, 2.6, 0.75), rnd)
+    cyl((1.4, 4.6, 0.15), 0.12, 0.3, _rmat('bin2', (0.05, 0.05, 0.05), 0.4, 0.7), 16)
+
+
+def dress_villa(mm, seed=9):
+    rnd = random.Random(seed)
+    rug = bump_noise(mat('rug', **{'Base Color': (0.055, 0.018, 0.014, 1), 'Roughness': 0.95}), 25, 0.5, 0.004)
+    cube((0, 5.5, 0.004), (1.8, 2.8, 0.004), rug, 'rug')
+    armchair((3.9, 4.3, 0), -60); armchair((3.9, 6.7, 0), -120)
+    cyl((4.0, 5.5, 0.28), 0.3, 0.56, mm.wood, 24)
+    bookcase((-1.5, 11.95, 0), 0, rnd, mm, 1.4, 2.4)
+    plant((-4.5, 0.6, 0), rnd, 1.3); plant((4.5, 0.6, 0), rnd, 1.3); plant((-4.5, 11.4, 0), rnd, 1.2)
+    cube((4.7, 1.6, 0.45), (0.25, 0.5, 0.45), mm.wood, 'cabinet'); cyl((4.7, 1.6, 1.05), 0.07, 0.3, _rmat('vase2', (0.3, 0.25, 0.18), 0.15, 0, 0.8), 20)
+    cyl((-1.7, 0.35, 0.9), 0.025, 1.8, mm.iron, 10)   # Garderobe mit Mantel
+    m = bump_noise(mat('hung', **{'Base Color': (0.05, 0.05, 0.05, 1), 'Roughness': 0.8}), 20, 0.5, 0.006)
+    c = cyl((-1.7, 0.45, 1.25), 0.2, 0.9, m, 16); c.scale.x = 0.8
+    picture((-5.0, 11.2, 2.6), 0, rnd, 0.5, 0.7)
+
+
+def dress_bridge(mm, seed=10):
+    rnd = random.Random(seed)
+    for y in (3.0, 19.0, 33.0): trash_bin((rnd.choice((-1, 1)) * 2.2, y), rnd)
+    for _ in range(6): newspaper((rnd.uniform(-2.0, 2.0), rnd.uniform(-2, 34)), rnd)
+    crate((2.1, 9.5, 0), rnd, 0.5); crate((2.12, 10.05, 0), rnd, 0.45); cardboard((-2.15, 27.0), rnd)

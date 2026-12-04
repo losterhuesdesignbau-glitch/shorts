@@ -11,16 +11,24 @@ sys.path.insert(0, str(Path(__file__).parent))
 import scene as S  # noqa: E402
 from shots import run  # noqa: E402
 
-SETS = {
+def _dressed(build_, dress_):
+    def f(mm, a):
+        a = dict(a); d = a.pop('dress', True); r = build_(mm, a)
+        if d and dress_: dress_(mm, a)
+        return r
+    return f
+
+
+SETS = {   # seit 04.12. alle Sets automatisch mit Requisiten ("dress": false in set_args schaltet ab)
     'alley': lambda mm, a: S.alley(mm, **a),
-    'station': lambda mm, a: S.station(mm, **a),
-    'control_room': lambda mm, a: S.control_room(mm, **a),
-    'wall_window': lambda mm, a: (S.wall_with_opening(mm, 'window', **{k: v for k, v in a.items() if k != 'dress'}), a.get('dress', True) and S.dress_wall(mm)),
-    'wall_door': lambda mm, a: (S.wall_with_opening(mm, 'door', **{k: v for k, v in a.items() if k != 'dress'}), a.get('dress', True) and S.dress_wall(mm, 9)),
-    'hotel_corridor': lambda mm, a: S.hotel_corridor(mm, **a),
-    'hotel_room': lambda mm, a: S.hotel_room(mm, **{k: (tuple(v) if k == 'clock_time' else v) for k, v in a.items()}),
-    'villa_hall': lambda mm, a: S.villa_hall(mm, **a),
-    'bridge': lambda mm, a: S.bridge(mm, **a),
+    'station': _dressed(lambda mm, a: S.station(mm, **a), lambda mm, a: S.dress_station(mm)),
+    'control_room': lambda mm, a: S.control_room(mm, **{k: v for k, v in a.items() if k != 'dress'}),
+    'wall_window': _dressed(lambda mm, a: S.wall_with_opening(mm, 'window', **a), lambda mm, a: S.dress_wall(mm)),
+    'wall_door': _dressed(lambda mm, a: S.wall_with_opening(mm, 'door', **a), lambda mm, a: S.dress_wall(mm, 9)),
+    'hotel_corridor': _dressed(lambda mm, a: S.hotel_corridor(mm, **a), lambda mm, a: S.dress_corridor(mm, a.get('length', 24))),
+    'hotel_room': _dressed(lambda mm, a: S.hotel_room(mm, **{k: (tuple(v) if k == 'clock_time' else v) for k, v in a.items()}), lambda mm, a: S.dress_room(mm)),
+    'villa_hall': _dressed(lambda mm, a: S.villa_hall(mm, **a), lambda mm, a: S.dress_villa(mm)),
+    'bridge': _dressed(lambda mm, a: S.bridge(mm, **a), lambda mm, a: S.dress_bridge(mm)),
 }
 
 
