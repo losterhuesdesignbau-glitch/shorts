@@ -1,0 +1,1561 @@
+{
+ "case_id": "case_006_en",
+ "case_no": "CASE 006",
+ "case_title": "The Last Cigarette",
+ "language": "en",
+ "voice": "kokoro:am_michael",
+ "shots_module": "engine/afterdark/shots_json.py",
+ "surface": "concrete",
+ "hook": "ONE CIGARETTE. THEN HE WAS GONE.",
+ "meta": {
+  "title": "Who did it? 🕵️ The Last Cigarette – Case 006",
+  "description": "A pianist steps out the back door for one cigarette and never comes back. Three suspects. One lie. Can you solve it?",
+  "hashtags": [
+   "mystery",
+   "detective",
+   "whodunit",
+   "noir",
+   "puzzle"
+  ],
+  "language": "en",
+  "question": "Who did it – Mara, Victor or Sam?",
+  "keywords": [
+   "detective mystery"
+  ],
+  "tiktok": {
+   "caption": "Detective mystery: one cigarette – then he was gone 🕵️‍♂️🌧️\nWho did it – Mara, Victor or Sam? Comment your answer 👇\n#mystery #detective #whodunit #noir #fyp"
+  }
+ },
+ "case_truth": {
+  "culprit_id": "mara_klein",
+  "event": "Pianist Leon Hart vanished from the alley behind the Blue Lantern bar",
+  "motive": "Leon had seen Mara skimming the till and was going to tell the owner.",
+  "what_happened": "At 1:10 Leon stepped out the back door to smoke. Mara took the back-door key from behind the counter, followed him, pulled him into the cellar hatch before he could light the cigarette, locked the back door again from the inside and hung the key back. Then she claimed he had left through the front.",
+  "timeline": [
+   "01:00 Sam leaves through the front",
+   "01:10 Leon steps out the back door",
+   "~01:12 Mara follows with the key, Leon disappears",
+   "01:15 back door locked again from the inside",
+   "later: Elias arrives, finds hat and unlit cigarette at the back door"
+  ],
+  "clues": [
+   "Leon's hat and unlit cigarette lie at the BACK door – Mara says he left through the FRONT",
+   "The back door is locked from the inside and the key hangs behind the bar counter – Mara's place all night; Victor was upstairs, Sam had gone home"
+  ],
+  "red_herrings": [
+   "Victor: Leon owed him money (motive, but he was upstairs)",
+   "Sam: left at one, walked home alone"
+  ],
+  "logic_check": {
+   "unique_culprit": true,
+   "motive": true,
+   "timeline_consistent": true,
+   "clues": 2,
+   "red_herring": true
+  }
+ },
+ "suspects": [
+  "mara_klein",
+  "victor_lang",
+  "sam_reed"
+ ],
+ "question": {
+  "l1": "WHO DID IT?",
+  "l2": "Mara · Victor · Sam",
+  "l3": "Watch the door."
+ },
+ "shots": [
+  {
+   "shot": "b01",
+   "intent": "hook",
+   "anim": true,
+   "say": "Ten past one. Pianist Leon Hart steps out the back door of the Blue Lantern for one cigarette. He never comes back.",
+   "keys": [
+    "Leon Hart"
+   ],
+   "scene": {
+    "set": "alley",
+    "set_args": {
+     "lamp": [
+      2.75,
+      17.6
+     ]
+    },
+    "surface": "concrete",
+    "atmos": {
+     "rain3d": [
+      1.5,
+      19,
+      0,
+      3.6,
+      9,
+      5,
+      6000
+     ]
+    },
+    "actors": [
+     {
+      "id": "leon",
+      "look": "silhouette",
+      "at": [
+       3.35,
+       20.1
+      ],
+      "coat": true,
+      "hat": true,
+      "walk": {
+       "to": [
+        2.65,
+        19.45
+       ],
+       "until": 0.35
+      },
+      "actions": [
+       {
+        "do": "hands_face",
+        "word": "cigarette",
+        "dur": 1.6
+       }
+      ]
+     }
+    ],
+    "events": [
+     {
+      "do": "flicker",
+      "target": "lamp",
+      "word": "never",
+      "dur": 0.8
+     },
+     {
+      "do": "light_off",
+      "target": "lamp",
+      "word": "back"
+     }
+    ],
+    "subject": "leon",
+    "rim": [
+     "leon"
+    ],
+    "camera": {
+     "pos": [
+      0.4,
+      14.2,
+      1.55
+     ],
+     "target": [
+      2.9,
+      19.9,
+      1.45
+     ],
+     "lens": 30,
+     "fstop": 2.8
+    }
+   },
+   "sub": "1:10 AM. Pianist Leon Hart steps out the back door of the Blue Lantern for one cigarette. He never comes back.",
+   "dur": 9.555,
+   "words": [
+    [
+     "Ten",
+     0.3
+    ],
+    [
+     "past",
+     0.6
+    ],
+    [
+     "one.",
+     1.025
+    ],
+    [
+     "Pianist",
+     2.275
+    ],
+    [
+     "Leon",
+     2.875
+    ],
+    [
+     "Hart",
+     3.4
+    ],
+    [
+     "steps",
+     3.85
+    ],
+    [
+     "out",
+     4.15
+    ],
+    [
+     "the",
+     4.3
+    ],
+    [
+     "back",
+     4.425
+    ],
+    [
+     "door",
+     4.725
+    ],
+    [
+     "of",
+     4.95
+    ],
+    [
+     "the",
+     5.025
+    ],
+    [
+     "Blue",
+     5.175
+    ],
+    [
+     "Lantern",
+     5.475
+    ],
+    [
+     "for",
+     6.0
+    ],
+    [
+     "one",
+     6.175
+    ],
+    [
+     "cigarette.",
+     6.475
+    ],
+    [
+     "He",
+     7.875
+    ],
+    [
+     "never",
+     8.075
+    ],
+    [
+     "comes",
+     8.425
+    ],
+    [
+     "back.",
+     8.75
+    ]
+   ]
+  },
+  {
+   "shot": "b02",
+   "intent": "establish",
+   "anim": true,
+   "say": "Detective Elias Voss finds only his hat, lying in the rain by the back door.",
+   "keys": [
+    "Elias Voss"
+   ],
+   "scene": {
+    "set": "alley",
+    "set_args": {
+     "lamp": [
+      2.75,
+      17.6
+     ]
+    },
+    "surface": "concrete",
+    "atmos": {
+     "rain3d": [
+      1.5,
+      19,
+      0,
+      3.6,
+      9,
+      5,
+      6000
+     ]
+    },
+    "props": [
+     {
+      "type": "hat_ground",
+      "at": [
+       2.6,
+       19.6,
+       0.012
+      ]
+     },
+     {
+      "type": "cigarette",
+      "at": [
+       2.82,
+       19.33,
+       0.0
+      ],
+      "rot_z": 40
+     }
+    ],
+    "actors": [
+     {
+      "id": "elias",
+      "look": "elias",
+      "at": [
+       1.0,
+       14.0
+      ],
+      "hat": true,
+      "coat": true,
+      "walk": {
+       "to": [
+        2.2,
+        18.7
+       ],
+       "until": 0.75
+      },
+      "actions": [
+       {
+        "do": "crouch",
+        "word": "door",
+        "dur": 2.0,
+        "hold": true
+       }
+      ]
+     }
+    ],
+    "subject": "elias",
+    "follow": "elias",
+    "rim": [
+     "elias"
+    ],
+    "camera": {
+     "pos": [
+      1.2,
+      24.5,
+      1.5
+     ],
+     "target": [
+      2.0,
+      18.0,
+      1.1
+     ],
+     "lens": 30,
+     "fstop": 2.4
+    }
+   },
+   "dur": 5.512,
+   "words": [
+    [
+     "Detective",
+     0.2
+    ],
+    [
+     "Elias",
+     0.75
+    ],
+    [
+     "Voss",
+     1.225
+    ],
+    [
+     "finds",
+     1.65
+    ],
+    [
+     "only",
+     2.0
+    ],
+    [
+     "his",
+     2.275
+    ],
+    [
+     "hat,",
+     2.475
+    ],
+    [
+     "lying",
+     3.25
+    ],
+    [
+     "in",
+     3.575
+    ],
+    [
+     "the",
+     3.65
+    ],
+    [
+     "rain",
+     3.8
+    ],
+    [
+     "by",
+     4.2
+    ],
+    [
+     "the",
+     4.325
+    ],
+    [
+     "back",
+     4.45
+    ],
+    [
+     "door.",
+     4.8
+    ]
+   ]
+  },
+  {
+   "shot": "b03",
+   "intent": "detail",
+   "anim": true,
+   "say": "Next to it, his cigarette. Never lit.",
+   "keys": [
+    "Never lit"
+   ],
+   "scene": {
+    "set": "alley",
+    "set_args": {
+     "lamp": [
+      2.75,
+      17.6
+     ]
+    },
+    "surface": "concrete",
+    "atmos": {
+     "rain3d": [
+      1.5,
+      19,
+      0,
+      3.6,
+      9,
+      5,
+      6000
+     ]
+    },
+    "props": [
+     {
+      "type": "hat_ground",
+      "at": [
+       2.6,
+       19.6,
+       0.012
+      ]
+     },
+     {
+      "type": "cigarette",
+      "at": [
+       2.82,
+       19.33,
+       0.0
+      ],
+      "rot_z": 40
+     }
+    ],
+    "lights": [
+     {
+      "kind": "AREA",
+      "at": [
+       2.3,
+       19.0,
+       0.8
+      ],
+      "energy": 18,
+      "color": [
+       1.0,
+       0.75,
+       0.5
+      ],
+      "rot": [
+       50,
+       0,
+       -40
+      ],
+      "size": 0.4,
+      "name": "hat_key"
+     }
+    ],
+    "camera": {
+     "pos": [
+      2.15,
+      18.85,
+      0.62
+     ],
+     "target": [
+      2.7,
+      19.5,
+      0.02
+     ],
+     "lens": 40,
+     "fstop": 4.0
+    },
+    "rack": [
+     [
+      2.6,
+      19.6,
+      0.012
+     ],
+     [
+      2.82,
+      19.33,
+      0.0
+     ]
+    ]
+   },
+   "dur": 3.633,
+   "words": [
+    [
+     "Next",
+     0.2
+    ],
+    [
+     "to",
+     0.525
+    ],
+    [
+     "it,",
+     0.7
+    ],
+    [
+     "his",
+     0.875
+    ],
+    [
+     "cigarette.",
+     1.1
+    ],
+    [
+     "Never",
+     2.475
+    ],
+    [
+     "lit.",
+     2.85
+    ]
+   ]
+  },
+  {
+   "shot": "b04",
+   "intent": "statement",
+   "anim": true,
+   "say": "The bartender, Mara Klein, says: Leon left through the front door. I watched him go.",
+   "keys": [
+    "Mara Klein"
+   ],
+   "scene": {
+    "set": "wall_window",
+    "set_args": {
+     "energy": 700
+    },
+    "surface": "concrete",
+    "lights": [
+     {
+      "kind": "AREA",
+      "at": [
+       0,
+       -2,
+       4
+      ],
+      "energy": 80,
+      "color": [
+       0.5,
+       0.6,
+       0.9
+      ],
+      "rot": [
+       40,
+       0,
+       0
+      ],
+      "size": 3,
+      "name": "street_fill"
+     }
+    ],
+    "actors": [
+     {
+      "id": "mara",
+      "look": "silhouette",
+      "at": [
+       0.1,
+       0.42
+      ],
+      "z": 0.35,
+      "face": 180,
+      "hat": false,
+      "coat": false,
+      "actions": [
+       {
+        "do": "point",
+        "word": "front",
+        "dur": 1.4
+       },
+       {
+        "do": "nod",
+        "word": "watched",
+        "dur": 1.2
+       }
+      ]
+     }
+    ],
+    "camera": {
+     "pos": [
+      0.6,
+      -2.8,
+      1.65
+     ],
+     "target": [
+      0,
+      0,
+      1.75
+     ],
+     "lens": 40,
+     "fstop": 2.8
+    }
+   },
+   "dur": 6.847,
+   "words": [
+    [
+     "The",
+     0.2
+    ],
+    [
+     "bartender,",
+     0.35
+    ],
+    [
+     "Mara",
+     1.075
+    ],
+    [
+     "Klein,",
+     1.45
+    ],
+    [
+     "says:",
+     1.95
+    ],
+    [
+     "Leon",
+     2.75
+    ],
+    [
+     "left",
+     3.2
+    ],
+    [
+     "through",
+     3.475
+    ],
+    [
+     "the",
+     3.675
+    ],
+    [
+     "front",
+     3.825
+    ],
+    [
+     "door.",
+     4.125
+    ],
+    [
+     "I",
+     5.375
+    ],
+    [
+     "watched",
+     5.625
+    ],
+    [
+     "him",
+     5.925
+    ],
+    [
+     "go.",
+     6.125
+    ]
+   ]
+  },
+  {
+   "shot": "b05",
+   "intent": "statement",
+   "anim": true,
+   "say": "The owner, Victor Lang, says: I was upstairs, counting the money. Leon owed me plenty.",
+   "keys": [
+    "Victor Lang"
+   ],
+   "scene": {
+    "set": "wall_door",
+    "set_args": {
+     "energy": 1400
+    },
+    "surface": "concrete",
+    "lights": [
+     {
+      "kind": "AREA",
+      "at": [
+       0,
+       -2,
+       4
+      ],
+      "energy": 60,
+      "color": [
+       0.5,
+       0.6,
+       0.9
+      ],
+      "rot": [
+       40,
+       0,
+       0
+      ],
+      "size": 3,
+      "name": "street_fill"
+     }
+    ],
+    "actors": [
+     {
+      "id": "victor",
+      "look": "silhouette",
+      "at": [
+       0.0,
+       0.7
+      ],
+      "face": 180,
+      "hat": true,
+      "coat": true,
+      "head_down": 0.0,
+      "actions": [
+       {
+        "do": "arms_crossed",
+        "at": 0.05,
+        "dur": 3.0
+       },
+       {
+        "do": "shrug",
+        "word": "owed",
+        "dur": 1.4
+       }
+      ]
+     }
+    ],
+    "camera": {
+     "pos": [
+      -0.5,
+      -3.6,
+      0.9
+     ],
+     "target": [
+      0,
+      0.4,
+      1.2
+     ],
+     "lens": 32,
+     "fstop": 2.8
+    }
+   },
+   "dur": 7.073,
+   "words": [
+    [
+     "The",
+     0.2
+    ],
+    [
+     "owner,",
+     0.375
+    ],
+    [
+     "Victor",
+     0.775
+    ],
+    [
+     "Lang,",
+     1.125
+    ],
+    [
+     "says:",
+     1.5
+    ],
+    [
+     "I",
+     2.325
+    ],
+    [
+     "was",
+     2.55
+    ],
+    [
+     "upstairs,",
+     2.725
+    ],
+    [
+     "counting",
+     3.475
+    ],
+    [
+     "the",
+     3.875
+    ],
+    [
+     "money.",
+     4.0
+    ],
+    [
+     "Leon",
+     5.225
+    ],
+    [
+     "owed",
+     5.775
+    ],
+    [
+     "me",
+     6.025
+    ],
+    [
+     "plenty.",
+     6.175
+    ]
+   ]
+  },
+  {
+   "shot": "b06",
+   "intent": "suspect",
+   "anim": true,
+   "say": "And Sam Reed, the trumpet player, says: I went home at one. I never saw him.",
+   "keys": [
+    "Sam Reed"
+   ],
+   "scene": {
+    "set": "alley",
+    "set_args": {
+     "lamp": [
+      2.75,
+      17.6
+     ],
+     "fog_density": 0.014
+    },
+    "surface": "concrete",
+    "atmos": {
+     "rain3d": [
+      1,
+      11,
+      0,
+      3.6,
+      8,
+      5,
+      6000
+     ]
+    },
+    "actors": [
+     {
+      "id": "sam",
+      "look": "silhouette",
+      "at": [
+       2.0,
+       13.6
+      ],
+      "hat": true,
+      "coat": true,
+      "umbrella": true,
+      "walk": {
+       "to": [
+        1.5,
+        10.6
+       ],
+       "until": 0.75
+      },
+      "actions": [
+       {
+        "do": "head_shake",
+        "word": "never",
+        "dur": 1.3
+       }
+      ]
+     }
+    ],
+    "subject": "sam",
+    "rim": [
+     "sam"
+    ],
+    "camera": {
+     "pos": [
+      0.3,
+      6.4,
+      1.5
+     ],
+     "target": [
+      1.6,
+      11.5,
+      1.5
+     ],
+     "lens": 38,
+     "fstop": 2.8
+    }
+   },
+   "dur": 6.482,
+   "words": [
+    [
+     "And",
+     0.2
+    ],
+    [
+     "Sam",
+     0.375
+    ],
+    [
+     "Reed,",
+     0.7
+    ],
+    [
+     "the",
+     1.05
+    ],
+    [
+     "trumpet",
+     1.175
+    ],
+    [
+     "player,",
+     1.525
+    ],
+    [
+     "says:",
+     1.975
+    ],
+    [
+     "I",
+     2.75
+    ],
+    [
+     "went",
+     2.925
+    ],
+    [
+     "home",
+     3.1
+    ],
+    [
+     "at",
+     3.425
+    ],
+    [
+     "one.",
+     3.6
+    ],
+    [
+     "I",
+     4.825
+    ],
+    [
+     "never",
+     5.125
+    ],
+    [
+     "saw",
+     5.525
+    ],
+    [
+     "him.",
+     5.825
+    ]
+   ]
+  },
+  {
+   "shot": "b07",
+   "intent": "reveal",
+   "anim": true,
+   "say": "Elias tries the back door. Locked. From the inside.",
+   "keys": [
+    "Locked"
+   ],
+   "scene": {
+    "set": "alley",
+    "set_args": {
+     "lamp": [
+      2.75,
+      17.6
+     ]
+    },
+    "surface": "concrete",
+    "atmos": {
+     "rain3d": [
+      1.5,
+      19,
+      0,
+      3.6,
+      9,
+      5,
+      6000
+     ]
+    },
+    "props": [
+     {
+      "type": "hat_ground",
+      "at": [
+       2.6,
+       19.6,
+       0.012
+      ]
+     },
+     {
+      "type": "cigarette",
+      "at": [
+       2.82,
+       19.33,
+       0.0
+      ],
+      "rot_z": 40
+     }
+    ],
+    "actors": [
+     {
+      "id": "elias",
+      "look": "elias",
+      "at": [
+       3.05,
+       20.1
+      ],
+      "face": 90,
+      "hat": true,
+      "coat": true,
+      "head_down": 0.05,
+      "actions": [
+       {
+        "do": "raise_hand",
+        "word": "tries",
+        "dur": 1.6
+       },
+       {
+        "do": "head_shake",
+        "word": "Locked",
+        "dur": 1.4
+       }
+      ]
+     }
+    ],
+    "subject": "elias",
+    "rim": [
+     "elias"
+    ],
+    "camera": {
+     "pos": [
+      1.4,
+      18.2,
+      1.6
+     ],
+     "target": [
+      3.4,
+      20.2,
+      1.3
+     ],
+     "lens": 32,
+     "fstop": 2.8
+    }
+   },
+   "dur": 5.437,
+   "words": [
+    [
+     "Elias",
+     0.2
+    ],
+    [
+     "tries",
+     0.7
+    ],
+    [
+     "the",
+     1.05
+    ],
+    [
+     "back",
+     1.175
+    ],
+    [
+     "door.",
+     1.475
+    ],
+    [
+     "Locked.",
+     2.7
+    ],
+    [
+     "From",
+     3.975
+    ],
+    [
+     "the",
+     4.15
+    ],
+    [
+     "inside.",
+     4.325
+    ]
+   ]
+  },
+  {
+   "shot": "b08",
+   "intent": "clue",
+   "anim": true,
+   "say": "The key hangs behind the bar counter.",
+   "keys": [
+    "behind the bar"
+   ],
+   "scene": {
+    "set": "wall_door",
+    "set_args": {
+     "energy": 1100
+    },
+    "surface": "concrete",
+    "lights": [
+     {
+      "kind": "AREA",
+      "at": [
+       0,
+       -2,
+       4
+      ],
+      "energy": 60,
+      "color": [
+       0.5,
+       0.6,
+       0.9
+      ],
+      "rot": [
+       40,
+       0,
+       0
+      ],
+      "size": 3,
+      "name": "street_fill"
+     }
+    ],
+    "events": [
+     {
+      "do": "flicker",
+      "target": "interior",
+      "word": "counter",
+      "dur": 0.6
+     }
+    ],
+    "camera": {
+     "pos": [
+      0.4,
+      -2.6,
+      1.3
+     ],
+     "target": [
+      0,
+      0.6,
+      1.2
+     ],
+     "lens": 35,
+     "fstop": 4.0
+    }
+   },
+   "dur": 2.673,
+   "words": [
+    [
+     "The",
+     0.2
+    ],
+    [
+     "key",
+     0.375
+    ],
+    [
+     "hangs",
+     0.65
+    ],
+    [
+     "behind",
+     1.1
+    ],
+    [
+     "the",
+     1.475
+    ],
+    [
+     "bar",
+     1.6
+    ],
+    [
+     "counter.",
+     1.875
+    ]
+   ]
+  },
+  {
+   "shot": "b09",
+   "intent": "detail",
+   "anim": true,
+   "say": "And the hat lies at the back. Not the front.",
+   "keys": [
+    "back"
+   ],
+   "scene": {
+    "set": "alley",
+    "set_args": {
+     "lamp": [
+      2.75,
+      17.6
+     ]
+    },
+    "surface": "concrete",
+    "atmos": {
+     "rain3d": [
+      1.5,
+      19,
+      0,
+      3.6,
+      9,
+      5,
+      6000
+     ]
+    },
+    "props": [
+     {
+      "type": "hat_ground",
+      "at": [
+       2.6,
+       19.6,
+       0.012
+      ]
+     },
+     {
+      "type": "cigarette",
+      "at": [
+       2.82,
+       19.33,
+       0.0
+      ],
+      "rot_z": 40
+     }
+    ],
+    "lights": [
+     {
+      "kind": "AREA",
+      "at": [
+       2.3,
+       19.0,
+       0.8
+      ],
+      "energy": 10,
+      "color": [
+       1.0,
+       0.75,
+       0.5
+      ],
+      "rot": [
+       50,
+       0,
+       -40
+      ],
+      "size": 0.4,
+      "name": "hat_key"
+     }
+    ],
+    "camera": {
+     "pos": [
+      2.0,
+      18.0,
+      0.35
+     ],
+     "target": [
+      2.6,
+      19.6,
+      0.1
+     ],
+     "lens": 35,
+     "fstop": 2.4
+    },
+    "rack": [
+     [
+      2.6,
+      19.6,
+      0.012
+     ],
+     [
+      3.74,
+      20.1,
+      1.0
+     ]
+    ]
+   },
+   "dur": 3.941,
+   "words": [
+    [
+     "And",
+     0.2
+    ],
+    [
+     "the",
+     0.3
+    ],
+    [
+     "hat",
+     0.45
+    ],
+    [
+     "lies",
+     0.85
+    ],
+    [
+     "at",
+     1.175
+    ],
+    [
+     "the",
+     1.25
+    ],
+    [
+     "back.",
+     1.375
+    ],
+    [
+     "Not",
+     2.625
+    ],
+    [
+     "the",
+     2.9
+    ],
+    [
+     "front.",
+     3.1
+    ]
+   ]
+  },
+  {
+   "shot": "b10",
+   "intent": "reveal",
+   "anim": true,
+   "say": "Someone in this bar is lying.",
+   "keys": [
+    "lying"
+   ],
+   "scene": {
+    "set": "alley",
+    "set_args": {
+     "lamp": [
+      2.75,
+      17.6
+     ],
+     "fog_density": 0.016
+    },
+    "surface": "concrete",
+    "atmos": {
+     "rain3d": [
+      1.5,
+      19,
+      0,
+      3.6,
+      9,
+      5,
+      6000
+     ]
+    },
+    "lights": [
+     {
+      "kind": "SPOT",
+      "at": [
+       2.4,
+       23,
+       3.2
+      ],
+      "energy": 9000,
+      "color": [
+       0.6,
+       0.75,
+       1.0
+      ],
+      "rot": [
+       -80,
+       0,
+       180
+      ],
+      "size": 0.3,
+      "spot": 40,
+      "name": "backlight"
+     }
+    ],
+    "actors": [
+     {
+      "id": "elias",
+      "look": "elias",
+      "at": [
+       2.2,
+       18.4
+      ],
+      "hat": true,
+      "coat": true,
+      "head_down": 0.1,
+      "walk": {
+       "to": [
+        2.0,
+        17.3
+       ],
+       "until": 0.45
+      },
+      "actions": [
+       {
+        "do": "turn_to",
+        "word": "lying",
+        "dur": 1.0,
+        "target": [
+         3.74,
+         20.1,
+         1.0
+        ]
+       }
+      ]
+     }
+    ],
+    "subject": "elias",
+    "camera": {
+     "pos": [
+      1.6,
+      13.6,
+      0.55
+     ],
+     "target": [
+      2.0,
+      17.3,
+      1.65
+     ],
+     "lens": 35,
+     "fstop": 2.8
+    }
+   },
+   "dur": 2.198,
+   "words": [
+    [
+     "Someone",
+     0.2
+    ],
+    [
+     "in",
+     0.525
+    ],
+    [
+     "this",
+     0.6
+    ],
+    [
+     "bar",
+     0.85
+    ],
+    [
+     "is",
+     1.2
+    ],
+    [
+     "lying.",
+     1.375
+    ]
+   ]
+  },
+  {
+   "shot": "b11",
+   "intent": "question",
+   "anim": true,
+   "say": "Who did it? Mara, Victor, or Sam? Watch the door.",
+   "keys": [],
+   "scene": {
+    "set": "alley",
+    "set_args": {
+     "lamp": [
+      2.75,
+      17.6
+     ],
+     "lit": 0.08,
+     "fog_density": 0.016
+    },
+    "surface": "concrete",
+    "atmos": {
+     "rain3d": [
+      1.5,
+      19,
+      0,
+      3.6,
+      9,
+      5,
+      6000
+     ]
+    },
+    "props": [
+     {
+      "type": "hat_ground",
+      "at": [
+       2.6,
+       19.6,
+       0.012
+      ]
+     }
+    ],
+    "events": [
+     {
+      "do": "flicker",
+      "target": "lamp",
+      "word": "door",
+      "dur": 1.2
+     }
+    ],
+    "camera": {
+     "pos": [
+      1.0,
+      12.0,
+      1.6
+     ],
+     "target": [
+      2.8,
+      20.5,
+      1.6
+     ],
+     "lens": 28,
+     "fstop": 8.0
+    }
+   },
+   "dur": 6.65,
+   "words": [
+    [
+     "Who",
+     0.2
+    ],
+    [
+     "did",
+     0.475
+    ],
+    [
+     "it?",
+     0.75
+    ],
+    [
+     "Mara,",
+     1.8
+    ],
+    [
+     "Victor,",
+     2.275
+    ],
+    [
+     "or",
+     2.7
+    ],
+    [
+     "Sam?",
+     2.9
+    ],
+    [
+     "Watch",
+     4.225
+    ],
+    [
+     "the",
+     4.55
+    ],
+    [
+     "door.",
+     4.725
+    ]
+   ]
+  }
+ ]
+}

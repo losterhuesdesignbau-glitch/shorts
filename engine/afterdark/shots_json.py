@@ -48,6 +48,11 @@ def _prop(p):
                   S.light('POINT', (0.4, -1.2, 1.0), p.get('lantern', 25), (1.0, 0.6, 0.25), size=0.05, name='boat_lantern')]
         for q in parts_: q.parent = e
     elif t == 'bench': S.bench(S.M(), at, p.get('rot_z', 0))
+    elif t == 'cigarette':   # Zigarette am Boden (unangezündet), rot_z = Richtung
+        rz = S.math.radians(p.get('rot_z', 30)); paper = S.mat('cig', **{'Base Color': (0.85, 0.83, 0.78, 1), 'Roughness': 0.6})
+        filt = S.mat('cigf', **{'Base Color': (0.55, 0.33, 0.15, 1), 'Roughness': 0.6})
+        S.cyl((at[0], at[1], at[2] + 0.004), 0.0045, 0.06, paper, 12, rot=(0, S.math.radians(90), rz))
+        S.cyl((at[0] + 0.035 * S.math.cos(rz), at[1] + 0.035 * S.math.sin(rz), at[2] + 0.004), 0.0047, 0.022, filt, 12, rot=(0, S.math.radians(90), rz))
     elif t == 'umbrella_wet': pass   # im control_room enthalten
     else: print('unbekanntes Requisit', t, flush=True)
 
