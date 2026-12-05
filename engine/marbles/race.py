@@ -177,13 +177,13 @@ def camera_path(res):
     sx_, sz_ = 0.0, -0.05
     for f in range(n):
         ps = sorted(fr[f], key=lambda p: p[2]); lead = ps[0]; second = ps[1]
-        tx = 0.7 * lead[0] + 0.3 * second[0]; tz = 0.7 * lead[2] + 0.3 * second[2] - 0.25
+        tx = 0.85 * lead[0] + 0.15 * second[0]; tz = 0.8 * lead[2] + 0.2 * second[2] - 0.2
         if f < INTRO:
-            k = f / INTRO; d = 3.3 - 0.3 * k; cx, cz = 0.0, -0.05
+            k = f / INTRO; d = 3.0 - 0.25 * k; cx, cz = 0.0, -0.05
             sx_, sz_ = 0.0, -0.05
         else:
             k = min(1.0, (f - INTRO) / 15); e = k * k * (3 - 2 * k)
-            sx_ += (tx - sx_) * 0.06; sz_ += (min(tz, -0.05) - sz_) * 0.12
+            sx_ += (tx - sx_) * 0.1; sz_ += (min(tz, -0.05) - sz_) * 0.15
             d = 3.0 + (2.35 - 3.0) * e
             cx = sx_ * e; cz = -0.05 + (sz_ + 0.05) * e
         lim = BW + 0.1 - d * 0.205

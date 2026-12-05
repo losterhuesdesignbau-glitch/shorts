@@ -156,7 +156,7 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
     go = INTRO / FPS
     e.append(f'Dialogue: 4,{T(0)},{T(go)},Head,,0,0,0,,{{\\fscx120\\fscy120\\t(0,180,\\fscx100\\fscy100)}}PICK YOUR\\NCOLOR!')
     for k, ((x, y), nm) in enumerate(zip(d['labels_intro'], names)):   # abwechselnd unter/über der Murmel
-        e.append(f'Dialogue: 3,{T(0.15)},{T(go)},Lab,,0,0,0,,{{\\pos({int(x * W)},{int(y * H) + (80 if k % 2 == 0 else -80)})\\c{col[nm]}}}{nm}')
+        e.append(f'Dialogue: 3,{T(0.15)},{T(go)},Lab,,0,0,0,,{{\\pos({min(W - 95, max(95, int(x * W)))},{int(y * H) + (80 if k % 2 == 0 else -80)})\\c{col[nm]}}}{nm}')
     for k, t in enumerate((go - 1.5, go - 1.0, go - 0.5)):
         e.append(f'Dialogue: 5,{T(t)},{T(t + 0.48)},Big,,0,0,0,,{{\\pos({W // 2},{int(H * 0.72)})\\fscx130\\fscy130\\t(0,150,\\fscx100\\fscy100)\\fad(0,80)}}{3 - k}')
     e.append(f'Dialogue: 5,{T(go)},{T(go + 0.7)},Big,,0,0,0,,{{\\pos({W // 2},{int(H * 0.72)})\\c&H26C4FF&\\fscx80\\fscy80\\t(0,140,\\fscx120\\fscy120)\\fad(0,200)}}GO!')
