@@ -208,8 +208,8 @@ def main(race_path, png_dir, out):
     bp = beeps(total, (go - 1.5, go - 1.0, go - 0.5), go)
     sl, sr_ = marble_sfx(d, total)
     duck = np.clip(1 - np.convolve(np.abs(vo) > 0.02, np.ones(int(0.15 * SR)) / (0.15 * SR), 'same') * 0.55, 0.45, 1)
-    mixL = vo * 0.95 + mus * 0.32 * duck + bp * 0.35 + sl * 0.55
-    mixR = vo * 0.95 + mus * 0.32 * duck + bp * 0.35 + sr_ * 0.55
+    mixL = vo * 0.95 + mus * 0.45 * duck + bp * 0.35 + sl * 0.55
+    mixR = vo * 0.95 + mus * 0.45 * duck + bp * 0.35 + sr_ * 0.55
     st = np.stack([mixL, mixR], 1); st /= np.abs(st).max() + 1e-9; st *= 0.89
     import wave
     with wave.open(str(work / 'a.wav'), 'wb') as w:
@@ -220,7 +220,7 @@ def main(race_path, png_dir, out):
           f"vignette=PI/6,subtitles={work / 's.ass'}:fontsdir={A.FONT_DIR}")
     Path(out).parent.mkdir(parents=True, exist_ok=True)
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-framerate', str(FPS), '-start_number', '1', '-i', str(seq / '%04d.png'),
-                    '-i', str(work / 'a.wav'), '-vf', vf, '-t', f'{total:.3f}', '-c:v', 'libx264', '-preset', 'medium', '-crf', '18',
+                    '-i', str(work / 'a.wav'), '-vf', vf, '-af', 'loudnorm=I=-14:TP=-1.5:LRA=11', '-t', f'{total:.3f}', '-c:v', 'libx264', '-preset', 'medium', '-crf', '18',
                     '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', str(out)], check=True)
     print(f'Fertig: {out} ({total:.1f} s, Sieger {ev[[k for k, *_ in ev].index("finish")][2]})')
 
