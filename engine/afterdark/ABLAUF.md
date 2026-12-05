@@ -65,6 +65,19 @@ Datei `cases/case_NNN_en.json`. Felder wie `case_002_en.json`, Szenen aber als `
 | `hotel_room` | x∈[-2.2, 2.2], y∈[0, 5] | Bett links, Nachttisch (0.4, 4.3) mit Lampe, Wecker, halbvolles Glas, Fenster mit Regen (0.9, 5.05) |
 | `villa_hall` | x∈[-5, 5], y∈[0, 12], Höhe 6 | Treppe rechts hinten (ab x=1.5, y≈10.8), Standuhr (-3.6, 11.5), Kamin rechts, Fenster links |
 
+## Schnellformat „viral“ (seit 05.12., Standard für neue Fälle)
+Recherche + eigene Zahlen (Statistik-Lauf 05.12.: CASE 006 im 60-s-Format 85 TikTok-Aufrufe, Engine-1-Videos 200–700,
+bestes „VS“-Video 2.312): Entscheidend sind die ersten 1–3 s, Abschlussrate und Wiederholungen → kurz, sofort klar, lösbar.
+- `"format": "quick"` in der Falldatei: 20–30 s, Stimme ab 0,1 s (Tempo `speed` 1.1, kaum Pausen), harte Schnitte mit Whoosh,
+  `exposure` 0.75 (heller), `cut_every` 1.3 (Kamerawechsel innerhalb längerer Szenen).
+- Aufbau: Hook (Tat + „1 von ihnen lügt“) → 3 Verdächtige je 1 kurzer Satz (`label`: „SUSPECT A“) → Frage-Shot mit
+  `split` (Dreierbild aus den drei Verdächtigen-Shots, `split_labels` A/B/C) + `countdown` 3 s → Auflösung (`role: reveal`,
+  `reveal_text` „IT'S B!“) mit Begründung. Der Hinweis muss **im Bild** sichtbar sein (Pausieren lohnt sich).
+- Untertitel: große fette Wörter (2–3), aktives Wort gelb; `caption_y` je Shot (Hinweis nicht verdecken). Hook-Satz oben,
+  kleines Banner „FIND THE CLUE · ANSWER AT THE END“.
+- Shots mit `split` werden nicht gerendert (entstehen im Endschnitt). `rain: 0` schaltet 2D-Regen je Shot ab.
+- Zusätzliche Regenzonen: `"atmos": {"rain3d": [[x,y,z, sx,sy,sz, n], …]}` – z. B. Tropfen, die von einem nassen Mantel fallen.
+
 ## Requisiten (seit 04.12.: „genau so“)
 - Jedes Set wird automatisch dekoriert (Mitte bleibt frei für Figuren): Gasse (Tonnen, Säcke, Kisten, Fässer, Paletten, Kartons,
   Plakate, Fallrohre, Feuertreppen, Leitungen, Schilder PAWN/BAR/CLOCKS/LAUNDRY, Markisen, Zeitungen, dampfende Gullys),
