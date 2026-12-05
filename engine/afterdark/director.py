@@ -43,13 +43,13 @@ def for_shot(case, sid):
     return {'move': 'hold', 'strength': 0, 'handheld': 0, 'focus': 'fixed', 'trans': 'cut'}
 
 
-def coverage(n, fps=30, first=False):
+def coverage(n, fps=30, first=False, every=1.9):
     """Schnittfolge innerhalb einer Szene (Lukas 04.12.: „ganz viele Kamera-Wechsel“): alle ~1,6–2,4 s eine neue Einstellung.
     Rückgabe: Liste (Anteil_start, Anteil_ende, Art). Art: 'base' (Grundeinstellung), 'close' (näher, längere Brennweite),
     'side' (seitlich versetzt, anderer Winkel), 'tight' (sehr nah). Der Hook (first) beginnt mit einem schnellen, engen Bild."""
     dur = n / fps
-    k = max(1, min(5, round(dur / 1.9)))
-    order = (['tight', 'base', 'close', 'side', 'close'] if first else ['base', 'close', 'side', 'tight', 'base'])[:k]
+    k = max(1, min(6, round(dur / every)))
+    order = (['tight', 'base', 'close', 'side', 'close', 'base'] if first else ['base', 'close', 'side', 'tight', 'base', 'close'])[:k]
     cuts = [i / k for i in range(k + 1)]
     return [(cuts[i], cuts[i + 1], order[i]) for i in range(k)]
 

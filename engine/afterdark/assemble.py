@@ -19,7 +19,7 @@ FONT_DIR = '/usr/share/fonts/opentype/inter'
 
 
 # ------------------------------------------------------------------ Stimme
-def voice(text, length_scale, lang='de', spec=None):
+def voice(text, length_scale, lang='de', spec=None, quick=False):
     """Deutsch: Piper thorsten (length_scale). Englisch: Kokoro britischer Mann (speed = 1/length_scale)."""
     import tts
     if lang == 'en':
@@ -28,13 +28,13 @@ def voice(text, length_scale, lang='de', spec=None):
         parts = [p for p in re.split(r'(?<=[.?!…])\s+', text.strip()) if p]
         out = []; pos = 0; words = []
         for k, ptxt in enumerate(parts):
-            slow = 0.92 if len(ptxt.split()) <= 4 else 0.97         # kurze Sätze langsamer = mehr Gewicht
+            slow = 1.0 if quick else (0.92 if len(ptxt.split()) <= 4 else 0.97)   # kurze Sätze langsamer = mehr Gewicht (nicht im Schnellformat)
             a, wt, _, _ = tts.synth_kokoro(spec or 'kokoro:am_michael', [{'raw': w} for w in ptxt.split()], slow / length_scale)
             for w_, t_ in zip(ptxt.split(), wt):
                 if t_: words.append((w_, pos / SR + float(t_[0])))
             out.append(np.asarray(a, np.float64)); pos += len(a)
             if k < len(parts) - 1:
-                pz = int(SR * (0.5 if ptxt.endswith(('…', '...')) else 0.3)); out.append(np.zeros(pz)); pos += pz
+                pz = int(SR * ((0.16 if quick else 0.5) if ptxt.endswith(('…', '...')) else (0.12 if quick else 0.3))); out.append(np.zeros(pz)); pos += pz
         y = np.concatenate(out)
         y = tts.expressive(y, 1.12)                                 # leicht mehr Melodie (keine Vocoder-Verfremdung = natürlich)
         y = tts.polish(y, room=0.1)
@@ -58,8 +58,34 @@ def voice(text, length_scale, lang='de', spec=None):
     return y[cut0: nz[-1] + 2000] if len(nz) else y
 
 
+def timing_quick(case):
+    """Schnellformat (Lukas 05.12. „viral“): 20–30 s, Stimme sofort ab 0,1 s, kaum Pausen, Countdown nach der Frage,
+    danach Auflösung. Gesamtlänge ergibt sich aus der Stimme. -> clips, starts, cuts, q_at"""
+    global TOTAL
+    lang = case.get('language', 'en'); spec = case.get('voice'); ls = 1.0 / case.get('speed', 1.12)
+    gap = case.get('gap', 0.1); cd = case.get('countdown', 3.0)
+    clips, wl = [], []
+    for s_ in case['shots']:
+        if s_.get('say'):
+            clips.append(voice(s_['say'], ls, lang, spec, quick=True)); wl.append(getattr(voice, 'last_words', []))
+        else:
+            clips.append(np.zeros(int(SR * s_.get('hold', 1.0)))); wl.append([])
+    timing.words = wl
+    starts, t, q_at, timing.cd = [], 0.1, None, None
+    for s_, c in zip(case['shots'], clips):
+        starts.append(t); t += len(c) / SR + gap
+        if s_.get('role') == 'question':
+            q_at = starts[-1]; timing.cd = (t, t + cd); t += cd
+    TOTAL = round(t + case.get('tail', 0.6), 2)
+    cuts = [0.0] + [x - 0.08 for x in starts[1:]] + [TOTAL]
+    timing.starts = starts
+    return clips, starts, cuts, (q_at if q_at is not None else TOTAL)
+
+
 def timing(case):
     """Stimme erzeugen und Schnittpunkte festlegen (Frage bei ~53.5 s). -> clips, starts, cuts, q_at"""
+    if case.get('format') == 'quick':
+        return timing_quick(case)
     lines = case['shots']; gap = 0.38; lang = case.get('language', 'de'); spec = case.get('voice')
     ls = 1.0
     for _ in range(2):   # einmal messen, dann Tempo passend setzen (max. 18 % schneller / 8 % langsamer)
@@ -142,6 +168,44 @@ def score(cuts, question_at, seed=1):
     o.note('strings', [D2, D3, F3, A2 + 12, D3 + 12], question_at, 0.9, 110, 0.9, 1.2)
     o.note('piano', [62, 74], question_at + 3.0, 2.0, 50, 0.5, 2)
     y = o.buf[:int(TOTAL * SR)]
+    return y / (np.abs(y).max() + 1e-9)
+
+
+def score_quick(total, q_at, cd, reveal_at, seed=2):
+    """Schnellformat: Spannung ab Sekunde 0 (tiefer Puls + hohes Tremolo), Steigerung bis zur Frage, Schlag,
+    Countdown fast still (nur Ticken + Herzschlag), Auflösung mit Akkord-Stinger."""
+    o = Orchestra(total)
+    D2, A2, F3, D3, Bb1 = 38, 45, 53, 50, 34
+    o.note('timpani', 38, 0.0, 0.8, 120, 1.3); o.note('strings', [D2, D3, F3], 0.0, 0.7, 110, 0.8, 1.0)
+    o.note('tremolo', [74, 81], 0.3, max(1.0, q_at - 0.3), 50, 0.22, 1.5)
+    o.note('contrabass', D2, 0.0, max(1.0, q_at), 72, 0.6, 2)
+    t, step = 0.0, 0.5
+    while t < q_at - 0.15:   # Puls, der immer dichter wird
+        o.note('pizz', D2 if int(t * 2) % 4 else A2 - 12, t, 0.22, int(68 + 30 * t / max(q_at, 1)), 0.6, 0.4)
+        t += step; step = max(0.25, step * 0.985)
+    chords = [[D2, F3, A2 + 12], [Bb1 + 12, F3, D3 + 12]]
+    for i, t in enumerate(np.arange(2.0, q_at - 0.5, 3.0)):
+        o.note('strings', chords[i % 2], t, 3.1, 52 + int(18 * t / max(q_at, 1)), 0.45, 1.5)
+    o.note('timpani', 38, q_at, 1.0, 127, 1.3); o.note('strings', [D2, D3, F3, A2 + 12], q_at, 0.8, 115, 0.9, 1.0)
+    if cd:
+        for t in np.arange(cd[0], cd[1], 1.0): o.note('timpani', 31, t, 0.3, 90, 0.5, 0.3)   # Herzschlag im Countdown
+    if reveal_at is not None:
+        o.note('timpani', 38, reveal_at, 1.0, 127, 1.2); o.note('strings', [D2, A2, D3, F3 + 12, A2 + 24], reveal_at, 1.6, 120, 0.9, 2)
+        o.note('choir', [D3, F3, A2 + 12], reveal_at, 2.2, 80, 0.4, 2)
+    y = o.buf[:int(total * SR)]
+    return y / (np.abs(y).max() + 1e-9)
+
+
+def whoosh(n, times, rng):
+    """Kurzes Rauschen-Wischen auf jedem Schnitt (Tempo-Gefühl)."""
+    from scipy.signal import butter, lfilter
+    y = np.zeros(n); L = int(0.28 * SR); k = np.arange(L)
+    env = np.sin(np.pi * k / L) ** 2
+    for t in times:
+        i = int(max(0, t - 0.14) * SR)
+        b, a = butter(2, [600 / (SR / 2), 5000 / (SR / 2)], 'band')
+        w = lfilter(b, a, rng.standard_normal(L)) * env
+        y[i:i + L] += w[:max(0, n - i)]
     return y / (np.abs(y).max() + 1e-9)
 
 
@@ -290,6 +354,98 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
     Path(path).write_text(hdr + '\n'.join(ev) + '\n', encoding='utf-8')
 
 
+def subtitles_quick(path, case, lines, starts, words, q_at, cd, reveal_at):
+    """Virale Untertitel: große fette Wörter mittig (2–3 Wörter, aktives Wort gelb + kurz größer), Hook-Satz oben,
+    Verdächtigen-Schild, Countdown 3-2-1, Buchstaben über dem Dreierbild, Auflösungs-Stempel."""
+    Y = int(H * case.get('caption_y', 0.60))
+    hdr = f"""[Script Info]
+ScriptType: v4.00+
+PlayResX: {W}
+PlayResY: {H}
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,Inter Display Black,92,&H00FFFFFF,&H00FFFFFF,&H00000000,&H96000000,0,0,0,0,100,100,0.5,0,1,7,3,5,60,60,0,1
+Style: Hook,Inter Display Black,104,&H00FFFFFF,&H00FFFFFF,&H00000000,&H96000000,0,0,0,0,100,100,0.5,0,1,8,4,8,50,50,240,1
+Style: Tag,Inter Display Black,66,&H00FFFFFF,&H00FFFFFF,&H00000000,&H00101010,0,0,0,0,100,100,2,0,3,18,0,8,60,60,250,1
+Style: Small,Inter Display Bold,44,&H00E8EEF2,&H00FFFFFF,&H00000000,&H96000000,0,0,0,0,100,100,3,0,1,4,2,8,60,60,150,1
+Style: Big,Inter Display Black,360,&H00FFFFFF,&H00FFFFFF,&H00000000,&H96000000,0,0,0,0,100,100,0,0,1,12,6,5,0,0,0,1
+Style: Abc,Inter Display Black,150,&H0026C4FF,&H00FFFFFF,&H00000000,&H96000000,0,0,0,0,100,100,0,0,1,10,4,5,0,0,0,1
+Style: Stamp,Inter Display Black,150,&H002A2AE6,&H00FFFFFF,&H00FFFFFF,&H96000000,0,0,0,0,100,100,2,-8,1,10,4,5,0,0,0,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+"""
+    YEL = '{\\c&H26C4FF&}'; WHT = '{\\c&HFFFFFF&}'
+    ev = []
+    total = TOTAL
+    hook = case.get('hook')
+    if hook:
+        ev.append(f'Dialogue: 4,{ass_time(0)},{ass_time(case.get("hook_dur", 2.6))},Hook,,0,0,0,,{{\\fscx125\\fscy125\\t(0,160,\\fscx100\\fscy100)}}{hook}')
+    if case.get('banner') and q_at > 2.6:
+        ev.append(f'Dialogue: 3,{ass_time(case.get("hook_dur", 2.6))},{ass_time(q_at)},Small,,0,0,0,,{{\\fad(150,0)}}{case["banner"]}')
+    keyw = set()
+    for s_ in lines:
+        for k in s_.get('keys', []): keyw.update(w.strip('.,!?:;"\'').lower() for w in k.split())
+    for i, s_ in enumerate(lines):
+        if s_.get('label'):
+            t1 = starts[i + 1] - 0.08 if i + 1 < len(lines) else total
+            ev.append(f'Dialogue: 3,{ass_time(max(0, starts[i] - 0.08))},{ass_time(t1)},Tag,,0,0,0,,{{\\fscx70\\fscy70\\t(0,120,\\fscx100\\fscy100)}}{s_["label"]}')
+        wl = [(w, starts[i] + t) for w, t in words[i]]
+        if not wl or s_.get('no_caps'): continue
+        groups, cur = [], []
+        for w, t in wl:   # Gruppen von bis zu 3 Wörtern, Satzende beendet die Gruppe
+            cur.append((w, t))
+            if len(cur) == 3 or w.endswith(('.', '?', '!', ',', ':')): groups.append(cur); cur = []
+        if cur: groups.append(cur)
+        seg_end = (starts[i + 1] - 0.1) if i + 1 < len(lines) else total
+        for g, grp in enumerate(groups):
+            g_end = groups[g + 1][0][1] if g + 1 < len(groups) else min(seg_end, grp[-1][1] + 0.7)
+            for j, (w, t) in enumerate(grp):
+                t1 = grp[j + 1][1] if j + 1 < len(grp) else g_end
+                if t1 <= t: continue
+                txt = []
+                for jj, (ww, _) in enumerate(grp):
+                    clean = ww.strip('.,!?:;"\'').lower(); ww = ww.upper().replace('"', '')
+                    if jj == j: txt.append(f'{YEL}{{\\fscx112\\fscy112}}{ww}{{\\fscx100\\fscy100}}{WHT}')
+                    elif clean in keyw: txt.append(f'{{\\c&H8FE3FF&}}{ww}{WHT}')
+                    else: txt.append(ww)
+                ev.append(f'Dialogue: 2,{ass_time(t)},{ass_time(t1)},Cap,,0,0,0,,{{\\pos({W // 2},{Y})}}' + ' '.join(txt))
+    for i, s_ in enumerate(lines):   # Buchstaben über dem Dreierbild
+        if s_.get('split_labels'):
+            t1 = starts[i + 1] - 0.08 if i + 1 < len(lines) else total
+            for k, lab in enumerate(s_['split_labels']):
+                x = int(W * (k + 0.5) / len(s_['split_labels']))
+                ev.append(f'Dialogue: 3,{ass_time(starts[i] - 0.08)},{ass_time(t1)},Abc,,0,0,0,,{{\\pos({x},{int(H * 0.24)})\\fscx60\\fscy60\\t({k * 120},{k * 120 + 150},\\fscx100\\fscy100)}}{lab}')
+    if cd:
+        for k, t in enumerate(np.arange(cd[0], cd[1] - 0.01, 1.0)):
+            num = int(round(cd[1] - cd[0])) - k
+            ev.append(f'Dialogue: 5,{ass_time(t)},{ass_time(t + 0.98)},Big,,0,0,0,,{{\\pos({W // 2},{int(H * 0.6)})\\fscx140\\fscy140\\t(0,200,\\fscx100\\fscy100)\\fad(0,120)}}{num}')
+    for i, s_ in enumerate(lines):
+        if s_.get('reveal_text'):
+            ev.append(f'Dialogue: 5,{ass_time(starts[i] - 0.05)},{ass_time(starts[i] + 1.6)},Stamp,,0,0,0,,{{\\pos({W // 2},{int(H * 0.33)})\\fscx220\\fscy220\\t(0,140,\\fscx100\\fscy100)}}{s_["reveal_text"]}')
+    Path(path).write_text(hdr + '\n'.join(ev) + '\n', encoding='utf-8')
+
+
+def split_still(png_dir, shots, work, idx, frac=0.75):
+    """Dreierbild: aus jedem Verdächtigen-Shot ein Standbild (mittiges Drittel), nebeneinander mit schwarzen Trennlinien."""
+    from PIL import Image
+    tiles = []
+    for sid in shots:
+        fr = sorted((Path(png_dir) / sid).glob('*.png'))
+        im = Image.open(fr[min(len(fr) - 1, int(len(fr) * frac))]).convert('RGB').resize((W, H), Image.LANCZOS)
+        cw = W // len(shots); x0 = (W - cw) // 2
+        tiles.append(im.crop((x0, 0, x0 + cw, H)))
+    out = Image.new('RGB', (W, H))
+    for k, t in enumerate(tiles):
+        out.paste(t, (k * (W // len(shots)), 0))
+    from PIL import ImageDraw
+    d = ImageDraw.Draw(out)
+    for k in range(1, len(shots)): d.rectangle((k * (W // len(shots)) - 4, 0, k * (W // len(shots)) + 4, H), fill=(0, 0, 0))
+    p = Path(work) / f'split{idx:02d}.png'; out.save(p)
+    return p
+
+
 def split_words(text, maxw=6):
     w = text.split(); out = []
     while w:
@@ -301,7 +457,9 @@ def split_words(text, maxw=6):
 
 # ------------------------------------------------------------------ Hauptablauf
 def main(case_path, png_dir, out):
+    global TOTAL
     case = json.loads(Path(case_path).read_text(encoding='utf-8'))
+    quick = case.get('format') == 'quick'
     png_dir = Path(png_dir); work = Path(out).with_suffix(''); work.mkdir(parents=True, exist_ok=True)
     lines = case['shots']
     clips, starts, cuts, q_at = timing(case)
@@ -309,14 +467,20 @@ def main(case_path, png_dir, out):
     for s, c in zip(starts, clips):
         i = int(s * SR); vo[i:i + len(c)] += c[:n - i]
     # 3) Musik + Geräusche, Ducking unter der Stimme
-    mus = score(cuts, q_at)
+    reveal_i = next((i for i, s_ in enumerate(lines) if s_.get('role') == 'reveal'), None)
+    reveal_at = starts[reveal_i] if reveal_i is not None else None
+    cd = getattr(timing, 'cd', None) if quick else None
+    mus = score_quick(TOTAL, q_at, cd, reveal_at) if quick else score(cuts, q_at)
     env = np.convolve(np.abs(vo), np.ones(4410) / 4410, mode='same'); duck = 1 - 0.55 * np.clip(env / (env.max() * 0.25 + 1e-9), 0, 1)
     rain = rain_bed(n)
     ticks = np.zeros(n)
     for i, s in enumerate(lines):
         if s.get('sfx') == 'tick': ticks += tick(n, cuts[i], cuts[i + 1])
-    after = np.arange(n) / SR >= q_at
     rng = np.random.default_rng(11)
+    if quick:
+        if cd: ticks += tick(n, cd[0], cd[1]) * 2.2
+        ticks += whoosh(n, cuts[1:-1], rng) * 0.35
+    after = np.arange(n) / SR >= q_at
     rainL, rainR = rain, rain_bed(n)[::-1].copy()            # zwei unkorrelierte Regenkanäle = Raum
     indoor = np.zeros(n)
     for i, s in enumerate(lines):
@@ -360,7 +524,7 @@ def main(case_path, png_dir, out):
         write_wav(work / f'stem_{name}.wav', y / max(1.0, np.abs(y).max()))
     # 4) Bildspur. Kino-Fassung (Fall mit 'intent'): echte Kamerafahrten aus Blender, Übergänge nach Regie-Plan.
     cine = any('intent' in s for s in lines)
-    if cine:
+    if cine and not quick:
         import director
         dplan = director.plan(case)
     else:
@@ -373,6 +537,8 @@ def main(case_path, png_dir, out):
         head = Dn[i] / 2; tail = Dn[i + 1] / 2 if i + 1 < len(lines) else 0.0
         L = head + d + tail; nf = int(round(L * FPS)); plens.append(L)
         png = png_dir / f"{s['shot']}.png"; seq = png_dir / s['shot']; p = work / f'p{i:02d}.mp4'
+        if s.get('split'):   # Dreierbild aus den Verdächtigen-Shots
+            png = split_still(png_dir, s['split'], work, i, s.get('split_frac', 0.75)); seq = work / 'kein_ordner'
         if seq.is_dir() and any(seq.glob('*.png')):   # animierter Shot: Bildfolge
             zoom = '' if cine else f",scale={W * 2}:{H * 2},zoompan=z='1+0.05*on/{nf}':d=1:x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':s={W}x{H}:fps={FPS}"
             subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-framerate', str(s.get('fps', 30)), '-pattern_type', 'glob', '-i', str(seq / '*.png'),
@@ -443,15 +609,17 @@ def main(case_path, png_dir, out):
             segs.append((t0, t1 + 0.05, ptxt, s.get('keys', []))); t0 = t1
     q = case['question']
     cct = [(cuts[i], cuts[i + 1], s['cctv']) for i, s in enumerate(lines) if s.get('cctv')]
-    subtitles(work / 'subs.ass', segs, ('AFTER DARK', case['case_no']), (q_at, q['l1'], q['l2'], q['l3']), cct, case.get('hook'))
-    grade = (case.get('grade') or
+    if quick:
+        subtitles_quick(work / 'subs.ass', case, lines, starts, timing.words, q_at, cd, reveal_at)
+    else:
+        subtitles(work / 'subs.ass', segs, ('AFTER DARK', case['case_no']), (q_at, q['l1'], q['l2'], q['l3']), cct, case.get('hook'))
+    grade = (case.get('grade') or ("colorbalance=rs=-0.02:bs=0.03:rh=0.03:bh=-0.02,curves=master='0/0.03 0.25/0.31 0.6/0.7 1/1',eq=saturation=1.05:contrast=1.05" if quick else None) or
              "colorbalance=rs=-0.03:gs=-0.005:bs=0.045:rm=0.0:bm=0.01:rh=0.045:gh=0.012:bh=-0.035,"
              "curves=master='0/0.018 0.3/0.285 0.7/0.735 1/0.96',eq=saturation=0.9")
     vf = (f"[0:v]format=gbrp,split[m][h];[h]colorlevels=rimin=0.72:gimin=0.72:bimin=0.72,gblur=sigma=22[hb];"
           f"[m][hb]blend=all_mode=screen:all_opacity=0.2,format=yuv420p,{grade},"
           f"vignette=PI/5.5,noise=alls=4:allf=t,"
-          f"fade=t=in:st=0:d={0.12 if case.get('hook') else 0.6},"
-          f"drawbox=x=0:y=0:w=iw:h=ih:color=black@0.55:t=fill:enable='gte(t,{q_at:.2f})',"
+          + ("" if quick else f"fade=t=in:st=0:d={0.12 if case.get('hook') else 0.6},drawbox=x=0:y=0:w=iw:h=ih:color=black@0.55:t=fill:enable='gte(t,{q_at:.2f})',") +
           f"subtitles={work / 'subs.ass'}:fontsdir={FONT_DIR}[v]")
     subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', str(work / 'video.mp4'),
                     '-i', str(work / 'mix.wav'), '-filter_complex', vf, '-map', '[v]', '-map', '1:a',

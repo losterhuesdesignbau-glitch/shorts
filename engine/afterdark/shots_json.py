@@ -92,7 +92,9 @@ def build(spec, n, shot=None):
     mm = S.M()
     SETS[spec['set']](mm, spec.get('set_args', {}))
     atm = spec.get('atmos', {})
-    if 'rain3d' in atm: r = atm['rain3d']; S.rain3d(tuple(r[0:3]), tuple(r[3:6]), int(r[6]) if len(r) > 6 else 4000)
+    if 'rain3d' in atm:   # eine Regenzone oder mehrere (z. B. zusätzlich Tropfen, die von einem nassen Mantel fallen)
+        for k, r in enumerate(atm['rain3d'] if isinstance(atm['rain3d'][0], list) else [atm['rain3d']]):
+            S.rain3d(tuple(r[0:3]), tuple(r[3:6]), int(r[6]) if len(r) > 6 else 4000, seed=4 + k)
     if 'dust' in atm: d = atm['dust']; S.dust(tuple(d[0:3]), tuple(d[3:6]), int(d[6]) if len(d) > 6 else 500)
     for p in spec.get('props', []): _prop(p)
     for l in spec.get('lights', []):
@@ -145,6 +147,7 @@ def shots_from_case(case_path):
     case = json.loads(Path(case_path).read_text(encoding='utf-8'))
     out = {}
     for sh in case['shots']:
+        if sh.get('split'): continue   # Dreierbild entsteht im Endschnitt aus anderen Shots
         spec = sh['scene']
         if sh.get('anim'):
             out[sh['shot']] = (lambda spec_, sh_: (lambda n=1: build(spec_, n, sh_)))(spec, sh)

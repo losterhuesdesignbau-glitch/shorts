@@ -42,7 +42,7 @@ jobs:
           if os.environ['CASE']:
               c = json.load(open(os.environ['CASE']))
               durs = {x['shot']: x['dur'] for x in c['shots'] if x.get('anim')}
-              if not allshots: allshots = [x['shot'] for x in c['shots']]
+              if not allshots: allshots = [x['shot'] for x in c['shots'] if not x.get('split')]   # Dreierbild wird nicht gerendert
               shots = [s for s in os.environ['SHOTS'].split(',') if s] or allshots
           ch = int(os.environ['CHUNK'] or 10); jobs = []
           for s in shots:

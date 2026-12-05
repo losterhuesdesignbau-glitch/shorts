@@ -121,7 +121,7 @@ def run(SHOTS_):
                 d = director.for_shot(case, sid); cam0 = S.bpy.context.scene.camera
                 first = case['shots'][0]['shot'] == sid
                 spec_cov = next((x.get('coverage', True) for x in case['shots'] if x['shot'] == sid), True)
-                segs = director.coverage(n, FPS_ANIM, first) if (spec_cov and d['move'] != 'hold') else [(0.0, 1.0, 'base')]
+                segs = director.coverage(n, FPS_ANIM, first, case.get('cut_every', 1.9)) if (spec_cov and d['move'] != 'hold') else [(0.0, 1.0, 'base')]
                 tgt = Vector(info['target']); base = cam0.location.copy()
                 head = S.head_target(info['subject']) if info.get('subject') is not None else None
                 for k, (u0, u1, kind) in enumerate(segs):
@@ -151,7 +151,7 @@ def run(SHOTS_):
             if a.meta_only:
                 print('META', sid, len(S.STEPS), 'Schritte', flush=True); continue
             f0, f1 = (map(int, a.range.split('-')) if a.range else (1, n))
-            S.anim_render(out / sid, f0, min(f1, n), FPS_ANIM, a.pct, a.spp)
+            S.anim_render(out / sid, f0, min(f1, n), FPS_ANIM, a.pct, a.spp, exposure=(case or {}).get('exposure', 0.3))
         else:
             SHOTS_[sid](); S.render(out / f'{sid}.png', a.pct, a.spp)
         print('OK', sid, flush=True)
