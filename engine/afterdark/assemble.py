@@ -420,7 +420,7 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
     if cd:
         for k, t in enumerate(np.arange(cd[0], cd[1] - 0.01, 1.0)):
             num = int(round(cd[1] - cd[0])) - k
-            ev.append(f'Dialogue: 5,{ass_time(t)},{ass_time(t + 0.98)},Big,,0,0,0,,{{\\pos({W // 2},{int(H * 0.6)})\\fscx140\\fscy140\\t(0,200,\\fscx100\\fscy100)\\fad(0,120)}}{num}')
+            ev.append(f'Dialogue: 5,{ass_time(t)},{ass_time(t + 0.98)},Big,,0,0,0,,{{\\pos({W // 2},{int(H * case.get('countdown_y', 0.135))})\\fscx95\\fscy95\\t(0,200,\\fscx70\\fscy70)\\fad(0,120)}}{num}')
     for i, s_ in enumerate(lines):
         if s_.get('reveal_text'):
             ev.append(f'Dialogue: 5,{ass_time(starts[i] - 0.05)},{ass_time(starts[i] + 1.6)},Stamp,,0,0,0,,{{\\pos({W // 2},{int(H * 0.33)})\\fscx220\\fscy220\\t(0,140,\\fscx100\\fscy100)}}{s_["reveal_text"]}')
