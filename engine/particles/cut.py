@@ -10,6 +10,9 @@ from pathlib import Path
 
 import numpy as np
 
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE)); sys.path.insert(0, str(HERE.parent / 'afterdark'))
+
 SR = 48000
 FPS = 30
 CUES = {   # Anteil der Schleife -> Klang
@@ -70,13 +73,46 @@ def mix(dur, program):
     return (st * 32767).astype(np.int16)
 
 
+def drops_audio(shot):
+    """Jede aufschlagende Kugel spielt ihren Ton (Celesta + Marimba), darunter weiche Streicher und Bass nach Takt."""
+    import melody as M
+    import assemble as A
+    A.SR = SR
+
+    class Band(A.Orchestra):
+        PROG = dict(A.Orchestra.PROG, marimba=12, celesta=8, glock=9, pad=89, bass=32)
+
+    ev, total, beat, intro = M.events(shot); o = Band(total)
+    song = M.SONGS[shot.get('song', 'ode')]
+    for e in ev:
+        o.note('celesta', e['midi'] + 12, e['t'], max(0.25, e['len'] * 0.9), 96, 0.9, 1.4)
+        o.note('marimba', e['midi'], e['t'], 0.3, 90, 0.7, 0.8)
+    o.note('pad', [48, 55, 64], 0.0, intro, 45, 0.35, 1.0)
+    for i, ch in enumerate(song['chords']):
+        t0 = intro + i * 4 * beat; parts = list(ch); seg = 4 * beat / len(parts)
+        for j, c in enumerate(parts):
+            root, notes = M.CHORDS[c]; t = t0 + j * seg
+            o.note('pad', notes, t, seg, 42, 0.35, 1.2)
+            o.note('bass', root - 12 + 12, t, seg * 0.9, 70, 0.55, 0.6)
+    end = intro + sum(L for _, L in song['notes']) * beat
+    o.note('pad', [48, 55, 60, 64, 67], end, 2.5, 50, 0.45, 2.0); o.note('celesta', [72, 76, 79, 84], end + 0.1, 1.5, 70, 0.5, 2.0)
+    y = o.buf[:int(total * SR)]; y = y / (np.abs(y).max() + 1e-9)
+    # leichter Hall
+    rv = np.zeros_like(y)
+    for d, g in ((0.071, 0.35), (0.113, 0.28), (0.167, 0.22), (0.239, 0.16), (0.331, 0.11)):
+        k = int(d * SR); rv[k:] += y[:-k] * g
+    y = y + rv * 0.6; y = y / (np.abs(y).max() + 1e-9) * 0.85
+    st = np.stack([y, np.roll(y, 240)], 1)
+    return (st * 32767).astype(np.int16)
+
+
 def main():
     frames, case, shot, out = Path(sys.argv[1]), json.loads(Path(sys.argv[2]).read_text()), sys.argv[3], Path(sys.argv[4])
     sh = next(s for s in case['shots'] if s['shot'] == shot)
     n = len(sorted(frames.glob('*.png'))); dur = n / FPS
     wav = out.with_suffix('.wav')
     with wave.open(str(wav), 'wb') as w:
-        w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes(mix(dur, sh['program']).tobytes())
+        w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes((drops_audio(sh) if sh['program'] == 'drops' else mix(dur, sh['program'])).tobytes())
     subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-framerate', str(FPS), '-pattern_type', 'glob', '-i', str(frames / '*.png'),
                     '-i', str(wav), '-vf', 'scale=1080:1920:flags=lanczos,eq=saturation=1.08', '-c:v', 'libx264', '-preset', 'slow', '-crf', '17',
                     '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '192k', '-af', 'loudnorm=I=-16:TP=-1.5:LRA=11', '-shortest', str(out)], check=True)

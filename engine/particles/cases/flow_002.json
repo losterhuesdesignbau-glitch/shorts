@@ -1,0 +1,13 @@
+{
+  "case_id": "particles_flow_002",
+  "format": "particles",
+  "meta": {
+    "title": "Every drop plays a note 🎵",
+    "description": "Every drop plays a note… wait for the song 🎶 #satisfying #oddlysatisfying #3danimation #music #asmr #particles",
+    "language": "en"
+  },
+  "shots": [
+    {"shot": "d1", "program": "drops", "song": "ode", "palette": "violet", "floor": "studio", "dur": 43.4, "anim": true,
+     "radius": 0.016, "dist": 5.4, "height": 3.2, "look_z": 0.95, "orbit": 22}
+  ]
+}

@@ -13,10 +13,11 @@ from pathlib import Path
 import numpy as np
 
 HERE = Path(__file__).resolve().parent
-sys.path.insert(0, str(HERE.parent / 'afterdark'))
+sys.path.insert(0, str(HERE.parent / 'afterdark')); sys.path.insert(0, str(HERE))
 import bpy  # noqa: E402
 from mathutils import Vector  # noqa: E402
 import scene as S  # noqa: E402
+import melody as M  # noqa: E402
 
 FPS = 30
 CORE = (0.0, 1.0)   # Würfel-Programm: Drehung + Größe des dunklen Kerns
@@ -126,6 +127,65 @@ PROGRAMS = {'crown': (prog_crown, lambda: polar_grid()), 'cube': (prog_cube, lam
             'blob': (prog_blob, lambda: fib_sphere()), 'sheet': (prog_sheet, lambda: square_grid(46, 1.0))}
 
 
+# ---------------------------------------------------------------- Programm „drops“: Kugeln fallen auf die Fläche, jeder Aufschlag = ein Ton
+class Drops:
+    G = 9.4          # Fallbeschleunigung (Fallzeit ~0.8 s aus 3 m)
+    R = 0.09        # Kugelradius
+
+    def __init__(self, shot):
+        self.ev, self.total, self.beat, self.intro = M.events(shot)
+        self.z0 = shot.get('sheet_z', 0.95); self.pal = shot.get('palette', 'violet')
+        self.base = square_grid(shot.get('grid', 56), shot.get('half', 0.95))
+        bm = bpy.data.materials.new('ball'); bm.use_nodes = True; nt = bm.node_tree; P = nt.nodes['Principled BSDF']
+        oi = nt.nodes.new('ShaderNodeObjectInfo'); nt.links.new(oi.outputs['Color'], P.inputs['Base Color'])
+        nt.links.new(oi.outputs['Color'], P.inputs['Emission Color']); P.inputs['Emission Strength'].default_value = 0.25
+        P.inputs['Roughness'].default_value = 0.12; P.inputs['Coat Weight'].default_value = 1.0
+        self.balls = []
+        for i, e in enumerate(self.ev):
+            bpy.ops.mesh.primitive_uv_sphere_add(segments=32, ring_count=16, radius=self.R, location=(e['x'], e['y'], 9))
+            b = bpy.context.object; b.name = f'ball{i}'; bpy.ops.object.shade_smooth(); b.data.materials.append(bm)
+            b.color = (*e['col'], 1); self.balls.append(b)
+
+    def ball_state(self, e, t):
+        dt = t - e['t']; zh = self.z0 + self.R * 0.8
+        if dt < -0.9: return None
+        if dt < 0: return zh + 0.5 * self.G * dt * dt, 1.0
+        if dt < 0.32:                                  # kleiner Rückprall
+            u = dt / 0.32; return zh + 0.13 * 4 * u * (1 - u), 1.0
+        if dt < 0.62:                                  # schmilzt in die Fläche
+            k = (dt - 0.32) / 0.3; return zh - 0.06 * k, max(0.0, 1 - k) ** 0.7
+        return None
+
+    def frame(self, t):
+        x, y = self.base[:, 0], self.base[:, 1]
+        z = np.zeros(len(x)); flash = np.zeros(len(x)); fcol = np.zeros((len(x), 3))
+        for e in self.ev:
+            for hit, amp in ((e['t'], 1.0), (e['t'] + 0.62, 0.55)):     # Aufschlag + Einschmelzen
+                dt = t - hit
+                if dt < 0 or dt > 14: continue
+                r = np.hypot(x - e['x'], y - e['y'])
+                if amp == 1.0:                                           # Farbfleck bleibt eine Weile (Fläche wird bunt)
+                    wp = 0.45 * np.exp(-(r / 0.26) ** 2) * np.exp(-dt / 5.0) * min(1.0, dt * 3)
+                    fcol += wp[:, None] * np.array(e['col']); flash += wp
+                if dt > 3.2: continue
+                front = 0.85 * dt
+                pk = np.exp(-((r - front) / 0.22) ** 2)
+                z += amp * 0.085 * np.exp(-1.3 * dt) * np.sin(16 * (r - front) + 1.2) * pk / (1 + 2.5 * r)
+                z -= amp * 0.07 * np.exp(-dt * 7) * np.exp(-(r / 0.16) ** 2)
+                w = amp * np.exp(-((r - front) / 0.14) ** 2) * np.exp(-1.1 * dt) + amp * np.exp(-(r / 0.2) ** 2) * np.exp(-4 * dt)
+                fcol += w[:, None] * np.array(e['col']); flash += w
+        z += 0.012 * np.sin(2.5 * x + 0.6 * t) * np.sin(2.5 * y - 0.5 * t)
+        P = np.stack([x, y, self.z0 + z], 1)
+        cols = gradient(0.18 + z * 5, self.pal) * 0.8
+        f = np.clip(flash * 1.4, 0, 0.95)[:, None]; fc = fcol / np.maximum(flash, 1e-6)[:, None]
+        cols = cols * (1 - f) + np.clip(fc * 1.25, 0, 1) * f
+        for e, b in zip(self.ev, self.balls):
+            st = self.ball_state(e, t)
+            if st is None: b.hide_render = True; continue
+            b.hide_render = False; b.location = (e['x'], e['y'], st[0]); b.scale = (st[1],) * 3
+        return P, cols
+
+
 # ---------------------------------------------------------------- Szene
 def particle_object(npts, radius, pal_name):
     me = bpy.data.meshes.new('pts'); me.from_pydata([(0, 0, 0)] * npts, [], []); o = bpy.data.objects.new('particles', me)
@@ -197,11 +257,15 @@ def studio(floor='studio', plinth=True, plinth_top=0.32, plinth_half=0.72):
 
 def build(case, shot):
     S.reset(); sc = bpy.context.scene; sc.render.fps = FPS
-    prog, mk = PROGRAMS[shot['program']]
-    base = mk(); npts = len(base[0]) if isinstance(base, tuple) else len(base)
     floor = shot.get('floor', 'studio')
-    studio(floor, shot.get('plinth', shot['program'] in ('crown', 'sheet')), 0.32 if shot['program'] == 'crown' else 0.42,
-           0.72 if shot['program'] == 'crown' else 0.62)
+    if shot['program'] == 'drops':
+        studio(floor, shot.get('plinth', True), 0.42, 0.62)
+        prog = Drops(shot); base = prog.base; npts = len(base)
+    else:
+        prog, mk = PROGRAMS[shot['program']]
+        base = mk(); npts = len(base[0]) if isinstance(base, tuple) else len(base)
+        studio(floor, shot.get('plinth', shot['program'] in ('crown', 'sheet')), 0.32 if shot['program'] == 'crown' else 0.42,
+               0.72 if shot['program'] == 'crown' else 0.62)
     if shot['program'] == 'cube':
         km = S.mat('core', **{'Base Color': (*gradient(np.array([0.15]), shot.get('palette', 'violet'))[0] * 0.25, 1), 'Roughness': 0.5})
         S.cube((0, 0, 1.05), (0.6, 0.6, 0.6), km, 'core')
@@ -230,8 +294,11 @@ def render_shot(case, shot, out, f0, f1, pct, spp):
     out = Path(out); out.mkdir(parents=True, exist_ok=True)
     for f in range(f0, min(f1, n) + 1):
         t = (f - 1) / FPS
-        P, h = prog(t, shot.get('loop', dur), base)
-        update_points(o, P, gradient(h, shot.get('palette', 'violet')))
+        if isinstance(prog, Drops):
+            P, cols = prog.frame(t); update_points(o, P, cols)
+        else:
+            P, h = prog(t, shot.get('loop', dur), base)
+            update_points(o, P, gradient(h, shot.get('palette', 'violet')))
         core = bpy.data.objects.get('core')
         if core:
             core.rotation_euler[2] = CORE[0]; core.scale = (CORE[1],) * 3
