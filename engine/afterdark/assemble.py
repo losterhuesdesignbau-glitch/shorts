@@ -410,7 +410,7 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
                     if jj == j: txt.append(f'{YEL}{{\\fscx112\\fscy112}}{ww}{{\\fscx100\\fscy100}}{WHT}')
                     elif clean in keyw: txt.append(f'{{\\c&H8FE3FF&}}{ww}{WHT}')
                     else: txt.append(ww)
-                ev.append(f'Dialogue: 2,{ass_time(t)},{ass_time(t1)},Cap,,0,0,0,,{{\\pos({W // 2},{Y})}}' + ' '.join(txt))
+                ev.append(f'Dialogue: 2,{ass_time(t)},{ass_time(t1)},Cap,,0,0,0,,{{\\pos({W // 2},{int(H * s_.get("caption_y", Y / H))})}}' + ' '.join(txt))
     for i, s_ in enumerate(lines):   # Buchstaben über dem Dreierbild
         if s_.get('split_labels'):
             t1 = starts[i + 1] - 0.08 if i + 1 < len(lines) else total
