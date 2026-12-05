@@ -1,0 +1,863 @@
+{
+ "title": "The Bakery That Can't Close",
+ "engine": "v2",
+ "music": "mystery",
+ "tts": {
+  "voice": "kokoro:af_heart",
+  "room": 0.05
+ },
+ "cast": {
+  "gus": "@gus",
+  "ethan": "@ethan",
+  "rosa": "@rosa",
+  "max": "@max",
+  "mia": "@mia",
+  "cop1": {
+   "style": "mii",
+   "hair": "short",
+   "shirt": "#1d3557",
+   "pants": "#14213d",
+   "hat": "cap",
+   "badge": true,
+   "skin": "#f1c27d"
+  },
+  "cop2": {
+   "style": "mii",
+   "hair": "buzz",
+   "shirt": "#1d3557",
+   "pants": "#14213d",
+   "hat": "cap",
+   "badge": true,
+   "skin": "#c68642"
+  }
+ },
+ "viral": {
+  "hook": "CAN'T CLOSE\nBY LAW 🥐",
+  "series": "WEIRD LAWS #1",
+  "cta": "Would YOU? 👇",
+  "mid": "Guess how he escapes 👇",
+  "midAt": 0.55,
+  "share": "Send to a tired friend 😴",
+  "loop": true
+ },
+ "meta": {
+  "title": "This Bakery Legally Can't Close 🥐☀️",
+  "description": "Shops must stay open until the sun sets. Then summer comes – and the sun never sets. For 70 days. Would YOU work here? 👇",
+  "hashtags": [
+   "weirdlaws",
+   "story",
+   "animation",
+   "funny",
+   "midnightsun"
+  ],
+  "keywords": [
+   "weird laws",
+   "midnight sun",
+   "bakery"
+  ],
+  "question": "Would YOU work here? 👇",
+  "language": "en"
+ },
+ "shots": [
+  {
+   "say": "There's a bakery that legally *can't close.*",
+   "set": "street",
+   "time": "day",
+   "setOpts": {
+    "name": "BAKERY"
+   },
+   "cam": "medium:gus",
+   "actors": [
+    {
+     "id": "gus",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "shrug",
+     "mood": "surprised",
+     "face": 0
+    }
+   ],
+   "sfx": [
+    [
+     "bassboom",
+     0.05
+    ]
+   ],
+   "pops": [
+    {
+     "text": "🥐🚫🔒",
+     "x": 0.5,
+     "y": 0.27,
+     "t": 0.3,
+     "size": 110
+    }
+   ]
+  },
+  {
+   "say": "The law says: every shop stays open",
+   "set": "plaza",
+   "time": "day",
+   "cam": "medium:ethan",
+   "actors": [
+    {
+     "id": "ethan",
+     "at": [
+      -0.8,
+      1
+     ],
+     "do": "point",
+     "mood": "smug",
+     "face": 0,
+     "hat": "tophat"
+    }
+   ],
+   "props": [
+    {
+     "type": "sign",
+     "text": "SHOPS STAY OPEN\nUNTIL SUNSET\n– The Mayor, 1826",
+     "at": [
+      1.4,
+      0.6
+     ],
+     "ry": -10
+    }
+   ]
+  },
+  {
+   "say": "until the *sun sets.*",
+   "set": "beach",
+   "time": "sunset",
+   "cam": "wide",
+   "pops": [
+    {
+     "text": "🌅",
+     "x": 0.5,
+     "y": 0.3,
+     "t": 0.2,
+     "size": 130
+    }
+   ]
+  },
+  {
+   "say": "A hungry mayor wrote it 200 years ago.",
+   "set": "plaza",
+   "time": "day",
+   "cam": "close:ethan",
+   "actors": [
+    {
+     "id": "ethan",
+     "at": [
+      0,
+      1
+     ],
+     "do": "talk",
+     "mood": "smug",
+     "face": 0,
+     "hat": "tophat"
+    }
+   ],
+   "pops": [
+    {
+     "text": "1826 📜",
+     "x": 0.5,
+     "y": 0.27,
+     "t": 0.2,
+     "size": 100
+    }
+   ]
+  },
+  {
+   "say": "He just wanted fresh bread after work.",
+   "set": "kitchen",
+   "time": "day",
+   "cam": "medium:ethan",
+   "actors": [
+    {
+     "id": "ethan",
+     "at": [
+      0,
+      1
+     ],
+     "do": "hold",
+     "mood": "love",
+     "face": 0,
+     "hat": "tophat",
+     "hold": "cake"
+    }
+   ]
+  },
+  {
+   "say": "So every evening, baker *Gus* watches the sun.",
+   "set": "beach",
+   "time": "sunset",
+   "cam": "medium:gus",
+   "actors": [
+    {
+     "id": "gus",
+     "at": [
+      0,
+      1.5
+     ],
+     "do": "look",
+     "mood": "think",
+     "face": 180
+    }
+   ]
+  },
+  {
+   "say": "Sun touches the sea...",
+   "set": "beach",
+   "time": "sunset",
+   "timeTo": "night",
+   "timeAt": [
+    0.2,
+    1.0
+   ],
+   "cam": "wide",
+   "sfx": [
+    [
+     "tick",
+     0.1
+    ],
+    [
+     "tick",
+     0.5
+    ]
+   ]
+  },
+  {
+   "say": "*Closed!*",
+   "set": "street",
+   "time": "night",
+   "setOpts": {
+    "name": "BAKERY"
+   },
+   "cam": "close:gus",
+   "actors": [
+    {
+     "id": "gus",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "cheer",
+     "mood": "laugh",
+     "face": 0
+    }
+   ],
+   "sfx": [
+    [
+     "ding",
+     0.15
+    ]
+   ],
+   "pops": [
+    {
+     "text": "CLOSED ✅",
+     "x": 0.5,
+     "y": 0.27,
+     "t": 0.15,
+     "size": 110
+    }
+   ]
+  },
+  {
+   "say": "Two cops check it. With *stopwatches.*",
+   "set": "street",
+   "time": "night",
+   "setOpts": {
+    "name": "BAKERY"
+   },
+   "cam": "group",
+   "actors": [
+    {
+     "id": "cop1",
+     "at": [
+      -1.6,
+      1
+     ],
+     "do": "look",
+     "mood": "angry",
+     "face": 30,
+     "emote": "⏱️"
+    },
+    {
+     "id": "cop2",
+     "at": [
+      1.6,
+      1
+     ],
+     "do": "look",
+     "mood": "angry",
+     "face": -30,
+     "emote": "⏱️"
+    }
+   ]
+  },
+  {
+   "say": "Then summer comes.",
+   "set": "beach",
+   "time": "day",
+   "cam": "aerial",
+   "sfx": [
+    [
+     "whoosh",
+     0.05
+    ]
+   ],
+   "pops": [
+    {
+     "text": "SUMMER ☀️",
+     "x": 0.5,
+     "y": 0.27,
+     "t": 0.2,
+     "size": 100
+    }
+   ]
+  },
+  {
+   "say": "This town is *so far north,*",
+   "set": "snowyard",
+   "time": "day",
+   "cam": "wide",
+   "pops": [
+    {
+     "text": "70°N 🌍⬆️",
+     "x": 0.5,
+     "y": 0.27,
+     "t": 0.2,
+     "size": 100
+    }
+   ]
+  },
+  {
+   "say": "the sun *never sets.*",
+   "set": "beach",
+   "time": "day",
+   "cam": "wide",
+   "pops": [
+    {
+     "text": "00:00 ☀️",
+     "x": 0.5,
+     "y": 0.3,
+     "t": 0.2,
+     "size": 120
+    }
+   ],
+   "sfx": [
+    [
+     "boom",
+     0.2
+    ]
+   ]
+  },
+  {
+   "say": "It just circles the sky. For *70 days.*",
+   "set": "plaza",
+   "time": "day",
+   "cam": "aerial",
+   "pops": [
+    {
+     "text": "70 DAYS ☀️",
+     "x": 0.5,
+     "y": 0.27,
+     "t": 0.3,
+     "size": 110
+    }
+   ]
+  },
+  {
+   "say": "Day one. *Open.*",
+   "set": "kitchen",
+   "time": "day",
+   "cam": "medium:gus",
+   "actors": [
+    {
+     "id": "gus",
+     "at": [
+      0,
+      1
+     ],
+     "do": "wave",
+     "mood": "happy",
+     "face": 0
+    }
+   ],
+   "pops": [
+    {
+     "text": "DAY 1",
+     "x": 0.5,
+     "y": 0.25,
+     "t": 0.1,
+     "size": 90
+    }
+   ]
+  },
+  {
+   "say": "Day ten. *Still open.*",
+   "set": "kitchen",
+   "time": "day",
+   "cam": "medium:gus",
+   "actors": [
+    {
+     "id": "gus",
+     "at": [
+      0,
+      1
+     ],
+     "do": "yawn",
+     "mood": "sleepy",
+     "face": 0
+    }
+   ],
+   "pops": [
+    {
+     "text": "DAY 10",
+     "x": 0.5,
+     "y": 0.25,
+     "t": 0.1,
+     "size": 90
+    }
+   ]
+  },
+  {
+   "say": "Day forty. Gus sleeps *under the counter.*",
+   "set": "kitchen",
+   "time": "day",
+   "cam": "medium:gus",
+   "actors": [
+    {
+     "id": "gus",
+     "at": [
+      0,
+      2.2
+     ],
+     "do": "sit",
+     "mood": "sleep",
+     "face": 0,
+     "emote": "zzz"
+    }
+   ],
+   "pops": [
+    {
+     "text": "DAY 40",
+     "x": 0.5,
+     "y": 0.25,
+     "t": 0.1,
+     "size": 90
+    }
+   ],
+   "sfx": [
+    [
+     "snore",
+     0.4
+    ]
+   ]
+  },
+  {
+   "say": "Tourists fly in just to watch him.",
+   "set": "street",
+   "time": "day",
+   "setOpts": {
+    "name": "BAKERY"
+   },
+   "cam": "wide",
+   "crowd": {
+    "n": 22,
+    "area": [
+     -6,
+     2,
+     6,
+     6
+    ],
+    "do": "cheer",
+    "face": 180,
+    "seed": 5
+   },
+   "actors": [
+    {
+     "id": "mia",
+     "at": [
+      0,
+      1
+     ],
+     "do": "cheer",
+     "mood": "laugh",
+     "face": 180,
+     "hold": "phone"
+    }
+   ]
+  },
+  {
+   "say": "He begs the mayor to change the law.",
+   "set": "plaza",
+   "time": "day",
+   "cam": "ots:gus>ethan",
+   "actors": [
+    {
+     "id": "gus",
+     "at": [
+      -1.3,
+      1
+     ],
+     "do": "talk",
+     "mood": "cry",
+     "face": 60
+    },
+    {
+     "id": "ethan",
+     "at": [
+      1.3,
+      1
+     ],
+     "do": "idle",
+     "mood": "smug",
+     "face": -60,
+     "hat": "tophat"
+    }
+   ]
+  },
+  {
+   "say": "The mayor says: *no.*",
+   "set": "plaza",
+   "time": "day",
+   "cam": "close:ethan",
+   "actors": [
+    {
+     "id": "ethan",
+     "at": [
+      0,
+      1
+     ],
+     "do": "no",
+     "mood": "smug",
+     "face": 0,
+     "hat": "tophat",
+     "hold": "cake"
+    }
+   ],
+   "sfx": [
+    [
+     "boing",
+     0.3
+    ]
+   ]
+  },
+  {
+   "say": "So Gus reads the law again.",
+   "set": "kitchen",
+   "time": "day",
+   "cam": "close:gus",
+   "actors": [
+    {
+     "id": "gus",
+     "at": [
+      0,
+      1
+     ],
+     "do": "think",
+     "mood": "think",
+     "face": 0,
+     "hold": "book"
+    }
+   ]
+  },
+  {
+   "say": "*Until the sun sets.*",
+   "set": "kitchen",
+   "time": "day",
+   "cam": "close:gus",
+   "actors": [
+    {
+     "id": "gus",
+     "at": [
+      0,
+      1
+     ],
+     "do": "lookup",
+     "mood": "surprised",
+     "face": 0,
+     "hold": "book"
+    }
+   ],
+   "sfx": [
+    [
+     "ding",
+     0.2
+    ]
+   ],
+   "pops": [
+    {
+     "text": "💡",
+     "x": 0.5,
+     "y": 0.25,
+     "t": 0.2,
+     "size": 120
+    }
+   ]
+  },
+  {
+   "say": "And in winter, the sun doesn't even *rise.*",
+   "set": "snowyard",
+   "time": "night",
+   "cam": "wide",
+   "fx": [
+    {
+     "type": "snow"
+    }
+   ],
+   "pops": [
+    {
+     "text": "60 DAYS 🌑",
+     "x": 0.5,
+     "y": 0.27,
+     "t": 0.3,
+     "size": 100
+    }
+   ]
+  },
+  {
+   "say": "No sunrise. No business day.",
+   "set": "xmasmarket",
+   "time": "night",
+   "cam": "medium:gus",
+   "fx": [
+    {
+     "type": "snow"
+    }
+   ],
+   "actors": [
+    {
+     "id": "gus",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "point",
+     "mood": "grin",
+     "face": 0
+    }
+   ]
+  },
+  {
+   "say": "Gus takes *two months off.*",
+   "set": "beach",
+   "time": "day",
+   "cam": "medium:gus",
+   "actors": [
+    {
+     "id": "gus",
+     "at": [
+      0,
+      1.5
+     ],
+     "do": "sit",
+     "mood": "cool",
+     "face": 0,
+     "shades": true
+    }
+   ],
+   "sfx": [
+    [
+     "tada",
+     0.2
+    ]
+   ]
+  },
+  {
+   "say": "Then the first sunrise of the year.",
+   "set": "street",
+   "time": "sunset",
+   "cam": "wide",
+   "sfx": [
+    [
+     "riser",
+     0.05
+    ]
+   ],
+   "pops": [
+    {
+     "text": "3 MIN 🌅",
+     "x": 0.5,
+     "y": 0.27,
+     "t": 0.3,
+     "size": 110
+    }
+   ],
+   "setOpts": {
+    "name": "BAKERY"
+   }
+  },
+  {
+   "say": "The sun peeks up for *three minutes.*",
+   "set": "street",
+   "time": "sunset",
+   "setOpts": {
+    "name": "BAKERY"
+   },
+   "cam": "group",
+   "actors": [
+    {
+     "id": "cop1",
+     "at": [
+      -1.6,
+      1
+     ],
+     "do": "look",
+     "mood": "angry",
+     "face": 30,
+     "emote": "⏱️"
+    },
+    {
+     "id": "cop2",
+     "at": [
+      1.6,
+      1
+     ],
+     "do": "look",
+     "mood": "angry",
+     "face": -30,
+     "emote": "⏱️"
+    }
+   ]
+  },
+  {
+   "say": "Gus opens. Sells *one croissant.*",
+   "set": "kitchen",
+   "time": "day",
+   "cam": "group",
+   "actors": [
+    {
+     "id": "gus",
+     "at": [
+      -1.2,
+      1
+     ],
+     "do": "hold",
+     "mood": "grin",
+     "face": 60,
+     "hold": "cake"
+    },
+    {
+     "id": "ethan",
+     "at": [
+      1.2,
+      1
+     ],
+     "do": "idle",
+     "mood": "love",
+     "face": -60,
+     "hat": "tophat"
+    }
+   ]
+  },
+  {
+   "say": "To the *mayor.*",
+   "set": "kitchen",
+   "time": "day",
+   "cam": "close:ethan",
+   "actors": [
+    {
+     "id": "ethan",
+     "at": [
+      0,
+      1
+     ],
+     "do": "cheer",
+     "mood": "love",
+     "face": 0,
+     "hat": "tophat",
+     "hold": "cake"
+    }
+   ],
+   "sfx": [
+    [
+     "pop",
+     0.2
+    ]
+   ]
+  },
+  {
+   "say": "Sun sets. *Closed.*",
+   "set": "street",
+   "time": "sunset",
+   "timeTo": "night",
+   "timeAt": [
+    0.1,
+    0.7
+   ],
+   "setOpts": {
+    "name": "BAKERY"
+   },
+   "cam": "medium:gus",
+   "actors": [
+    {
+     "id": "gus",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "wave",
+     "mood": "cool",
+     "face": 0
+    }
+   ],
+   "sfx": [
+    [
+     "ding",
+     0.4
+    ]
+   ]
+  },
+  {
+   "say": "The mayor already wants *a second one.*",
+   "set": "kitchen",
+   "time": "day",
+   "cam": "medium:ethan",
+   "actors": [
+    {
+     "id": "ethan",
+     "at": [
+      0,
+      1
+     ],
+     "do": "point",
+     "mood": "grin",
+     "face": 0,
+     "hat": "tophat",
+     "hold": "cake"
+    }
+   ],
+   "sfx": [
+    [
+     "boing",
+     0.5
+    ]
+   ]
+  },
+  {
+   "say": "Would *you* work here?",
+   "set": "street",
+   "time": "night",
+   "setOpts": {
+    "name": "BAKERY"
+   },
+   "cam": "close:gus",
+   "actors": [
+    {
+     "id": "gus",
+     "at": [
+      0,
+      1.2
+     ],
+     "do": "point",
+     "mood": "wink",
+     "face": 0
+    }
+   ]
+  }
+ ],
+ "intro": false
+}
