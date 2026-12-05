@@ -1,0 +1,2514 @@
+{
+ "case_id": "weird_laws_001",
+ "case_no": "WEIRD LAWS 001",
+ "title": "The Bakery That Can't Close",
+ "language": "en",
+ "voice": "kokoro:am_michael",
+ "speed": 1.04,
+ "setOpts": {
+  "shop": "BAKERY"
+ },
+ "cast": {
+  "gus": {
+   "shirt": [
+    0.97,
+    0.97,
+    0.97
+   ],
+   "hat": "chef",
+   "apron": [
+    0.95,
+    0.93,
+    0.88
+   ],
+   "mustache": true,
+   "mustache_col": [
+    0.35,
+    0.22,
+    0.12
+   ]
+  },
+  "mayor": {
+   "shirt": [
+    0.12,
+    0.12,
+    0.16
+   ],
+   "hat": "tophat",
+   "sash": [
+    0.8,
+    0.1,
+    0.12
+   ],
+   "mustache": true
+  },
+  "cop1": {
+   "shirt": [
+    0.06,
+    0.1,
+    0.28
+   ],
+   "hat": "cap",
+   "buttons": true,
+   "belt": true
+  },
+  "cop2": {
+   "shirt": [
+    0.06,
+    0.1,
+    0.28
+   ],
+   "hat": "cap",
+   "buttons": true,
+   "belt": true
+  },
+  "t1": {
+   "shirt": [
+    1.0,
+    0.45,
+    0.2
+   ],
+   "hat": "sunhat",
+   "band": [
+    0.2,
+    0.5,
+    0.9
+   ]
+  },
+  "t2": {
+   "shirt": [
+    0.2,
+    0.6,
+    0.9
+   ],
+   "glasses_tag": "_g1e1e22",
+   "hair_top": [
+    0.35,
+    0.2,
+    0.1
+   ]
+  },
+  "kid": {
+   "shirt": [
+    0.98,
+    0.8,
+    0.15
+   ],
+   "hair_top": [
+    0.2,
+    0.12,
+    0.06
+   ],
+   "scale": 0.78
+  }
+ },
+ "meta": {
+  "title": "This Bakery Legally Can't Close 🥐☀️",
+  "description": "Shops must stay open until the sun sets. Then summer comes – and the sun never sets. For 70 days. Would YOU work here? 👇",
+  "hashtags": [
+   "weirdlaws",
+   "story",
+   "animation",
+   "funny",
+   "midnightsun"
+  ],
+  "language": "en",
+  "question": "Would YOU work here? 👇",
+  "tiktok": {
+   "caption": "This bakery legally can't close 🥐☀️ Would YOU work here? 👇\n#weirdlaws #story #animation #funny #fyp"
+  }
+ },
+ "shots": [
+  {
+   "say": "There's a bakery that legally *can't close.*",
+   "time": "day",
+   "props": [
+    {
+     "type": "counter",
+     "at": [
+      14.95,
+      2.0
+     ],
+     "rot": -90
+    },
+    {
+     "type": "openSign",
+     "at": [
+      15.97,
+      2.0,
+      2.2
+     ],
+     "rot": -90
+    }
+   ],
+   "actors": [
+    {
+     "id": "gus",
+     "at": [
+      15.55,
+      2.0
+     ],
+     "face": -90,
+     "do": "wave",
+     "mouth": "grin",
+     "eyes": "happy"
+    }
+   ],
+   "cam": {
+    "pos": [
+     11.2,
+     0.4,
+     1.75
+    ],
+    "look": [
+     15.5,
+     2.0,
+     1.45
+    ],
+    "lens": 32,
+    "fstop": 4.0,
+    "pos2": [
+     12.4,
+     0.9,
+     1.7
+    ]
+   },
+   "shot": "w01",
+   "dur": 2.528,
+   "anim": true,
+   "words": [
+    [
+     "There's",
+     0.2
+    ],
+    [
+     "a",
+     0.4
+    ],
+    [
+     "bakery",
+     0.5
+    ],
+    [
+     "that",
+     1.0
+    ],
+    [
+     "legally",
+     1.225
+    ],
+    [
+     "can't",
+     1.625
+    ],
+    [
+     "close.",
+     1.95
+    ]
+   ]
+  },
+  {
+   "say": "The law says: every shop stays open",
+   "time": "day",
+   "props": [
+    {
+     "type": "sign",
+     "at": [
+      -2.2,
+      10.2
+     ],
+     "rot": 0,
+     "text": "TOWN LAW\nShops must stay open\nuntil the sun sets.\n- The Mayor, 1826"
+    }
+   ],
+   "actors": [
+    {
+     "id": "mayor",
+     "at": [
+      -0.6,
+      9.7
+     ],
+     "face": -15,
+     "do": "point",
+     "eyes": "smug",
+     "mouth": "smirk"
+    }
+   ],
+   "cam": {
+    "pos": [
+     -1.2,
+     6.4,
+     1.7
+    ],
+    "look": [
+     -1.5,
+     10.0,
+     1.6
+    ],
+    "lens": 30,
+    "fstop": 4.0,
+    "pos2": [
+     -1.3,
+     7.0,
+     1.72
+    ]
+   },
+   "whip": true,
+   "shot": "w02",
+   "dur": 2.525,
+   "anim": true,
+   "words": [
+    [
+     "The",
+     0.12
+    ],
+    [
+     "law",
+     0.27
+    ],
+    [
+     "says:",
+     0.595
+    ],
+    [
+     "every",
+     1.345
+    ],
+    [
+     "shop",
+     1.695
+    ],
+    [
+     "stays",
+     1.97
+    ],
+    [
+     "open",
+     2.345
+    ]
+   ]
+  },
+  {
+   "say": "until the *sun sets.*",
+   "time": "sunset",
+   "cam": {
+    "pos": [
+     0,
+     -20,
+     1.6
+    ],
+    "look": [
+     0,
+     -60,
+     2.2
+    ],
+    "lens": 28,
+    "fstop": 4.0,
+    "pos2": [
+     0,
+     -22,
+     1.5
+    ]
+   },
+   "shot": "w03",
+   "dur": 1.367,
+   "anim": true,
+   "words": [
+    [
+     "until",
+     0.12
+    ],
+    [
+     "the",
+     0.345
+    ],
+    [
+     "sun",
+     0.52
+    ],
+    [
+     "sets.",
+     0.87
+    ]
+   ]
+  },
+  {
+   "say": "A hungry mayor wrote it 200 years ago.",
+   "time": "day",
+   "props": [
+    {
+     "type": "sign",
+     "at": [
+      -2.2,
+      10.2
+     ],
+     "rot": 0,
+     "text": "TOWN LAW\nShops must stay open\nuntil the sun sets.\n- The Mayor, 1826"
+    }
+   ],
+   "actors": [
+    {
+     "id": "mayor",
+     "at": [
+      -0.6,
+      9.7
+     ],
+     "face": 0,
+     "do": "talk",
+     "talk": true,
+     "eyes": "smug",
+     "mouth": "smirk"
+    }
+   ],
+   "cam": {
+    "pos": [
+     -0.55,
+     8.2,
+     1.4
+    ],
+    "look": [
+     -0.6,
+     9.7,
+     1.25
+    ],
+    "lens": 38,
+    "fstop": 4.0,
+    "pos2": [
+     -0.55,
+     8.45,
+     1.38
+    ]
+   },
+   "pops": [
+    {
+     "text": "1826",
+     "y": 0.22
+    }
+   ],
+   "shot": "w04",
+   "dur": 2.785,
+   "anim": true,
+   "words": [
+    [
+     "A",
+     0.12
+    ],
+    [
+     "hungry",
+     0.22
+    ],
+    [
+     "mayor",
+     0.62
+    ],
+    [
+     "wrote",
+     1.095
+    ],
+    [
+     "it",
+     1.295
+    ],
+    [
+     "200",
+     1.47
+    ],
+    [
+     "years",
+     2.07
+    ],
+    [
+     "ago.",
+     2.395
+    ]
+   ]
+  },
+  {
+   "say": "He just wanted fresh bread after work.",
+   "time": "day",
+   "props": [
+    {
+     "type": "counter",
+     "at": [
+      14.95,
+      2.0
+     ],
+     "rot": -90
+    },
+    {
+     "type": "openSign",
+     "at": [
+      15.97,
+      2.0,
+      2.2
+     ],
+     "rot": -90
+    }
+   ],
+   "actors": [
+    {
+     "id": "gus",
+     "at": [
+      15.55,
+      2.0
+     ],
+     "face": -90,
+     "do": "present",
+     "mouth": "smile",
+     "eyes": "happy"
+    },
+    {
+     "id": "mayor",
+     "at": [
+      13.8,
+      2.25
+     ],
+     "face": 90,
+     "do": "hold",
+     "eyes": "happy",
+     "mouth": "grin"
+    }
+   ],
+   "cam": {
+    "pos": [
+     12.6,
+     -1.4,
+     1.6
+    ],
+    "look": [
+     14.6,
+     2.0,
+     1.3
+    ],
+    "lens": 30,
+    "fstop": 4.0,
+    "pos2": [
+     12.9,
+     -1.0,
+     1.6
+    ]
+   },
+   "shot": "w05",
+   "dur": 2.294,
+   "anim": true,
+   "words": [
+    [
+     "He",
+     0.12
+    ],
+    [
+     "just",
+     0.27
+    ],
+    [
+     "wanted",
+     0.52
+    ],
+    [
+     "fresh",
+     0.895
+    ],
+    [
+     "bread",
+     1.22
+    ],
+    [
+     "after",
+     1.545
+    ],
+    [
+     "work.",
+     1.87
+    ]
+   ]
+  },
+  {
+   "say": "So every evening, baker *Gus* watches the sun.",
+   "time": "sunset",
+   "actors": [
+    {
+     "id": "gus",
+     "at": [
+      0.6,
+      -28.5
+     ],
+     "face": 0,
+     "do": "idle",
+     "eyes": "neutral",
+     "mouth": "smile"
+    }
+   ],
+   "cam": {
+    "pos": [
+     2.2,
+     -24.5,
+     1.6
+    ],
+    "look": [
+     0.3,
+     -34,
+     1.4
+    ],
+    "lens": 32,
+    "fstop": 4.0,
+    "pos2": [
+     1.8,
+     -25.3,
+     1.55
+    ]
+   },
+   "whip": true,
+   "shot": "w06",
+   "dur": 3.243,
+   "anim": true,
+   "words": [
+    [
+     "So",
+     0.12
+    ],
+    [
+     "every",
+     0.345
+    ],
+    [
+     "evening,",
+     0.695
+    ],
+    [
+     "baker",
+     1.445
+    ],
+    [
+     "Gus",
+     1.845
+    ],
+    [
+     "watches",
+     2.195
+    ],
+    [
+     "the",
+     2.62
+    ],
+    [
+     "sun.",
+     2.82
+    ]
+   ]
+  },
+  {
+   "say": "Sun touches the sea...",
+   "time": "sunset",
+   "cam": {
+    "pos": [
+     0,
+     -30,
+     1.4
+    ],
+    "look": [
+     0,
+     -70,
+     1.0
+    ],
+    "lens": 35,
+    "fstop": 4.0,
+    "pos2": [
+     0,
+     -30.5,
+     1.3
+    ]
+   },
+   "sfx": [
+    [
+     "tick",
+     0.2
+    ],
+    [
+     "tick",
+     0.5
+    ],
+    [
+     "tick",
+     0.8
+    ]
+   ],
+   "shot": "w07",
+   "dur": 1.518,
+   "anim": true,
+   "words": [
+    [
+     "Sun",
+     0.12
+    ],
+    [
+     "touches",
+     0.445
+    ],
+    [
+     "the",
+     0.845
+    ],
+    [
+     "sea...",
+     1.045
+    ]
+   ]
+  },
+  {
+   "say": "*Closed!*",
+   "time": "night",
+   "closed": true,
+   "props": [
+    {
+     "type": "counter",
+     "at": [
+      14.95,
+      2.0
+     ],
+     "rot": -90
+    },
+    {
+     "type": "openSign",
+     "at": [
+      15.97,
+      2.0,
+      2.2
+     ],
+     "rot": -90
+    }
+   ],
+   "actors": [
+    {
+     "id": "gus",
+     "at": [
+      15.55,
+      2.0
+     ],
+     "face": -90,
+     "do": "cheer",
+     "eyes": "happy",
+     "mouth": "grin",
+     "hop": true
+    }
+   ],
+   "cam": {
+    "pos": [
+     13.0,
+     1.2,
+     1.6
+    ],
+    "look": [
+     15.5,
+     2.0,
+     1.5
+    ],
+    "lens": 35,
+    "fstop": 4.0
+   },
+   "sfx": [
+    [
+     "ding",
+     0.15
+    ]
+   ],
+   "whip": true,
+   "shot": "w08",
+   "dur": 0.863,
+   "anim": true,
+   "words": [
+    [
+     "Closed!",
+     0.12
+    ]
+   ]
+  },
+  {
+   "say": "Two cops check it. With *stopwatches.*",
+   "time": "night",
+   "closed": true,
+   "props": [
+    {
+     "type": "counter",
+     "at": [
+      14.95,
+      2.0
+     ],
+     "rot": -90
+    },
+    {
+     "type": "openSign",
+     "at": [
+      15.97,
+      2.0,
+      2.2
+     ],
+     "rot": -90
+    }
+   ],
+   "actors": [
+    {
+     "id": "cop1",
+     "at": [
+      13.6,
+      1.2
+     ],
+     "face": 110,
+     "do": "stopwatch",
+     "eyes": "angry",
+     "mouth": "frown"
+    },
+    {
+     "id": "cop2",
+     "at": [
+      13.5,
+      3.0
+     ],
+     "face": 70,
+     "do": "stopwatch",
+     "eyes": "angry",
+     "mouth": "neutral"
+    }
+   ],
+   "cam": {
+    "pos": [
+     11.0,
+     2.1,
+     1.55
+    ],
+    "look": [
+     13.6,
+     2.1,
+     1.35
+    ],
+    "lens": 32,
+    "fstop": 4.0,
+    "pos2": [
+     11.4,
+     2.1,
+     1.5
+    ]
+   },
+   "sfx": [
+    [
+     "tick",
+     0.3
+    ],
+    [
+     "tick",
+     0.5
+    ],
+    [
+     "tick",
+     0.7
+    ]
+   ],
+   "shot": "w09",
+   "dur": 2.577,
+   "anim": true,
+   "words": [
+    [
+     "Two",
+     0.12
+    ],
+    [
+     "cops",
+     0.32
+    ],
+    [
+     "check",
+     0.67
+    ],
+    [
+     "it.",
+     0.945
+    ],
+    [
+     "With",
+     1.371
+    ],
+    [
+     "stopwatches.",
+     1.571
+    ]
+   ]
+  },
+  {
+   "say": "Then summer comes.",
+   "time": "day",
+   "cam": {
+    "pos": [
+     0,
+     -8,
+     9
+    ],
+    "look": [
+     0,
+     8,
+     1
+    ],
+    "lens": 26,
+    "fstop": 4.0,
+    "pos2": [
+     0,
+     -5,
+     7
+    ]
+   },
+   "whip": true,
+   "shot": "w10",
+   "dur": 1.323,
+   "anim": true,
+   "words": [
+    [
+     "Then",
+     0.12
+    ],
+    [
+     "summer",
+     0.395
+    ],
+    [
+     "comes.",
+     0.745
+    ]
+   ]
+  },
+  {
+   "say": "This town is *so far north,*",
+   "time": "day",
+   "cam": {
+    "pos": [
+     -6,
+     -12,
+     22
+    ],
+    "look": [
+     0,
+     6,
+     0
+    ],
+    "lens": 24,
+    "fstop": 4.0,
+    "pos2": [
+     -3,
+     -10,
+     20
+    ]
+   },
+   "pops": [
+    {
+     "text": "70° NORTH",
+     "y": 0.22
+    }
+   ],
+   "shot": "w11",
+   "dur": 1.8,
+   "anim": true,
+   "words": [
+    [
+     "This",
+     0.12
+    ],
+    [
+     "town",
+     0.32
+    ],
+    [
+     "is",
+     0.595
+    ],
+    [
+     "so",
+     0.745
+    ],
+    [
+     "far",
+     0.995
+    ],
+    [
+     "north,",
+     1.27
+    ]
+   ]
+  },
+  {
+   "say": "the sun *never sets.*",
+   "time": "midnight",
+   "cam": {
+    "pos": [
+     0,
+     -22,
+     1.6
+    ],
+    "look": [
+     0,
+     -60,
+     3
+    ],
+    "lens": 28,
+    "fstop": 4.0
+   },
+   "pops": [
+    {
+     "text": "00:00",
+     "y": 0.22
+    }
+   ],
+   "shot": "w12",
+   "dur": 1.448,
+   "anim": true,
+   "words": [
+    [
+     "the",
+     0.12
+    ],
+    [
+     "sun",
+     0.32
+    ],
+    [
+     "never",
+     0.595
+    ],
+    [
+     "sets.",
+     0.945
+    ]
+   ]
+  },
+  {
+   "say": "It just circles the sky. For *70 days.*",
+   "time": "midnight",
+   "cam": {
+    "pos": [
+     10,
+     -4,
+     3
+    ],
+    "look": [
+     0,
+     22,
+     7
+    ],
+    "lens": 26,
+    "fstop": 4.0,
+    "pos2": [
+     -10,
+     -4,
+     3.5
+    ]
+   },
+   "pops": [
+    {
+     "text": "70 DAYS",
+     "y": 0.22
+    }
+   ],
+   "shot": "w13",
+   "dur": 3.089,
+   "anim": true,
+   "words": [
+    [
+     "It",
+     0.12
+    ],
+    [
+     "just",
+     0.245
+    ],
+    [
+     "circles",
+     0.47
+    ],
+    [
+     "the",
+     0.895
+    ],
+    [
+     "sky.",
+     1.07
+    ],
+    [
+     "For",
+     1.771
+    ],
+    [
+     "70",
+     1.996
+    ],
+    [
+     "days.",
+     2.471
+    ]
+   ]
+  },
+  {
+   "say": "Day one. *Open.*",
+   "time": "day",
+   "props": [
+    {
+     "type": "counter",
+     "at": [
+      14.95,
+      2.0
+     ],
+     "rot": -90
+    },
+    {
+     "type": "openSign",
+     "at": [
+      15.97,
+      2.0,
+      2.2
+     ],
+     "rot": -90
+    }
+   ],
+   "actors": [
+    {
+     "id": "gus",
+     "at": [
+      15.55,
+      2.0
+     ],
+     "face": -90,
+     "do": "wave",
+     "eyes": "happy",
+     "mouth": "grin"
+    }
+   ],
+   "cam": {
+    "pos": [
+     12.6,
+     1.4,
+     1.6
+    ],
+    "look": [
+     15.5,
+     2.0,
+     1.45
+    ],
+    "lens": 38,
+    "fstop": 4.0
+   },
+   "pops": [
+    {
+     "text": "DAY 1",
+     "y": 0.22
+    }
+   ],
+   "whip": true,
+   "shot": "w14",
+   "dur": 1.666,
+   "anim": true,
+   "words": [
+    [
+     "Day",
+     0.12
+    ],
+    [
+     "one.",
+     0.395
+    ],
+    [
+     "Open.",
+     1.008
+    ]
+   ]
+  },
+  {
+   "say": "Day ten. *Still open.*",
+   "time": "midnight",
+   "props": [
+    {
+     "type": "counter",
+     "at": [
+      14.95,
+      2.0
+     ],
+     "rot": -90
+    },
+    {
+     "type": "openSign",
+     "at": [
+      15.97,
+      2.0,
+      2.2
+     ],
+     "rot": -90
+    }
+   ],
+   "actors": [
+    {
+     "id": "gus",
+     "at": [
+      15.55,
+      2.0
+     ],
+     "face": -90,
+     "do": "idle",
+     "eyes": "sleepy",
+     "mouth": "neutral",
+     "nod": 8
+    }
+   ],
+   "cam": {
+    "pos": [
+     12.9,
+     1.6,
+     1.6
+    ],
+    "look": [
+     15.5,
+     2.0,
+     1.5
+    ],
+    "lens": 40,
+    "fstop": 4.0
+   },
+   "pops": [
+    {
+     "text": "DAY 10",
+     "y": 0.22
+    }
+   ],
+   "shot": "w15",
+   "dur": 1.99,
+   "anim": true,
+   "words": [
+    [
+     "Day",
+     0.12
+    ],
+    [
+     "ten.",
+     0.395
+    ],
+    [
+     "Still",
+     1.059
+    ],
+    [
+     "open.",
+     1.384
+    ]
+   ]
+  },
+  {
+   "say": "Day forty. Gus sleeps *under the counter.*",
+   "time": "midnight",
+   "props": [
+    {
+     "type": "counter",
+     "at": [
+      14.95,
+      2.0
+     ],
+     "rot": -90
+    },
+    {
+     "type": "openSign",
+     "at": [
+      15.97,
+      2.0,
+      2.2
+     ],
+     "rot": -90
+    }
+   ],
+   "actors": [
+    {
+     "id": "gus",
+     "at": [
+      14.4,
+      0.6
+     ],
+     "face": -60,
+     "do": "sleep",
+     "seat": 0.12,
+     "mouth": "oh"
+    }
+   ],
+   "cam": {
+    "pos": [
+     12.3,
+     -0.6,
+     0.9
+    ],
+    "look": [
+     14.4,
+     0.7,
+     0.6
+    ],
+    "lens": 32,
+    "fstop": 4.0
+   },
+   "pops": [
+    {
+     "text": "DAY 40",
+     "y": 0.22
+    }
+   ],
+   "shot": "w16",
+   "dur": 2.712,
+   "anim": true,
+   "words": [
+    [
+     "Day",
+     0.12
+    ],
+    [
+     "forty.",
+     0.395
+    ],
+    [
+     "Gus",
+     1.138
+    ],
+    [
+     "sleeps",
+     1.438
+    ],
+    [
+     "under",
+     1.788
+    ],
+    [
+     "the",
+     1.963
+    ],
+    [
+     "counter.",
+     2.113
+    ]
+   ]
+  },
+  {
+   "say": "Tourists fly in just to watch him.",
+   "time": "day",
+   "props": [
+    {
+     "type": "counter",
+     "at": [
+      14.95,
+      2.0
+     ],
+     "rot": -90
+    },
+    {
+     "type": "openSign",
+     "at": [
+      15.97,
+      2.0,
+      2.2
+     ],
+     "rot": -90
+    }
+   ],
+   "actors": [
+    {
+     "id": "gus",
+     "at": [
+      15.55,
+      2.0
+     ],
+     "face": -90,
+     "do": "talk",
+     "talk": true,
+     "eyes": "sleepy",
+     "mouth": "neutral"
+    },
+    {
+     "id": "t1",
+     "at": [
+      13.2,
+      0.9
+     ],
+     "face": 95,
+     "do": "hold",
+     "eyes": "happy",
+     "mouth": "grin"
+    },
+    {
+     "id": "t2",
+     "at": [
+      12.9,
+      2.7
+     ],
+     "face": 80,
+     "do": "cheer",
+     "eyes": "happy",
+     "mouth": "open",
+     "hop": true
+    },
+    {
+     "id": "kid",
+     "at": [
+      13.6,
+      3.4
+     ],
+     "face": 90,
+     "do": "point",
+     "eyes": "surprised",
+     "mouth": "oh"
+    }
+   ],
+   "cam": {
+    "pos": [
+     10.6,
+     1.0,
+     1.9
+    ],
+    "look": [
+     14.5,
+     2.0,
+     1.2
+    ],
+    "lens": 28,
+    "fstop": 4.0,
+    "pos2": [
+     11.2,
+     1.2,
+     1.85
+    ]
+   },
+   "shot": "w17",
+   "dur": 2.068,
+   "anim": true,
+   "words": [
+    [
+     "Tourists",
+     0.12
+    ],
+    [
+     "fly",
+     0.62
+    ],
+    [
+     "in",
+     0.945
+    ],
+    [
+     "just",
+     1.095
+    ],
+    [
+     "to",
+     1.295
+    ],
+    [
+     "watch",
+     1.42
+    ],
+    [
+     "him.",
+     1.72
+    ]
+   ]
+  },
+  {
+   "say": "He begs the mayor to change the law.",
+   "time": "day",
+   "props": [
+    {
+     "type": "sign",
+     "at": [
+      -2.2,
+      10.2
+     ],
+     "rot": 0,
+     "text": "TOWN LAW\nShops must stay open\nuntil the sun sets.\n- The Mayor, 1826"
+    }
+   ],
+   "actors": [
+    {
+     "id": "gus",
+     "at": [
+      0.9,
+      8.6
+     ],
+     "face": -90,
+     "do": "beg",
+     "eyes": "sad",
+     "mouth": "frown",
+     "talk": true
+    },
+    {
+     "id": "mayor",
+     "at": [
+      -0.5,
+      8.7
+     ],
+     "face": 90,
+     "do": "cross",
+     "eyes": "smug",
+     "mouth": "smirk"
+    }
+   ],
+   "cam": {
+    "pos": [
+     0.2,
+     6.2,
+     1.55
+    ],
+    "look": [
+     0.2,
+     8.7,
+     1.3
+    ],
+    "lens": 32,
+    "fstop": 4.0,
+    "pos2": [
+     0.25,
+     6.5,
+     1.5
+    ]
+   },
+   "whip": true,
+   "shot": "w18",
+   "dur": 2.24,
+   "anim": true,
+   "words": [
+    [
+     "He",
+     0.12
+    ],
+    [
+     "begs",
+     0.295
+    ],
+    [
+     "the",
+     0.62
+    ],
+    [
+     "mayor",
+     0.77
+    ],
+    [
+     "to",
+     1.17
+    ],
+    [
+     "change",
+     1.32
+    ],
+    [
+     "the",
+     1.67
+    ],
+    [
+     "law.",
+     1.82
+    ]
+   ]
+  },
+  {
+   "say": "The mayor says: *no.*",
+   "time": "day",
+   "props": [
+    {
+     "type": "sign",
+     "at": [
+      -2.2,
+      10.2
+     ],
+     "rot": 0,
+     "text": "TOWN LAW\nShops must stay open\nuntil the sun sets.\n- The Mayor, 1826"
+    }
+   ],
+   "actors": [
+    {
+     "id": "mayor",
+     "at": [
+      -0.5,
+      8.7
+     ],
+     "face": 20,
+     "do": "cross",
+     "eyes": "smug",
+     "mouth": "smirk",
+     "shake": true
+    }
+   ],
+   "cam": {
+    "pos": [
+     0.1,
+     7.4,
+     1.45
+    ],
+    "look": [
+     -0.5,
+     8.7,
+     1.3
+    ],
+    "lens": 40,
+    "fstop": 4.0
+   },
+   "sfx": [
+    [
+     "boing",
+     0.35
+    ]
+   ],
+   "shot": "w19",
+   "dur": 1.497,
+   "anim": true,
+   "words": [
+    [
+     "The",
+     0.12
+    ],
+    [
+     "mayor",
+     0.27
+    ],
+    [
+     "says:",
+     0.67
+    ],
+    [
+     "no.",
+     1.07
+    ]
+   ]
+  },
+  {
+   "say": "So Gus reads the law again.",
+   "time": "day",
+   "props": [
+    {
+     "type": "sign",
+     "at": [
+      -2.2,
+      10.2
+     ],
+     "rot": 0,
+     "text": "TOWN LAW\nShops must stay open\nuntil the sun sets.\n- The Mayor, 1826"
+    }
+   ],
+   "actors": [
+    {
+     "id": "gus",
+     "at": [
+      -1.2,
+      9.3
+     ],
+     "face": 170,
+     "do": "think",
+     "eyes": "look_l",
+     "mouth": "neutral"
+    }
+   ],
+   "cam": {
+    "pos": [
+     0.6,
+     7.3,
+     1.6
+    ],
+    "look": [
+     -1.9,
+     10.2,
+     1.5
+    ],
+    "lens": 30,
+    "fstop": 4.0
+   },
+   "shot": "w20",
+   "dur": 1.985,
+   "anim": true,
+   "words": [
+    [
+     "So",
+     0.12
+    ],
+    [
+     "Gus",
+     0.345
+    ],
+    [
+     "reads",
+     0.77
+    ],
+    [
+     "the",
+     1.12
+    ],
+    [
+     "law",
+     1.27
+    ],
+    [
+     "again.",
+     1.495
+    ]
+   ]
+  },
+  {
+   "say": "*Until the sun sets.*",
+   "time": "day",
+   "props": [
+    {
+     "type": "sign",
+     "at": [
+      -2.2,
+      10.2
+     ],
+     "rot": 0,
+     "text": "TOWN LAW\nShops must stay open\nuntil the sun sets.\n- The Mayor, 1826"
+    }
+   ],
+   "cam": {
+    "pos": [
+     -2.2,
+     8.6,
+     1.75
+    ],
+    "look": [
+     -2.2,
+     10.2,
+     1.65
+    ],
+    "lens": 45,
+    "fstop": 4.0,
+    "pos2": [
+     -2.2,
+     8.9,
+     1.73
+    ]
+   },
+   "sfx": [
+    [
+     "ding",
+     0.4
+    ]
+   ],
+   "shot": "w21",
+   "dur": 1.508,
+   "anim": true,
+   "words": [
+    [
+     "Until",
+     0.12
+    ],
+    [
+     "the",
+     0.495
+    ],
+    [
+     "sun",
+     0.67
+    ],
+    [
+     "sets.",
+     0.995
+    ]
+   ]
+  },
+  {
+   "say": "And in winter, the sun doesn't even *rise.*",
+   "time": "winter",
+   "cam": {
+    "pos": [
+     0,
+     -8,
+     8
+    ],
+    "look": [
+     0,
+     10,
+     1
+    ],
+    "lens": 26,
+    "fstop": 4.0,
+    "pos2": [
+     0,
+     -6,
+     6.5
+    ]
+   },
+   "whip": true,
+   "pops": [
+    {
+     "text": "NO SUNRISE",
+     "y": 0.22
+    }
+   ],
+   "shot": "w22",
+   "dur": 2.591,
+   "anim": true,
+   "words": [
+    [
+     "And",
+     0.12
+    ],
+    [
+     "in",
+     0.245
+    ],
+    [
+     "winter,",
+     0.395
+    ],
+    [
+     "the",
+     0.97
+    ],
+    [
+     "sun",
+     1.17
+    ],
+    [
+     "doesn't",
+     1.445
+    ],
+    [
+     "even",
+     1.695
+    ],
+    [
+     "rise.",
+     1.995
+    ]
+   ]
+  },
+  {
+   "say": "No sunrise. No business day.",
+   "time": "winter",
+   "closed": true,
+   "props": [
+    {
+     "type": "counter",
+     "at": [
+      14.95,
+      2.0
+     ],
+     "rot": -90
+    },
+    {
+     "type": "openSign",
+     "at": [
+      15.97,
+      2.0,
+      2.2
+     ],
+     "rot": -90
+    }
+   ],
+   "actors": [
+    {
+     "id": "gus",
+     "at": [
+      15.55,
+      2.0
+     ],
+     "face": -90,
+     "do": "point",
+     "eyes": "happy",
+     "mouth": "grin"
+    }
+   ],
+   "cam": {
+    "pos": [
+     12.8,
+     1.3,
+     1.6
+    ],
+    "look": [
+     15.5,
+     2.0,
+     1.45
+    ],
+    "lens": 36,
+    "fstop": 4.0
+   },
+   "shot": "w23",
+   "dur": 2.46,
+   "anim": true,
+   "words": [
+    [
+     "No",
+     0.12
+    ],
+    [
+     "sunrise.",
+     0.37
+    ],
+    [
+     "No",
+     1.283
+    ],
+    [
+     "business",
+     1.558
+    ],
+    [
+     "day.",
+     2.008
+    ]
+   ]
+  },
+  {
+   "say": "Gus takes *two months off.*",
+   "time": "day",
+   "props": [
+    {
+     "type": "chair",
+     "at": [
+      0.6,
+      -28.6
+     ],
+     "rot": 180
+    }
+   ],
+   "actors": [
+    {
+     "id": "gus",
+     "at": [
+      0.6,
+      -28.6
+     ],
+     "face": 180,
+     "do": "sit",
+     "seat": 0.48,
+     "eyes": "happy",
+     "mouth": "smile"
+    }
+   ],
+   "cam": {
+    "pos": [
+     0.6,
+     -25.5,
+     1.3
+    ],
+    "look": [
+     0.6,
+     -28.6,
+     0.9
+    ],
+    "lens": 35,
+    "fstop": 4.0,
+    "pos2": [
+     0.6,
+     -26,
+     1.25
+    ]
+   },
+   "sfx": [
+    [
+     "ding",
+     0.2
+    ]
+   ],
+   "shot": "w24",
+   "dur": 1.606,
+   "anim": true,
+   "words": [
+    [
+     "Gus",
+     0.12
+    ],
+    [
+     "takes",
+     0.395
+    ],
+    [
+     "two",
+     0.695
+    ],
+    [
+     "months",
+     0.87
+    ],
+    [
+     "off.",
+     1.145
+    ]
+   ]
+  },
+  {
+   "say": "Then, the first sunrise of the year.",
+   "time": "sunset",
+   "props": [
+    {
+     "type": "snow"
+    }
+   ],
+   "cam": {
+    "pos": [
+     0,
+     -20,
+     1.6
+    ],
+    "look": [
+     0,
+     -60,
+     2.2
+    ],
+    "lens": 28,
+    "fstop": 4.0,
+    "pos2": [
+     0,
+     -21,
+     1.55
+    ]
+   },
+   "whip": true,
+   "shot": "w25",
+   "dur": 2.101,
+   "anim": true,
+   "words": [
+    [
+     "Then,",
+     0.12
+    ],
+    [
+     "the",
+     0.445
+    ],
+    [
+     "first",
+     0.595
+    ],
+    [
+     "sunrise",
+     0.92
+    ],
+    [
+     "of",
+     1.42
+    ],
+    [
+     "the",
+     1.495
+    ],
+    [
+     "year.",
+     1.67
+    ]
+   ]
+  },
+  {
+   "say": "The sun peeks up for *three minutes.*",
+   "time": "sunset",
+   "props": [
+    {
+     "type": "counter",
+     "at": [
+      14.95,
+      2.0
+     ],
+     "rot": -90
+    },
+    {
+     "type": "openSign",
+     "at": [
+      15.97,
+      2.0,
+      2.2
+     ],
+     "rot": -90
+    }
+   ],
+   "actors": [
+    {
+     "id": "cop1",
+     "at": [
+      13.6,
+      1.2
+     ],
+     "face": 110,
+     "do": "stopwatch",
+     "eyes": "angry",
+     "mouth": "frown"
+    },
+    {
+     "id": "cop2",
+     "at": [
+      13.5,
+      3.0
+     ],
+     "face": 70,
+     "do": "stopwatch",
+     "eyes": "angry",
+     "mouth": "neutral"
+    }
+   ],
+   "cam": {
+    "pos": [
+     11.0,
+     2.1,
+     1.55
+    ],
+    "look": [
+     13.6,
+     2.1,
+     1.35
+    ],
+    "lens": 32,
+    "fstop": 4.0,
+    "pos2": [
+     11.4,
+     2.1,
+     1.5
+    ]
+   },
+   "pops": [
+    {
+     "text": "3 MINUTES",
+     "y": 0.22
+    }
+   ],
+   "sfx": [
+    [
+     "tick",
+     0.2
+    ],
+    [
+     "tick",
+     0.4
+    ],
+    [
+     "tick",
+     0.6
+    ],
+    [
+     "tick",
+     0.8
+    ]
+   ],
+   "shot": "w26",
+   "dur": 2.123,
+   "anim": true,
+   "words": [
+    [
+     "The",
+     0.12
+    ],
+    [
+     "sun",
+     0.32
+    ],
+    [
+     "peeks",
+     0.645
+    ],
+    [
+     "up",
+     0.92
+    ],
+    [
+     "for",
+     1.12
+    ],
+    [
+     "three",
+     1.32
+    ],
+    [
+     "minutes.",
+     1.595
+    ]
+   ]
+  },
+  {
+   "say": "Gus opens. Sells *one croissant.*",
+   "time": "sunset",
+   "props": [
+    {
+     "type": "counter",
+     "at": [
+      14.95,
+      2.0
+     ],
+     "rot": -90
+    },
+    {
+     "type": "openSign",
+     "at": [
+      15.97,
+      2.0,
+      2.2
+     ],
+     "rot": -90
+    }
+   ],
+   "actors": [
+    {
+     "id": "gus",
+     "at": [
+      15.55,
+      2.0
+     ],
+     "face": -90,
+     "do": "present",
+     "eyes": "happy",
+     "mouth": "grin"
+    },
+    {
+     "id": "mayor",
+     "at": [
+      13.8,
+      2.25
+     ],
+     "face": 90,
+     "do": "hold",
+     "eyes": "happy",
+     "mouth": "grin"
+    }
+   ],
+   "cam": {
+    "pos": [
+     12.6,
+     -1.4,
+     1.6
+    ],
+    "look": [
+     14.6,
+     2.0,
+     1.3
+    ],
+    "lens": 30,
+    "fstop": 4.0,
+    "pos2": [
+     12.9,
+     -1.0,
+     1.6
+    ]
+   },
+   "shot": "w27",
+   "dur": 2.582,
+   "anim": true,
+   "words": [
+    [
+     "Gus",
+     0.12
+    ],
+    [
+     "opens.",
+     0.42
+    ],
+    [
+     "Sells",
+     1.216
+    ],
+    [
+     "one",
+     1.516
+    ],
+    [
+     "croissant.",
+     1.766
+    ]
+   ]
+  },
+  {
+   "say": "To the *mayor.*",
+   "time": "sunset",
+   "actors": [
+    {
+     "id": "mayor",
+     "at": [
+      13.8,
+      2.25
+     ],
+     "face": -70,
+     "do": "hold",
+     "eyes": "happy",
+     "mouth": "grin"
+    }
+   ],
+   "props": [
+    {
+     "type": "counter",
+     "at": [
+      14.95,
+      2.0
+     ],
+     "rot": -90
+    },
+    {
+     "type": "openSign",
+     "at": [
+      15.97,
+      2.0,
+      2.2
+     ],
+     "rot": -90
+    }
+   ],
+   "cam": {
+    "pos": [
+     12.4,
+     1.6,
+     1.45
+    ],
+    "look": [
+     13.8,
+     2.25,
+     1.3
+    ],
+    "lens": 42,
+    "fstop": 4.0
+   },
+   "sfx": [
+    [
+     "pop",
+     0.3
+    ]
+   ],
+   "shot": "w28",
+   "dur": 1.078,
+   "anim": true,
+   "words": [
+    [
+     "To",
+     0.12
+    ],
+    [
+     "the",
+     0.32
+    ],
+    [
+     "mayor.",
+     0.495
+    ]
+   ]
+  },
+  {
+   "say": "Sun sets. *Closed.*",
+   "time": "night",
+   "closed_at": 0.45,
+   "props": [
+    {
+     "type": "counter",
+     "at": [
+      14.95,
+      2.0
+     ],
+     "rot": -90
+    },
+    {
+     "type": "openSign",
+     "at": [
+      15.97,
+      2.0,
+      2.2
+     ],
+     "rot": -90
+    }
+   ],
+   "actors": [
+    {
+     "id": "gus",
+     "at": [
+      15.55,
+      2.0
+     ],
+     "face": -90,
+     "do": "wave",
+     "eyes": "happy",
+     "mouth": "smile"
+    }
+   ],
+   "cam": {
+    "pos": [
+     12.2,
+     1.0,
+     1.6
+    ],
+    "look": [
+     15.5,
+     2.0,
+     1.6
+    ],
+    "lens": 32,
+    "fstop": 4.0,
+    "pos2": [
+     12.8,
+     1.3,
+     1.6
+    ]
+   },
+   "sfx": [
+    [
+     "ding",
+     0.45
+    ]
+   ],
+   "shot": "w29",
+   "dur": 1.859,
+   "anim": true,
+   "words": [
+    [
+     "Sun",
+     0.12
+    ],
+    [
+     "sets.",
+     0.395
+    ],
+    [
+     "Closed.",
+     1.102
+    ]
+   ]
+  },
+  {
+   "say": "The mayor already wants *a second one.*",
+   "time": "night",
+   "props": [
+    {
+     "type": "counter",
+     "at": [
+      14.95,
+      2.0
+     ],
+     "rot": -90
+    },
+    {
+     "type": "openSign",
+     "at": [
+      15.97,
+      2.0,
+      2.2
+     ],
+     "rot": -90
+    }
+   ],
+   "actors": [
+    {
+     "id": "mayor",
+     "at": [
+      13.8,
+      2.25
+     ],
+     "face": -60,
+     "do": "talk",
+     "talk": true,
+     "eyes": "wink",
+     "mouth": "smirk"
+    }
+   ],
+   "cam": {
+    "pos": [
+     12.5,
+     1.7,
+     1.45
+    ],
+    "look": [
+     13.8,
+     2.25,
+     1.3
+    ],
+    "lens": 42,
+    "fstop": 4.0
+   },
+   "shot": "w30",
+   "dur": 2.208,
+   "anim": true,
+   "words": [
+    [
+     "The",
+     0.12
+    ],
+    [
+     "mayor",
+     0.27
+    ],
+    [
+     "already",
+     0.72
+    ],
+    [
+     "wants",
+     1.12
+    ],
+    [
+     "a",
+     1.37
+    ],
+    [
+     "second",
+     1.495
+    ],
+    [
+     "one.",
+     1.82
+    ]
+   ]
+  },
+  {
+   "say": "Would *you* work here?",
+   "time": "night",
+   "closed": true,
+   "props": [
+    {
+     "type": "counter",
+     "at": [
+      14.95,
+      2.0
+     ],
+     "rot": -90
+    },
+    {
+     "type": "openSign",
+     "at": [
+      15.97,
+      2.0,
+      2.2
+     ],
+     "rot": -90
+    }
+   ],
+   "actors": [
+    {
+     "id": "gus",
+     "at": [
+      15.55,
+      2.0
+     ],
+     "face": -90,
+     "do": "point",
+     "eyes": "wink",
+     "mouth": "grin"
+    }
+   ],
+   "cam": {
+    "pos": [
+     13.2,
+     1.5,
+     1.55
+    ],
+    "look": [
+     15.5,
+     2.0,
+     1.5
+    ],
+    "lens": 42,
+    "fstop": 4.0
+   },
+   "shot": "w31",
+   "dur": 2.296,
+   "anim": true,
+   "words": [
+    [
+     "Would",
+     0.12
+    ],
+    [
+     "you",
+     0.32
+    ],
+    [
+     "work",
+     0.495
+    ],
+    [
+     "here?",
+     0.77
+    ]
+   ]
+  }
+ ]
+}
