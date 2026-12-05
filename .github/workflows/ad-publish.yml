@@ -1,6 +1,6 @@
 # AFTER DARK: Endschnitt in der Cloud (Stimme, Ton, Untertitel, Grade, Qualitätsbericht) aus den Bildern eines ad-render-Laufs
 # und – nur wenn Lukas es freigegeben hat – Übergabe an Engine 2 (R2 + Orchestrator). Hochgeladen wird von vf-publish.
-name: "AFTER DARK · Endschnitt + Veröffentlichen"
+name: "AFTER DARK / MARBLE RUN · Endschnitt + Veröffentlichen"
 on:
   workflow_dispatch:
     inputs:
@@ -47,8 +47,10 @@ jobs:
       - name: Endschnitt
         run: |
           rm -rf frames/.git
-          cd engine/afterdark
-          python assemble.py "$GITHUB_WORKSPACE/${{ inputs.case }}" "$GITHUB_WORKSPACE/frames" /tmp/out/afterdark.mp4
+          case "${{ inputs.case }}" in
+            engine/marbles/*) python engine/marbles/cut.py "$GITHUB_WORKSPACE/${{ inputs.case }}" "$GITHUB_WORKSPACE/frames" /tmp/out/afterdark.mp4 ;;
+            *) cd engine/afterdark && python assemble.py "$GITHUB_WORKSPACE/${{ inputs.case }}" "$GITHUB_WORKSPACE/frames" /tmp/out/afterdark.mp4 ;;
+          esac
           cat /tmp/out/afterdark/qualitaet.md || true
       - name: An Engine 2 übergeben
         run: python engine/afterdark/publish.py "${{ inputs.case }}" /tmp/out/afterdark.mp4 --platforms "${{ inputs.platforms }}" --when "${{ inputs.when }}"
