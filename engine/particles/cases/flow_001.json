@@ -1,0 +1,12 @@
+{
+  "case_id": "particles_flow_001",
+  "format": "particles",
+  "meta": {
+    "title": "Cube → Sphere",
+    "description": "Watch until the cube turns into a sphere 🔮 #satisfying #3danimation #oddlysatisfying #math #particles #loop",
+    "language": "en"
+  },
+  "shots": [
+    {"shot": "f1", "program": "cube", "palette": "violet", "floor": "studio", "dur": 12, "anim": true, "orbit": 20}
+  ]
+}
