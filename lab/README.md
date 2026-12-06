@@ -22,8 +22,10 @@ Nie behaupten, etwas sei veröffentlicht, ohne es im ad-publish-/vf-publish-Log 
 | | 3. rendern (GitHub) → prüfen → `ad-publish` mit `when=16:00` (Termin morgen) |
 | 16:00 (nächster Tag) | Engine 2 veröffentlicht automatisch |
 
-Tag 1 = 06.12. (SAGA, Partikel-Melodie, Marble Race #3). Tag 2 wird am 06.12. abends produziert (Gewinner-Platz =
-Tag-1-Spitzenreiter nach ~6 h, vorläufig, gleiches Alter = fair). Ab 07.12. normaler Ablauf.
+Tag 1 = 06.12. (SAGA, Partikel-Melodie, Marble Race #3), veröffentlicht 16:00 aus der Einrichtungs-Sitzung.
+**Erste Lab-Sitzung (06.12. 16:17):** noch nichts auszuwerten → Tag 2 (07.12. 16:00) produzieren: zuerst die zwei neuen
+Formate bauen/rendern; den Gewinner-Platz erst gegen 22:00 (per send_later) mit dem Tag-1-Spitzenreiter nach ~6 h belegen
+(gleiches Alter aller drei = fair, vorläufig). Ab 07.12. normaler Ablauf.
 
 ## Ablauf der täglichen Sitzung
 
