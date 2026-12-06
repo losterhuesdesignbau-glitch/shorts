@@ -1,0 +1,44 @@
+{
+ "case_id": "escape_001",
+ "case_no": "ESCAPE 001",
+ "meta": {
+  "title": "Can the ball escape all 16 rings? 🎵",
+  "description": "Every bounce plays one note… can you name the song before it escapes? 🎶",
+  "hashtags": [
+   "satisfying",
+   "oddlysatisfying",
+   "simulation",
+   "music",
+   "physics",
+   "asmr"
+  ],
+  "language": "en",
+  "question": "Did you recognize the song?",
+  "keywords": [
+   "satisfying",
+   "ball escape",
+   "simulation"
+  ],
+  "tiktok": {
+   "caption": "Can the ball escape all 16 rings? Every bounce = 1 note 🎵 Name the song 👇\n#satisfying #oddlysatisfying #simulation #music #fyp"
+  }
+ },
+ "escape": {
+  "rings": 16,
+  "song": "mountain",
+  "target": [
+   44,
+   56
+  ],
+  "seed": 1,
+  "hook": "Can the ball escape?",
+  "footer": "every bounce = 1 note",
+  "question": "Did you recognize the song?",
+  "dr": 26,
+  "gravity": 500,
+  "spin": 1.8,
+  "gap_px": 140,
+  "max_time": 80,
+  "fixed_seed": 1
+ }
+}

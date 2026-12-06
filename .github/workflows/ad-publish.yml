@@ -50,6 +50,7 @@ jobs:
           case "${{ inputs.case }}" in
             engine/particles/*) SHOT=$(python -c "import json,sys;print(json.load(open(sys.argv[1]))['shots'][0]['shot'])" "${{ inputs.case }}")
               mkdir -p /tmp/out && python engine/particles/cut.py "$GITHUB_WORKSPACE/frames/$SHOT" "$GITHUB_WORKSPACE/${{ inputs.case }}" "$SHOT" /tmp/out/afterdark.mp4 ;;
+            engine/escape/*) pip install -q pycairo && mkdir -p /tmp/out && python engine/escape/escape.py "$GITHUB_WORKSPACE/${{ inputs.case }}" /tmp/out/afterdark.mp4 ;;
             engine/saga/*) mkdir -p /tmp/out && python engine/saga/cut.py "$GITHUB_WORKSPACE/${{ inputs.case }}" "$GITHUB_WORKSPACE/frames" /tmp/out/afterdark.mp4 ;;
             engine/marbles/*) python engine/marbles/cut.py "$GITHUB_WORKSPACE/${{ inputs.case }}" "$GITHUB_WORKSPACE/frames" /tmp/out/afterdark.mp4 ;;
             *) cd engine/afterdark && python assemble.py "$GITHUB_WORKSPACE/${{ inputs.case }}" "$GITHUB_WORKSPACE/frames" /tmp/out/afterdark.mp4 ;;

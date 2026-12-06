@@ -76,6 +76,18 @@
    "tested": "",
    "result": "nie veröffentlicht",
    "learnings": []
+  },
+  {
+   "id": "ball-escape",
+   "name": "Ball Escape (Neon-Ringe + Melodie)",
+   "engine": "engine/escape",
+   "status": "aktiv",
+   "description": "2D-Physik: Ball springt in 16 drehenden Neon-Ringen mit Lücke, jeder Aufprall = Ton (Bergkönig), Ringe zerspringen, 'Can the ball escape?'.",
+   "tested": "2026-12-06 (Bonus 23 Uhr, Lukas' Wunsch)",
+   "result": "",
+   "learnings": [
+    "rendert in ~3 min ohne Blender (pycairo) – ideal für schnelle Tests"
+   ]
   }
  ]
 }
