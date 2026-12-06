@@ -1,17 +1,43 @@
 {
-  "case_id": "particles_flow_003",
-  "format": "particles",
-  "meta": {
-    "title": "Every drop plays a note… do you know this song? 🎹",
-    "description": "70 drops, one famous melody. Do you know the song? 🎶",
-    "hashtags": ["satisfying", "oddlysatisfying", "3danimation", "music", "asmr", "piano"],
-    "language": "en",
-    "question": "Do you know this song?",
-    "keywords": ["satisfying", "3d animation", "music"],
-    "tiktok": {"caption": "Every drop plays a note… do you know this song? 🎹👇\n#satisfying #oddlysatisfying #3danimation #music #asmr #fyp"}
-  },
-  "shots": [
-    {"shot": "d1", "program": "drops", "song": "elise", "palette": "aurora", "floor": "studio", "dur": 35.95, "anim": true,
-     "radius": 0.016, "dist": 5.4, "height": 3.2, "look_z": 0.95, "orbit": 22}
-  ]
+ "case_id": "particles_flow_003",
+ "format": "particles",
+ "meta": {
+  "title": "Every drop plays a note… do you know this song? 🎹",
+  "description": "70 drops, one famous melody. Do you know the song? 🎶",
+  "hashtags": [
+   "satisfying",
+   "oddlysatisfying",
+   "3danimation",
+   "music",
+   "asmr",
+   "piano"
+  ],
+  "language": "en",
+  "question": "Do you know this song?",
+  "keywords": [
+   "satisfying",
+   "3d animation",
+   "music"
+  ],
+  "tiktok": {
+   "caption": "Every drop plays a note… do you know this song? 🎹👇\n#satisfying #oddlysatisfying #3danimation #music #asmr #fyp"
+  }
+ },
+ "shots": [
+  {
+   "shot": "d1",
+   "program": "drops",
+   "song": "elise",
+   "palette": "aurora",
+   "floor": "studio",
+   "dur": 35.95,
+   "anim": true,
+   "radius": 0.016,
+   "dist": 5.4,
+   "height": 3.2,
+   "look_z": 0.95,
+   "orbit": 22
+  }
+ ],
+ "case_no": "PARTICLES 003"
 }

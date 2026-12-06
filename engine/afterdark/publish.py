@@ -40,7 +40,7 @@ def main():
     api = Orchestrator()
     resp = api.video_ready({
         'event': 'VIDEO_READY', 'video_id': vid, 'idempotency_key': vid, 'storage_key': key,
-        'filename': f"{case['case_no'].replace(' ', '_')}.mp4", 'duration': round(info['duration'], 2),
+        'filename': f"{case.get('case_no', case['case_id']).replace(' ', '_')}.mp4", 'duration': round(info['duration'], 2),
         'size_bytes': info['size'], 'sha256': sha, 'produced_at': now.isoformat(),
         'script': ' '.join(s.get('say', '') for s in case.get('shots', [])).strip() or (case.get('meta') or {}).get('description', ''),
         'meta': {k: meta[k] for k in ('title', 'description', 'hashtags', 'language', 'keywords', 'question', 'tiktok') if k in meta},
