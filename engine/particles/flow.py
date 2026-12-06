@@ -129,11 +129,11 @@ PROGRAMS = {'crown': (prog_crown, lambda: polar_grid()), 'cube': (prog_cube, lam
 
 # ---------------------------------------------------------------- Programm „drops“: Kugeln fallen auf die Fläche, jeder Aufschlag = ein Ton
 class Drops:
-    G = 9.4          # Fallbeschleunigung
-    R = 0.09         # Kugelradius
+    G = 9.4          # Fallbeschleunigung (Fallzeit ~0.8 s aus 3 m)
+    R = 0.09        # Kugelradius
 
     def __init__(self, shot):
-        self.paths, self.waves, self.total = M.balls(shot)
+        self.ev, self.total, self.beat, self.intro = M.events(shot)
         self.z0 = shot.get('sheet_z', 0.95); self.pal = shot.get('palette', 'violet')
         self.base = square_grid(shot.get('grid', 56), shot.get('half', 0.95))
         bm = bpy.data.materials.new('ball'); bm.use_nodes = True; nt = bm.node_tree; P = nt.nodes['Principled BSDF']
@@ -141,63 +141,48 @@ class Drops:
         nt.links.new(oi.outputs['Color'], P.inputs['Emission Color']); P.inputs['Emission Strength'].default_value = 0.25
         P.inputs['Roughness'].default_value = 0.12; P.inputs['Coat Weight'].default_value = 1.0
         self.balls = []
-        for i, _ in enumerate(self.paths):
-            bpy.ops.mesh.primitive_uv_sphere_add(segments=32, ring_count=16, radius=self.R, location=(0, 0, 9))
+        for i, e in enumerate(self.ev):
+            bpy.ops.mesh.primitive_uv_sphere_add(segments=32, ring_count=16, radius=self.R, location=(e['x'], e['y'], 9))
             b = bpy.context.object; b.name = f'ball{i}'; bpy.ops.object.shade_smooth(); b.data.materials.append(bm)
-            self.balls.append(b)
+            b.color = (*e['col'], 1); self.balls.append(b)
 
-    def ball_state(self, p, t):
-        """-> (x, y, z, Größe, Farbe, Stauchung) oder None."""
-        n = p['notes']; zh = self.z0 + self.R * 0.8
-        if t < n[0]['t'] - 0.9 or t > p['end']:
-            return None
-        if t < n[0]['t']:                                            # fällt von oben auf die erste Note
-            dt = n[0]['t'] - t; e = n[0]
-            return e['x'], e['y'], zh + 0.5 * self.G * dt * dt, 1.0, e['col'], 0.0
-        hops = [(a, b) for a, b in zip(n, n[1:])]
-        last = n[-1]; tails = [last['t']] + p['tail']
-        for a, b in hops:                                            # springt von Ton zu Ton
-            if a['t'] <= t < b['t']:
-                T = b['t'] - a['t']; u = (t - a['t']) / T; H = self.G * T * T / 8
-                x = a['x'] + (b['x'] - a['x']) * u; y = a['y'] + (b['y'] - a['y']) * u
-                col = tuple(np.array(a['col']) * (1 - ease(u)) + np.array(b['col']) * ease(u))
-                sq = max(0.0, 1 - min(u, 1 - u) / 0.06) * 0.25          # Stauchung kurz vor/nach Aufschlag
-                return x, y, zh + 4 * H * u * (1 - u), 1.0, col, sq
-        for t0, t1 in zip(tails, tails[1:]):                         # kleine Nachhüpfer
-            if t0 <= t < t1:
-                T = t1 - t0; u = (t - t0) / T; H = self.G * T * T / 8
-                return last['x'], last['y'], zh + 4 * H * u * (1 - u), 1.0, last['col'], max(0.0, 1 - min(u, 1 - u) / 0.08) * 0.15
-        k = (t - tails[-1]) / M.MELT                                 # schmilzt in die Fläche
-        return last['x'], last['y'], zh - 0.06 * k, max(0.0, 1 - k) ** 0.7, last['col'], 0.0
+    def ball_state(self, e, t):
+        dt = t - e['t']; zh = self.z0 + self.R * 0.8
+        if dt < -0.9: return None
+        if dt < 0: return zh + 0.5 * self.G * dt * dt, 1.0
+        if dt < 0.32:                                  # kleiner Rückprall
+            u = dt / 0.32; return zh + 0.13 * 4 * u * (1 - u), 1.0
+        if dt < 0.62:                                  # schmilzt in die Fläche
+            k = (dt - 0.32) / 0.3; return zh - 0.06 * k, max(0.0, 1 - k) ** 0.7
+        return None
 
     def frame(self, t):
         x, y = self.base[:, 0], self.base[:, 1]
         z = np.zeros(len(x)); flash = np.zeros(len(x)); fcol = np.zeros((len(x), 3))
-        for e in self.waves:
-            dt = t - e['t']; amp = e['amp']
-            if dt < 0 or dt > 14: continue
-            r = np.hypot(x - e['x'], y - e['y'])
-            if e['paint']:                                           # Farbfleck bleibt eine Weile (Fläche wird bunt)
-                wp = 0.45 * np.exp(-(r / 0.26) ** 2) * np.exp(-dt / 5.0) * min(1.0, dt * 3)
-                fcol += wp[:, None] * np.array(e['col']); flash += wp
-            if dt > 3.2: continue
-            front = 0.85 * dt
-            pk = np.exp(-((r - front) / 0.22) ** 2)
-            z += amp * 0.085 * np.exp(-1.3 * dt) * np.sin(16 * (r - front) + 1.2) * pk / (1 + 2.5 * r)
-            z -= amp * 0.07 * np.exp(-dt * 7) * np.exp(-(r / 0.16) ** 2)
-            w = amp * np.exp(-((r - front) / 0.14) ** 2) * np.exp(-1.1 * dt) + amp * np.exp(-(r / 0.2) ** 2) * np.exp(-4 * dt)
-            fcol += w[:, None] * np.array(e['col']); flash += w
+        for e in self.ev:
+            for hit, amp in ((e['t'], 1.0), (e['t'] + 0.62, 0.55)):     # Aufschlag + Einschmelzen
+                dt = t - hit
+                if dt < 0 or dt > 14: continue
+                r = np.hypot(x - e['x'], y - e['y'])
+                if amp == 1.0:                                           # Farbfleck bleibt eine Weile (Fläche wird bunt)
+                    wp = 0.45 * np.exp(-(r / 0.26) ** 2) * np.exp(-dt / 5.0) * min(1.0, dt * 3)
+                    fcol += wp[:, None] * np.array(e['col']); flash += wp
+                if dt > 3.2: continue
+                front = 0.85 * dt
+                pk = np.exp(-((r - front) / 0.22) ** 2)
+                z += amp * 0.085 * np.exp(-1.3 * dt) * np.sin(16 * (r - front) + 1.2) * pk / (1 + 2.5 * r)
+                z -= amp * 0.07 * np.exp(-dt * 7) * np.exp(-(r / 0.16) ** 2)
+                w = amp * np.exp(-((r - front) / 0.14) ** 2) * np.exp(-1.1 * dt) + amp * np.exp(-(r / 0.2) ** 2) * np.exp(-4 * dt)
+                fcol += w[:, None] * np.array(e['col']); flash += w
         z += 0.012 * np.sin(2.5 * x + 0.6 * t) * np.sin(2.5 * y - 0.5 * t)
         P = np.stack([x, y, self.z0 + z], 1)
         cols = gradient(0.18 + z * 5, self.pal) * 0.8
         f = np.clip(flash * 1.4, 0, 0.95)[:, None]; fc = fcol / np.maximum(flash, 1e-6)[:, None]
         cols = cols * (1 - f) + np.clip(fc * 1.25, 0, 1) * f
-        for p, b in zip(self.paths, self.balls):
-            st = self.ball_state(p, t)
+        for e, b in zip(self.ev, self.balls):
+            st = self.ball_state(e, t)
             if st is None: b.hide_render = True; continue
-            bx, by, bz, sc, col, sq = st
-            b.hide_render = False; b.location = (bx, by, bz - self.R * sq * 0.5)
-            b.scale = (sc * (1 + sq * 0.5), sc * (1 + sq * 0.5), sc * (1 - sq)); b.color = (*col, 1)
+            b.hide_render = False; b.location = (e['x'], e['y'], st[0]); b.scale = (st[1],) * 3
         return P, cols
 
 
