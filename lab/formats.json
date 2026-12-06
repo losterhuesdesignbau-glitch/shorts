@@ -88,6 +88,16 @@
    "learnings": [
     "rendert in ~3 min ohne Blender (pycairo) – ideal für schnelle Tests"
    ]
+  },
+  {
+   "id": "life-simulated",
+   "name": "Life, Simulated (Alltagsfragen als Simulations-Rennen)",
+   "engine": "engine/lifesim",
+   "status": "bereit",
+   "description": "Gleiche Bedingungen, mehrere Methoden im Rennen nebeneinander (z. B. Boarding), Wett-Hook 'Pick one', Aha-Wendung am Ende.",
+   "tested": "",
+   "result": "Folge 001 (Boarding) gerendert, wartet auf Lukas' Freigabe",
+   "learnings": []
   }
  ]
 }
