@@ -136,6 +136,8 @@ class Drops:
         self.ev, self.total, self.beat, self.intro = M.events(shot)
         self.z0 = shot.get('sheet_z', 0.95); self.pal = shot.get('palette', 'violet')
         self.base = square_grid(shot.get('grid', 56), shot.get('half', 0.95))
+        self.rnd = np.random.default_rng(7).uniform(0.55, 1.35, len(self.base))   # jede Partikel springt etwas anders hoch
+        self.jump = shot.get('jump', 0.34)
         bm = bpy.data.materials.new('ball'); bm.use_nodes = True; nt = bm.node_tree; P = nt.nodes['Principled BSDF']
         oi = nt.nodes.new('ShaderNodeObjectInfo'); nt.links.new(oi.outputs['Color'], P.inputs['Base Color'])
         nt.links.new(oi.outputs['Color'], P.inputs['Emission Color']); P.inputs['Emission Strength'].default_value = 0.25
@@ -159,6 +161,7 @@ class Drops:
     def frame(self, t):
         x, y = self.base[:, 0], self.base[:, 1]
         z = np.zeros(len(x)); flash = np.zeros(len(x)); fcol = np.zeros((len(x), 3))
+        jx = np.zeros(len(x)); jy = np.zeros(len(x)); jf = np.zeros(len(x))
         for e in self.ev:
             for hit, amp in ((e['t'], 1.0), (e['t'] + 0.62, 0.55)):     # Aufschlag + Einschmelzen
                 dt = t - hit
@@ -167,6 +170,16 @@ class Drops:
                 if amp == 1.0:                                           # Farbfleck bleibt eine Weile (Fläche wird bunt)
                     wp = 0.45 * np.exp(-(r / 0.26) ** 2) * np.exp(-dt / 5.0) * min(1.0, dt * 3)
                     fcol += wp[:, None] * np.array(e['col']); flash += wp
+                if dt < 1.5 and self.jump > 0:                           # Partikel um den Aufschlag springen hoch
+                    d0 = r / 1.6; u0 = dt - d0
+                    h = amp * self.jump * np.exp(-(r / 0.22) ** 2) * self.rnd
+                    T = np.sqrt(8 * np.maximum(h, 1e-6) / self.G); hb = 0.28 * h; Tb = 0.53 * T
+                    a = np.clip(u0 / T, 0, 1); b = np.clip((u0 - T) / Tb, 0, 1)
+                    lift = np.where(u0 < 0, 0, np.where(u0 < T, 4 * h * a * (1 - a), 4 * hb * b * (1 - b)))
+                    z += lift
+                    out = 0.35 * h * np.sin(np.pi * a) * (u0 >= 0)
+                    jx += out * (x - e['x']) / np.maximum(r, 1e-3); jy += out * (y - e['y']) / np.maximum(r, 1e-3)
+                    jf += np.clip(lift / 0.1, 0, 1)
                 if dt > 3.2: continue
                 front = 0.85 * dt
                 pk = np.exp(-((r - front) / 0.22) ** 2)
@@ -175,8 +188,8 @@ class Drops:
                 w = amp * np.exp(-((r - front) / 0.14) ** 2) * np.exp(-1.1 * dt) + amp * np.exp(-(r / 0.2) ** 2) * np.exp(-4 * dt)
                 fcol += w[:, None] * np.array(e['col']); flash += w
         z += 0.012 * np.sin(2.5 * x + 0.6 * t) * np.sin(2.5 * y - 0.5 * t)
-        P = np.stack([x, y, self.z0 + z], 1)
-        cols = gradient(0.18 + z * 5, self.pal) * 0.8
+        P = np.stack([x + jx, y + jy, self.z0 + z], 1)
+        cols = gradient(0.18 + np.minimum(z, 0.1) * 5, self.pal) * 0.8
         f = np.clip(flash * 1.4, 0, 0.95)[:, None]; fc = fcol / np.maximum(flash, 1e-6)[:, None]
         cols = cols * (1 - f) + np.clip(fc * 1.25, 0, 1) * f
         for e, b in zip(self.ev, self.balls):

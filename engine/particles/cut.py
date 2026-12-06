@@ -87,15 +87,17 @@ def drops_audio(shot):
     for e in ev:
         o.note('celesta', e['midi'] + 12, e['t'], max(0.25, e['len'] * 0.9), 96, 0.9, 1.4)
         o.note('marimba', e['midi'], e['t'], 0.3, 90, 0.7, 0.8)
-    o.note('pad', [48, 55, 64], 0.0, intro, 45, 0.35, 1.0)
+    o.note('pad', song.get('intro_chord', [48, 55, 64]), 0.0, intro, 45, 0.35, 1.0)
+    bar = song.get('bar', 4); off = song.get('chord_offset', 0)
     for i, ch in enumerate(song['chords']):
-        t0 = intro + i * 4 * beat; parts = list(ch); seg = 4 * beat / len(parts)
+        t0 = intro + (off + i * bar) * beat; parts = [ch] if ch in M.CHORDS else list(ch); seg = bar * beat / len(parts)
         for j, c in enumerate(parts):
+            if M.CHORDS[c] is None: continue
             root, notes = M.CHORDS[c]; t = t0 + j * seg
             o.note('pad', notes, t, seg, 42, 0.35, 1.2)
             o.note('bass', root - 12 + 12, t, seg * 0.9, 70, 0.55, 0.6)
     end = intro + sum(L for _, L in song['notes']) * beat
-    o.note('pad', [48, 55, 60, 64, 67], end, 2.5, 50, 0.45, 2.0); o.note('celesta', [72, 76, 79, 84], end + 0.1, 1.5, 70, 0.5, 2.0)
+    o.note('pad', song.get('end_chord', [48, 55, 60, 64, 67]), end, 2.5, 50, 0.45, 2.0); o.note('celesta', [k + 12 for k in song.get('end_chord', [48, 55, 60, 64, 67])[-4:]], end + 0.1, 1.5, 70, 0.5, 2.0)
     y = o.buf[:int(total * SR)]; y = y / (np.abs(y).max() + 1e-9)
     # leichter Hall
     rv = np.zeros_like(y)
