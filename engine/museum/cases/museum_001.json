@@ -237,7 +237,9 @@
      "loved.",
      7.548
     ]
-   ]
+   ],
+   "beep": true,
+   "chip": "EXHIBIT 01 · THE GLOWING RECTANGLE"
   },
   {
    "shot": "m03",
@@ -347,7 +349,9 @@
      "second.",
      7.071
     ]
-   ]
+   ],
+   "beep": true,
+   "chip": "EXHIBIT 02 · THE DATA STICK"
   },
   {
    "shot": "m04",
@@ -449,7 +453,9 @@
      "me.",
      6.195
     ]
-   ]
+   ],
+   "beep": true,
+   "chip": "EXHIBIT 03 · EAR PEBBLES"
   },
   {
    "shot": "m05",
@@ -535,7 +541,9 @@
      "it.",
      6.265
     ]
-   ]
+   ],
+   "beep": true,
+   "chip": "EXHIBIT 04 · THE CRISP ALTAR"
   },
   {
    "shot": "m06",
@@ -667,5 +675,6 @@
     ]
    ]
   }
- ]
+ ],
+ "end_text": "Which object is next?"
 }
