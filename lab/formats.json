@@ -1,0 +1,21 @@
+{
+ "_info": "Datenbank aller getesteten Formate (Content-Lab). status: aktiv | gewinner | verloren | archiv. Pflege durch die tägliche Lab-Sitzung.",
+ "formats": [
+  {"id": "mii-town", "name": "Mii Town / Block-Studio-Geschichten", "engine": "engine/roblox", "status": "archiv",
+   "description": "Kurze Stadt-Geschichten mit Block-Figuren (Engine 1), viele Serien: weird laws, what if, vs, mystery, dark.",
+   "tested": "2026-11-19..2026-12-03", "result": "TikTok 200–700 (Spitze vs-cat-dog 2312), YouTube ~1100–1500, Instagram bis ~2500 Aufrufe je Video (Lebenszeit)",
+   "learnings": ["Tier-Duelle (vs) und Mii-Alltag liefen am besten", "Instagram reagiert am stärksten auf Mii-Alltag"]},
+  {"id": "after-dark", "name": "AFTER DARK – Detektivfälle", "engine": "engine/afterdark", "status": "verloren",
+   "description": "Cinematic Krimi-Rätsel mit Countdown und Auflösung.", "tested": "2026-12-04", "result": "CASE 006: TikTok 85 Aufrufe",
+   "learnings": ["Rätsel/Detektiv-Format zieht kaum", "zu langsamer Einstieg"]},
+  {"id": "marble-race", "name": "Marble Race", "engine": "engine/marbles", "status": "aktiv",
+   "description": "Realistisches Glasmurmel-Rennen, 'Pick your color', Live-Rangliste.", "tested": "2026-12-05 (#2)", "result": "#2: TikTok 247 Aufrufe nach ~12 h",
+   "learnings": []},
+  {"id": "saga", "name": "SAGA – Block-Figuren-Kinogeschichten", "engine": "engine/saga", "status": "aktiv",
+   "description": "Ich-Erzähler-Fantasy ('auf meinem Planeten bekommt jeder … mit 18'), Arena, Zukunfts-Stadt, Menge, Wendung.", "tested": "2026-12-06", "result": "", "learnings": []},
+  {"id": "particle-melody", "name": "Partikel-Melodie", "engine": "engine/particles (drops)", "status": "aktiv",
+   "description": "Kugeln fallen auf eine Partikel-Fläche, jeder Aufschlag = Ton einer bekannten Melodie, Partikel springen.", "tested": "2026-12-06", "result": "", "learnings": []},
+  {"id": "weird-laws-town", "name": "Weird Laws (Kugelkopf-Stadt)", "engine": "engine/town", "status": "ungetestet",
+   "description": "Absurdes Stadtgesetz + Wendung, Kugelkopf-Figuren in Mittelmeer-Stadt.", "tested": "", "result": "nie veröffentlicht", "learnings": []}
+ ]
+}
