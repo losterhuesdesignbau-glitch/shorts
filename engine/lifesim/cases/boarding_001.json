@@ -1,0 +1,13 @@
+{
+ "case_id": "lifesim_boarding_001", "case_no": "LIFE SIMULATED 001",
+ "meta": {
+  "title": "4 boarding methods, same 120 passengers – which plane is ready first? ✈️",
+  "description": "Simulated: back-to-front vs random vs window-first vs the Steffen method. Pick one before it ends 👀",
+  "hashtags": ["simulation", "airplane", "boarding", "satisfying", "travel", "science"],
+  "language": "en", "question": "Which one did you pick?", "keywords": ["airplane boarding", "simulation"],
+  "tiktok": {"caption": "Same 120 passengers, 4 boarding methods ✈️ Which plane is ready first? Pick before it ends 👇\n#simulation #airplane #travel #satisfying #fyp"}
+ },
+ "boarding": {"seed": 4, "duration": 42, "intro": 2.2, "outro": 4.5, "bloom": 0.8,
+  "methods": [{"id": "back_to_front", "label": "BACK→FRONT"}, {"id": "random", "label": "RANDOM"},
+              {"id": "wilma", "label": "WINDOW 1st"}, {"id": "steffen", "label": "STEFFEN"}]}
+}
