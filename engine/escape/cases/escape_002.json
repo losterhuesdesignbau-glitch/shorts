@@ -1,0 +1,55 @@
+{
+ "case_id": "escape_002",
+ "case_no": "ESCAPE 002",
+ "meta": {
+  "title": "Every ring it breaks = +1 ball 😳 Can they escape?",
+  "description": "Can the ball escape 20 rings? Twist: every ring it breaks adds a new ball… and every bounce plays a note 🎵",
+  "hashtags": [
+   "satisfying",
+   "oddlysatisfying",
+   "simulation",
+   "music",
+   "physics",
+   "asmr"
+  ],
+  "language": "en",
+  "question": "How many balls did you think it would end with?",
+  "keywords": [
+   "satisfying",
+   "ball escape",
+   "simulation"
+  ],
+  "tiktok": {
+   "caption": "Every ring it breaks = +1 ball 😳 Wait for the end… 🎵\n#satisfying #oddlysatisfying #simulation #music #fyp"
+  }
+ },
+ "escape": {
+  "rings": 20,
+  "r0": 70,
+  "dr": 21,
+  "gap_px": 45,
+  "gap_min": 0.15,
+  "spin": 1.5,
+  "gravity": 500,
+  "max_time": 90,
+  "split": "one",
+  "max_balls": 48,
+  "target": [
+   38,
+   46
+  ],
+  "seed": 1,
+  "note_gap": 0.09,
+  "hdr": true,
+  "bloom": 1.0,
+  "sat": 1.0,
+  "hue0": 0.55,
+  "hue_span": 1.0,
+  "ball": 12,
+  "hook": "Can the ball escape?",
+  "twist": "every ring = +1 ball",
+  "footer": "every bounce = 1 note",
+  "question": "How many balls did you guess?",
+  "fixed_seed": 10
+ }
+}

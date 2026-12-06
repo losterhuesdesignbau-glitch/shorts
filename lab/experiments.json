@@ -120,6 +120,14 @@
    "episode": "Escape 001 – 16 rings, Mountain King",
    "case": "engine/escape/cases/escape_001.json",
    "video_id": "afterdark-escape-001-8191f36f"
+  },
+  {
+   "date": "2026-12-06",
+   "publish_local": "~23:50 (sofort, Lukas 23:20)",
+   "format": "ball-escape",
+   "episode": "Escape 002 – Twist: jeder Ring +1 Ball, HDR-Neon",
+   "case": "engine/escape/cases/escape_002.json",
+   "video_id": null
   }
  ]
 }
