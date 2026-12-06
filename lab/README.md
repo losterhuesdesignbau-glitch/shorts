@@ -12,22 +12,17 @@ schicken und auf seine Freigabe warten (dann `ad-publish` mit `when=16:00` bzw. 
 Hochgeladen wird nur über Engine 2 (`ad-publish.yml` → R2 → Orchestrator → `vf-publish`). Nie selbst/Browser.
 Nie behaupten, etwas sei veröffentlicht, ohne es im ad-publish-/vf-publish-Log geprüft zu haben.
 
-## Zeitplan (ein Tag Vorlauf, weil Rendern 1–4 h dauert)
+## Zeitplan (Lukas, 06.12.2026 15:12: „um 3 Uhr alle rendern und zu den Uhrzeiten hochladen“)
 
-| Wann | Was |
-|---|---|
-| täglich 16:17 | Sitzung startet (geplante Aufgabe „Content-Lab täglich“) |
-| | 1. Tag *k* (gestern 16:00 veröffentlicht) **auswerten** (24 h) → Gewinner |
-| | 2. Tag *k+2* **produzieren** (morgen 16:00): neue Folge des Gewinners von Tag *k* + 2 komplett neue Formate |
-| | 3. rendern (GitHub) → prüfen → `ad-publish` mit `when=16:00` (Termin morgen) |
-| 16:00 (nächster Tag) | Engine 2 veröffentlicht automatisch |
+| Wann | Geplante Aufgabe | Was |
+|---|---|---|
+| täglich 03:00 | „Content-Lab Produktion (03:00)“ | Gewinner (letzte 24-h-Entscheidung, sonst vorläufiger Spitzenreiter von gestern) → neue Folge + 2 neue Formate produzieren → rendern → `ad-publish` 16:00 / 16:05 / 16:10 |
+| 16:00–16:10 | Engine 2 | veröffentlicht (TikTok per vf-cancel requeue nachschieben, siehe Punkt 8) |
+| täglich 16:17 | „Content-Lab Auswertung (16:17)“ | heutige Veröffentlichung prüfen, Tag von gestern nach 24 h auswerten (stats/snapshot/decide), Analyse, Dashboard, Bericht |
 
-Tag 1 = 06.12. (SAGA, Partikel-Melodie, Marble Race #3), veröffentlicht 16:00 aus der Einrichtungs-Sitzung.
-**Erste Lab-Sitzung (06.12. 16:17):** noch nichts auszuwerten → Tag 2 (07.12. 16:00) produzieren: zuerst die zwei neuen
-Formate bauen/rendern; den Gewinner-Platz erst gegen 22:00 (per send_later) mit dem Tag-1-Spitzenreiter nach ~6 h belegen
-(gleiches Alter aller drei = fair, vorläufig). Ab 07.12. normaler Ablauf.
+Tag 1 = 06.12. (SAGA, Partikel-Melodie, Marble Race #3), auf Lukas' Wunsch sofort veröffentlicht (~15:15).
 
-## Ablauf der täglichen Sitzung
+## Ablauf (Produktions-Lauf 03:00: Schritte 1, 5–11; Auswertungs-Lauf 16:17: Schritte 1–4, 9–10)
 
 1. `git pull`; diese Datei, `formats.json`, `experiments.json` lesen. CLAUDE.md beachten (keine MP4s ins Repo, keine Secrets).
 2. **Veröffentlichung von heute 16:00 prüfen** (ad-publish-Läufe/vf-publish-Logs): ging alles raus? Video-IDs in
