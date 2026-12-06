@@ -17,6 +17,7 @@ import sys
 import time
 import zipfile
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 LAB = Path(__file__).resolve().parent
 REPO = 'losterhuesdesignbau-glitch/shorts'
@@ -96,6 +97,10 @@ def _tiktok_by_caption(v, detail):
         return None
     keys = {k for k in (_norm((meta.get('tiktok') or {}).get('caption'))[:24], _norm(meta.get('title'))[:24]) if len(k) >= 12}
     hits = [t for t in detail if any(_norm(t['description']).startswith(k) for k in keys)]
+    if len(hits) > 1 and v.get('published_at'):  # gleiche Caption bei mehreren Folgen -> nächste Erstellzeit (±2 h)
+        pub = dt.datetime.fromisoformat(v['published_at']).timestamp()
+        gap = lambda t: abs(dt.datetime.fromisoformat(t['created']).replace(tzinfo=dt.timezone.utc).timestamp() - pub)
+        hits = [t for t in sorted(hits, key=gap) if gap(t) < 7200][:1]
     return hits[0] if len(hits) == 1 else None
 
 
@@ -153,17 +158,25 @@ def dashboard():
     days = ex['days']; cur = days[-1]
     win = next((d['winner'] for d in reversed(days) if d.get('winner')), None)
     def cell(m, p):
-        x = (m or {}).get(p); return f"{x['views']:,}".replace(',', '.') if isinstance(x, dict) else '–'
+        x = (m or {}).get(p); return f"{x['views']:,}".replace(',', '.') if isinstance(x, dict) else ('?' if x == 'nicht eindeutig' else '–')
+    def shown(v):
+        """24-h-Zahlen, sonst vorläufiger Zwischenstand (gekennzeichnet)."""
+        m = v.get('metrics_24h')
+        if any(isinstance((m or {}).get(p), dict) for p in PLAT): return m, v.get('total_views'), '24 h'
+        m = v.get('metrics_interim')
+        if m: return m, v.get('interim_total'), f"vorläufig, nach {m.get('age_h', '?')} h"
+        return None, None, ''
     rows = ''
     for d in reversed(days):
         for v in d['videos']:
-            m = v.get('metrics_24h'); tot = v.get('total_views')
+            m, tot, lab_ = shown(v)
             lk = sum(m[p]['likes'] for p in PLAT if isinstance((m or {}).get(p), dict)) if m else None
             cm = sum(m[p]['comments'] for p in PLAT if isinstance((m or {}).get(p), dict)) if m else None
             crown = ' 🏆' if d.get('winner') == v['format'] else ''
             rows += (f"<tr><td>Tag {d['day']}<br><small>{d['date']}</small></td><td><b>{html.escape(names.get(v['format'], v['format']))}</b>{crown}<br><small>{html.escape(v['episode'])}</small></td>"
-                     f"<td>{cell(m, 'youtube')}</td><td>{cell(m, 'tiktok')}</td><td>{cell(m, 'instagram')}</td><td><b>{'–' if tot is None else f'{tot:,}'.replace(',', '.')}</b></td>"
+                     f"<td>{cell(m, 'youtube')}</td><td>{cell(m, 'tiktok')}</td><td>{cell(m, 'instagram')}</td><td><b>{'–' if tot is None else f'{tot:,}'.replace(',', '.')}</b><br><small>{lab_}</small></td>"
                      f"<td>{'–' if lk is None else lk}</td><td>{'–' if cm is None else cm}</td></tr>")
+    ana = ''.join(f"<h3>Tag {d['day']} ({d['date']})</h3><p>{html.escape(d['analysis']).replace(chr(10), '</p><p>')}</p>" for d in reversed(days) if d.get('analysis'))
     fmt = ''.join(f"<tr><td><b>{html.escape(f['name'])}</b><br><small>{html.escape(f['description'])}</small></td><td>{f['status']}</td><td>{html.escape(f.get('tested', ''))}</td>"
                   f"<td>{html.escape(f.get('result', ''))}</td><td><small>{html.escape('; '.join(f.get('learnings', [])))}</small></td></tr>" for f in fm['formats'])
     hist = ''.join(f"<li>Tag {d['day']} ({d['date']}): <b>{html.escape(names.get(d['winner'], d['winner']))}</b></li>" for d in days if d.get('winner'))
@@ -174,10 +187,11 @@ body{{font-family:system-ui,sans-serif;margin:0;background:#0f1115;color:#e8e8ea
 h1{{font-size:22px}} .kpis{{display:flex;gap:12px;flex-wrap:wrap}} .k{{background:#1a1d24;border-radius:10px;padding:12px 16px;flex:1;min-width:180px}}
 .k small{{color:#9aa0aa}} table{{width:100%;border-collapse:collapse;margin:14px 0;font-size:14px}} td,th{{padding:8px;border-bottom:1px solid #262a33;text-align:left;vertical-align:top}}
 th{{color:#9aa0aa;font-weight:600}} small{{color:#9aa0aa}}</style></head><body><main>
-<h1>Content Lab – Dashboard</h1><p><small>Stand {dt.datetime.now():%d.%m.%Y %H:%M} · Gewinner nach Summe der Aufrufe (24 h nach Veröffentlichung) auf YouTube + TikTok + Instagram</small></p>
+<h1>Content Lab – Dashboard</h1><p><small>Stand {dt.datetime.now(ZoneInfo("Europe/Berlin")):%d.%m.%Y %H:%M} · Gewinner nach Summe der Aufrufe (24 h nach Veröffentlichung) auf YouTube + TikTok + Instagram</small></p>
 <div class="kpis"><div class="k"><small>Aktueller Gewinner</small><div><b>{html.escape(names.get(win, win or 'noch offen'))}</b></div></div>
 <div class="k"><small>Aktuelle Kandidaten (Tag {cur['day']}, {cur['date']})</small><ul>{cands}</ul></div></div>
 <h2>Videos</h2><table><tr><th>Tag</th><th>Format / Folge</th><th>YouTube</th><th>TikTok</th><th>Instagram</th><th>Gesamt</th><th>Likes</th><th>Komm.</th></tr>{rows}</table>
+<h2>Analyse</h2>{ana or '<p><small>noch keine</small></p>'}
 <h2>Historische Gewinner</h2><ul>{hist or '<li>noch keiner (erste Auswertung 24 h nach Tag 1)</li>'}</ul>
 <h2>Format-Datenbank</h2><table><tr><th>Format</th><th>Status</th><th>Getestet</th><th>Ergebnis</th><th>Erkenntnisse</th></tr>{fmt}</table>
 </main></body></html>"""
@@ -185,8 +199,8 @@ th{{color:#9aa0aa;font-weight:600}} small{{color:#9aa0aa}}</style></head><body><
     md = ['# Content Lab – Dashboard', '', f'Aktueller Gewinner: **{names.get(win, win or "noch offen")}**', '', '| Tag | Format | YouTube | TikTok | Instagram | Gesamt |', '|---|---|---|---|---|---|']
     for d in reversed(days):
         for v in d['videos']:
-            m = v.get('metrics_24h')
-            md.append(f"| {d['day']} ({d['date']}) | {names.get(v['format'], v['format'])}{' 🏆' if d.get('winner') == v['format'] else ''} | {cell(m, 'youtube')} | {cell(m, 'tiktok')} | {cell(m, 'instagram')} | {v.get('total_views') or '–'} |")
+            m, tot, lab_ = shown(v)
+            md.append(f"| {d['day']} ({d['date']}) | {names.get(v['format'], v['format'])}{' 🏆' if d.get('winner') == v['format'] else ''} | {cell(m, 'youtube')} | {cell(m, 'tiktok')} | {cell(m, 'instagram')} | {'–' if tot is None else tot}{f' ({lab_})' if lab_ else ''} |")
     (LAB / 'DASHBOARD.md').write_text('\n'.join(md) + '\n', encoding='utf-8')
     print('dashboard.html + DASHBOARD.md geschrieben')
 

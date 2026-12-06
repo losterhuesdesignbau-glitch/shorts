@@ -4,7 +4,7 @@
   {
    "day": 1,
    "date": "2026-12-06",
-   "publish_local": "~15:15 (sofort, Lukas 15:12)",
+   "publish_local": "15:12–15:18 (sofort, Lukas 15:12; vf-publish-Logs geprüft)",
    "videos": [
     {
      "format": "saga",
@@ -13,7 +13,32 @@
      "render_run": 47637251421,
      "video_id": "afterdark-saga-wings-001-ac44c52c",
      "metrics_24h": {},
-     "published_at": "2026-12-06T14:11+00:00"
+     "published_at": "2026-12-06T14:12+00:00",
+     "published_note": "Instagram erst 14:18 UTC (1. Versuch Fehler 2207082, Wiederholung ok)",
+     "metrics_interim": {
+      "youtube": {
+       "views": 118,
+       "likes": 2,
+       "comments": 0,
+       "shares": 0
+      },
+      "instagram": {
+       "views": 146,
+       "likes": 6,
+       "comments": 0,
+       "shares": 0
+      },
+      "tiktok": {
+       "views": 155,
+       "likes": 18,
+       "comments": 0,
+       "shares": 0
+      },
+      "tiktok_remote_id": "7716193941569195303",
+      "taken_at": "2026-12-06T15:27+00:00",
+      "age_h": 1.2
+     },
+     "interim_total": 419
     },
     {
      "format": "particle-melody",
@@ -22,7 +47,31 @@
      "render_run": 47634662770,
      "video_id": "afterdark-particles-flow-003-4f03b180",
      "metrics_24h": {},
-     "published_at": "2026-12-06T14:11+00:00"
+     "published_at": "2026-12-06T14:12+00:00",
+     "metrics_interim": {
+      "youtube": {
+       "views": 533,
+       "likes": 0,
+       "comments": 0,
+       "shares": 0
+      },
+      "instagram": {
+       "views": 158,
+       "likes": 2,
+       "comments": 0,
+       "shares": 0
+      },
+      "tiktok": {
+       "views": 110,
+       "likes": 4,
+       "comments": 0,
+       "shares": 0
+      },
+      "tiktok_remote_id": "7716193910397226273",
+      "taken_at": "2026-12-06T15:27+00:00",
+      "age_h": 1.2
+     },
+     "interim_total": 801
     },
     {
      "format": "marble-race",
@@ -31,11 +80,36 @@
      "render_run": 47634527988,
      "video_id": "afterdark-marble-run-003-ef112018",
      "metrics_24h": {},
-     "published_at": "2026-12-06T11:12+00:00"
+     "published_at": "2026-12-06T14:12+00:00",
+     "metrics_interim": {
+      "tiktok": {
+       "views": 246,
+       "likes": 15,
+       "comments": 0,
+       "shares": 0
+      },
+      "youtube": {
+       "views": 857,
+       "likes": 6,
+       "comments": 1,
+       "shares": 0
+      },
+      "instagram": {
+       "views": 674,
+       "likes": 3,
+       "comments": 0,
+       "shares": 0
+      },
+      "tiktok_remote_id": "7716193870110805281",
+      "taken_at": "2026-12-06T15:27+00:00",
+      "age_h": 1.2
+     },
+     "interim_total": 1777
     }
    ],
    "winner": null,
-   "analysis": ""
+   "analysis": "VORLÄUFIG – Zwischenstand 06.12. 16:27 (~1,2 h nach Veröffentlichung). Die 24-h-Entscheidung folgt am 07.12. um 16:17.\nSpitzenreiter: Marble Race #3 mit 1.777 Aufrufen (YT 857 / TT 246 / IG 674) vor der Partikel-Melodie mit 801 (YT 533 / TT 110 / IG 158) und SAGA mit 419 (YT 118 / TT 155 / IG 146).\nWarum Marble vorn liegt: (1) Mit 15 s ist es halb so lang wie SAGA (31 s) und die Partikel-Melodie (36 s). Kurze Videos werden öfter zu Ende geschaut, und YouTube und Instagram spielen sie früh breiter aus. (2) Der Hook in Sekunde 0 gibt dem Zuschauer eine Aufgabe („Pick your color before the drop“): Er macht sofort mit und braucht kein Vorwissen. (3) Es funktioniert ohne Sprache, und die realistischen Glasmurmeln sind „satisfying“ – das zieht auf allen drei Plattformen.\nInteraktion: SAGA hat die höchste Like-Rate (6,2 % gesamt, auf TikTok 11,6 %). Wer die Geschichte sieht, mag sie, aber sie wird kaum ausgespielt (YouTube nur 118). Marble liegt bei 1,4 %, die Partikel-Melodie bei 0,7 % (YouTube 533 Aufrufe, aber 0 Likes: wird nebenbei angeschaut). Kommentare gibt es fast keine (1 YouTube-Kommentar bei Marble) – die Fragen am Ende ziehen noch nicht.\nTrend über mehrere Tage: Marble Race #2 (05.12., vor dem Lab) hat nach 20,5 h 2.934 Aufrufe (YT 1.110 / TT 256 / IG 1.568), das beste Ergebnis der neuen Produktionslinie. #3 hat nach 1,2 h schon 61 % davon. Zwei Folgen, beide vorn: Das spricht für das Format und gegen einen Ausreißer. Zum Vergleich AFTER DARK CASE 006 (04.12.): 85 TikTok-Aufrufe.\nVorsicht: 1,2 h ist früh. TikTok verteilt oft erst später, und SAGA könnte dort dank der hohen Like-Rate noch aufholen. Zuschauerbindung und Absprungstellen liefert die API nicht.\nVerbesserungen für die nächste Folge: Marble #4 mit neuer Strecke (z. B. Ausscheidungsrennen oder Trichter), wieder höchstens 15 s, Farbwahl in Sekunde 0, ein konkreterer Kommentar-Auslöser („Schreib deine Farbe, BEVOR sie startet“) und eine Überraschung kurz vor dem Ziel. SAGA (falls weiter getestet): höchstens 20 s, das stärkste Bild (die Flügel) in Sekunde 0, Teil 2 als Cliffhanger. Partikel-Melodie: Die Melodie muss in Sekunde 1 erkennbar sein, höchstens 20 s.\nTechnik: Die TikTok-Zuordnung war fehlerhaft – alle drei Videos gingen gleichzeitig über Buffer raus und wurden alle Marble zugeordnet. Seit 06.12. wird über TIKTOK-DETAIL (Beschreibung + Dauer) eindeutig zugeordnet.",
+   "interim_leader": "marble-race"
   }
  ]
 }

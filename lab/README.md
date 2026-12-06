@@ -31,6 +31,10 @@ Tag 1 = 06.12. (SAGA, Partikel-Melodie, Marble Race #3), auf Lukas' Wunsch sofor
 3. **Auswerten:** `python lab/lab.py stats` → `python lab/lab.py snapshot <k>` → `python lab/lab.py decide <k>`.
    Fehlende Plattform-Daten = „ausstehend“, keine voreilige Entscheidung (dann am nächsten Tag nachtragen).
    Gleichstand: Interaktionen (Likes + 3×Kommentare + 5×Shares).
+   Tag noch keine 24 h alt → nur `python lab/lab.py interim <k>` (Zwischenstand, `metrics_interim`, im Dashboard „vorläufig“).
+   `lab.py` nutzt nur `gh api` (REST; `gh run …` ist in der Cloud-Sitzung gesperrt). TikTok: gleichzeitig über Buffer
+   gepostete Videos ordnet vf.stats nur nach Zeit zu (falsch) → lab.py ordnet über die TIKTOK-DETAIL-Zeilen
+   (Caption + Dauer) zu; mehrdeutig = „nicht eindeutig“ (zählt als ausstehend).
 4. **Analyse** in `experiments.json` (`analysis`) und `formats.json` (`learnings`, `result`, `status`): Warum gewann es?
    Hook, Länge, Bildsprache, Thema, Like-Rate, Kommentare. Einzelne Ausreißer nicht mit dauerhaften Formaten verwechseln
    (Verlauf über mehrere Tage ansehen). Zuschauerbindung/Absprungstellen liefert die API derzeit nicht (nur Aufrufe,
