@@ -35,3 +35,29 @@ def events(shot):
         b += L
     total = intro + b * beat + shot.get('outro', 3.4)
     return ev, total, beat, intro
+
+
+TAIL = (0.42, 0.22)   # Nachhüpfer am Phrasenende (Dauer je Sprung, s)
+MELT = 0.3
+
+
+def balls(shot):
+    """Je Phrase eine Kugel: fällt auf die erste Note und springt dann von Ton zu Ton (jeder Aufschlag = Ton),
+    am Phrasenende zwei kleine Nachhüpfer, dann schmilzt sie in die Fläche.
+    -> (Kugeln, Wellen-Ereignisse, Gesamtdauer). Welle: t, x, y, Farbe, Stärke, Farbfleck ja/nein, MIDI."""
+    ev, total, beat, intro = events(shot)
+    pb = SONGS[shot.get('song', 'ode')].get('phrase', 16)
+    groups = {}
+    for e in ev:
+        groups.setdefault(int(e['beat'] // pb), []).append(e)
+    out, waves = [], []
+    for k in sorted(groups):
+        g = groups[k]; t = g[-1]['t']; tail = []
+        for i, d in enumerate(TAIL):
+            t += d; tail.append(t)
+            waves.append({'t': t, 'x': g[-1]['x'], 'y': g[-1]['y'], 'col': g[-1]['col'], 'amp': 0.35 - 0.12 * i, 'paint': False, 'midi': g[-1]['midi']})
+        waves.append({'t': t + MELT, 'x': g[-1]['x'], 'y': g[-1]['y'], 'col': g[-1]['col'], 'amp': 0.5, 'paint': False, 'midi': None})
+        out.append({'notes': g, 'tail': tail, 'end': t + MELT})
+        for e in g:
+            waves.append({'t': e['t'], 'x': e['x'], 'y': e['y'], 'col': e['col'], 'amp': 1.0, 'paint': True, 'midi': e['midi']})
+    return out, sorted(waves, key=lambda w: w['t']), total

@@ -4,7 +4,7 @@ Tausende glänzende Kugeln formen Flächen, die nahtlos morphen (Schleife = Rewa
 
 - `flow.py` – Render. Programme: `crown` (Kuppel→Krone→Welle, Sockel), `cube` (Würfel schält sich → Kugel → Würfel, dunkler Kern),
   `blob` (wabernde Kugel), `sheet` (Tuch fällt auf Sockel),
-  `drops` (Kugeln fallen auf eine Partikel-Fläche, jeder Aufschlag = ein Ton der Melodie, Wellen + Farbflecken; Melodien in `melody.py`). Paletten: violet, aurora, ember, candy, lime. Boden: `studio` | `blueprint`.
+  `drops` (je Phrase eine Kugel, springt von Ton zu Ton über eine Partikel-Fläche, jeder Aufschlag = ein Ton der Melodie, Wellen + Farbflecken; Melodien in `melody.py`). Paletten: violet, aurora, ember, candy, lime. Boden: `studio` | `blueprint`.
 - `cut.py` – Bildfolge + Ambient-Pad (Schleife) + Morph-Klänge (whoosh/shimmer/chime/thud) → MP4.
 - Fälle: `cases/*.json` (Shot braucht `program`, `dur`, `anim: true`).
 

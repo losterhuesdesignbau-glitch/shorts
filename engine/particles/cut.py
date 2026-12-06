@@ -87,6 +87,9 @@ def drops_audio(shot):
     for e in ev:
         o.note('celesta', e['midi'] + 12, e['t'], max(0.25, e['len'] * 0.9), 96, 0.9, 1.4)
         o.note('marimba', e['midi'], e['t'], 0.3, 90, 0.7, 0.8)
+    for w in M.balls(shot)[1]:                     # leise Nachhüpfer am Phrasenende
+        if w['midi'] and not w['paint']:
+            o.note('marimba', w['midi'], w['t'], 0.2, int(40 + 60 * w['amp']), 0.5 * w['amp'] / 0.35, 0.5)
     o.note('pad', [48, 55, 64], 0.0, intro, 45, 0.35, 1.0)
     for i, ch in enumerate(song['chords']):
         t0 = intro + i * 4 * beat; parts = list(ch); seg = 4 * beat / len(parts)
