@@ -66,7 +66,7 @@ jobs:
         with: { sparse-checkout: "engine/afterdark\nengine/marbles\nengine/town\nengine/particles\nengine/saga\nengine/museum" }
       - uses: actions/setup-python@v5
         with: { python-version: '3.13' }
-      - run: sudo apt-get update -qq && sudo apt-get install -y -qq libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libsm6 libxkbcommon0 libegl1 >/dev/null
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libsm6 libxkbcommon0 libegl1 fonts-inter fonts-dejavu-core >/dev/null
       - uses: actions/cache@v4
         with: { path: ~/.cache/pip, key: bpy-5.3.0 }
       - run: pip install -q bpy==5.3.0

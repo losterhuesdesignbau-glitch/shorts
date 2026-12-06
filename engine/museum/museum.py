@@ -18,8 +18,14 @@ import scene as S  # noqa: E402
 import town as T  # noqa: E402
 
 FPS = 30
-FONT_SANS = '/usr/share/fonts/opentype/inter/Inter-Bold.otf'
-FONT_SERIF = '/usr/share/fonts/truetype/dejavu/DejaVuSerif-Bold.ttf'
+def _font(*paths):
+    for p in paths:
+        if Path(p).exists(): return p
+    return paths[-1]
+
+
+FONT_SANS = _font('/usr/share/fonts/opentype/inter/Inter-Bold.otf', '/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf')
+FONT_SERIF = _font('/usr/share/fonts/truetype/dejavu/DejaVuSerif-Bold.ttf', FONT_SANS)
 SPACING = 4.2          # Abstand der Vitrinen entlang +Y
 CASES = ['phone', 'usb', 'earbuds', 'fryer', 'viewer']
 LABELS = {'phone': ('EXHIBIT 01', 'THE GLOWING RECTANGLE', 'c. 2007 – 2031 · worshipped 7 h / day'),
