@@ -1,12 +1,39 @@
 {
  "_info": "Ein Eintrag je Lab-Tag (Veröffentlichung 16:00 Europe/Berlin). metrics_24h = Zahlen ~24 h nach Veröffentlichung je Plattform.",
  "days": [
-  {"day": 1, "date": "2026-12-06", "publish_local": "16:00",
+  {
+   "day": 1,
+   "date": "2026-12-06",
+   "publish_local": "16:00",
    "videos": [
-    {"format": "saga", "episode": "Wings 001 – The Last Wings", "case": "engine/saga/cases/wings_001.json", "render_run": 47637251421, "video_id": null, "metrics_24h": {}},
-    {"format": "particle-melody", "episode": "Für Elise Drops (flow_003)", "case": "engine/particles/cases/flow_003.json", "render_run": 47634662770, "video_id": null, "metrics_24h": {}},
-    {"format": "marble-race", "episode": "Marble Race #3", "case": "engine/marbles/races/race_003.json", "render_run": 47634527988, "video_id": null, "metrics_24h": {}}
+    {
+     "format": "saga",
+     "episode": "Wings 001 – The Last Wings",
+     "case": "engine/saga/cases/wings_001.json",
+     "render_run": 47637251421,
+     "video_id": null,
+     "metrics_24h": {}
+    },
+    {
+     "format": "particle-melody",
+     "episode": "Für Elise Drops (flow_003)",
+     "case": "engine/particles/cases/flow_003.json",
+     "render_run": 47634662770,
+     "video_id": null,
+     "metrics_24h": {}
+    },
+    {
+     "format": "marble-race",
+     "episode": "Marble Race #3",
+     "case": "engine/marbles/races/race_003.json",
+     "render_run": 47634527988,
+     "video_id": "afterdark-marble-run-003-ef112018",
+     "metrics_24h": {},
+     "published_at": "2026-12-06T11:12+00:00"
+    }
    ],
-   "winner": null, "analysis": ""}
+   "winner": null,
+   "analysis": ""
+  }
  ]
 }
