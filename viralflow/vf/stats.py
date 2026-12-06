@@ -80,11 +80,16 @@ def tiktok(api, pubs, out):
         out['accounts'].append({'platform': 'tiktok', 'followers': u.get('follower_count'), 'media_count': u.get('video_count')})
     else:
         print('TikTok user.info:', r.status_code, r.text[:200]); return
+    base = 'id,create_time,view_count,like_count,comment_count,share_count'
+    fields = base + ',duration,video_description'  # Zusatzfelder nur fürs Diagnose-Log (Content Lab), Rückfall auf base
     vids, cursor = [], None
     for _ in range(10):  # bis 200 Videos
         body = {'max_count': 20}
         if cursor: body['cursor'] = cursor
-        r = requests.post('https://open.tiktokapis.com/v2/video/list/', params={'fields': 'id,create_time,view_count,like_count,comment_count,share_count'}, json=body, headers=H, timeout=30)
+        r = requests.post('https://open.tiktokapis.com/v2/video/list/', params={'fields': fields}, json=body, headers=H, timeout=30)
+        if r.status_code != 200 and fields != base:
+            print('TikTok video.list (Zusatzfelder):', r.status_code, r.text[:200]); fields = base
+            r = requests.post('https://open.tiktokapis.com/v2/video/list/', params={'fields': fields}, json=body, headers=H, timeout=30)
         if r.status_code != 200: print('TikTok video.list:', r.status_code, r.text[:200]); break
         d = r.json().get('data') or {}
         vids += d.get('videos') or []
@@ -96,6 +101,15 @@ def tiktok(api, pubs, out):
         best = min(tp, key=lambda x: abs(x[0] - v.get('create_time', 0)), default=None)
         vid = best[1]['video_id'] if best and abs(best[0] - v.get('create_time', 0)) < 2700 else None
         out['videos'].append({'platform': 'tiktok', 'remote_id': str(v['id']), 'video_id': vid, 'views': v.get('view_count'), 'likes': v.get('like_count'), 'comments': v.get('comment_count'), 'shares': v.get('share_count')})
+    # Diagnose (Content Lab): Videos mehrerer gleichzeitiger Buffer-Uploads lassen sich über die Zeit nicht trennen ->
+    # Beschreibung + Dauer der TikToks der letzten 3 Tage loggen; lab/lab.py ordnet darüber eindeutig zu.
+    now = dt.datetime.now(dt.timezone.utc).timestamp()
+    for v in vids:
+        ct = v.get('create_time') or 0
+        if now - ct > 3 * 86400: continue
+        desc = ' '.join((v.get('video_description') or '').replace('|', '/').split())[:90]
+        print(f"TIKTOK-DETAIL | {v['id']} | {dt.datetime.fromtimestamp(ct, dt.timezone.utc):%Y-%m-%dT%H:%M:%S} | {v.get('duration')} | "
+              f"Aufrufe {v.get('view_count') or 0} | Likes {v.get('like_count') or 0} | Kommentare {v.get('comment_count') or 0} | Shares {v.get('share_count') or 0} | {desc}")
 
 
 def main():

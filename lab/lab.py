@@ -2,17 +2,20 @@
 
   python lab/lab.py stats                 vf-stats starten, Log holen, Zahlen (Lebenszeit) aller Lab-Videos speichern -> lab/stats/<zeit>.json
   python lab/lab.py snapshot <tag>        24-h-Zahlen für einen Lab-Tag aus dem neuesten Stats-Abzug eintragen (metrics_24h)
+  python lab/lab.py interim <tag>         vorläufiger Zwischenstand (< 24 h) -> metrics_interim (keine Entscheidung, nur Anzeige)
   python lab/lab.py decide <tag>          Gewinner des Tages bestimmen (Summe Aufrufe aller Plattformen; Gleichstand: Interaktionen)
   python lab/lab.py dashboard             lab/dashboard.html + lab/DASHBOARD.md neu erzeugen
   python lab/lab.py setvid <tag> <case> <video_id>   Veröffentlichungs-ID eintragen (aus dem ad-publish-Log)
 """
 import datetime as dt
 import html
+import io
 import json
 import re
 import subprocess
 import sys
 import time
+import zipfile
 from pathlib import Path
 
 LAB = Path(__file__).resolve().parent
@@ -32,13 +35,27 @@ def gh(*a):
     return subprocess.run(['gh', *a], capture_output=True, text=True, check=True).stdout
 
 
+def run_log(rid):
+    """Log eines Actions-Laufs als Text (nur REST: `gh run …` ist in der Cloud-Sitzung gesperrt)."""
+    raw = subprocess.run(['gh', 'api', f'repos/{REPO}/actions/runs/{rid}/logs'], capture_output=True, check=True).stdout
+    with zipfile.ZipFile(io.BytesIO(raw)) as z:
+        return '\n'.join(z.read(n).decode('utf-8', 'replace') for n in z.namelist() if n.endswith('.txt') and '/' not in n)
+
+
 def stats():
     """Startet vf-stats, wartet, liest die BERICHT-Zeilen (Aufrufe/Likes/Kommentare/Shares je Plattform+Video)."""
+    t0 = dt.datetime.now(dt.timezone.utc) - dt.timedelta(seconds=5)
     gh('api', '-X', 'POST', f'repos/{REPO}/actions/workflows/vf-stats.yml/dispatches', '-f', 'ref=main')
-    time.sleep(15)
-    rid = json.loads(gh('run', 'list', '-R', REPO, '-w', 'vf-stats.yml', '-L', '1', '--json', 'databaseId'))[0]['databaseId']
-    subprocess.run(['gh', 'run', 'watch', str(rid), '-R', REPO, '--exit-status'], capture_output=True)
-    log = gh('run', 'view', str(rid), '-R', REPO, '--log')
+    rid = None
+    for _ in range(80):  # max. ~20 min
+        time.sleep(15)
+        runs = json.loads(gh('api', f'repos/{REPO}/actions/workflows/vf-stats.yml/runs?event=workflow_dispatch&per_page=5'))['workflow_runs']
+        runs = [r for r in runs if dt.datetime.fromisoformat(r['created_at'].replace('Z', '+00:00')) >= t0]
+        if runs:
+            rid = runs[-1]['id']
+            if runs[-1]['status'] == 'completed': break
+    if not rid: sys.exit('vf-stats-Lauf nicht gefunden')
+    log = run_log(rid)
     rows = []
     pat = re.compile(r'BERICHT (\w+) \| (\S+) \| ([^|]*)\| Aufrufe (\d+) \| Likes (\d+)[^|]*\| Kommentare (\d+)[^|]*\| Shares (\d+)')
     for ln in log.splitlines():
@@ -46,8 +63,16 @@ def stats():
         if m:
             p, vid, when, v, l, c, s = m.groups()
             rows.append({'platform': p, 'video_id': vid, 'published': when.strip(), 'views': int(v), 'likes': int(l), 'comments': int(c), 'shares': int(s)})
+    # TikTok-Diagnose aus vf.stats (Beschreibung + Dauer), um gleichzeitig gepostete Buffer-Videos sicher zuzuordnen
+    tpat = re.compile(r'TIKTOK-DETAIL \| (\d+) \| (\S+) \| (\S*) \| Aufrufe (\d+) \| Likes (\d+) \| Kommentare (\d+) \| Shares (\d+) \| ?(.*)$')
+    detail = []
+    for ln in log.splitlines():
+        m = tpat.search(ln)
+        if m:
+            rid_, ct, dur, v, l, c, s, desc = m.groups()
+            detail.append({'remote_id': rid_, 'created': ct, 'duration': dur, 'views': int(v), 'likes': int(l), 'comments': int(c), 'shares': int(s), 'description': desc.strip()})
     now = dt.datetime.now(dt.timezone.utc)
-    out = {'taken_at': now.isoformat(timespec='minutes'), 'run_id': rid, 'rows': rows}
+    out = {'taken_at': now.isoformat(timespec='minutes'), 'run_id': rid, 'rows': rows, 'tiktok_detail': detail}
     (LAB / 'stats').mkdir(exist_ok=True)
     p = LAB / 'stats' / f'{now:%Y-%m-%dT%H%M}.json'; p.write_text(json.dumps(out, indent=1), encoding='utf-8')
     print(f'{len(rows)} Zeilen -> {p}')
@@ -59,18 +84,44 @@ def latest_stats():
     return json.loads(fs[-1].read_text()) if fs else None
 
 
-def snapshot(day):
+def _norm(s):
+    return ' '.join(re.sub(r'[^\w\s]', ' ', (s or '').lower()).split())
+
+
+def _tiktok_by_caption(v, detail):
+    """TikTok-Zahlen eines Lab-Videos über den Anfang seiner Caption finden (eindeutig oder None)."""
+    try:
+        meta = json.loads((LAB.parent / v['case']).read_text(encoding='utf-8')).get('meta', {})
+    except Exception:
+        return None
+    keys = {k for k in (_norm((meta.get('tiktok') or {}).get('caption'))[:24], _norm(meta.get('title'))[:24]) if len(k) >= 12}
+    hits = [t for t in detail if any(_norm(t['description']).startswith(k) for k in keys)]
+    return hits[0] if len(hits) == 1 else None
+
+
+def snapshot(day, field='metrics_24h'):
+    """field=metrics_24h: 24-h-Wert (Entscheidungsgrundlage). field=metrics_interim: vorläufiger Zwischenstand."""
     ex = load('experiments.json'); st = latest_stats(); d = next(x for x in ex['days'] if x['day'] == int(day))
+    taken = dt.datetime.fromisoformat(st['taken_at'])
     for v in d['videos']:
         if not v.get('video_id'): continue
-        m = {}
+        m, n = {}, {}
         for r in st['rows']:
-            if r['video_id'] == v['video_id']: m[r['platform']] = {k: r[k] for k in ('views', 'likes', 'comments', 'shares')}
+            if r['video_id'] == v['video_id']:
+                m[r['platform']] = {k: r[k] for k in ('views', 'likes', 'comments', 'shares')}; n[r['platform']] = n.get(r['platform'], 0) + 1
+        t = _tiktok_by_caption(v, st.get('tiktok_detail') or [])
+        if t:
+            m['tiktok'] = {k: t[k] for k in ('views', 'likes', 'comments', 'shares')}; m['tiktok_remote_id'] = t['remote_id']
+        elif n.get('tiktok', 0) > 1:
+            m['tiktok'] = 'nicht eindeutig'  # mehrere TikToks derselben Veröffentlichung zugeordnet (gleichzeitige Buffer-Uploads)
         for p in PLAT: m.setdefault(p, 'ausstehend')
         m['taken_at'] = st['taken_at']
-        v['metrics_24h'] = m
-        v['total_views'] = sum(m[p]['views'] for p in PLAT if isinstance(m[p], dict))
-    save('experiments.json', ex); print(json.dumps([(v['format'], v.get('total_views')) for v in d['videos']]))
+        if v.get('published_at'):
+            m['age_h'] = round((taken - dt.datetime.fromisoformat(v['published_at'])).total_seconds() / 3600, 1)
+        v[field] = m
+        tot = sum(m[p]['views'] for p in PLAT if isinstance(m[p], dict))
+        v['total_views' if field == 'metrics_24h' else 'interim_total'] = tot
+    save('experiments.json', ex); print(json.dumps([(v['format'], v.get('total_views' if field == 'metrics_24h' else 'interim_total'), {p: v[field].get(p) for p in PLAT}) for v in d['videos'] if field in v], ensure_ascii=False))
 
 
 def decide(day):
@@ -142,5 +193,6 @@ th{{color:#9aa0aa;font-weight:600}} small{{color:#9aa0aa}}</style></head><body><
 
 if __name__ == '__main__':
     cmd = sys.argv[1]
-    {'stats': lambda: stats(), 'snapshot': lambda: snapshot(sys.argv[2]), 'decide': lambda: decide(sys.argv[2]),
+    {'stats': lambda: stats(), 'snapshot': lambda: snapshot(sys.argv[2]), 'interim': lambda: snapshot(sys.argv[2], 'metrics_interim'),
+     'decide': lambda: decide(sys.argv[2]),
      'dashboard': dashboard, 'setvid': lambda: setvid(*sys.argv[2:5])}[cmd]()
