@@ -136,6 +136,14 @@
    "episode": "Boarding 001 – 4 Methoden",
    "case": "engine/lifesim/cases/boarding_001.json",
    "video_id": "afterdark-lifesim-boarding-001-dedd344a"
+  },
+  {
+   "date": "2026-12-07",
+   "publish_local": "~00:10 (sofort, Lukas 00:00)",
+   "format": "comma-squad",
+   "episode": "Comma Squad 001 – Let's eat Grandma",
+   "case": "engine/comma/case_001.json",
+   "video_id": null
   }
  ]
 }

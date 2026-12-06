@@ -98,6 +98,16 @@
    "tested": "2026-12-06 (Bonus 23:45)",
    "result": "",
    "learnings": []
+  },
+  {
+   "id": "comma-squad",
+   "name": "COMMA SQUAD (Satzzeichen-Helden)",
+   "engine": "engine/comma",
+   "status": "aktiv",
+   "description": "Satzzeichen als Figuren retten Zweideutigkeits-Sätze gegen die Uhr; Bösewicht AUTOCORRECT; Poster-Look Papier/Tinte.",
+   "tested": "2026-12-07 (Bonus 00:05)",
+   "result": "",
+   "learnings": []
   }
  ]
 }
