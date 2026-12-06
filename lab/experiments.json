@@ -128,6 +128,14 @@
    "episode": "Escape 002 – Twist: jeder Ring +1 Ball, HDR-Neon",
    "case": "engine/escape/cases/escape_002.json",
    "video_id": "afterdark-escape-002-12363d58"
+  },
+  {
+   "date": "2026-12-06",
+   "publish_local": "~23:45 (sofort, Lukas 23:37)",
+   "format": "life-simulated",
+   "episode": "Boarding 001 – 4 Methoden",
+   "case": "engine/lifesim/cases/boarding_001.json",
+   "video_id": null
   }
  ]
 }
