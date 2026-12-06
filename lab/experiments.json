@@ -11,16 +11,18 @@
      "episode": "Wings 001 – The Last Wings",
      "case": "engine/saga/cases/wings_001.json",
      "render_run": 47637251421,
-     "video_id": null,
-     "metrics_24h": {}
+     "video_id": "afterdark-saga-wings-001-ac44c52c",
+     "metrics_24h": {},
+     "published_at": "2026-12-06T14:11+00:00"
     },
     {
      "format": "particle-melody",
      "episode": "Für Elise Drops (flow_003)",
      "case": "engine/particles/cases/flow_003.json",
      "render_run": 47634662770,
-     "video_id": null,
-     "metrics_24h": {}
+     "video_id": "afterdark-particles-flow-003-4f03b180",
+     "metrics_24h": {},
+     "published_at": "2026-12-06T14:11+00:00"
     },
     {
      "format": "marble-race",

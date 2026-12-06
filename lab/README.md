@@ -50,8 +50,10 @@ Formate bauen/rendern; den Gewinner-Platz erst gegen 22:00 (per send_later) mit 
 7. **Rendern:** `ad-render.yml` (module, case, pct, spp, chunk; nie `shots=all`, leer lassen). Neue Engine-Ordner in die
    sparse-checkout-Liste von `ad-render.yml` und einen Schnitt-Zweig in `ad-publish.yml` eintragen.
    Dann `ad-collect.yml` (run_id) → Branch `ad-run-<id>` → lokal schneiden + ansehen (Standbilder, Länge, Ton vorhanden).
-8. **Veröffentlichen:** `ad-publish.yml` mit `case`, `run_id`, `platforms=tiktok,youtube,instagram`, `when=16:00`.
-   Log prüfen (Termin gesetzt?). Video-ID notieren.
+8. **Veröffentlichen:** `ad-publish.yml` mit `case`, `run_id`, `platforms=tiktok,youtube,instagram`, `when=16:00` / `16:05` / `16:10`
+   (Termine sind exklusiv: ein Video pro Uhrzeit, sonst rutscht es auf den nächsten Tag). Log prüfen (Termin gesetzt?). Video-ID notieren.
+   **TikTok-Takt:** Der Orchestrator lässt TikTok nur 08:00/12:30/17:00/20:00 zu und bricht TikTok bei 16:xx ab. Deshalb am
+   Veröffentlichungstag ~16:12 `vf-cancel.yml` mit `ids=<video_id>:tiktok,…` und `requeue=ja` starten (send_later) und im Log prüfen.
 9. Neuen Tag in `experiments.json` anlegen, `python lab/lab.py dashboard`, alles committen + pushen.
 10. **Bericht an Lukas** (SendUserMessage, kurz, nummeriert, Deutsch): Gewinner + Zahlen, die zwei neuen Formate,
     Probleme. Die drei fertigen Videos per SendUserFile. Dashboard-Datei `lab/dashboard.html` per SendUserFile.
