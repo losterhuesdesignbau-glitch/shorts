@@ -8,9 +8,4 @@ jobs:
       - uses: actions/checkout@v4
         with: { sparse-checkout: tools }
       - run: python tools/fetch_assets.py
-      - name: Push assets branch
-        run: |
-          cd assets
-          git init -q && git config user.name "shorts-bot" && git config user.email "bot@users.noreply.github.com"
-          git checkout -q -b assets && git add -A && git commit -qm "Freie Assets (Poly Haven CC0, NASA)"
-          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" HEAD:assets
+      - run: ls -la assets | head -60

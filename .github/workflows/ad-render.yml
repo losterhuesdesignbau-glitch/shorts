@@ -29,7 +29,7 @@ jobs:
       jobs: ${{ steps.p.outputs.jobs }}
     steps:
       - uses: actions/checkout@v4
-        with: { sparse-checkout: "engine/afterdark\nengine/marbles\nengine/town\nengine/particles\nengine/saga\nengine/museum\nengine/valley\nengine/illusion" }
+        with: { sparse-checkout: "engine/afterdark\nengine/marbles\nengine/town\nengine/particles\nengine/saga\nengine/museum\nengine/valley\nengine/illusion\nengine/whatif\ntools" }
       - id: p
         env: { SHOTS: "${{ inputs.shots }}", CASE: "${{ inputs.case }}", CHUNK: "${{ inputs.chunk }}", MODULE: "${{ inputs.module }}" }
         run: |
@@ -63,13 +63,18 @@ jobs:
         job: ${{ fromJson(needs.plan.outputs.jobs) }}
     steps:
       - uses: actions/checkout@v4
-        with: { sparse-checkout: "engine/afterdark\nengine/marbles\nengine/town\nengine/particles\nengine/saga\nengine/museum\nengine/valley\nengine/illusion" }
+        with: { sparse-checkout: "engine/afterdark\nengine/marbles\nengine/town\nengine/particles\nengine/saga\nengine/museum\nengine/valley\nengine/illusion\nengine/whatif\ntools" }
       - uses: actions/setup-python@v5
         with: { python-version: '3.13' }
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libsm6 libxkbcommon0 libegl1 fonts-inter fonts-dejavu-core >/dev/null
       - uses: actions/cache@v4
         with: { path: ~/.cache/pip, key: bpy-5.3.0 }
       - run: pip install -q bpy==5.3.0
+      - if: contains(inputs.module, 'whatif')
+        uses: actions/cache@v4
+        with: { path: assets, key: "assets-${{ hashFiles('tools/fetch_assets.py') }}" }
+      - if: contains(inputs.module, 'whatif')
+        run: python tools/fetch_assets.py assets
       - id: r
         env: { JOB: "${{ matrix.job }}", CASE: "${{ inputs.case }}" }
         run: |

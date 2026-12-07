@@ -1,7 +1,7 @@
 """Lädt freie Assets (Poly Haven CC0, NASA gemeinfrei) in ./assets – läuft auf GitHub Actions (hier ist das Internet offen)."""
 import json, sys, urllib.request
 from pathlib import Path
-OUT = Path('assets'); OUT.mkdir(exist_ok=True)
+OUT = Path(sys.argv[1] if len(sys.argv) > 1 else 'assets'); OUT.mkdir(exist_ok=True)
 UA = {'User-Agent': 'shorts-asset-fetch/1.0'}
 def get(url):
     return urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=120).read()
@@ -33,11 +33,11 @@ for k in want_tex:
         if m in f and '2k' in f[m]:
             fmt = 'jpg' if 'jpg' in f[m]['2k'] else list(f[m]['2k'])[0]
             save(f[m]['2k'][fmt]['url'], f'tex_{k}_{m}.{fmt}')
-NASA = {
- 'earth_day_5400.jpg': 'https://eoimages.gsfc.nasa.gov/images/imagerecords/74000/74218/world.200412.3x5400x2700.jpg',
- 'earth_clouds_8k.jpg': 'https://eoimages.gsfc.nasa.gov/images/imagerecords/57000/57747/cloud_combined_8192.jpg',
- 'earth_night_3600.jpg': 'https://eoimages.gsfc.nasa.gov/images/imagerecords/79000/79765/dnb_land_ocean_ice.2012.3600x1800.jpg',
+NASA = {   # Solar System Scope (CC BY 4.0, nach NASA-Daten) + NASA SVS Mond (gemeinfrei)
+ 'earth_day_8k.jpg': 'https://www.solarsystemscope.com/textures/download/8k_earth_daymap.jpg',
+ 'earth_clouds_8k.jpg': 'https://www.solarsystemscope.com/textures/download/8k_earth_clouds.jpg',
+ 'earth_night_8k.jpg': 'https://www.solarsystemscope.com/textures/download/8k_earth_nightmap.jpg',
+ 'saturn_ring_alpha.png': 'https://www.solarsystemscope.com/textures/download/8k_saturn_ring_alpha.png',
  'moon_color_4k.tif': 'https://svs.gsfc.nasa.gov/vis/a000000/a004700/a004720/lroc_color_poles_4k.tif',
- 'moon_disp_4k.tif': 'https://svs.gsfc.nasa.gov/vis/a000000/a004700/a004720/ldem_16.tif',
 }
 for n, u in NASA.items(): save(u, n)
