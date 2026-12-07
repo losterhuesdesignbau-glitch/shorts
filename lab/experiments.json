@@ -108,8 +108,45 @@
     }
    ],
    "winner": null,
-   "analysis": "VORLÄUFIG – Zwischenstand 06.12. 16:27 (~1,2 h nach Veröffentlichung). Die 24-h-Entscheidung folgt am 07.12. um 16:17.\nSpitzenreiter: Marble Race #3 mit 1.777 Aufrufen (YT 857 / TT 246 / IG 674) vor der Partikel-Melodie mit 801 (YT 533 / TT 110 / IG 158) und SAGA mit 419 (YT 118 / TT 155 / IG 146).\nWarum Marble vorn liegt: (1) Mit 15 s ist es halb so lang wie SAGA (31 s) und die Partikel-Melodie (36 s). Kurze Videos werden öfter zu Ende geschaut, und YouTube und Instagram spielen sie früh breiter aus. (2) Der Hook in Sekunde 0 gibt dem Zuschauer eine Aufgabe („Pick your color before the drop“): Er macht sofort mit und braucht kein Vorwissen. (3) Es funktioniert ohne Sprache, und die realistischen Glasmurmeln sind „satisfying“ – das zieht auf allen drei Plattformen.\nInteraktion: SAGA hat die höchste Like-Rate (6,2 % gesamt, auf TikTok 11,6 %). Wer die Geschichte sieht, mag sie, aber sie wird kaum ausgespielt (YouTube nur 118). Marble liegt bei 1,4 %, die Partikel-Melodie bei 0,7 % (YouTube 533 Aufrufe, aber 0 Likes: wird nebenbei angeschaut). Kommentare gibt es fast keine (1 YouTube-Kommentar bei Marble) – die Fragen am Ende ziehen noch nicht.\nTrend über mehrere Tage: Marble Race #2 (05.12., vor dem Lab) hat nach 20,5 h 2.934 Aufrufe (YT 1.110 / TT 256 / IG 1.568), das beste Ergebnis der neuen Produktionslinie. #3 hat nach 1,2 h schon 61 % davon. Zwei Folgen, beide vorn: Das spricht für das Format und gegen einen Ausreißer. Zum Vergleich AFTER DARK CASE 006 (04.12.): 85 TikTok-Aufrufe.\nVorsicht: 1,2 h ist früh. TikTok verteilt oft erst später, und SAGA könnte dort dank der hohen Like-Rate noch aufholen. Zuschauerbindung und Absprungstellen liefert die API nicht.\nVerbesserungen für die nächste Folge: Marble #4 mit neuer Strecke (z. B. Ausscheidungsrennen oder Trichter), wieder höchstens 15 s, Farbwahl in Sekunde 0, ein konkreterer Kommentar-Auslöser („Schreib deine Farbe, BEVOR sie startet“) und eine Überraschung kurz vor dem Ziel. SAGA (falls weiter getestet): höchstens 20 s, das stärkste Bild (die Flügel) in Sekunde 0, Teil 2 als Cliffhanger. Partikel-Melodie: Die Melodie muss in Sekunde 1 erkennbar sein, höchstens 20 s.\nTechnik: Die TikTok-Zuordnung war fehlerhaft – alle drei Videos gingen gleichzeitig über Buffer raus und wurden alle Marble zugeordnet. Seit 06.12. wird über TIKTOK-DETAIL (Beschreibung + Dauer) eindeutig zugeordnet.",
+   "analysis": "ZWISCHENSTAND 07.12. 03:09 (~12 h nach Veröffentlichung, alle drei gleich alt): Marble Race #3 3.052 (YT 1.326 / TT 278 / IG 1.448) vor der Partikel-Melodie 2.341 (YT 1.003 / TT 203 / IG 1.135) und SAGA 842 (YT 424 / TT 216 / IG 202). Marble bleibt vorn; die Partikel-Melodie holt über Instagram auf (IG 158 -> 1.135), SAGA hat weiter die höchste TikTok-Like-Rate (12 %). Für die Produktion von Tag 2 (03:00) gilt Marble Race als vorläufiger Gewinner; die 24-h-Entscheidung folgt um 16:17.\nVORLÄUFIG – Zwischenstand 06.12. 16:27 (~1,2 h nach Veröffentlichung). Die 24-h-Entscheidung folgt am 07.12. um 16:17.\nSpitzenreiter: Marble Race #3 mit 1.777 Aufrufen (YT 857 / TT 246 / IG 674) vor der Partikel-Melodie mit 801 (YT 533 / TT 110 / IG 158) und SAGA mit 419 (YT 118 / TT 155 / IG 146).\nWarum Marble vorn liegt: (1) Mit 15 s ist es halb so lang wie SAGA (31 s) und die Partikel-Melodie (36 s). Kurze Videos werden öfter zu Ende geschaut, und YouTube und Instagram spielen sie früh breiter aus. (2) Der Hook in Sekunde 0 gibt dem Zuschauer eine Aufgabe („Pick your color before the drop“): Er macht sofort mit und braucht kein Vorwissen. (3) Es funktioniert ohne Sprache, und die realistischen Glasmurmeln sind „satisfying“ – das zieht auf allen drei Plattformen.\nInteraktion: SAGA hat die höchste Like-Rate (6,2 % gesamt, auf TikTok 11,6 %). Wer die Geschichte sieht, mag sie, aber sie wird kaum ausgespielt (YouTube nur 118). Marble liegt bei 1,4 %, die Partikel-Melodie bei 0,7 % (YouTube 533 Aufrufe, aber 0 Likes: wird nebenbei angeschaut). Kommentare gibt es fast keine (1 YouTube-Kommentar bei Marble) – die Fragen am Ende ziehen noch nicht.\nTrend über mehrere Tage: Marble Race #2 (05.12., vor dem Lab) hat nach 20,5 h 2.934 Aufrufe (YT 1.110 / TT 256 / IG 1.568), das beste Ergebnis der neuen Produktionslinie. #3 hat nach 1,2 h schon 61 % davon. Zwei Folgen, beide vorn: Das spricht für das Format und gegen einen Ausreißer. Zum Vergleich AFTER DARK CASE 006 (04.12.): 85 TikTok-Aufrufe.\nVorsicht: 1,2 h ist früh. TikTok verteilt oft erst später, und SAGA könnte dort dank der hohen Like-Rate noch aufholen. Zuschauerbindung und Absprungstellen liefert die API nicht.\nVerbesserungen für die nächste Folge: Marble #4 mit neuer Strecke (z. B. Ausscheidungsrennen oder Trichter), wieder höchstens 15 s, Farbwahl in Sekunde 0, ein konkreterer Kommentar-Auslöser („Schreib deine Farbe, BEVOR sie startet“) und eine Überraschung kurz vor dem Ziel. SAGA (falls weiter getestet): höchstens 20 s, das stärkste Bild (die Flügel) in Sekunde 0, Teil 2 als Cliffhanger. Partikel-Melodie: Die Melodie muss in Sekunde 1 erkennbar sein, höchstens 20 s.\nTechnik: Die TikTok-Zuordnung war fehlerhaft – alle drei Videos gingen gleichzeitig über Buffer raus und wurden alle Marble zugeordnet. Seit 06.12. wird über TIKTOK-DETAIL (Beschreibung + Dauer) eindeutig zugeordnet.",
    "interim_leader": "marble-race"
+  },
+  {
+   "day": 2,
+   "date": "2026-12-07",
+   "publish_local": "geplant 16:00 / 16:05 / 16:10 (ad-publish, Lukas 06.12. 15:12: „um 3 Uhr alle rendern und zu den Uhrzeiten hochladen“)",
+   "basis_winner": "marble-race (vorläufig: Spitzenreiter von Tag 1 nach ~12 h, 24-h-Entscheidung folgt 16:17)",
+   "videos": [
+    {
+     "format": "marble-race",
+     "episode": "Marble Race #4 – The Trapdoor",
+     "case": "engine/marbles/races/race_004.json",
+     "render_run": 47738138854,
+     "video_id": null,
+     "metrics_24h": {},
+     "planned_local": "16:00"
+    },
+    {
+     "format": "impossible-objects",
+     "episode": "Impossible 001 – Penrose-Dreieck + Spiegel-Zylinder",
+     "case": "engine/illusion/cases/impossible_001.json",
+     "render_run": 47738149723,
+     "video_id": null,
+     "metrics_24h": {},
+     "planned_local": "16:05"
+    },
+    {
+     "format": "valley-timelapse",
+     "episode": "One Valley 001 – Jahr 1000 bis 3000",
+     "case": "engine/valley/cases/valley_001.json",
+     "render_run": 47736806898,
+     "video_id": null,
+     "metrics_24h": {},
+     "planned_local": "16:10"
+    }
+   ],
+   "winner": null,
+   "analysis": ""
   }
  ],
  "bonus": [

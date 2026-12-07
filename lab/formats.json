@@ -33,12 +33,13 @@
    "engine": "engine/marbles",
    "status": "aktiv",
    "description": "Realistisches Glasmurmel-Rennen, 'Pick your color', Live-Rangliste.",
-   "tested": "2026-12-05 (#2), 2026-12-06 (#3, Lab-Tag 1)",
-   "result": "#2: 2.934 Aufrufe nach 20,5 h (YT 1.110 / TT 256 / IG 1.568) · #3 (Lab-Tag 1): 1.777 nach 1,2 h (YT 857 / TT 246 / IG 674), vorläufig vorn",
+   "tested": "2026-12-05 (#2), 2026-12-06 (#3, Lab-Tag 1), 2026-12-07 (#4 „Trapdoor“, Lab-Tag 2)",
+   "result": "#2: 2.934 Aufrufe nach 20,5 h (YT 1.110 / TT 256 / IG 1.568) · #3 (Lab-Tag 1): 3.052 nach ~12 h (YT 1.326 / TT 278 / IG 1.448), vorläufig vorn (24-h-Entscheidung 07.12. 16:17)",
    "learnings": [
     "15 s und ein Mitmach-Hook („Pick your color“) in Sekunde 0 bringen die größte Reichweite auf allen drei Plattformen – zweimal hintereinander",
     "die Reichweite kommt von YouTube und Instagram, TikTok bleibt bei ~250 je Folge",
-    "niedrige Like-Rate (1,4 %), fast keine Kommentare – der Kommentar-Auslöser muss konkreter werden (Farbe VOR dem Start kommentieren)"
+    "niedrige Like-Rate (1,4 %), fast keine Kommentare – der Kommentar-Auslöser muss konkreter werden (Farbe VOR dem Start kommentieren)",
+    "Folge 4: neue Bahn mit Falltür-Abkürzung kurz vor dem Ziel (Überraschung), Kommentar-Auslöser „Comment it before the gate opens“ – Wirkung wird an Tag 2 gemessen"
    ]
   },
   {
@@ -120,6 +121,26 @@
    "learnings": [
     "Instagram lehnt Videos mit sehr hoher Bitrate / 96-kHz-Audio ab (Fehler 2207053) – maxrate 16M + 48 kHz"
    ]
+  },
+  {
+   "id": "impossible-objects",
+   "name": "IMPOSSIBLE – 3D-Illusionen mit Auflösung",
+   "engine": "engine/illusion",
+   "status": "aktiv",
+   "description": "Echte 3D-Objekte, die aus genau einem Blickwinkel unmöglich aussehen (Penrose-Dreieck, Spiegel-Zylinder Quadrat↔Kreis nach Sugihara); Kamerafahrt löst auf. Pastell-Isometrie, weibliche Stimme, 16 s, 2 Illusionen je Folge, Frage „1 or 2?“.",
+   "tested": "2026-12-07 (Lab-Tag 2)",
+   "result": "",
+   "learnings": []
+  },
+  {
+   "id": "valley-timelapse",
+   "name": "ONE VALLEY – 2000 Jahre im Zeitraffer",
+   "engine": "engine/valley",
+   "status": "aktiv",
+   "description": "Schwebendes Miniatur-Diorama eines Flusstals vom Jahr 1000 bis 3000: Siedler, Burg, Industrie, leuchtende Stadt, Stromausfall, Natur holt es zurück. Jahreszähler, Orchester, 21 s, Frage „Which year would you live in?“.",
+   "tested": "2026-12-07 (Lab-Tag 2)",
+   "result": "",
+   "learnings": []
   }
  ]
 }

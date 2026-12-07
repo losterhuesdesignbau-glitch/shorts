@@ -322,11 +322,57 @@ def main(case_path, png_root, out):
     vf = (f"scale={W}:{H}:flags=lanczos,eq=saturation=1.12:contrast=1.04,unsharp=5:5:0.35,vignette=PI/5,"
           f"subtitles={work / 's.ass'}:fontsdir={A.FONT_DIR}")
     Path(out).parent.mkdir(parents=True, exist_ok=True)
+    final = Path(out)
+    if case.get('cold_open'): out = work / 'body.mp4'
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-framerate', str(FPS), '-start_number', '1', '-i', str(seq / '%04d.png'),
                     '-i', str(work / 'a.wav'), '-vf', vf, '-af', 'loudnorm=I=-14:TP=-1.5:LRA=11', '-t', f'{total:.3f}', '-r', str(FPS),
                     '-c:v', 'libx264', '-preset', 'medium', '-crf', '18', '-maxrate', '16M', '-bufsize', '32M', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '192k', '-ar', '48000',
                     '-movflags', '+faststart', str(out)], check=True)
+    if case.get('cold_open'):
+        intro, t_in = cold_open(case, clk, seq, work)
+        subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', str(intro), '-i', str(out), '-filter_complex',
+                        '[0:v]setsar=1[v0];[1:v]setsar=1[v1];[v0][0:a][v1][1:a]concat=n=2:v=1:a=1[v][a0];[a0]loudnorm=I=-14:TP=-1.5:LRA=11[a]', '-map', '[v]', '-map', '[a]',
+                        '-r', str(FPS), '-c:v', 'libx264', '-preset', 'medium', '-crf', '18', '-maxrate', '16M', '-bufsize', '32M',
+                        '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '192k', '-ar', '48000', '-movflags', '+faststart', str(final)], check=True)
+        total += t_in; out = final
     print(f'Fertig: {out} ({total:.1f} s)')
+
+
+def cold_open(case, clk, seq, work):
+    """Hook: zuerst die leuchtende Stadt (stärkstes Bild) mit „THIS WAS ONCE A FOREST“, dann schneller Rücklauf zum Jahr 1000."""
+    co = case['cold_open']; f_hold, n_hold = co['hold']; r0, r1, n_rw = co['rewind']
+    d = work / 'intro'; d.mkdir(exist_ok=True)
+    frames = [f_hold] * n_hold + [int(round(r0 + (r1 - r0) * k / (n_rw - 1))) for k in range(n_rw)]
+    for k, f in enumerate(frames, 1): (d / f'{k:04d}.png').symlink_to((seq / f'{f:04d}.png').resolve())
+    n = len(frames); t_in = n / FPS; t_rw = n_hold / FPS
+    # Ton: tiefer Schlag + Stadtbrummen, dann Band-Rücklauf (steigendes Sirren) und Klick
+    rng = np.random.default_rng(11); m = int(t_in * SR) + 1; y = np.zeros(m); t = np.arange(m) / SR
+    put(y, np.sin(2 * np.pi * (42 + 70 * np.exp(-t * 10)) * t) * np.exp(-t * 2.5), 0.0, 1.0)
+    put(y, lp(rng.standard_normal(int(t_rw * SR)), 220) * np.linspace(1, 0.3, int(t_rw * SR)) * 2.0, 0.0, 0.5)
+    L = m - int(t_rw * SR); tt = np.arange(L) / SR; fr = 300 + 2600 * (tt / max(tt[-1], 1e-3)) ** 1.5
+    saw = 2 * ((np.cumsum(fr) / SR) % 1) - 1
+    put(y, bp(saw, 200, 6000) * np.minimum(1, tt / 0.05) * 0.6 + bp(rng.standard_normal(L), 1500, 8000) * 0.25, t_rw, 1.0)
+    put(y, np.sin(2 * np.pi * 1800 * t[:1500]) * np.exp(-t[:1500] * 200), t_in - 0.03, 0.6)
+    st = np.stack([y, y], 1); st /= np.abs(st).max() + 1e-9; st *= 0.89
+    with wave.open(str(work / 'intro.wav'), 'wb') as w:
+        w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes((st * 32767).astype(np.int16).tobytes())
+    # Texte: Jahreszähler wie im Hauptteil (zählt beim Rücklauf herunter) + Hook-Satz
+    hdr = Path(work / 's.ass').read_text(encoding='utf-8').split('[Events]')[0] + '[Events]\nFormat: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text\n'
+    T = A.ass_time; e = []
+    e.append(f'Dialogue: 2,{T(0)},{T(t_in)},Lab,,0,0,0,,{{\\pos({W // 2},232)}}YEAR')
+    for k, f in enumerate(frames):
+        e.append(f'Dialogue: 3,{T(k / FPS)},{T((k + 1) / FPS)},Year,,0,0,0,,{{\\pos({W // 2},360)}}{int(round(clk.year(f)))}')
+    a, b = co['text']
+    e.append(f'Dialogue: 5,{T(0)},{T(t_rw)},Hook,,0,0,0,,{{\\pos({W // 2},1560)\\fscx118\\fscy118\\t(0,160,\\fscx100\\fscy100)}}{a}')
+    e.append(f'Dialogue: 5,{T(0)},{T(t_rw)},Hook,,0,0,0,,{{\\pos({W // 2},1668)\\1c{GOLD}\\fscx125\\fscy125\\t(0,180,\\fscx100\\fscy100)}}{b}')
+    (work / 'intro.ass').write_text(hdr + '\n'.join(e) + '\n', encoding='utf-8')
+    vf = (f"scale={W}:{H}:flags=lanczos,zoompan=z='min(zoom+0.0016,1.08)':d=1:x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':s={W}x{H}:fps={FPS},"
+          f"eq=saturation=1.12:contrast=1.04,unsharp=5:5:0.35,vignette=PI/5,subtitles={work / 'intro.ass'}:fontsdir={A.FONT_DIR}")
+    out = work / 'intro.mp4'
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-framerate', str(FPS), '-start_number', '1', '-i', str(d / '%04d.png'), '-i', str(work / 'intro.wav'),
+                    '-vf', vf, '-t', f'{t_in:.3f}', '-r', str(FPS), '-c:v', 'libx264', '-preset', 'medium', '-crf', '16', '-pix_fmt', 'yuv420p',
+                    '-c:a', 'aac', '-b:a', '192k', '-ar', '48000', str(out)], check=True)
+    return out, t_in
 
 
 if __name__ == '__main__':
