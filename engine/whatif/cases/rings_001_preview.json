@@ -1,0 +1,489 @@
+{
+ "case_id": "whatif_rings_001",
+ "case_no": "IMPOSSIBLE SKIES 001",
+ "language": "en",
+ "voice": "kokoro:bm_george",
+ "speed": 0.92,
+ "gap": 0.45,
+ "tail": 2.2,
+ "meta": {
+  "title": "What if Earth had rings like Saturn? 🪐",
+  "description": "A physically accurate look at what our sky would look like if Earth had Saturn's rings. Would you want to live under them? 👇",
+  "hashtags": [
+   "whatif",
+   "space",
+   "saturn",
+   "earth",
+   "astronomy",
+   "shorts"
+  ],
+  "language": "en",
+  "question": "Would you want to live under them?"
+ },
+ "shots": [
+  {
+   "shot": "s1",
+   "say": "What if Earth had *rings*... like *Saturn?*",
+   "lat": 22,
+   "ground": "dunes",
+   "seed": 3,
+   "world": {
+    "hdri": "kloofendal_48d_partly_cloudy_puresky",
+    "sun_az": -150,
+    "strength": 1.0
+   },
+   "cam": {
+    "pos": [
+     0,
+     0,
+     1.7
+    ],
+    "look": [
+     9,
+     -40,
+     6
+    ],
+    "pos2": [
+     0,
+     0.6,
+     1.8
+    ],
+    "look2": [
+     9,
+     -40,
+     21
+    ],
+    "lens": 16
+   },
+   "dur": 3.889,
+   "words": [
+    [
+     "What",
+     0.2
+    ],
+    [
+     "if",
+     0.375
+    ],
+    [
+     "Earth",
+     0.625
+    ],
+    [
+     "had",
+     1.0
+    ],
+    [
+     "rings...",
+     1.225
+    ],
+    [
+     "like",
+     2.353
+    ],
+    [
+     "Saturn?",
+     2.728
+    ]
+   ]
+  },
+  {
+   "shot": "s2",
+   "say": "At the *equator,* they'd be a razor-thin line... splitting the sky in two.",
+   "lat": 1.2,
+   "ground": "sea",
+   "world": {
+    "hdri": "kiara_1_dawn",
+    "sun_az": 14,
+    "strength": 1.0
+   },
+   "cam": {
+    "pos": [
+     0,
+     0,
+     2.2
+    ],
+    "look": [
+     40,
+     0,
+     12
+    ],
+    "pos2": [
+     0,
+     0,
+     2.2
+    ],
+    "look2": [
+     40,
+     0,
+     26
+    ],
+    "lens": 16
+   },
+   "dur": 6.108,
+   "words": [
+    [
+     "At",
+     0.12
+    ],
+    [
+     "the",
+     0.245
+    ],
+    [
+     "equator,",
+     0.37
+    ],
+    [
+     "they'd",
+     1.295
+    ],
+    [
+     "be",
+     1.52
+    ],
+    [
+     "a",
+     1.695
+    ],
+    [
+     "razor-thin",
+     1.82
+    ],
+    [
+     "line...",
+     2.645
+    ],
+    [
+     "splitting",
+     3.672
+    ],
+    [
+     "the",
+     4.147
+    ],
+    [
+     "sky",
+     4.322
+    ],
+    [
+     "in",
+     5.022
+    ],
+    [
+     "two.",
+     5.272
+    ]
+   ]
+  },
+  {
+   "shot": "s3",
+   "say": "Further north, a *colossal arch,* glowing at every sunset.",
+   "lat": 27,
+   "ground": "hills",
+   "seed": 4,
+   "world": {
+    "hdri": "belfast_sunset_puresky",
+    "sun_az": 175,
+    "strength": 1.0
+   },
+   "cam": {
+    "pos": [
+     0,
+     0,
+     2.0
+    ],
+    "look": [
+     -12,
+     -40,
+     13
+    ],
+    "pos2": [
+     3,
+     0,
+     2.0
+    ],
+    "look2": [
+     6,
+     -40,
+     13
+    ],
+    "lens": 14
+   },
+   "dur": 4.408,
+   "words": [
+    [
+     "Further",
+     0.12
+    ],
+    [
+     "north,",
+     0.495
+    ],
+    [
+     "a",
+     1.12
+    ],
+    [
+     "colossal",
+     1.22
+    ],
+    [
+     "arch,",
+     1.82
+    ],
+    [
+     "glowing",
+     2.47
+    ],
+    [
+     "at",
+     2.895
+    ],
+    [
+     "every",
+     3.07
+    ],
+    [
+     "sunset.",
+     3.42
+    ]
+   ]
+  },
+  {
+   "shot": "s4",
+   "say": "At night, they'd shine brighter than a full moon... and Earth's own *shadow* would take a bite out of them.",
+   "lat": 24,
+   "ground": "dunes",
+   "seed": 7,
+   "world": {
+    "night": true,
+    "sun_az": 160,
+    "sun_el": -22,
+    "sun": 4.0,
+    "mw_tilt": 30
+   },
+   "cam": {
+    "pos": [
+     0,
+     0,
+     1.7
+    ],
+    "look": [
+     30,
+     -30,
+     14
+    ],
+    "pos2": [
+     0,
+     -2,
+     1.7
+    ],
+    "look2": [
+     34,
+     -26,
+     20
+    ],
+    "lens": 14
+   },
+   "dur": 7.128,
+   "words": [
+    [
+     "At",
+     0.12
+    ],
+    [
+     "night,",
+     0.27
+    ],
+    [
+     "they'd",
+     0.745
+    ],
+    [
+     "shine",
+     1.02
+    ],
+    [
+     "brighter",
+     1.395
+    ],
+    [
+     "than",
+     1.795
+    ],
+    [
+     "a",
+     1.945
+    ],
+    [
+     "full",
+     2.07
+    ],
+    [
+     "moon...",
+     2.395
+    ],
+    [
+     "and",
+     3.372
+    ],
+    [
+     "Earth's",
+     3.572
+    ],
+    [
+     "own",
+     4.197
+    ],
+    [
+     "shadow",
+     4.597
+    ],
+    [
+     "would",
+     5.272
+    ],
+    [
+     "take",
+     5.447
+    ],
+    [
+     "a",
+     5.647
+    ],
+    [
+     "bite",
+     5.772
+    ],
+    [
+     "out",
+     6.122
+    ],
+    [
+     "of",
+     6.297
+    ],
+    [
+     "them.",
+     6.447
+    ]
+   ]
+  },
+  {
+   "shot": "s5",
+   "say": "And from space... this is what *home* would look like. Would you want to live under them?",
+   "space": {
+    "sun_az": 220,
+    "sun_el": 35,
+    "sun": 5.0,
+    "erot": [
+     15,
+     -20,
+     0
+    ],
+    "ring_op": 0.92,
+    "mw_tilt": 70
+   },
+   "cam": {
+    "pos": [
+     0.3,
+     -6.6,
+     0.8
+    ],
+    "look": [
+     0,
+     0,
+     0
+    ],
+    "pos2": [
+     0.15,
+     -5.0,
+     0.6
+    ],
+    "look2": [
+     0,
+     0,
+     0.1
+    ],
+    "lens": 30,
+    "clip_end": 1000
+   },
+   "dur": 9.261,
+   "words": [
+    [
+     "And",
+     0.12
+    ],
+    [
+     "from",
+     0.27
+    ],
+    [
+     "space...",
+     0.57
+    ],
+    [
+     "this",
+     1.752
+    ],
+    [
+     "is",
+     2.102
+    ],
+    [
+     "what",
+     2.327
+    ],
+    [
+     "home",
+     2.602
+    ],
+    [
+     "would",
+     3.227
+    ],
+    [
+     "look",
+     3.427
+    ],
+    [
+     "like.",
+     3.652
+    ],
+    [
+     "Would",
+     4.609
+    ],
+    [
+     "you",
+     4.784
+    ],
+    [
+     "want",
+     4.909
+    ],
+    [
+     "to",
+     5.134
+    ],
+    [
+     "live",
+     5.309
+    ],
+    [
+     "under",
+     5.934
+    ],
+    [
+     "them?",
+     6.234
+    ]
+   ]
+  }
+ ],
+ "preview_frames": [
+  1,
+  -1
+ ]
+}
