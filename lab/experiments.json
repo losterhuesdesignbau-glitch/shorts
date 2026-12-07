@@ -139,7 +139,7 @@
      "planned_local": "09:00",
      "published_at": "2026-12-07T08:00+00:00",
      "publish_run": 47751142150,
-     "published_note": "verschoben per vf-cancel (verschieben:ID@09:00), Stand 07:16: YouTube+Instagram für 09:00 eingereiht; TikTok vom Orchestrator abgebrochen (Takt) -> 09:00 per vf-cancel requeue. Veröffentlichung noch nicht geprüft."
+     "published_note": "veröffentlicht 07.12. 09:00 (vf-publish 47776429747 geprüft): YouTube https://youtube.com/shorts/yb7Zptm3ow8, Instagram https://www.instagram.com/reel/Dgo85dKPTBF/ (+ Story); TikTok nach Takt-Abbruch 09:01 per vf-cancel requeue nachgeschoben, über Buffer gepostet 09:02 (vf-publish 47776645920, Status sent). TikTok-Story: scope_not_authorized."
     },
     {
      "format": "valley-timelapse",
