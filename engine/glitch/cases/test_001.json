@@ -1,0 +1,15 @@
+{
+ "case_id": "brain_glitch_001", "case_no": "BRAIN GLITCH 001",
+ "meta": {
+  "title": "This picture is black & white. In 20 seconds you'll see it in color 🤯",
+  "description": "Brain Glitch · Test 01: The color that isn't there. Stare at the red dot for 20 seconds. What color was the sun? 👇",
+  "hashtags": ["opticalillusion", "illusion", "brain", "mindblown", "braintest", "shorts"],
+  "language": "en", "question": "What color was the sun?", "keywords": ["optical illusion", "brain test"],
+  "tiktok": {"caption": "This picture is black & white. In 20 seconds you'll see it in color 🤯 What color was the sun? 👇\n#opticalillusion #illusion #brain #mindblown #fyp"}
+ },
+ "glitch": {"test": "TEST 01 · THE COLOR THAT ISN'T THERE", "voice": "af_nicole", "speed": 0.95,
+  "dur": 35.0, "stare": [4.8, 24.8], "end_card": 31.6,
+  "lines": [[0.25, "This picture is black and white."], [2.4, "In twenty seconds... you'll see it in color."],
+            [5.1, "Stare at the red dot. Don't move your eyes."], [14.5, "Keep going."], [21.6, "Almost."],
+            [24.95, "Now."], [29.0, "It was never in color."]]}
+}
