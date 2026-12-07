@@ -85,21 +85,22 @@ def ring_profile_image():
     op = np.zeros(n); bright = np.zeros(n)
     def band(a, b, o, br):
         m = (r >= a) & (r < b); op[m] = o; bright[m] = br
-    band(1.110, 1.236, 0.05, 0.55)   # D
-    band(1.239, 1.527, 0.22, 0.70)   # C
-    band(1.527, 1.951, 0.92, 1.00)   # B
-    band(1.951, 2.025, 0.06, 0.60)   # Cassini
-    band(2.025, 2.267, 0.62, 0.88)   # A
+    band(1.110, 1.236, 0.03, 0.45)   # D
+    band(1.239, 1.527, 0.14, 0.62)   # C
+    band(1.527, 1.951, 0.88, 1.00)   # B
+    band(1.951, 2.025, 0.07, 0.55)   # Cassini
+    band(2.025, 2.267, 0.58, 0.85)   # A
+    m = (r >= 1.527) & (r < 1.951); op[m] *= 0.75 + 0.25 * np.sin(np.clip((r[m] - 1.527) / 0.424, 0, 1) * math.pi)   # B innen/außen etwas dünner
     m = (r > 2.212) & (r < 2.218); op[m] = 0.08   # Encke
     fine = np.zeros(n)
-    for f, a in ((900, 0.10), (420, 0.12), (160, 0.10), (60, 0.08)):
+    for f, a in ((900, 0.04), (420, 0.06), (160, 0.08), (60, 0.08), (18, 0.06)):
         ph = rng.uniform(0, 6.28); fine += a * np.sin(u * f * 6.283 + ph + 3 * np.sin(u * f * 0.7))
     fine += np.convolve(rng.standard_normal(n), np.ones(5) / 5, 'same') * 0.08
     op = np.clip(op * (1 + fine), 0, 0.97); bright = np.clip(bright * (1 + 0.6 * fine), 0, 1.2)
-    k = np.ones(7) / 7; op = np.convolve(op, k, 'same'); bright = np.convolve(bright, k, 'same')
+    k = np.hanning(15); k /= k.sum(); op = np.convolve(op, k, 'same'); bright = np.convolve(bright, k, 'same')
     op[:3] = 0; op[-3:] = 0
     warm = np.clip((r - 1.4) / 0.4, 0, 1)    # B/A leicht warm, C grau-kühl
-    col = np.stack([0.78 + 0.16 * warm, 0.78 + 0.10 * warm, 0.80 + 0.02 * warm], 1) * bright[:, None]
+    col = np.stack([0.80 + 0.14 * warm, 0.79 + 0.08 * warm, 0.78 - 0.04 * warm], 1) * bright[:, None]
     px = np.concatenate([col, op[:, None]], 1).astype(np.float32)
     img = bpy.data.images.new('ringprof', n, 1, alpha=True, float_buffer=True)
     img.pixels.foreach_set(px.ravel())
@@ -108,7 +109,7 @@ def ring_profile_image():
     return img2
 
 
-def ring_material(env=None, op_scale=0.8, cloud_mask=True):
+def ring_material(env=None, op_scale=0.8, cloud_mask=True, glow=0.0, additive=True, gain=1.0):
     m = bpy.data.materials.new('rings'); nt, nd, lk = nodes(m)
     out = n_(nd, 'ShaderNodeOutputMaterial')
     tc = n_(nd, 'ShaderNodeTexCoord'); sep = n_(nd, 'ShaderNodeSeparateXYZ'); lk.new(tc.outputs['Object'], sep.inputs[0])
@@ -133,16 +134,33 @@ def ring_material(env=None, op_scale=0.8, cloud_mask=True):
         mn = math_(nd, lk, 'MINIMUM', math_(nd, lk, 'MINIMUM', ss.outputs[0], ss.outputs[1]), ss.outputs[2])
         mx = math_(nd, lk, 'MAXIMUM', math_(nd, lk, 'MAXIMUM', ss.outputs[0], ss.outputs[1]), ss.outputs[2])
         ratio = math_(nd, lk, 'DIVIDE', mn, math_(nd, lk, 'ADD', mx, 1e-4))
-        cl = maprange(nd, lk, ratio, env.get('cl_a', 0.62), env.get('cl_b', 0.86), 0, 1)
+        cl = maprange(nd, lk, ratio, env.get('cl_a', 0.72), env.get('cl_b', 0.92), 0, 1)
         cl = math_(nd, lk, 'MULTIPLY', cl, maprange(nd, lk, mx, 0.05, 0.4, 0, 1))   # dunkle Bereiche sind keine Wolken
         opac = math_(nd, lk, 'MULTIPLY', opac, math_(nd, lk, 'SUBTRACT', 1.0, math_(nd, lk, 'MULTIPLY', cl, 0.93)))
     dif = n_(nd, 'ShaderNodeBsdfDiffuse'); lk.new(tex.outputs['Color'], dif.inputs['Color'])
     tr = n_(nd, 'ShaderNodeBsdfTranslucent'); lk.new(tex.outputs['Color'], tr.inputs['Color'])
     mixb = n_(nd, 'ShaderNodeMixShader'); mixb.inputs[0].default_value = 0.35
     lk.new(dif.outputs[0], mixb.inputs[1]); lk.new(tr.outputs[0], mixb.inputs[2])
+    if glow:
+        em = n_(nd, 'ShaderNodeEmission'); lk.new(tex.outputs['Color'], em.inputs['Color']); em.inputs['Strength'].default_value = glow
+        ad = n_(nd, 'ShaderNodeAddShader'); lk.new(mixb.outputs[0], ad.inputs[0]); lk.new(em.outputs[0], ad.inputs[1]); mixb = ad
     tp = n_(nd, 'ShaderNodeBsdfTransparent'); mix = n_(nd, 'ShaderNodeMixShader')
     lk.new(opac, mix.inputs[0]); lk.new(tp.outputs[0], mix.inputs[1]); lk.new(mixb.outputs[0], mix.inputs[2])
-    lk.new(mix.outputs[0], out.inputs['Surface'])
+    if additive:
+        # Ringe liegen HINTER der Atmosphäre: ihr Licht kommt zum Himmel dazu (wie der Mond am Tag).
+        # Schattenstrahlen sehen die echte Deckkraft → Ringschatten auf dem Boden bleiben.
+        tp2 = n_(nd, 'ShaderNodeBsdfTransparent'); hold = n_(nd, 'ShaderNodeAddShader')
+        lk.new(tp2.outputs[0], hold.inputs[0])
+        # Transparent(1) + Ringlicht·opac: Add(Transparent, Mix(Holdout-frei: 0 … Ring))
+        zero = n_(nd, 'ShaderNodeMixShader'); lk.new(math_(nd, lk, 'MULTIPLY', opac, gain), zero.inputs[0])
+        em0 = n_(nd, 'ShaderNodeEmission'); em0.inputs['Strength'].default_value = 0.0
+        lk.new(em0.outputs[0], zero.inputs[1]); lk.new(mixb.outputs[0], zero.inputs[2])
+        lk.new(zero.outputs[0], hold.inputs[1])
+        lp = n_(nd, 'ShaderNodeLightPath'); fin = n_(nd, 'ShaderNodeMixShader')
+        lk.new(lp.outputs['Is Shadow Ray'], fin.inputs[0]); lk.new(hold.outputs[0], fin.inputs[1]); lk.new(mix.outputs[0], fin.inputs[2])
+        lk.new(fin.outputs[0], out.inputs['Surface'])
+    else:
+        lk.new(mix.outputs[0], out.inputs['Surface'])
     m.blend_method = 'HASHED' if hasattr(m, 'blend_method') else None
     return m
 
@@ -159,14 +177,14 @@ def ring_mesh(seg=1024):
     return me
 
 
-def earth_rig(lat, env=None, rings=True, op_scale=0.8, shadow=True):
+def earth_rig(lat, env=None, rings=True, op_scale=0.8, shadow=True, glow=0.0, gain=1.0):
     """Erde unter der Kamera (Breite lat, Norden = +Y). Ringe in der Äquatorebene. Erdkugel nur als Schattenwerfer."""
     C = Vector((0, 0, -R - 5.0))
     tilt = -(math.pi / 2 - math.radians(lat))
     objs = {}
     if rings:
         o = link_obj(bpy.data.objects.new('rings', ring_mesh())); o.location = C; o.rotation_euler = (tilt, 0, 0)
-        o.data.materials.append(ring_material(env, op_scale)); objs['rings'] = o
+        o.data.materials.append(ring_material(env, op_scale, glow=glow, gain=gain)); objs['rings'] = o
     if shadow:
         bpy.ops.mesh.primitive_uv_sphere_add(segments=256, ring_count=128, radius=R, location=C)
         e = bpy.context.object; e.name = 'earth_shadow'
@@ -217,7 +235,7 @@ def world_hdri(name, sun_az_deg=None, strength=1.0, rot_deg=0.0):
     return {'img': img, 'rot': rot}
 
 
-def world_night(strength=1.0, seed=3, mw_tilt=35.0, space=False):
+def world_night(strength=1.0, seed=3, mw_tilt=35.0, space=False, mw_ab=None, mw_gain=0.05, star_rot=(0, 0, 0), star_gain=1.0):
     """Prozeduraler Nachthimmel: scharfe Sterne (Voronoi auf Richtung), Milchstraße, Airglow am Horizont."""
     w = bpy.data.worlds.new('night'); bpy.context.scene.world = w; nt, nd, lk = nodes(w)
     out = n_(nd, 'ShaderNodeOutputWorld'); bg = n_(nd, 'ShaderNodeBackground'); bg.inputs['Strength'].default_value = strength
@@ -235,7 +253,7 @@ def world_night(strength=1.0, seed=3, mw_tilt=35.0, space=False):
         ramp.color_ramp.elements[0].color = (0.0004, 0.0005, 0.0008, 1); ramp.color_ramp.elements[1].color = (0.0004, 0.0005, 0.0008, 1)
     col_total = ramp.outputs[0]
     # Sterne: drei Schichten Voronoi (F1 sehr klein → Punkt), Helligkeit zufällig
-    for sc, thr, gain in ((180.0, 0.020, 6.0), (420.0, 0.016, 2.2), (900.0, 0.013, 0.9)):
+    for sc, thr, gain in ((140.0, 0.030, 9.0), (380.0, 0.022, 3.0), (900.0, 0.016, 1.2)):
         vo = n_(nd, 'ShaderNodeTexVoronoi'); vo.voronoi_dimensions = '3D'; vo.inputs['Scale'].default_value = sc
         vo.inputs['Randomness'].default_value = 1.0; lk.new(d, vo.inputs['Vector'])
         pt = maprange(nd, lk, vo.outputs['Distance'], thr, 0.0, 0, 1)
@@ -249,20 +267,45 @@ def world_night(strength=1.0, seed=3, mw_tilt=35.0, space=False):
         bb = n_(nd, 'ShaderNodeCombineColor'); [lk.new(b, bb.inputs[i]) for i in range(3)]
         lk.new(bb.outputs[0], sc_.inputs['B'])
         col_total = add_col(col_total, sc_.outputs['Result'])
+    sm = asset('starmap_2020_8k.exr')
+    if sm:   # echte Sterne + Milchstraße (NASA SVS Deep Star Maps 2020, gemeinfrei)
+        mps = n_(nd, 'ShaderNodeMapping'); mps.inputs['Rotation'].default_value = tuple(math.radians(v) for v in star_rot)
+        lk.new(d, mps.inputs['Vector']); et = n_(nd, 'ShaderNodeTexEnvironment', image=bpy.data.images.load(str(sm), check_existing=True))
+        lk.new(mps.outputs[0], et.inputs[0])
+        g = n_(nd, 'ShaderNodeMix', data_type='RGBA', blend_type='MULTIPLY'); g.inputs['Factor'].default_value = 1
+        lk.new(et.outputs[0], g.inputs['A']); g.inputs['B'].default_value = (star_gain, star_gain, star_gain, 1)
+        col_total = add_col(col_total, g.outputs['Result'])
+        mw_gain = 0.0
     # Milchstraße: Band um eine geneigte Großkreis-Ebene, mit Wolken + Staubbahnen
     mp = n_(nd, 'ShaderNodeMapping'); mp.inputs['Rotation'].default_value = (math.radians(mw_tilt), math.radians(20), math.radians(-30))
     lk.new(d, mp.inputs['Vector']); ms = n_(nd, 'ShaderNodeSeparateXYZ'); lk.new(mp.outputs[0], ms.inputs[0])
-    az = math_(nd, lk, 'ABSOLUTE', ms.outputs[2])
-    bandm = maprange(nd, lk, az, 0.28, 0.0, 0, 1)
-    nz = n_(nd, 'ShaderNodeTexNoise'); nz.inputs['Scale'].default_value = 6.0; nz.inputs['Detail'].default_value = 12; nz.inputs['Roughness'].default_value = 0.62
-    lk.new(mp.outputs[0], nz.inputs['Vector'])
-    cloud = maprange(nd, lk, nz.outputs['Fac'], 0.35, 0.75, 0, 1)
-    dust = n_(nd, 'ShaderNodeTexNoise'); dust.inputs['Scale'].default_value = 14.0; dust.inputs['Detail'].default_value = 10
-    lk.new(mp.outputs[0], dust.inputs['Vector']); lane = maprange(nd, lk, dust.outputs['Fac'], 0.5, 0.62, 1, 0.25)
-    core = maprange(nd, lk, az, 0.07, 0.0, 0, 1)
-    lane = math_(nd, lk, 'ADD', math_(nd, lk, 'MULTIPLY', math_(nd, lk, 'SUBTRACT', lane, 1.0), core), 1.0)
-    mw = math_(nd, lk, 'MULTIPLY', math_(nd, lk, 'MULTIPLY', bandm, cloud), lane)
-    mw = math_(nd, lk, 'MULTIPLY', mw, 0.045)
+    if mw_ab:   # Band durch zwei Richtungen a, b (Großkreis) – Normale = a × b
+        nrm = Vector(mw_ab[0]).normalized().cross(Vector(mw_ab[1]).normalized()).normalized()
+        dt = n_(nd, 'ShaderNodeVectorMath', operation='DOT_PRODUCT'); lk.new(d, dt.inputs[0]); dt.inputs[1].default_value = nrm
+        az = math_(nd, lk, 'ABSOLUTE', dt.outputs['Value'])
+    else:
+        az = math_(nd, lk, 'ABSOLUTE', ms.outputs[2])
+    def band(width, pw):
+        return math_(nd, lk, 'POWER', maprange(nd, lk, az, width, 0.0, 0, 1, 'LINEAR'), pw)
+    def noise_(scale, detail, rough, vec, lac=2.0):
+        t = n_(nd, 'ShaderNodeTexNoise'); t.inputs['Scale'].default_value = scale; t.inputs['Detail'].default_value = detail
+        t.inputs['Roughness'].default_value = rough; t.inputs['Lacunarity'].default_value = lac; lk.new(vec, t.inputs['Vector']); return t
+    warp = noise_(3.0, 4, 0.5, mp.outputs[0])
+    wv = n_(nd, 'ShaderNodeMix', data_type='VECTOR'); wv.inputs['Factor'].default_value = 0.35
+    lk.new(mp.outputs[0], wv.inputs['A']); lk.new(warp.outputs['Color'], wv.inputs['B']); wvec = wv.outputs['Result']
+    glow = math_(nd, lk, 'MULTIPLY', band(0.26, 1.6), 0.35)
+    cl = noise_(9.0, 15, 0.72, wvec, 2.2)
+    clouds = math_(nd, lk, 'MULTIPLY', math_(nd, lk, 'POWER', maprange(nd, lk, cl.outputs['Fac'], 0.38, 0.78, 0, 1, 'LINEAR'), 1.8), band(0.20, 1.3))
+    grain = maprange(nd, lk, noise_(90.0, 6, 0.6, d).outputs['Fac'], 0.35, 0.7, 0.55, 1.45, 'LINEAR')
+    rid = noise_(6.0, 10, 0.62, wvec, 2.4)
+    rr = math_(nd, lk, 'SUBTRACT', 1.0, math_(nd, lk, 'ABSOLUTE', math_(nd, lk, 'SUBTRACT', math_(nd, lk, 'MULTIPLY', rid.outputs['Fac'], 2.0), 1.0)))
+    lane = math_(nd, lk, 'SUBTRACT', 1.0, math_(nd, lk, 'MULTIPLY', maprange(nd, lk, rr, 0.86, 0.98, 0, 0.9), band(0.10, 1.0)))
+    mw = math_(nd, lk, 'MULTIPLY', math_(nd, lk, 'MULTIPLY', math_(nd, lk, 'ADD', glow, clouds), grain), lane)
+    # dichte, winzige Sterne im Band
+    vo = n_(nd, 'ShaderNodeTexVoronoi'); vo.inputs['Scale'].default_value = 2400.0; lk.new(d, vo.inputs['Vector'])
+    ds = math_(nd, lk, 'MULTIPLY', maprange(nd, lk, vo.outputs['Distance'], 0.013, 0.0, 0, 1), band(0.22, 1.2))
+    mw = math_(nd, lk, 'ADD', mw, math_(nd, lk, 'MULTIPLY', ds, 0.8))
+    mw = math_(nd, lk, 'MULTIPLY', mw, mw_gain)
     mwc = n_(nd, 'ShaderNodeMix', data_type='RGBA', blend_type='MULTIPLY'); mwc.inputs['Factor'].default_value = 1
     mwc.inputs['A'].default_value = (0.95, 0.88, 0.80, 1)
     cc = n_(nd, 'ShaderNodeCombineColor'); [lk.new(mw, cc.inputs[i]) for i in range(3)]; lk.new(cc.outputs[0], mwc.inputs['B'])
@@ -455,7 +498,7 @@ def rocks(n=7, seed=5, area=((-30, 30), (-60, -8)), size=(0.6, 3.0)):
 def space_scene(shot, n):
     """Erde mit Ringen aus dem All: Tagkarte, Wolken, Nachtlichter, Atmosphären-Saum, Ringschatten auf der Erde."""
     sp = shot['space']
-    world_night(strength=0.5, mw_tilt=sp.get('mw_tilt', 60), space=True)
+    world_night(strength=0.5, mw_tilt=sp.get('mw_tilt', 60), space=True, star_rot=sp.get('star_rot', (0, 0, 0)), star_gain=sp.get('star_gain', 0.6))
     E = 1.0   # Erdradius = 1 BU
     sun_lamp(sp.get('sun_az', 30), sp.get('sun_el', 10), strength=sp.get('sun', 5.0))
     # Erde
@@ -505,7 +548,7 @@ def space_scene(shot, n):
     lk.new(dens, vs.inputs['Density']); lk.new(vs.outputs[0], out.inputs['Volume']); at.data.materials.append(am)
     # Ringe (Äquatorebene der Erde)
     o = link_obj(bpy.data.objects.new('rings', ring_mesh(1024))); o.scale = (1 / R,) * 3
-    o.rotation_euler = earth.rotation_euler; o.data.materials.append(ring_material(None, sp.get('ring_op', 0.9)))
+    o.rotation_euler = earth.rotation_euler; o.data.materials.append(ring_material(None, sp.get('ring_op', 0.9), additive=False))
     # Ring-Material im All: kein Horizont-Dunst → Dunst-Knoten neutralisieren
     for nd_ in o.data.materials[0].node_tree.nodes:
         if nd_.bl_idname == 'ShaderNodeMapRange' and abs(nd_.inputs['From Max'].default_value - 0.22) < 1e-6:
@@ -538,12 +581,12 @@ def build(case, shot):
     else:
         wd = shot.get('world', {})
         if wd.get('night'):
-            env = None; world_night(wd.get('strength', 1.0), mw_tilt=wd.get('mw_tilt', 35))
+            env = None; world_night(wd.get('strength', 1.0), mw_tilt=wd.get('mw_tilt', 35), mw_ab=wd.get('mw_ab'), star_rot=wd.get('star_rot', (0, 0, 0)), star_gain=wd.get('star_gain', 1.0))
             sun_lamp(wd.get('sun_az', 90), wd.get('sun_el', -20), strength=wd.get('sun', 4.0))
         else:
             env = world_hdri(wd['hdri'], wd.get('sun_az'), wd.get('strength', 1.0), wd.get('rot', 0))
             if env: env.update({k: wd[k] for k in ('cl_a', 'cl_b') if k in wd})
-        earth_rig(shot.get('lat', 45), env, rings=shot.get('rings', True), op_scale=shot.get('ring_op', 0.8))
+        earth_rig(shot.get('lat', 45), env, rings=shot.get('rings', True), op_scale=shot.get('ring_op', 0.8), glow=shot.get('ring_glow', 0.0), gain=shot.get('ring_gain', 1.0))
         g = shot.get('ground', 'dunes')
         if g == 'sea': ocean(time_frames=(1, n))
         else:
@@ -555,6 +598,9 @@ def build(case, shot):
 
 def render_setup(pct, spp, shot):
     sc = bpy.context.scene; r = sc.render
+    if os.environ.get('WI_BORDER'):   # x0,y0,x1,y1 (0..1) – Ausschnitt zum Prüfen
+        b = [float(v) for v in os.environ['WI_BORDER'].split(',')]
+        r.use_border = True; r.use_crop_to_border = True; r.border_min_x, r.border_min_y, r.border_max_x, r.border_max_y = b
     r.engine = 'CYCLES'; r.resolution_x, r.resolution_y = 1080, 1920; r.resolution_percentage = pct
     cy = sc.cycles; cy.samples = spp; cy.use_denoising = True; cy.denoiser = 'OPENIMAGEDENOISE'; cy.device = 'CPU'
     cy.use_adaptive_sampling = True; cy.adaptive_threshold = 0.02
@@ -581,6 +627,15 @@ def main():
     a = ap.parse_args()
     case = json.loads(Path(a.case).read_text(encoding='utf-8'))
     shot = next(s for s in case['shots'] if s['shot'] == a.shot)
+    if shot.get('hdri_sheet'):   # Übersicht aller HDRIs (Panoramen, tonemapped) zum Aussuchen
+        out = Path(a.out) / a.shot; out.mkdir(parents=True, exist_ok=True)
+        for p in sorted(ASSETS.glob('hdri_*_4k.hdr')) + sorted(ASSETS.glob('*.exr')):
+            img = bpy.data.images.load(str(p)); img.scale(1024, 512)
+            px = np.empty(1024 * 512 * 4, np.float32); img.pixels.foreach_get(px); px = px.reshape(-1, 4)
+            m = np.percentile(px[:, :3], 99.0) + 1e-6; v = px[:, :3] / m; v = (v / (1 + v)) ** (1 / 2.2) * 1.6
+            o = bpy.data.images.new(p.stem, 1024, 512); o.pixels.foreach_set(np.concatenate([np.clip(v, 0, 1), np.ones((len(v), 1))], 1).astype(np.float32).ravel())
+            o.filepath_raw = str(out / (p.stem + '.png')); o.file_format = 'PNG'; o.save(); print('sheet', p.stem)
+        return
     if a.frames:
         n = build(case, shot); render_setup(a.pct, a.spp, shot); sc = bpy.context.scene
         out = Path(a.out) / a.shot; out.mkdir(parents=True, exist_ok=True)

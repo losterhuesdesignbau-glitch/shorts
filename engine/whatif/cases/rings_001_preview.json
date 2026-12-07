@@ -93,8 +93,8 @@
    "lat": 1.2,
    "ground": "sea",
    "world": {
-    "hdri": "kiara_1_dawn",
-    "sun_az": 14,
+    "hdri": "belfast_sunset_puresky",
+    "sun_az": 8,
     "strength": 1.0
    },
    "cam": {
@@ -261,7 +261,19 @@
     "sun_az": 160,
     "sun_el": -22,
     "sun": 4.0,
-    "mw_tilt": 30
+    "mw_tilt": -55,
+    "mw_ab": [
+     [
+      -10,
+      -30,
+      4
+     ],
+     [
+      30,
+      -20,
+      40
+     ]
+    ]
    },
    "cam": {
     "pos": [
@@ -270,9 +282,9 @@
      1.7
     ],
     "look": [
-     30,
-     -30,
-     14
+     22,
+     -34,
+     20
     ],
     "pos2": [
      0,
@@ -280,9 +292,9 @@
      1.7
     ],
     "look2": [
-     34,
-     -26,
-     20
+     24,
+     -30,
+     26
     ],
     "lens": 14
    },
@@ -368,21 +380,23 @@
      "them.",
      6.447
     ]
-   ]
+   ],
+   "exposure": 1.6,
+   "ring_glow": 0.004
   },
   {
    "shot": "s5",
    "say": "And from space... this is what *home* would look like. Would you want to live under them?",
    "space": {
-    "sun_az": 220,
-    "sun_el": 35,
+    "sun_az": 160,
+    "sun_el": 20,
     "sun": 5.0,
     "erot": [
      15,
      -20,
      0
     ],
-    "ring_op": 0.92,
+    "ring_op": 0.8,
     "mw_tilt": 70
    },
    "cam": {
@@ -480,6 +494,22 @@
      6.234
     ]
    ]
+  },
+  {
+   "shot": "hx",
+   "hdri_sheet": true,
+   "cam": {
+    "pos": [
+     0,
+     0,
+     1
+    ],
+    "look": [
+     0,
+     1,
+     1
+    ]
+   }
   }
  ],
  "preview_frames": [

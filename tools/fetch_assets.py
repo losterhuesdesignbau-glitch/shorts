@@ -23,6 +23,9 @@ print('HDRIs:', picked)
 for k in picked:
     f = json.loads(get(f'https://api.polyhaven.com/files/{k}'))
     save(f['hdri']['4k']['hdr']['url'], f'hdri_{k}_4k.hdr')
+for k in ('kloofendal_48d_partly_cloudy_puresky', 'kiara_1_dawn', 'belfast_sunset_puresky', 'the_sky_is_on_fire', 'spruit_sunrise'):
+    f = json.loads(get(f'https://api.polyhaven.com/files/{k}'))   # sichtbarer Himmel → 8k (scharf bei Weitwinkel)
+    save(f['hdri']['8k']['hdr']['url'], f'hdri_{k}_8k.hdr')
 (OUT / 'hdri_index.json').write_text(json.dumps({k: hdris[k].get('categories') for k in picked}, indent=1))
 tex = json.loads(get('https://api.polyhaven.com/assets?t=textures'))
 want_tex = [k for k in tex if any(s in k for s in ('aerial_beach', 'aerial_rocks', 'rocky_terrain', 'sand', 'coast_sand', 'brown_mud', 'forrest_ground', 'aerial_grass'))][:8]
@@ -38,6 +41,7 @@ NASA = {   # Solar System Scope (CC BY 4.0, nach NASA-Daten) + NASA SVS Mond (ge
  'earth_clouds_8k.jpg': 'https://www.solarsystemscope.com/textures/download/8k_earth_clouds.jpg',
  'earth_night_8k.jpg': 'https://www.solarsystemscope.com/textures/download/8k_earth_nightmap.jpg',
  'saturn_ring_alpha.png': 'https://www.solarsystemscope.com/textures/download/8k_saturn_ring_alpha.png',
+ 'starmap_2020_8k.exr': 'https://svs.gsfc.nasa.gov/vis/a000000/a004800/a004851/starmap_2020_8k.exr',   # NASA Deep Star Maps 2020
  'moon_color_4k.tif': 'https://svs.gsfc.nasa.gov/vis/a000000/a004700/a004720/lroc_color_poles_4k.tif',
 }
 for n, u in NASA.items(): save(u, n)
