@@ -45,8 +45,18 @@ def events(d, rank):
             if lead is not None: ev.append(('lead', f, names[L]))
             lead, last = L, f
     ci_name = dict(zip(d['colors'], names))
+    if d.get('layout') == 'trapdoor':   # Falltür-Abkürzung: wer aus den Top 4 hindurchfällt, bekommt eine Ansage
+        seen = {}
+        for f, row in enumerate(d['frames'], 1):
+            for i, p in enumerate(row):
+                if i not in seen and -0.12 < p[0] < 0.2 and -7.85 < p[2] < -7.56: seen[i] = f
+        traps = [(f, i) for i, f in seen.items() if f < win_f and i in rank[f - 1][:4]]
+        for f, i in sorted(traps)[:2]:
+            ev = [e for e in ev if not (e[0] == 'lead' and f - 5 <= e[1] <= f + 40)]
+            ev.append(('trap', f, names[i]))
+        d['_trap_names'] = [names[i] for i in seen]
     for k, (fr, ci) in enumerate(fin[:3]): ev.append(('finish', fr, ci_name[int(ci)], k + 1))
-    return ev
+    return sorted(ev, key=lambda e: e[1])
 
 
 # ---------------------------------------------------------------- Ton
@@ -147,6 +157,7 @@ Style: Big,Inter Display Black,300,&H00FFFFFF,&H00FFFFFF,&H00000000,&H96000000,0
 Style: Rank,Inter Display Black,66,&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,0,0,0,0,100,100,1,0,1,6,2,7,50,0,190,1
 Style: Call,Inter Display Black,84,&H00FFFFFF,&H00FFFFFF,&H00000000,&H96000000,0,0,0,0,100,100,0,0,1,7,3,8,40,40,520,1
 Style: Win,Inter Display Black,150,&H00FFFFFF,&H00FFFFFF,&H00000000,&H96000000,0,0,0,0,100,100,0,0,1,11,5,5,0,0,0,1
+Style: Sub,Inter Display Black,58,&H0026C4FF,&H00FFFFFF,&H00000000,&H96000000,0,0,0,0,100,100,0,0,1,6,3,8,40,40,500,1
 Style: End,Inter Display Black,96,&H00FFFFFF,&H00FFFFFF,&H00000000,&H96000000,0,0,0,0,100,100,0,0,1,8,4,5,0,0,0,1
 
 [Events]
@@ -155,6 +166,8 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
     T = A.ass_time; e = []
     go = INTRO / FPS
     e.append(f'Dialogue: 4,{T(0)},{T(go)},Head,,0,0,0,,{{\\fscx120\\fscy120\\t(0,180,\\fscx100\\fscy100)}}PICK YOUR\\NCOLOR!')
+    if d.get('comment_hook'):
+        e.append(f'Dialogue: 4,{T(0.35)},{T(go)},Sub,,0,0,0,,{{\\fad(120,0)\\fscx80\\fscy80\\t(0,160,\\fscx100\\fscy100)}}{d["comment_hook"]}')
     for k, ((x, y), nm) in enumerate(zip(d['labels_intro'], names)):   # abwechselnd unter/über der Murmel
         e.append(f'Dialogue: 3,{T(0.15)},{T(go)},Lab,,0,0,0,,{{\\pos({min(W - 95, max(95, int(x * W)))},{int(y * H) + (80 if k % 2 == 0 else -80)})\\c{col[nm]}}}{nm}')
     for k, t in enumerate((go - 1.5, go - 1.0, go - 0.5)):
@@ -175,10 +188,15 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
         if kind == 'lead':
             nm = rest[0]
             e.append(f'Dialogue: 4,{T(t)},{T(t + 1.3)},Call,,0,0,0,,{{\\fscx70\\fscy70\\t(0,120,\\fscx100\\fscy100)\\fad(0,150)\\c{col[nm]}}}{nm}{{\\c&HFFFFFF&}} TAKES THE LEAD!')
+        elif kind == 'trap':
+            nm = rest[0]
+            e.append(f'Dialogue: 4,{T(t)},{T(t + 1.5)},Call,,0,0,0,,{{\\fscx70\\fscy70\\t(0,120,\\fscx100\\fscy100)\\fad(0,150)\\c{col[nm]}}}{nm}{{\\c&HFFFFFF&}} TAKES THE\\NTRAPDOOR!')
         elif kind == 'finish':
             nm, place = rest
             if place == 1:
                 e.append(f'Dialogue: 6,{T(t)},{T(total)},Win,,0,0,0,,{{\\pos({W // 2},{int(H * 0.27)})\\fscx200\\fscy200\\t(0,180,\\fscx100\\fscy100)\\c{col[nm]}}}{nm}\\N{{\\c&HFFFFFF&\\fs110}}WINS!')
+                if nm in d.get('_trap_names', []):
+                    e.append(f'Dialogue: 6,{T(t + 0.35)},{T(total)},Sub,,0,0,0,,{{\\pos({W // 2},{int(H * 0.355)})\\fad(150,0)}}VIA THE TRAPDOOR!')
             e.append(f'Dialogue: 5,{T(t)},{T(total)},Rank,,0,0,0,,{{\\pos(60,{int(H * 0.40) + (place - 1) * 70})\\fad(120,0)}}{place}  {{\\c{col[nm]}}}{nm}')
     e.append(f'Dialogue: 7,{T(total - 1.6)},{T(total)},End,,0,0,0,,{{\\pos({W // 2},{int(H * 0.66)})\\fad(150,0)}}DID YOUR\\NCOLOR WIN?')
     Path(path).write_text(hdr + '\n'.join(e) + '\n', encoding='utf-8')
@@ -191,14 +209,16 @@ def main(race_path, png_dir, out):
     go = INTRO / FPS; win_t = min(d['finish'].values()) / FPS
     work = Path(tempfile.mkdtemp(prefix='mr_'))
     # Kommentar
-    spec = 'kokoro:am_michael'; lines = [(0.1, 'Pick your color!')]
-    busy = 1.4
+    spec = 'kokoro:am_michael'; lines = [(0.1, d.get('intro_line', 'Pick your color!'))]
+    busy = 1.4 if not d.get('intro_line') else 2.3
     for kind, f, *rest in ev:
         t = f / FPS
         if kind == 'lead' and t > busy and t < win_t - 1.2 and sum(1 for x in lines if 'lead' in x[1]) < 3:
             lines.append((t, f'{rest[0].capitalize()} takes the lead!')); busy = t + 1.6
+        if kind == 'trap' and t > busy - 0.3:
+            lines.append((t, f'{rest[0].capitalize()}, trapdoor!')); busy = t + 1.1
         if kind == 'finish' and rest[1] == 1:
-            lines.append((t + 0.05, f'{rest[0].capitalize()} wins it!'))
+            lines.append((max(t + 0.05, busy), f'{rest[0].capitalize()} wins it!'))
     lines.append((total - 1.55, 'Did your color win?'))
     vo = np.zeros(int(total * SR) + SR)
     for t, txt in lines:

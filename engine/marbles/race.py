@@ -34,7 +34,83 @@ FINISH_Z = -8.62
 TOP, BOTTOM = 1.3, -9.3
 
 
+LAYOUT = 'classic'           # 'trapdoor' (ab Rennen 4): Falltür-Abkürzung kurz vor dem Ziel
+TRAP_HINGE_X = 0.25          # Falltür: Scharnier rechts (stromabwärts), freies Ende links fällt nach unten
+FEED_Z, FEED_ROT = -7.45, 10.0
+TRAP_PERIOD, TRAP_OPEN = 42, (6, 5, 13, 5)   # Zyklus: zu, öffnen, offen, schließen (Frames)
+
+
+def feed_z(x):
+    return FEED_Z - math.tan(math.radians(FEED_ROT)) * (x + 0.1)
+
+
+def trap_open(f):
+    """0 = zu, 1 = ganz offen (periodisch nach dem Start)."""
+    if f <= INTRO + 30: return 0.0
+    c0, c1, c2, c3 = TRAP_OPEN; t = (f - INTRO - 30) % TRAP_PERIOD
+    if t < c0: return 0.0
+    t -= c0
+    if t < c1: k = t / c1; return k * k * (3 - 2 * k)
+    t -= c1
+    if t < c2: return 1.0
+    t -= c2
+    if t < c3: k = 1 - t / c3; return k * k * (3 - 2 * k)
+    return 0.0
+
+
+def trap_angle(f):
+    return math.radians(FEED_ROT) - math.radians(72) * trap_open(f)
+
+
 def track(seed=0):
+    if LAYOUT == 'trapdoor': return track_trapdoor()
+    return track_classic()
+
+
+def track_trapdoor():
+    """Rennen 4+: Falltür -> Nagelfeld mit Stahl-Bumpern -> 3 Rampen mit Hügeln -> Drehkreuz -> 2. Nagelfeld -> 3 Rampen ->
+    lange Zielrampe mit FALLTÜR (öffnet periodisch: Abkürzung direkt in den Zieltrichter) -> sonst Umweg über Rücklauf-Rampe."""
+    P = []
+    H = (TOP - BOTTOM) / 2; zc = (TOP + BOTTOM) / 2
+    P.append(('board', 'back', (0, DEPTH + 0.012, zc), (BW + 0.12, 0.012, H), 0))
+    P.append(('glass', 'glass', (0, -DEPTH - 0.004, zc), (BW + 0.12, 0.004, H), 0))
+    for sx in (-1, 1): P.append(('rail', f'wall{sx}', (sx * (BW + 0.02), 0, zc), (0.02, DEPTH, H), 0))
+    for sx in (-1, 1): P.append(('flap', 'flapR' if sx > 0 else 'flapL', (sx * BW, 0, -R - 0.014), (BW / 2, DEPTH, 0.014), 0))
+    bumpers = {(2, 1), (4, 3), (6, 0), (6, 5), (8, 2), (8, 4)}
+    for row in range(10):
+        z = -0.36 - 0.17 * row; off = 0.0 if row % 2 == 0 else 0.1
+        x = -BW + 0.16 + off; k = 0
+        while x < BW - 0.15:
+            if (row, k) in bumpers: P.append(('bump', f'bump{row}_{k}', (x, 0, z), (0.042, DEPTH, 0.042), 0))
+            else: P.append(('peg', f'pega{row}_{x:.2f}', (x, 0, z), (0.017, DEPTH, 0.017), 0))
+            x += 0.2; k += 1
+    gap, ang = 0.22, 8.0
+    for k, z in enumerate((-2.42, -3.07, -3.72)):
+        left = k % 2 == 0; L = 2 * BW - gap; cx = (gap / 2) if left else (-gap / 2)
+        P.append(('ramp', f'rampa{k}', (cx, 0, z), (L / 2, DEPTH, 0.014), -ang if left else ang))
+    P.append(('spinner', 'spinner1', (-0.42, 0, -4.18), (0.27, DEPTH * 0.9, 0.016), 0))
+    for row in range(6):
+        z = -4.62 - 0.17 * row; off = 0.0 if row % 2 == 0 else 0.1
+        x = -BW + 0.16 + off
+        while x < BW - 0.15:
+            P.append(('peg', f'pegb{row}_{x:.2f}', (x, 0, z), (0.017, DEPTH, 0.017), 0)); x += 0.2
+    for k, z in enumerate((-5.72, -6.37, -7.02)):
+        left = k % 2 == 0; L = 2 * BW - gap; cx = (gap / 2) if left else (-gap / 2)
+        P.append(('ramp', f'rampb{k}', (cx, 0, z), (L / 2, DEPTH, 0.014), -ang if left else ang))
+    # lange Zielrampe (fällt nach rechts ab) aus drei Teilen: A | FALLTÜR | B
+    c = math.cos(math.radians(FEED_ROT))
+    for nm, x0, x1 in (('feedA', -0.76, -0.055), ('feedB', TRAP_HINGE_X + 0.005, 0.62)):
+        xm = (x0 + x1) / 2; P.append(('ramp', nm, (xm, 0, feed_z(xm)), ((x1 - x0) / 2 / c, DEPTH, 0.012), FEED_ROT))
+    xm = (-0.05 + TRAP_HINGE_X) / 2
+    P.append(('trap', 'trap', (xm, 0, feed_z(xm)), ((TRAP_HINGE_X + 0.05) / 2 / c, DEPTH, 0.012), FEED_ROT))
+    P.append(('ramp', 'return', (0.53, 0, -7.98), (0.24, DEPTH, 0.012), -12))   # Umweg: Rücklauf nach links
+    for sx in (-1, 1):
+        P.append(('ramp', f'funnel{sx}', (sx * 0.42, 0, FINISH_Z + 0.33), (0.4, DEPTH, 0.012), -sx * 28))
+    P.append(('ramp', 'tray', (0.0, 0, BOTTOM + 0.33), (BW + 0.01, DEPTH, 0.014), -3))
+    return P
+
+
+def track_classic(seed=0):
     """Bahn als Liste von Bauteilen: (art, name, loc, halbe Größe, Drehung um Y in Grad).
     Oben Falltür -> Nagelfeld -> 3 Zickzack-Rampen -> Drehkreuz -> 2. Nagelfeld -> 3 Rampen -> Drehkreuz -> Trichter -> Ziel."""
     P = []
@@ -88,6 +164,14 @@ def _pivot(o, loc, name):
     sx = 1 if name.endswith('R') else -1
     o.data.transform(Matrix.Translation((-sx * BW / 2, 0, 0)))
     o.location = loc
+def _trap_pivot(o, loc, hs):
+    """Falltür so verschieben, dass ihr Ursprung am Scharnier (rechtes Ende) liegt."""
+    from mathutils import Matrix
+    o.data.transform(Matrix.Translation((-hs[0], 0, 0)))
+    a = math.radians(FEED_ROT)
+    o.location = (loc[0] + hs[0] * math.cos(a), loc[1], loc[2] - hs[0] * math.sin(a))
+
+
 def _rb(o, kind, shape, fr=0.35, rest=0.4, kin=False):
     bpy.context.view_layer.objects.active = o; o.select_set(True)
     bpy.ops.rigidbody.object_add(type=kind)
@@ -104,9 +188,14 @@ def build_physics(seed):
     w.substeps_per_frame = 40; w.solver_iterations = 40; w.point_cache.frame_start = 1; w.point_cache.frame_end = 1500
     rnd = random.Random(seed)
     for kind, name, loc, hs, rot in track():
-        if kind == 'peg' or kind == 'bump':
+        if kind in ('peg', 'bump', 'hill'):
             o = S.cyl(loc, hs[0], hs[1] * 2, None, 16, rot=(math.radians(90), 0, 0)); o.name = name
-            _rb(o, 'PASSIVE', 'CYLINDER', 0.2, 0.55 if kind == 'peg' else 0.3)
+            _rb(o, 'PASSIVE', 'CYLINDER', 0.2, {'peg': 0.55, 'bump': 0.75, 'hill': 0.3}[kind])
+        elif kind == 'trap':
+            o = S.cube(loc, hs, None, name); _trap_pivot(o, loc, hs); o.rotation_euler = (0, trap_angle(1), 0)
+            _rb(o, 'PASSIVE', 'CONVEX_HULL', 0.25, 0.3, kin=True)
+            for f in range(1, 1201):
+                o.rotation_euler = (0, trap_angle(f), 0); o.keyframe_insert('rotation_euler', frame=f)
         elif kind == 'spinner':
             o = S.cube(loc, (hs[0], hs[1], hs[2]), None, name)
             o2 = S.cube(loc, (hs[2], hs[1], hs[0]), None, name + 'b')
@@ -167,7 +256,27 @@ def score(res):
     race_s = (t1 - INTRO) / FPS
     s = changes * 2 + (6 if t2 - t1 <= 8 else 3 if t2 - t1 <= 20 else 0) - (8 if not 9 <= race_s <= 18 else 0)
     if lead == order[0] and changes == 0: s -= 4
-    return s, {'changes': changes, 'gap_frames': t2 - t1, 'race_s': round(race_s, 1), 'winner': COLORS[order[0]][0]}
+    info = {'changes': changes, 'gap_frames': t2 - t1, 'race_s': round(race_s, 1), 'winner': COLORS[order[0]][0]}
+    if LAYOUT == 'trapdoor':
+        used = trap_users(res); info['trap'] = [COLORS[c][0] for c in used]
+        # Spitze, als die erste Murmel die Zielrampe erreicht (vor der Falltür)
+        f_feed = next((f for f in range(INTRO, len(fr)) if min(p[2] for p in fr[f - 1]) < -7.25), None)
+        lead_before = cols[[p[2] for p in fr[f_feed - 1]].index(min(p[2] for p in fr[f_feed - 1]))] if f_feed else None
+        info['lead_before_trap'] = COLORS[lead_before][0] if lead_before is not None else None
+        s += (5 if order[0] in used else 0) + (4 if lead_before is not None and lead_before != order[0] else 0)
+        s -= 6 if not used else 0
+        s -= 3 if len(used) > 5 else 0
+    return s, info
+
+
+def trap_users(res):
+    """Farben, die durch die Falltür gefallen sind (unterhalb der Zielrampe links vom Scharnier)."""
+    used = []
+    for f, row in enumerate(res['frames']):
+        for i, p in enumerate(row):
+            ci = res['colors'][i]
+            if ci not in used and -0.12 < p[0] < 0.2 and -7.85 < p[2] < -7.56: used.append(ci)
+    return used
 
 
 # ---------------------------------------------------------------- Kamera + Bildschirm-Positionen
@@ -224,7 +333,22 @@ def marble_mat(name, col):
     return m
 
 
+def hazard_mat():
+    """Rot-gelbe Warnstreifen für die Falltür."""
+    m = bpy.data.materials.new('hazard'); m.use_nodes = True; nt = m.node_tree; P = nt.nodes['Principled BSDF']
+    tc = nt.nodes.new('ShaderNodeTexCoord'); wv = nt.nodes.new('ShaderNodeTexWave'); wv.wave_profile = 'SAW'
+    wv.inputs['Scale'].default_value = 7.0; nt.links.new(tc.outputs['Object'], wv.inputs['Vector'])
+    ramp = nt.nodes.new('ShaderNodeValToRGB'); ramp.color_ramp.interpolation = 'CONSTANT'
+    ramp.color_ramp.elements[0].color = (0.75, 0.03, 0.02, 1); ramp.color_ramp.elements[1].position = 0.5
+    ramp.color_ramp.elements[1].color = (0.95, 0.72, 0.03, 1)
+    nt.links.new(wv.outputs['Fac'], ramp.inputs['Fac']); nt.links.new(ramp.outputs['Color'], P.inputs['Base Color'])
+    P.inputs['Roughness'].default_value = 0.35; P.inputs['Coat Weight'].default_value = 0.5
+    return m
+
+
 def build_render(data):
+    global LAYOUT
+    LAYOUT = data.get('layout', 'classic')
     S.reset(); sc = bpy.context.scene; sc.render.fps = FPS
     ply = wood_mat('walnut', (0.06, 0.035, 0.02), (0.13, 0.075, 0.04), 2.5, 0.4)
     beech = wood_mat('beech', (0.62, 0.45, 0.28), (0.74, 0.57, 0.38), 6.0, 0.35)
@@ -234,8 +358,10 @@ def build_render(data):
     red = S.mat('spinner', **{'Base Color': (0.6, 0.04, 0.02, 1), 'Roughness': 0.3, 'Coat Weight': 0.6})
     objs = {}
     for kind, name, loc, hs, rot in track():
-        if kind in ('peg', 'bump'):
-            o = S.cyl(loc, hs[0], hs[1] * 2, brass if kind == 'peg' else steel, 24, rot=(math.radians(90), 0, 0))
+        if kind in ('peg', 'bump', 'hill'):
+            o = S.cyl(loc, hs[0], hs[1] * 2, {'peg': brass, 'bump': steel, 'hill': beech}[kind], 32, rot=(math.radians(90), 0, 0))
+        elif kind == 'trap':
+            o = S.cube(loc, hs, hazard_mat(), name); _trap_pivot(o, loc, hs)
         elif kind == 'spinner':
             o = S.cube(loc, hs, red, name); o2 = S.cube(loc, (hs[2], hs[1], hs[0]), red, name + 'b')
             o2.parent = o; o2.location = (0, 0, 0)
@@ -254,6 +380,17 @@ def build_render(data):
     paint = S.mat('paint', **{'Base Color': (0.92, 0.88, 0.8, 1), 'Roughness': 0.5})
     for txt, z, size in (('START', 0.32, 0.16), ('FINISH', FINISH_Z - 0.16, 0.09)):
         S.text3d(txt, (0, DEPTH - 0.001, z), size, paint, rot=(90, 0, 0))
+    if LAYOUT == 'trapdoor':
+        xm = (-0.05 + TRAP_HINGE_X) / 2
+        S.text3d('TRAPDOOR', (xm, DEPTH - 0.001, feed_z(xm) + 0.2), 0.07, paint, rot=(90, 0, 0))
+        S.text3d('SHORTCUT', (0.05, DEPTH - 0.001, -7.95), 0.045, paint, rot=(90, 0, 0))
+        lm = bpy.data.materials.new('warn'); lm.use_nodes = True; nt = lm.node_tree
+        em = nt.nodes.new('ShaderNodeEmission'); em.inputs['Color'].default_value = (1.0, 0.08, 0.02, 1); em.inputs['Strength'].default_value = 0.0
+        nt.links.new(em.outputs['Emission'], nt.nodes['Material Output'].inputs['Surface'])
+        for k, lx in enumerate((xm - 0.24, xm + 0.24)):
+            bpy.ops.mesh.primitive_uv_sphere_add(radius=0.022, location=(lx, DEPTH - 0.005, feed_z(xm) + 0.2), segments=24, ring_count=12)
+            S.assign(bpy.context.object, lm); bpy.ops.object.shade_smooth()
+        objs['_warn'] = em
     # Raum dahinter (Werkstatt, unscharf) + Licht
     S.cube((0, 3.5, -3), (8, 0.05, 8), S.mat('room', **{'Base Color': (0.16, 0.15, 0.14, 1), 'Roughness': 0.9}))
     S.cube((0, 0, BOTTOM - 0.1), (8, 6, 0.05), S.mat('floor', **{'Base Color': (0.08, 0.075, 0.07, 1), 'Roughness': 0.7}))
@@ -280,8 +417,12 @@ def key_frame(data, balls, co, objs, f):
     cx, cy, cz = data['camera'][min(f, len(data['camera'])) - 1]
     co.location = (cx, cy, cz); co.rotation_euler = (math.radians(90), 0, 0); co.keyframe_insert('location', frame=f); co.keyframe_insert('rotation_euler', frame=f)
     co.data.dof.focus_distance = abs(cy) + 0.0; co.data.keyframe_insert('dof.focus_distance', frame=f)
-    for nm in ('spinner1', 'spinner2'):
+    for nm in [n for n in objs if n.startswith('spinner') and not n.endswith('b')]:
         sp = objs[nm]; sp.rotation_euler = (0, spinner_angle(f, nm), 0); sp.keyframe_insert('rotation_euler', frame=f)
+    if 'trap' in objs:
+        tr = objs['trap']; tr.rotation_euler = (0, trap_angle(f), 0); tr.keyframe_insert('rotation_euler', frame=f)
+        em = objs['_warn']; em.inputs['Strength'].default_value = 60.0 * trap_open(f) + (6.0 if trap_open(f) == 0 else 0)
+        em.inputs['Strength'].keyframe_insert('default_value', frame=f)
     for sx in (-1, 1):
         fl = objs['flapR' if sx > 0 else 'flapL']; fl.rotation_euler = (0, flap_angle(f, sx), 0); fl.keyframe_insert('rotation_euler', frame=f)
 
@@ -315,7 +456,10 @@ def main():
     ap.add_argument('shot'); ap.add_argument('out', nargs='?'); ap.add_argument('pct', nargs='?', type=int, default=67)
     ap.add_argument('spp', nargs='?', type=int, default=32)
     ap.add_argument('--case'); ap.add_argument('--range'); ap.add_argument('--seeds', default='1-8')
+    ap.add_argument('--layout', default='classic')
     a = ap.parse_args()
+    global LAYOUT
+    LAYOUT = a.layout
     if a.shot == 'sim':
         lo, hi = map(int, a.seeds.split('-')); best = None
         for sd in range(lo, hi + 1):
@@ -326,6 +470,7 @@ def main():
         res['frames'] = res['frames'][:n_end]
         while len(res['frames']) < n_end: res['frames'].append(res['frames'][-1])
         res['camera'] = camera_path(res); res['info'] = best[2]
+        res['layout'] = LAYOUT
         res['names'] = [COLORS[c][0] for c in res['colors']]; res['rgb'] = [COLORS[c][1] for c in res['colors']]
         res['labels_intro'] = screen_positions(res, INTRO - 10)
         res['shots'] = [{'shot': 'm01', 'anim': True, 'dur': round(len(res['frames']) / FPS, 3)}]
