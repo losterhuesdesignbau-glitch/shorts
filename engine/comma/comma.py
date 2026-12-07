@@ -547,7 +547,7 @@ def main():
         wf.setnchannels(2); wf.setsampwidth(2); wf.setframerate(SR); wf.writeframes((np.stack([mix, mix], 1) * 32767).astype(np.int16).tobytes())
     pr = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'bgra', '-s', f'{w}x{h}', '-r', str(FPS), '-i', 'pipe:0',
                            '-i', str(work / 'a.wav'), '-vf', f'scale={W}:{H}:flags=lanczos' if a.preview else 'null', '-af', 'loudnorm=I=-14:TP=-1.5:LRA=11',
-                           '-c:v', 'libx264', '-preset', 'slow', '-crf', '14', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '192k', '-shortest',
+                           '-c:v', 'libx264', '-preset', 'slow', '-crf', '14', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-ar', '48000', '-b:a', '192k', '-shortest',
                            '-movflags', '+faststart', a.out], stdin=subprocess.PIPE)
     for f in range(int(T * FPS)):
         frame(cr, f / FPS, ev, clips, bg, sc); surf.flush(); pr.stdin.write(bytes(surf.get_data()))

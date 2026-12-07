@@ -117,7 +117,7 @@ def main():
         w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes((drops_audio(sh) if sh['program'] == 'drops' else mix(dur, sh['program'])).tobytes())
     subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-framerate', str(FPS), '-pattern_type', 'glob', '-i', str(frames / '*.png'),
                     '-i', str(wav), '-vf', 'scale=1080:1920:flags=lanczos,eq=saturation=1.08', '-c:v', 'libx264', '-preset', 'slow', '-crf', '17',
-                    '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '192k', '-af', 'loudnorm=I=-16:TP=-1.5:LRA=11', '-shortest', str(out)], check=True)
+                    '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-ar', '48000', '-b:a', '192k', '-af', 'loudnorm=I=-16:TP=-1.5:LRA=11', '-shortest', str(out)], check=True)
     wav.unlink()
 
 

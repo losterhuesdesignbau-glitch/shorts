@@ -139,12 +139,12 @@ def main(cp, png_dir, out):
         w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes((st * 32767).astype(np.int16).tobytes())
     subs(work / 's.ass', case, starts, total)
     fade_t = total - case.get('knock_before_end', 1.35) - 0.05
-    vf = (f"scale={W}:{H}:flags=lanczos,eq=saturation=1.06:contrast=1.04,noise=alls=7:allf=t,vignette=PI/5,"
+    vf = (f"scale={W}:{H}:flags=lanczos,eq=saturation=1.06:contrast=1.04,noise=alls=3:allf=t,vignette=PI/5,"
           f"fade=t=out:st={fade_t:.2f}:d=0.25,subtitles={work / 's.ass'}:fontsdir={A.FONT_DIR}")
     Path(out).parent.mkdir(parents=True, exist_ok=True)
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', str(work / 'list.txt'), '-i', str(work / 'a.wav'),
                     '-vf', vf, '-af', 'loudnorm=I=-14:TP=-1.5:LRA=11', '-r', str(FPS), '-t', f'{total:.3f}', '-c:v', 'libx264', '-preset', 'slow',
-                    '-crf', '16', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', str(out)], check=True)
+                    '-crf', '19', '-maxrate', '16M', '-bufsize', '32M', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-ar', '48000', '-b:a', '128k', '-movflags', '+faststart', str(out)], check=True)
     print(f'Fertig: {out} ({total:.1f} s)')
 
 
