@@ -114,7 +114,7 @@
   {
    "day": 2,
    "date": "2026-12-07",
-   "publish_local": "verlegt auf 08:00 / 09:00 / 10:00 (Lukas 07.12. ~07:10: „Hochladen um 8 um 9 und um 10“; vorher 16:00/16:05/16:10)",
+   "publish_local": "08:00 / 09:00 / 10:00 (Lukas 07.12. ~07:10: „Hochladen um 8 um 9 und um 10“; ursprünglich 16:00/16:05/16:10). Alle 9 Veröffentlichungen in den vf-publish-Logs geprüft (TikTok für 09:00/10:00 per requeue nachgeschoben, je ~1–2 min später).",
    "basis_winner": "marble-race (vorläufig: Spitzenreiter von Tag 1 nach ~12 h, 24-h-Entscheidung folgt 16:17)",
    "videos": [
     {
@@ -151,7 +151,7 @@
      "planned_local": "10:00",
      "published_at": "2026-12-07T09:00+00:00",
      "publish_run": 47742199576,
-     "published_note": "verschoben per vf-cancel (verschieben:ID@10:00), Stand 07:16: YouTube+Instagram für 10:00 eingereiht; TikTok vom Orchestrator abgebrochen (Takt) -> 10:00 per vf-cancel requeue. Veröffentlichung noch nicht geprüft."
+     "published_note": "veröffentlicht 07.12. 10:00 (vf-publish 47785588083 geprüft): YouTube https://youtube.com/shorts/b12pw2X7474, Instagram https://www.instagram.com/reel/DgpDuNvu9As/ (+ Story); TikTok nach Takt-Abbruch 10:01 per vf-cancel requeue nachgeschoben, über Buffer gepostet ~10:02 (vf-publish 47785820316, Status sent). TikTok-Story: scope_not_authorized."
     }
    ],
    "winner": null,
