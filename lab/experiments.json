@@ -12,7 +12,29 @@
      "case": "engine/saga/cases/wings_001.json",
      "render_run": 47637251421,
      "video_id": "afterdark-saga-wings-001-ac44c52c",
-     "metrics_24h": {},
+     "metrics_24h": {
+      "youtube": {
+       "views": 456,
+       "likes": 5,
+       "comments": 0,
+       "shares": 0
+      },
+      "instagram": {
+       "views": 216,
+       "likes": 6,
+       "comments": 0,
+       "shares": 0
+      },
+      "tiktok": {
+       "views": 219,
+       "likes": 26,
+       "comments": 0,
+       "shares": 0
+      },
+      "tiktok_remote_id": "7716193941569195303",
+      "taken_at": "2026-12-07T15:19+00:00",
+      "age_h": 25.1
+     },
      "published_at": "2026-12-06T14:12+00:00",
      "published_note": "Instagram erst 14:18 UTC (1. Versuch Fehler 2207082, Wiederholung ok)",
      "metrics_interim": {
@@ -38,7 +60,8 @@
       "taken_at": "2026-12-07T02:09+00:00",
       "age_h": 11.9
      },
-     "interim_total": 842
+     "interim_total": 842,
+     "total_views": 891
     },
     {
      "format": "particle-melody",
@@ -46,7 +69,29 @@
      "case": "engine/particles/cases/flow_003.json",
      "render_run": 47634662770,
      "video_id": "afterdark-particles-flow-003-4f03b180",
-     "metrics_24h": {},
+     "metrics_24h": {
+      "youtube": {
+       "views": 1008,
+       "likes": 5,
+       "comments": 1,
+       "shares": 0
+      },
+      "instagram": {
+       "views": 1182,
+       "likes": 17,
+       "comments": 0,
+       "shares": 0
+      },
+      "tiktok": {
+       "views": 204,
+       "likes": 11,
+       "comments": 0,
+       "shares": 0
+      },
+      "tiktok_remote_id": "7716193910397226273",
+      "taken_at": "2026-12-07T15:19+00:00",
+      "age_h": 25.1
+     },
      "published_at": "2026-12-06T14:12+00:00",
      "metrics_interim": {
       "youtube": {
@@ -71,7 +116,8 @@
       "taken_at": "2026-12-07T02:09+00:00",
       "age_h": 11.9
      },
-     "interim_total": 2341
+     "interim_total": 2341,
+     "total_views": 2394
     },
     {
      "format": "marble-race",
@@ -79,7 +125,29 @@
      "case": "engine/marbles/races/race_003.json",
      "render_run": 47634527988,
      "video_id": "afterdark-marble-run-003-ef112018",
-     "metrics_24h": {},
+     "metrics_24h": {
+      "tiktok": {
+       "views": 279,
+       "likes": 17,
+       "comments": 0,
+       "shares": 0
+      },
+      "youtube": {
+       "views": 1376,
+       "likes": 5,
+       "comments": 1,
+       "shares": 0
+      },
+      "instagram": {
+       "views": 1450,
+       "likes": 5,
+       "comments": 0,
+       "shares": 0
+      },
+      "tiktok_remote_id": "7716193870110805281",
+      "taken_at": "2026-12-07T15:19+00:00",
+      "age_h": 25.1
+     },
      "published_at": "2026-12-06T14:12+00:00",
      "metrics_interim": {
       "tiktok": {
@@ -104,12 +172,31 @@
       "taken_at": "2026-12-07T02:09+00:00",
       "age_h": 11.9
      },
-     "interim_total": 3052
+     "interim_total": 3052,
+     "total_views": 3105
     }
    ],
-   "winner": null,
-   "analysis": "ZWISCHENSTAND 07.12. 03:09 (~12 h nach Veröffentlichung, alle drei gleich alt): Marble Race #3 3.052 (YT 1.326 / TT 278 / IG 1.448) vor der Partikel-Melodie 2.341 (YT 1.003 / TT 203 / IG 1.135) und SAGA 842 (YT 424 / TT 216 / IG 202). Marble bleibt vorn; die Partikel-Melodie holt über Instagram auf (IG 158 -> 1.135), SAGA hat weiter die höchste TikTok-Like-Rate (12 %). Für die Produktion von Tag 2 (03:00) gilt Marble Race als vorläufiger Gewinner; die 24-h-Entscheidung folgt um 16:17.\nVORLÄUFIG – Zwischenstand 06.12. 16:27 (~1,2 h nach Veröffentlichung). Die 24-h-Entscheidung folgt am 07.12. um 16:17.\nSpitzenreiter: Marble Race #3 mit 1.777 Aufrufen (YT 857 / TT 246 / IG 674) vor der Partikel-Melodie mit 801 (YT 533 / TT 110 / IG 158) und SAGA mit 419 (YT 118 / TT 155 / IG 146).\nWarum Marble vorn liegt: (1) Mit 15 s ist es halb so lang wie SAGA (31 s) und die Partikel-Melodie (36 s). Kurze Videos werden öfter zu Ende geschaut, und YouTube und Instagram spielen sie früh breiter aus. (2) Der Hook in Sekunde 0 gibt dem Zuschauer eine Aufgabe („Pick your color before the drop“): Er macht sofort mit und braucht kein Vorwissen. (3) Es funktioniert ohne Sprache, und die realistischen Glasmurmeln sind „satisfying“ – das zieht auf allen drei Plattformen.\nInteraktion: SAGA hat die höchste Like-Rate (6,2 % gesamt, auf TikTok 11,6 %). Wer die Geschichte sieht, mag sie, aber sie wird kaum ausgespielt (YouTube nur 118). Marble liegt bei 1,4 %, die Partikel-Melodie bei 0,7 % (YouTube 533 Aufrufe, aber 0 Likes: wird nebenbei angeschaut). Kommentare gibt es fast keine (1 YouTube-Kommentar bei Marble) – die Fragen am Ende ziehen noch nicht.\nTrend über mehrere Tage: Marble Race #2 (05.12., vor dem Lab) hat nach 20,5 h 2.934 Aufrufe (YT 1.110 / TT 256 / IG 1.568), das beste Ergebnis der neuen Produktionslinie. #3 hat nach 1,2 h schon 61 % davon. Zwei Folgen, beide vorn: Das spricht für das Format und gegen einen Ausreißer. Zum Vergleich AFTER DARK CASE 006 (04.12.): 85 TikTok-Aufrufe.\nVorsicht: 1,2 h ist früh. TikTok verteilt oft erst später, und SAGA könnte dort dank der hohen Like-Rate noch aufholen. Zuschauerbindung und Absprungstellen liefert die API nicht.\nVerbesserungen für die nächste Folge: Marble #4 mit neuer Strecke (z. B. Ausscheidungsrennen oder Trichter), wieder höchstens 15 s, Farbwahl in Sekunde 0, ein konkreterer Kommentar-Auslöser („Schreib deine Farbe, BEVOR sie startet“) und eine Überraschung kurz vor dem Ziel. SAGA (falls weiter getestet): höchstens 20 s, das stärkste Bild (die Flügel) in Sekunde 0, Teil 2 als Cliffhanger. Partikel-Melodie: Die Melodie muss in Sekunde 1 erkennbar sein, höchstens 20 s.\nTechnik: Die TikTok-Zuordnung war fehlerhaft – alle drei Videos gingen gleichzeitig über Buffer raus und wurden alle Marble zugeordnet. Seit 06.12. wird über TIKTOK-DETAIL (Beschreibung + Dauer) eindeutig zugeordnet.",
-   "interim_leader": "marble-race"
+   "winner": "marble-race",
+   "analysis": "ENTSCHEIDUNG NACH 25 H (07.12. 16:19, alle drei gleich alt, alle Plattformen vorhanden): GEWINNER Marble Race #3 mit 3.105 Aufrufen (YT 1.376 / TT 279 / IG 1.450) vor der Partikel-Melodie mit 2.394 (YT 1.008 / TT 204 / IG 1.182) und SAGA mit 891 (YT 456 / TT 219 / IG 216). Marble Race bleibt, Partikel-Melodie und SAGA sind ersetzt (an Tag 2 durch IMPOSSIBLE und ONE VALLEY).\nWarum Marble gewann: (1) Länge: 15 s gegen 35 s (Partikel) und 31 s (SAGA). (2) Hook in Sekunde 0 mit Aufgabe („Pick your color before the drop“): Der Zuschauer wettet sofort, braucht keine Sprache und kein Vorwissen und schaut bis zum Ziel, um zu sehen, ob seine Farbe gewinnt. (3) Bildsprache: realistische Glasmurmeln, „satisfying“, funktioniert ohne Ton (wichtig für Instagram, das knapp die Hälfte der Aufrufe bringt). (4) Thema: Wettkampf mit offenem Ausgang statt Geschichte.\nLike-/Kommentar-Rate: Reichweite und Likes laufen gegeneinander. Marble hat die niedrigste Like-Rate (27 Likes = 0,9 %), die Partikel-Melodie 1,4 %, SAGA die höchste (37 Likes = 4,2 %, TikTok 11,9 %). Kommentare: 1 / 1 / 0 – die Fragen am Ende ziehen nicht. Die Plattformen verteilen offenbar nach Zuschauerbindung (kurz, wird zu Ende/mehrfach geschaut), nicht nach Likes. Bindungs- und Absprungdaten liefert die API nicht.\nVerlauf: Zwischen 12 h und 25 h kamen kaum noch Aufrufe dazu (Marble +1,7 %, Partikel +2,3 %, SAGA +5,8 %); Marble hatte nach 1,2 h schon 57 % seines 24-h-Werts. Die Reichweite entscheidet sich in den ersten Stunden – der 12-h-Zwischenstand für die 03:00-Produktion ist verlässlich.\nTrend über mehrere Tage: Marble #2 (05.12.) 2.972 nach 44 h, #3 3.105 nach 25 h, #4 (Tag 2) 2.441 nach 8 h (Instagram mit 1.540 schon über #3) – drei Folgen in Folge um 3.000: ein stabiles Format, kein Ausreißer, aber auch ein Plateau. Die Bonus-Videos der Nacht (andere Uhrzeit, nicht Teil des Tagesvergleichs, 13–17 h alt) stützen das Muster: Life, Simulated (Boarding, „Which plane is ready first? Pick before it ends“) 4.155 (IG 3.381, 46 Likes, 3 Kommentare – die meisten Kommentare bisher), Ball Escape 001 („Can the ball escape?“) 3.662 (einziger TikTok-Ausreißer: 2.352), Escape 002 2.796, Comma Squad 1.821, Museum 168. Gemeinsamer Nenner der Spitze: eine Simulation mit offenem Ausgang, auf den der Zuschauer in Sekunde 0 tippt. Erzählformate (SAGA, AFTER DARK, Museum) liegen durchgehend hinten.\nTikTok: bleibt bei ~200–280 je Video (Ausnahme Escape 001). Seit 07.12. 00:03 (Comma Squad) haben fünf Posts in Folge nach 6–16 h nur 0–10 Aufrufe (Comma 4, Museum 1, Marble #4 1, Impossible 10, Valley 0), während die Posts davor in derselben Nacht 246–2.352 hatten. Wahrscheinlich eine Einschränkung des Kontos (11 Uploads in 19 h bei 7 Followern) oder Videos in Prüfung – über die API nicht prüfbar, Lukas sollte es in der TikTok-App ansehen.\nVerbesserungen für Marble #5: 15–16 s und Farbwahl in Sekunde 0 beibehalten (dreimal bestätigt). Der Kommentar-Auslöser in Text/Caption bringt nichts (#4: 1 Kommentar) – stattdessen weniger, benannte Optionen wie beim Boarding-Video (z. B. 4 Bahnen/Teams „A, B, C oder D?“, Antwort mit einem Zeichen). Gegen das Plateau: neue Bildwelt im ersten Bild (das Startbild muss als Cover funktionieren, YouTube spielt #4 langsamer aus als #3), z. B. Ausscheidungsrennen mit mehreren Wett-Momenten.\nZWISCHENSTAND 07.12. 03:09 (~12 h nach Veröffentlichung, alle drei gleich alt): Marble Race #3 3.052 (YT 1.326 / TT 278 / IG 1.448) vor der Partikel-Melodie 2.341 (YT 1.003 / TT 203 / IG 1.135) und SAGA 842 (YT 424 / TT 216 / IG 202). Marble bleibt vorn; die Partikel-Melodie holt über Instagram auf (IG 158 -> 1.135), SAGA hat weiter die höchste TikTok-Like-Rate (12 %). Für die Produktion von Tag 2 (03:00) gilt Marble Race als vorläufiger Gewinner; die 24-h-Entscheidung folgt um 16:17.\nVORLÄUFIG – Zwischenstand 06.12. 16:27 (~1,2 h nach Veröffentlichung). Die 24-h-Entscheidung folgt am 07.12. um 16:17.\nSpitzenreiter: Marble Race #3 mit 1.777 Aufrufen (YT 857 / TT 246 / IG 674) vor der Partikel-Melodie mit 801 (YT 533 / TT 110 / IG 158) und SAGA mit 419 (YT 118 / TT 155 / IG 146).\nWarum Marble vorn liegt: (1) Mit 15 s ist es halb so lang wie SAGA (31 s) und die Partikel-Melodie (36 s). Kurze Videos werden öfter zu Ende geschaut, und YouTube und Instagram spielen sie früh breiter aus. (2) Der Hook in Sekunde 0 gibt dem Zuschauer eine Aufgabe („Pick your color before the drop“): Er macht sofort mit und braucht kein Vorwissen. (3) Es funktioniert ohne Sprache, und die realistischen Glasmurmeln sind „satisfying“ – das zieht auf allen drei Plattformen.\nInteraktion: SAGA hat die höchste Like-Rate (6,2 % gesamt, auf TikTok 11,6 %). Wer die Geschichte sieht, mag sie, aber sie wird kaum ausgespielt (YouTube nur 118). Marble liegt bei 1,4 %, die Partikel-Melodie bei 0,7 % (YouTube 533 Aufrufe, aber 0 Likes: wird nebenbei angeschaut). Kommentare gibt es fast keine (1 YouTube-Kommentar bei Marble) – die Fragen am Ende ziehen noch nicht.\nTrend über mehrere Tage: Marble Race #2 (05.12., vor dem Lab) hat nach 20,5 h 2.934 Aufrufe (YT 1.110 / TT 256 / IG 1.568), das beste Ergebnis der neuen Produktionslinie. #3 hat nach 1,2 h schon 61 % davon. Zwei Folgen, beide vorn: Das spricht für das Format und gegen einen Ausreißer. Zum Vergleich AFTER DARK CASE 006 (04.12.): 85 TikTok-Aufrufe.\nVorsicht: 1,2 h ist früh. TikTok verteilt oft erst später, und SAGA könnte dort dank der hohen Like-Rate noch aufholen. Zuschauerbindung und Absprungstellen liefert die API nicht.\nVerbesserungen für die nächste Folge: Marble #4 mit neuer Strecke (z. B. Ausscheidungsrennen oder Trichter), wieder höchstens 15 s, Farbwahl in Sekunde 0, ein konkreterer Kommentar-Auslöser („Schreib deine Farbe, BEVOR sie startet“) und eine Überraschung kurz vor dem Ziel. SAGA (falls weiter getestet): höchstens 20 s, das stärkste Bild (die Flügel) in Sekunde 0, Teil 2 als Cliffhanger. Partikel-Melodie: Die Melodie muss in Sekunde 1 erkennbar sein, höchstens 20 s.\nTechnik: Die TikTok-Zuordnung war fehlerhaft – alle drei Videos gingen gleichzeitig über Buffer raus und wurden alle Marble zugeordnet. Seit 06.12. wird über TIKTOK-DETAIL (Beschreibung + Dauer) eindeutig zugeordnet.",
+   "interim_leader": "marble-race",
+   "ranking": [
+    [
+     "marble-race",
+     3105,
+     30
+    ],
+    [
+     "particle-melody",
+     2394,
+     36
+    ],
+    [
+     "saga",
+     891,
+     37
+    ]
+   ],
+   "decided_at": "2026-12-07T15:19+00:00"
   },
   {
    "day": 2,
@@ -127,7 +214,31 @@
      "planned_local": "08:00",
      "published_at": "2026-12-07T07:00+00:00",
      "publish_run": 47746883512,
-     "published_note": "veröffentlicht 07.12. 08:00 (vf-publish 47768282053 geprüft): YouTube https://youtube.com/shorts/6bHR4Tv7JNw, Instagram https://www.instagram.com/reel/Dgo1_SxBsIz/ (+ Story), TikTok über Buffer (Status sent). TikTok-Story: scope_not_authorized (ohne Folgen für das Video)."
+     "published_note": "veröffentlicht 07.12. 08:00 (vf-publish 47768282053 geprüft): YouTube https://youtube.com/shorts/6bHR4Tv7JNw, Instagram https://www.instagram.com/reel/Dgo1_SxBsIz/ (+ Story), TikTok über Buffer (Status sent). TikTok-Story: scope_not_authorized (ohne Folgen für das Video).",
+     "metrics_interim": {
+      "tiktok": {
+       "views": 1,
+       "likes": 0,
+       "comments": 0,
+       "shares": 0
+      },
+      "youtube": {
+       "views": 900,
+       "likes": 3,
+       "comments": 0,
+       "shares": 0
+      },
+      "instagram": {
+       "views": 1540,
+       "likes": 9,
+       "comments": 1,
+       "shares": 0
+      },
+      "tiktok_remote_id": "7716453924345056551",
+      "taken_at": "2026-12-07T15:19+00:00",
+      "age_h": 8.3
+     },
+     "interim_total": 2441
     },
     {
      "format": "impossible-objects",
@@ -139,7 +250,31 @@
      "planned_local": "09:00",
      "published_at": "2026-12-07T08:00+00:00",
      "publish_run": 47751142150,
-     "published_note": "veröffentlicht 07.12. 09:00 (vf-publish 47776429747 geprüft): YouTube https://youtube.com/shorts/yb7Zptm3ow8, Instagram https://www.instagram.com/reel/Dgo85dKPTBF/ (+ Story); TikTok nach Takt-Abbruch 09:01 per vf-cancel requeue nachgeschoben, über Buffer gepostet 09:02 (vf-publish 47776645920, Status sent). TikTok-Story: scope_not_authorized."
+     "published_note": "veröffentlicht 07.12. 09:00 (vf-publish 47776429747 geprüft): YouTube https://youtube.com/shorts/yb7Zptm3ow8, Instagram https://www.instagram.com/reel/Dgo85dKPTBF/ (+ Story); TikTok nach Takt-Abbruch 09:01 per vf-cancel requeue nachgeschoben, über Buffer gepostet 09:02 (vf-publish 47776645920, Status sent). TikTok-Story: scope_not_authorized.",
+     "metrics_interim": {
+      "tiktok": {
+       "views": 10,
+       "likes": 0,
+       "comments": 0,
+       "shares": 0
+      },
+      "youtube": {
+       "views": 454,
+       "likes": 3,
+       "comments": 0,
+       "shares": 0
+      },
+      "instagram": {
+       "views": 795,
+       "likes": 2,
+       "comments": 0,
+       "shares": 0
+      },
+      "tiktok_remote_id": "7716469341016853799",
+      "taken_at": "2026-12-07T15:19+00:00",
+      "age_h": 7.3
+     },
+     "interim_total": 1259
     },
     {
      "format": "valley-timelapse",
@@ -151,11 +286,35 @@
      "planned_local": "10:00",
      "published_at": "2026-12-07T09:00+00:00",
      "publish_run": 47742199576,
-     "published_note": "veröffentlicht 07.12. 10:00 (vf-publish 47785588083 geprüft): YouTube https://youtube.com/shorts/b12pw2X7474, Instagram https://www.instagram.com/reel/DgpDuNvu9As/ (+ Story); TikTok nach Takt-Abbruch 10:01 per vf-cancel requeue nachgeschoben, über Buffer gepostet ~10:02 (vf-publish 47785820316, Status sent). TikTok-Story: scope_not_authorized."
+     "published_note": "veröffentlicht 07.12. 10:00 (vf-publish 47785588083 geprüft): YouTube https://youtube.com/shorts/b12pw2X7474, Instagram https://www.instagram.com/reel/DgpDuNvu9As/ (+ Story); TikTok nach Takt-Abbruch 10:01 per vf-cancel requeue nachgeschoben, über Buffer gepostet ~10:02 (vf-publish 47785820316, Status sent). TikTok-Story: scope_not_authorized.",
+     "metrics_interim": {
+      "tiktok": {
+       "views": 0,
+       "likes": 1,
+       "comments": 0,
+       "shares": 0
+      },
+      "youtube": {
+       "views": 187,
+       "likes": 3,
+       "comments": 0,
+       "shares": 0
+      },
+      "instagram": {
+       "views": 1668,
+       "likes": 15,
+       "comments": 0,
+       "shares": 0
+      },
+      "tiktok_remote_id": "7716484814118931745",
+      "taken_at": "2026-12-07T15:19+00:00",
+      "age_h": 6.3
+     },
+     "interim_total": 1855
     }
    ],
    "winner": null,
-   "analysis": "VORAB (Produktion 07.12. 03:00–05:45, noch keine Zahlen): Basis = vorläufiger Gewinner von Tag 1 (Marble Race, nach ~12 h vorn mit 3.052 Aufrufen).\n1) Marble Race #4 „The Trapdoor“ (08:00, 16,3 s): neue Bahn mit Falltür-Abkürzung kurz vor dem Ziel (öffnet alle 1,4 s, Warnlampe), Stahl-Bumper im Nagelfeld; ausgewählt aus 30 simulierten Rennen: 5 Führungswechsel, Rot kommt als Dritter durch die Falltür und gewinnt mit 4 Frames Vorsprung. Neu: Kommentar-Auslöser im Intro („Comment it before the gate opens“). Getestet wird, ob Überraschung + konkreter Kommentar-Auslöser Kommentare und Reichweite heben.\n2) NEU IMPOSSIBLE 001 (09:00, 16 s): echte 3D-Illusionen – Penrose-Dreieck, das sich nur aus einem Blickwinkel schließt, und ein Objekt, das vorn ein Quadrat und im Spiegel ein Kreis ist (dreht sich: die Formen tauschen). Pastell-Isometrie, weibliche Stimme, Frage „1 or 2?“. Hypothese: Aha-Moment -> Wiederholen/Teilen.\n3) NEU ONE VALLEY 001 (10:00, 22,4 s): Miniatur-Diorama vom Jahr 1000 bis 3000 (Siedler, Burg, Industrie, leuchtende Stadt, Stromausfall, Wald kehrt zurück); Cold Open mit der leuchtenden Stadt („This was once a forest“) und Rücklauf. Hypothese: Staunen + „wait for the year 3000“ hält Zuschauer trotz 22 s.\nAlle drei sind grundverschieden: Wettkampf (Physik, realistisch) / Wahrnehmungs-Trick (abstrakt, hell) / Zeitraffer-Geschichte (Diorama, Tag-Nacht).\nHinweis Fairness: Die drei Videos gehen im Abstand von je 1 h raus (08/09/10 Uhr); bei der 24-h-Auswertung je Video das gleiche Alter verwenden bzw. den Altersunterschied berücksichtigen."
+   "analysis": "ZWISCHENSTAND 07.12. 16:19 (6–8 h, Altersunterschied je 1 h; 24-h-Entscheidung am 08.12. um 16:17): Marble Race #4 2.441 (YT 900 / TT 1 / IG 1.540, 8,3 h) vor ONE VALLEY 001 1.855 (YT 187 / TT 0 / IG 1.668, 6,3 h) und IMPOSSIBLE 001 1.259 (YT 454 / TT 10 / IG 795, 7,3 h). Pro Stunde liegen Marble und Valley gleichauf (je ~290/h), Impossible deutlich dahinter (~170/h).\nValley ist auf Instagram das stärkste Video des Tages (1.668 in 6 h, 15 Likes) – die Zeitraffer-Bildwelt funktioniert dort ohne Ton. YouTube spielt es kaum aus (187): 22 s und ein ruhiger Einstieg. Impossible: auf allen Plattformen schwach, nur 5 Likes (0,4 %) – der Aha-Moment kommt offenbar zu spät oder wird ohne Ton nicht verstanden. Marble #4: Instagram besser als #3, YouTube langsamer (900 nach 8 h; #3 hatte 1.326 nach 12 h); der neue Kommentar-Auslöser brachte bisher 1 Kommentar.\nTikTok liefert für alle drei praktisch nichts (0–10 Aufrufe) – siehe Tag 1: wahrscheinlich Konto-Einschränkung seit 07.12. 00:03. Der Vergleich von Tag 2 läuft damit faktisch nur über YouTube + Instagram.\nVORAB (Produktion 07.12. 03:00–05:45, noch keine Zahlen): Basis = vorläufiger Gewinner von Tag 1 (Marble Race, nach ~12 h vorn mit 3.052 Aufrufen).\n1) Marble Race #4 „The Trapdoor“ (08:00, 16,3 s): neue Bahn mit Falltür-Abkürzung kurz vor dem Ziel (öffnet alle 1,4 s, Warnlampe), Stahl-Bumper im Nagelfeld; ausgewählt aus 30 simulierten Rennen: 5 Führungswechsel, Rot kommt als Dritter durch die Falltür und gewinnt mit 4 Frames Vorsprung. Neu: Kommentar-Auslöser im Intro („Comment it before the gate opens“). Getestet wird, ob Überraschung + konkreter Kommentar-Auslöser Kommentare und Reichweite heben.\n2) NEU IMPOSSIBLE 001 (09:00, 16 s): echte 3D-Illusionen – Penrose-Dreieck, das sich nur aus einem Blickwinkel schließt, und ein Objekt, das vorn ein Quadrat und im Spiegel ein Kreis ist (dreht sich: die Formen tauschen). Pastell-Isometrie, weibliche Stimme, Frage „1 or 2?“. Hypothese: Aha-Moment -> Wiederholen/Teilen.\n3) NEU ONE VALLEY 001 (10:00, 22,4 s): Miniatur-Diorama vom Jahr 1000 bis 3000 (Siedler, Burg, Industrie, leuchtende Stadt, Stromausfall, Wald kehrt zurück); Cold Open mit der leuchtenden Stadt („This was once a forest“) und Rücklauf. Hypothese: Staunen + „wait for the year 3000“ hält Zuschauer trotz 22 s.\nAlle drei sind grundverschieden: Wettkampf (Physik, realistisch) / Wahrnehmungs-Trick (abstrakt, hell) / Zeitraffer-Geschichte (Diorama, Tag-Nacht).\nHinweis Fairness: Die drei Videos gehen im Abstand von je 1 h raus (08/09/10 Uhr); bei der 24-h-Auswertung je Video das gleiche Alter verwenden bzw. den Altersunterschied berücksichtigen."
   }
  ],
  "bonus": [

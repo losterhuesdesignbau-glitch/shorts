@@ -31,41 +31,46 @@
    "id": "marble-race",
    "name": "Marble Race",
    "engine": "engine/marbles",
-   "status": "aktiv",
+   "status": "gewinner",
    "description": "Realistisches Glasmurmel-Rennen, 'Pick your color', Live-Rangliste.",
    "tested": "2026-12-05 (#2), 2026-12-06 (#3, Lab-Tag 1), 2026-12-07 (#4 „Trapdoor“, Lab-Tag 2)",
-   "result": "#2: 2.934 Aufrufe nach 20,5 h (YT 1.110 / TT 256 / IG 1.568) · #3 (Lab-Tag 1): 3.052 nach ~12 h (YT 1.326 / TT 278 / IG 1.448), vorläufig vorn (24-h-Entscheidung 07.12. 16:17)",
+   "result": "Lab-Tag 1 GEWINNER: #3 3.105 nach 25 h (YT 1.376 / TT 279 / IG 1.450) · #2: 2.972 nach 44 h (YT 1.138 / TT 261 / IG 1.573) · #4 (Tag 2): 2.441 nach 8 h (YT 900 / TT 1 / IG 1.540), vorläufig vorn",
    "learnings": [
     "15 s und ein Mitmach-Hook („Pick your color“) in Sekunde 0 bringen die größte Reichweite auf allen drei Plattformen – zweimal hintereinander",
     "die Reichweite kommt von YouTube und Instagram, TikTok bleibt bei ~250 je Folge",
     "niedrige Like-Rate (1,4 %), fast keine Kommentare – der Kommentar-Auslöser muss konkreter werden (Farbe VOR dem Start kommentieren)",
-    "Folge 4: neue Bahn mit Falltür-Abkürzung kurz vor dem Ziel (Überraschung), Kommentar-Auslöser „Comment it before the gate opens“ – Wirkung wird an Tag 2 gemessen"
+    "Folge 4: neue Bahn mit Falltür-Abkürzung kurz vor dem Ziel (Überraschung), Kommentar-Auslöser „Comment it before the gate opens“ – Wirkung wird an Tag 2 gemessen",
+    "24-h-Entscheidung Tag 1 bestätigt: Gewinner mit 3.105, obwohl die Like-Rate am niedrigsten ist (0,9 %) – Reichweite kommt von Kürze und Mitmach-Hook, nicht von Likes",
+    "Plateau: drei Folgen in Folge um 3.000 Aufrufe; Instagram und YouTube je ~40–50 %, TikTok ~250",
+    "Kommentar-Auslöser im Text („Comment it before the gate opens“) bringt kaum etwas (#4: 1 Kommentar nach 8 h) – nächster Versuch: wenige benannte Optionen (A/B/C/D) wie beim Boarding-Video"
    ]
   },
   {
    "id": "saga",
    "name": "SAGA – Block-Figuren-Kinogeschichten",
    "engine": "engine/saga",
-   "status": "aktiv",
+   "status": "verloren",
    "description": "Ich-Erzähler-Fantasy ('auf meinem Planeten bekommt jeder … mit 18'), Arena, Zukunfts-Stadt, Menge, Wendung.",
    "tested": "2026-12-06",
-   "result": "Tag 1: 419 Aufrufe nach 1,2 h (YT 118 / TT 155 / IG 146), vorläufig Platz 3",
+   "result": "Lab-Tag 1: 891 nach 25 h (YT 456 / TT 219 / IG 216), Platz 3 – ersetzt",
    "learnings": [
     "höchste Like-Rate im Lab (6,2 %, TikTok 11,6 %): Die Geschichte kommt bei denen an, die sie sehen",
-    "auf YouTube kaum ausgespielt (118): 31 s mit langsamem Erzähl-Einstieg sind zu lang für den ersten Push"
+    "auf YouTube kaum ausgespielt (118): 31 s mit langsamem Erzähl-Einstieg sind zu lang für den ersten Push",
+    "24 h: weiterhin höchste Like-Rate (4,2 %), aber geringste Reichweite – Erzählformate (SAGA, AFTER DARK, Museum) liegen durchgehend hinten"
    ]
   },
   {
    "id": "particle-melody",
    "name": "Partikel-Melodie",
    "engine": "engine/particles (drops)",
-   "status": "aktiv",
+   "status": "verloren",
    "description": "Kugeln fallen auf eine Partikel-Fläche, jeder Aufschlag = Ton einer bekannten Melodie, Partikel springen.",
    "tested": "2026-12-06",
-   "result": "Tag 1: 801 Aufrufe nach 1,2 h (YT 533 / TT 110 / IG 158), vorläufig Platz 2",
+   "result": "Lab-Tag 1: 2.394 nach 25 h (YT 1.008 / TT 204 / IG 1.182), Platz 2 – ersetzt",
    "learnings": [
     "YouTube spielt es aus (533), aber 0 Likes: wird passiv nebenbei konsumiert",
-    "36 s sind zu lang; die Melodie muss in der ersten Sekunde erkennbar sein"
+    "36 s sind zu lang; die Melodie muss in der ersten Sekunde erkennbar sein",
+    "Instagram stärkste Plattform (1.182, 17 Likes); nach 12 h kaum noch Wachstum (+2 %)"
    ]
   },
   {
@@ -85,9 +90,11 @@
    "status": "aktiv",
    "description": "2D-Physik: Ball springt in 16 drehenden Neon-Ringen mit Lücke, jeder Aufprall = Ton (Bergkönig), Ringe zerspringen, 'Can the ball escape?'.",
    "tested": "2026-12-06 (Bonus 23 Uhr, Lukas' Wunsch)",
-   "result": "",
+   "result": "001: 3.662 nach 17 h (YT 1.176 / TT 2.352 / IG 134) · 002: 2.796 nach 17 h (YT 1.218 / TT 246 / IG 1.332) (Bonus, nicht im Tagesvergleich; Stand 07.12. 16:19)",
    "learnings": [
-    "rendert in ~3 min ohne Blender (pycairo) – ideal für schnelle Tests"
+    "rendert in ~3 min ohne Blender (pycairo) – ideal für schnelle Tests",
+    "001 ist der einzige TikTok-Ausreißer bisher (2.352) – Frage-Hook „Can the ball escape all 16 rings?“ + bekannte Melodie",
+    "002 (Twist +1 Ball, HDR-Neon) auf TikTok nur 246, dafür Instagram 1.332"
    ]
   },
   {
@@ -97,8 +104,11 @@
    "status": "aktiv",
    "description": "Gleiche Bedingungen, mehrere Methoden im Rennen nebeneinander (z. B. Boarding), Wett-Hook 'Pick one', Aha-Wendung am Ende.",
    "tested": "2026-12-06 (Bonus 23:45)",
-   "result": "",
-   "learnings": []
+   "result": "Boarding 001: 4.155 nach 17 h (YT 502 / TT 272 / IG 3.381), 46 Likes, 3 Kommentare – bisher höchste Gesamtzahl (Bonus, nicht im Tagesvergleich; Stand 07.12. 16:19)",
+   "learnings": [
+    "Instagram-Treffer (3.381) mit den meisten Kommentaren bisher: 4 benannte Optionen + „Pick before it ends“ – Wett-Hook mit Alltagsfrage",
+    "YouTube schwach (502) bei 42 s – kürzere Fassung testen"
+   ]
   },
   {
    "id": "comma-squad",
@@ -107,8 +117,10 @@
    "status": "aktiv",
    "description": "Satzzeichen als Figuren retten Zweideutigkeits-Sätze gegen die Uhr; Bösewicht AUTOCORRECT; Poster-Look Papier/Tinte.",
    "tested": "2026-12-07 (Bonus 00:05)",
-   "result": "",
-   "learnings": []
+   "result": "001: 1.821 nach 16 h (YT 457 / TT 4 / IG 1.360), 33 Likes (Bonus, nicht im Tagesvergleich; Stand 07.12. 16:19)",
+   "learnings": [
+    "Instagram gut (1.360, Like-Rate 1,8 %), TikTok praktisch 0 (erstes Video der TikTok-Flaute ab 07.12. 00:03)"
+   ]
   },
   {
    "id": "museum-2020s",
@@ -117,9 +129,10 @@
    "status": "aktiv",
    "description": "Fotorealistisches Zukunftsmuseum erklärt Alltagsdinge todernst falsch (Audioguide), Wendung: Exponat 'Der Zuschauer'.",
    "tested": "2026-12-07 (Bonus ~03:00)",
-   "result": "",
+   "result": "001: 168 nach 13 h (YT 22 / TT 1 / IG 145) (Bonus, nicht im Tagesvergleich; Stand 07.12. 16:19)",
    "learnings": [
-    "Instagram lehnt Videos mit sehr hoher Bitrate / 96-kHz-Audio ab (Fehler 2207053) – maxrate 16M + 48 kHz"
+    "Instagram lehnt Videos mit sehr hoher Bitrate / 96-kHz-Audio ab (Fehler 2207053) – maxrate 16M + 48 kHz",
+    "Flop: 43 s Audioguide-Erzählung, kein Hook in Sekunde 0 – bestätigt die Schwäche von Erzählformaten"
    ]
   },
   {
@@ -129,8 +142,10 @@
    "status": "aktiv",
    "description": "Echte 3D-Objekte, die aus genau einem Blickwinkel unmöglich aussehen (Penrose-Dreieck, Spiegel-Zylinder Quadrat↔Kreis nach Sugihara); Kamerafahrt löst auf. Pastell-Isometrie, weibliche Stimme, 16 s, 2 Illusionen je Folge, Frage „1 or 2?“.",
    "tested": "2026-12-07 (Lab-Tag 2)",
-   "result": "",
-   "learnings": []
+   "result": "Tag 2: 1.259 nach 7 h (YT 454 / TT 10 / IG 795), vorläufig Platz 3",
+   "learnings": [
+    "vorläufig: schwach auf allen Plattformen, nur 5 Likes (0,4 %) – Aha-Moment kommt zu spät bzw. wird ohne Ton nicht verstanden"
+   ]
   },
   {
    "id": "valley-timelapse",
@@ -139,8 +154,10 @@
    "status": "aktiv",
    "description": "Schwebendes Miniatur-Diorama eines Flusstals vom Jahr 1000 bis 3000: Siedler, Burg, Industrie, leuchtende Stadt, Stromausfall, Natur holt es zurück. Jahreszähler, Orchester, 21 s, Frage „Which year would you live in?“.",
    "tested": "2026-12-07 (Lab-Tag 2)",
-   "result": "",
-   "learnings": []
+   "result": "Tag 2: 1.855 nach 6 h (YT 187 / TT 0 / IG 1.668), vorläufig Platz 2 (pro Stunde gleichauf mit Marble)",
+   "learnings": [
+    "vorläufig: stärkstes Instagram-Video des Tages (1.668 in 6 h, 15 Likes), YouTube kaum (187) – 22 s und ruhiger Einstieg"
+   ]
   }
  ]
 }
