@@ -222,5 +222,214 @@
   ],
   "view": "AgX",
   "exposure": 0.0
+ },
+ "edit": {
+  "cuts": [
+   [
+    "i01",
+    210
+   ],
+   [
+    "i02",
+    270
+   ]
+  ],
+  "voice_spec": "kokoro:af_heart",
+  "speed": 1.05,
+  "voice": [
+   [
+    0.1,
+    "This shape is impossible."
+   ],
+   [
+    2.1,
+    "Or is it?"
+   ],
+   [
+    4.35,
+    "It doesn't even close."
+   ],
+   [
+    5.6,
+    "Your brain closes it."
+   ],
+   [
+    7.2,
+    "A square..."
+   ],
+   [
+    8.2,
+    "but in the mirror, a circle."
+   ],
+   [
+    9.75,
+    "Turn it around..."
+   ],
+   [
+    11.72,
+    "and they swap!"
+   ],
+   [
+    12.95,
+    "This is its real shape."
+   ],
+   [
+    14.4,
+    "Which one broke your brain?"
+   ]
+  ],
+  "texts": [
+   [
+    0.0,
+    2.03,
+    "THIS SHAPE IS\\N*IMPOSSIBLE*",
+    0.15,
+    "Head"
+   ],
+   [
+    2.03,
+    4.3,
+    "…OR IS IT?",
+    0.15,
+    "Head"
+   ],
+   [
+    4.3,
+    5.2,
+    "IT DOESN'T\\N*EVEN CLOSE*",
+    0.15,
+    "Head"
+   ],
+   [
+    5.2,
+    7.0,
+    "YOUR BRAIN\\N*CLOSES IT*",
+    0.15,
+    "Head"
+   ],
+   [
+    7.2,
+    9.57,
+    "IN FRONT: *SQUARE*",
+    0.93,
+    "Lab"
+   ],
+   [
+    8.2,
+    9.57,
+    "IN THE MIRROR: *CIRCLE*",
+    0.06,
+    "Lab"
+   ],
+   [
+    9.57,
+    11.7,
+    "TURN IT\\NAROUND…",
+    0.5,
+    "Mid"
+   ],
+   [
+    11.7,
+    12.9,
+    "THEY *SWAP*!",
+    0.5,
+    "Mid"
+   ],
+   [
+    11.7,
+    12.9,
+    "IN FRONT: *CIRCLE*",
+    0.93,
+    "Lab"
+   ],
+   [
+    11.7,
+    12.9,
+    "IN THE MIRROR: *SQUARE*",
+    0.06,
+    "Lab"
+   ],
+   [
+    12.9,
+    14.3,
+    "ITS *REAL* SHAPE",
+    0.14,
+    "Head"
+   ],
+   [
+    14.3,
+    16.0,
+    "WHICH ONE\\NBROKE YOUR\\NBRAIN?\\N*1 OR 2*",
+    0.33,
+    "End"
+   ]
+  ],
+  "badges": [
+   [
+    0.0,
+    7.0,
+    "1/2"
+   ],
+   [
+    7.0,
+    16.0,
+    "2/2"
+   ]
+  ],
+  "flash": [
+   7.0
+  ],
+  "whoosh": [
+   2.03,
+   5.17,
+   7.0,
+   9.57,
+   12.9
+  ],
+  "impact": [
+   4.3,
+   11.7
+  ],
+  "riser": [
+   [
+    2.4,
+    4.3
+   ],
+   [
+    9.9,
+    11.7
+   ]
+  ],
+  "snap": [
+   6.5
+  ],
+  "glock": [
+   6.5,
+   14.3
+  ],
+  "bass_from": 4.3
+ },
+ "meta": {
+  "title": "This shape is impossible… or is it? 🤯 Wait for the mirror",
+  "description": "Two real 3D objects that break your brain: a triangle that only closes from one single angle, and a shape that is a square in front but a circle in the mirror. Which one got you – 1 or 2?",
+  "hashtags": [
+   "illusion",
+   "opticalillusion",
+   "mindblown",
+   "3danimation",
+   "satisfying",
+   "shorts"
+  ],
+  "language": "en",
+  "question": "Which one broke your brain – 1 or 2?",
+  "keywords": [
+   "optical illusion",
+   "impossible triangle",
+   "penrose triangle",
+   "ambiguous cylinder"
+  ],
+  "tiktok": {
+   "caption": "This shape is impossible… or is it? 🤯 Wait for the mirror 👀 1 or 2? 👇\n#illusion #opticalillusion #mindblown #3danimation #fyp"
+  }
  }
 }
