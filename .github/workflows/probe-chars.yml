@@ -1,6 +1,7 @@
 name: Figuren-Rigs prüfen (Blender Studio, CC-BY)
 # Lädt Rain/Snow, listet den Aufbau, rendert je ein Porträt (Artefakt ad-probe). Veröffentlicht nichts.
 on: { workflow_dispatch: {} }
+permissions: { contents: write }
 jobs:
   probe:
     runs-on: ubuntu-latest
@@ -15,6 +16,12 @@ jobs:
         with: { path: ~/.cache/pip, key: bpy-5.3.0 }
       - run: pip install -q bpy==5.3.0
       - run: python tools/fetch_chars.py chars
+      - name: Rigs in Branch chars legen (zum lokalen Arbeiten; CC-BY Blender Foundation)
+        run: |
+          R="https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git"
+          cp -r chars /tmp/c && cd /tmp/c && printf "Rain Rig / Snow Rig (CC-BY) Blender Foundation | studio.blender.org\n" > CREDITS.txt
+          git init -q && git checkout -q -b chars && git config user.name bot && git config user.email actions@users.noreply.github.com
+          git add -A && git commit -qm "Rigs Rain/Snow (CC-BY Blender Foundation)" && git push -q -f "$R" chars
       - run: |
           mkdir -p out
           for f in $(find chars -name "*.blend" | head -6); do n=$(basename "$f" .blend); echo "=== $f"; python engine/drama/probe.py "$f" "out/$n.png" 2>&1 | grep -E "^(SCENES|COLLS|ARMATURES|BONES|ACTIONS|MESHES|CAMS|HEADBOX)|rror" | cut -c1-4000; done
