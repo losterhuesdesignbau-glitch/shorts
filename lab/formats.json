@@ -108,6 +108,18 @@
    "tested": "2026-12-07 (Bonus 00:05)",
    "result": "",
    "learnings": []
+  },
+  {
+   "id": "museum-2020s",
+   "name": "Museum of the 2020s (est. 3026)",
+   "engine": "engine/museum",
+   "status": "aktiv",
+   "description": "Fotorealistisches Zukunftsmuseum erklärt Alltagsdinge todernst falsch (Audioguide), Wendung: Exponat 'Der Zuschauer'.",
+   "tested": "2026-12-07 (Bonus ~03:00)",
+   "result": "",
+   "learnings": [
+    "Instagram lehnt Videos mit sehr hoher Bitrate / 96-kHz-Audio ab (Fehler 2207053) – maxrate 16M + 48 kHz"
+   ]
   }
  ]
 }

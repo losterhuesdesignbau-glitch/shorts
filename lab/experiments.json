@@ -143,7 +143,15 @@
    "format": "comma-squad",
    "episode": "Comma Squad 001 – Let's eat Grandma",
    "case": "engine/comma/case_001.json",
-   "video_id": null
+   "video_id": "afterdark-comma-squad-001-8dad32ee"
+  },
+  {
+   "date": "2026-12-07",
+   "publish_local": "~03:05 (YouTube/TikTok), 03:26 (Instagram, 2. Versuch)",
+   "format": "museum-2020s",
+   "episode": "Museum of the 2020s 001",
+   "case": "engine/museum/cases/museum_001.json",
+   "video_id": "afterdark-museum-2020s-001-40e97650 (YT/TT), afterdark-museum-2020s-001-597a4b32 (IG)"
   }
  ]
 }
