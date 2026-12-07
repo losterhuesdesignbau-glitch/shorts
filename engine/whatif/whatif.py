@@ -86,7 +86,7 @@ def ring_profile_image():
     def band(a, b, o, br):
         m = (r >= a) & (r < b); op[m] = o; bright[m] = br
     band(1.110, 1.236, 0.03, 0.45)   # D
-    band(1.239, 1.527, 0.14, 0.62)   # C
+    band(1.239, 1.527, 0.10, 0.55)   # C
     band(1.527, 1.951, 0.88, 1.00)   # B
     band(1.951, 2.025, 0.07, 0.55)   # Cassini
     band(2.025, 2.267, 0.58, 0.85)   # A
@@ -233,6 +233,20 @@ def world_hdri(name, sun_az_deg=None, strength=1.0, rot_deg=0.0):
     lk.new(tc.outputs['Generated'], mp.inputs['Vector']); lk.new(mp.outputs[0], et.inputs[0])
     lk.new(et.outputs[0], bg.inputs['Color']); lk.new(bg.outputs[0], out.inputs[0])
     return {'img': img, 'rot': rot}
+
+
+def world_sky(sun_az, sun_el, strength=0.1, aerosol=1.0, air=1.0, ozone=1.0, sun_size=0.545):
+    """Physikalischer Himmel (Blender Multiple Scattering): gestochen scharf, Sonnenstand frei – für Morgen/Abend."""
+    w = bpy.data.worlds.new('sky'); bpy.context.scene.world = w; nt, nd, lk = nodes(w)
+    out = n_(nd, 'ShaderNodeOutputWorld'); bg = n_(nd, 'ShaderNodeBackground'); bg.inputs['Strength'].default_value = strength
+    sky = n_(nd, 'ShaderNodeTexSky'); sky.sky_type = 'MULTIPLE_SCATTERING'
+    sky.sun_elevation = math.radians(sun_el); sky.sun_rotation = math.radians(SKY_ROT_OFFSET - sun_az)
+    sky.aerosol_density = aerosol; sky.air_density = air; sky.ozone_density = ozone; sky.sun_size = math.radians(sun_size)
+    lk.new(sky.outputs[0], bg.inputs['Color']); lk.new(bg.outputs[0], out.inputs[0])
+    return None
+
+
+SKY_ROT_OFFSET = 90.0
 
 
 def world_night(strength=1.0, seed=3, mw_tilt=35.0, space=False, mw_ab=None, mw_gain=0.05, star_rot=(0, 0, 0), star_gain=1.0):
@@ -513,7 +527,7 @@ def space_scene(shot, n):
     if day:
         sc_ = n_(nd, 'ShaderNodeSeparateColor'); lk.new(day.outputs['Color'], sc_.inputs[0])
         water = maprange(nd, lk, math_(nd, lk, 'SUBTRACT', sc_.outputs[2], sc_.outputs[0]), 0.02, 0.12, 0, 1)
-        lk.new(maprange(nd, lk, water, 0, 1, 0.75, 0.22, 'LINEAR'), P.inputs['Roughness'])
+        lk.new(maprange(nd, lk, water, 0, 1, 0.75, 0.32, 'LINEAR'), P.inputs['Roughness'])
     night = tex_or(nd, lk, 'earth_night_8k.jpg', tc.outputs['UV'])
     if night:
         # Nachtlichter nur auf der Nachtseite: N·L über Lichtpfad-Trick ⇒ Emission × (1 - Tageslicht) via Layer-Weight-Näherung
@@ -583,6 +597,8 @@ def build(case, shot):
         if wd.get('night'):
             env = None; world_night(wd.get('strength', 1.0), mw_tilt=wd.get('mw_tilt', 35), mw_ab=wd.get('mw_ab'), star_rot=wd.get('star_rot', (0, 0, 0)), star_gain=wd.get('star_gain', 1.0))
             sun_lamp(wd.get('sun_az', 90), wd.get('sun_el', -20), strength=wd.get('sun', 4.0))
+        elif wd.get('sky'):
+            env = world_sky(wd.get('sun_az', 0), wd.get('sun_el', 3), wd.get('strength', 0.1), wd.get('aerosol', 1.0), wd.get('air', 1.0), wd.get('ozone', 1.0))
         else:
             env = world_hdri(wd['hdri'], wd.get('sun_az'), wd.get('strength', 1.0), wd.get('rot', 0))
             if env: env.update({k: wd[k] for k in ('cl_a', 'cl_b') if k in wd})
