@@ -1,0 +1,22 @@
+name: Figuren-Rigs prüfen (Blender Studio, CC-BY)
+# Lädt Rain/Snow, listet den Aufbau, rendert je ein Porträt (Artefakt ad-probe). Veröffentlicht nichts.
+on: { workflow_dispatch: {} }
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: "tools\nengine/drama" }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.13' }
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libsm6 libxkbcommon0 libegl1 >/dev/null
+      - uses: actions/cache@v4
+        with: { path: ~/.cache/pip, key: bpy-5.3.0 }
+      - run: pip install -q bpy==5.3.0
+      - run: python tools/fetch_chars.py chars
+      - run: |
+          mkdir -p out
+          for f in $(find chars -name "*.blend" | head -6); do n=$(basename "$f" .blend); echo "=== $f"; python engine/drama/probe.py "$f" "out/$n.png" 2>&1 | grep -E "^(SCENES|COLLS|ARMATURES|BONES|ACTIONS|MESHES|CAMS|HEADBOX)|rror" | cut -c1-4000; done
+      - uses: actions/upload-artifact@v4
+        with: { name: ad-probe, path: out/ }
