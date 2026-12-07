@@ -17,28 +17,28 @@
      "published_note": "Instagram erst 14:18 UTC (1. Versuch Fehler 2207082, Wiederholung ok)",
      "metrics_interim": {
       "youtube": {
-       "views": 118,
-       "likes": 2,
+       "views": 424,
+       "likes": 5,
        "comments": 0,
        "shares": 0
       },
       "instagram": {
-       "views": 146,
+       "views": 202,
        "likes": 6,
        "comments": 0,
        "shares": 0
       },
       "tiktok": {
-       "views": 155,
-       "likes": 18,
+       "views": 216,
+       "likes": 26,
        "comments": 0,
        "shares": 0
       },
       "tiktok_remote_id": "7716193941569195303",
-      "taken_at": "2026-12-06T15:27+00:00",
-      "age_h": 1.2
+      "taken_at": "2026-12-07T02:09+00:00",
+      "age_h": 11.9
      },
-     "interim_total": 419
+     "interim_total": 842
     },
     {
      "format": "particle-melody",
@@ -50,28 +50,28 @@
      "published_at": "2026-12-06T14:12+00:00",
      "metrics_interim": {
       "youtube": {
-       "views": 533,
-       "likes": 0,
-       "comments": 0,
+       "views": 1003,
+       "likes": 5,
+       "comments": 1,
        "shares": 0
       },
       "instagram": {
-       "views": 158,
-       "likes": 2,
+       "views": 1135,
+       "likes": 16,
        "comments": 0,
        "shares": 0
       },
       "tiktok": {
-       "views": 110,
-       "likes": 4,
+       "views": 203,
+       "likes": 11,
        "comments": 0,
        "shares": 0
       },
       "tiktok_remote_id": "7716193910397226273",
-      "taken_at": "2026-12-06T15:27+00:00",
-      "age_h": 1.2
+      "taken_at": "2026-12-07T02:09+00:00",
+      "age_h": 11.9
      },
-     "interim_total": 801
+     "interim_total": 2341
     },
     {
      "format": "marble-race",
@@ -83,28 +83,28 @@
      "published_at": "2026-12-06T14:12+00:00",
      "metrics_interim": {
       "tiktok": {
-       "views": 246,
-       "likes": 15,
+       "views": 278,
+       "likes": 17,
        "comments": 0,
        "shares": 0
       },
       "youtube": {
-       "views": 857,
-       "likes": 6,
+       "views": 1326,
+       "likes": 5,
        "comments": 1,
        "shares": 0
       },
       "instagram": {
-       "views": 674,
-       "likes": 3,
+       "views": 1448,
+       "likes": 5,
        "comments": 0,
        "shares": 0
       },
       "tiktok_remote_id": "7716193870110805281",
-      "taken_at": "2026-12-06T15:27+00:00",
-      "age_h": 1.2
+      "taken_at": "2026-12-07T02:09+00:00",
+      "age_h": 11.9
      },
-     "interim_total": 1777
+     "interim_total": 3052
     }
    ],
    "winner": null,
