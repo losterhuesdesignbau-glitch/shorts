@@ -122,31 +122,40 @@
      "episode": "Marble Race #4 – The Trapdoor",
      "case": "engine/marbles/races/race_004.json",
      "render_run": 47738138854,
-     "video_id": null,
+     "video_id": "afterdark-marble-run-004-5c3cf155",
      "metrics_24h": {},
-     "planned_local": "16:00"
+     "planned_local": "16:00",
+     "published_at": "2026-12-07T15:00+00:00",
+     "publish_run": 47746883512,
+     "published_note": "eingeplant (ad-publish-Log: Termin gesetzt); Veröffentlichung prüft der 16:17-Lauf. Stand 05:45: YouTube+Instagram „queued“ zum Termin, TikTok vom Orchestrator wegen Plattform-Takt abgebrochen -> Nachschieben 16:12 per vf-cancel requeue (geplante Aufgabe in der Produktionssitzung)"
     },
     {
      "format": "impossible-objects",
      "episode": "Impossible 001 – Penrose-Dreieck + Spiegel-Zylinder",
      "case": "engine/illusion/cases/impossible_001.json",
      "render_run": 47738149723,
-     "video_id": null,
+     "video_id": "afterdark-impossible-001-ee9840e1",
      "metrics_24h": {},
-     "planned_local": "16:05"
+     "planned_local": "16:05",
+     "published_at": "2026-12-07T15:05+00:00",
+     "publish_run": 47751142150,
+     "published_note": "eingeplant (ad-publish-Log: Termin gesetzt); Veröffentlichung prüft der 16:17-Lauf. Stand 05:45: YouTube+Instagram „queued“ zum Termin, TikTok vom Orchestrator wegen Plattform-Takt abgebrochen -> Nachschieben 16:12 per vf-cancel requeue (geplante Aufgabe in der Produktionssitzung)"
     },
     {
      "format": "valley-timelapse",
      "episode": "One Valley 001 – Jahr 1000 bis 3000",
      "case": "engine/valley/cases/valley_001.json",
      "render_run": 47736806898,
-     "video_id": null,
+     "video_id": "afterdark-valley-001-efb19a65",
      "metrics_24h": {},
-     "planned_local": "16:10"
+     "planned_local": "16:10",
+     "published_at": "2026-12-07T15:10+00:00",
+     "publish_run": 47742199576,
+     "published_note": "eingeplant (ad-publish-Log: Termin gesetzt); Veröffentlichung prüft der 16:17-Lauf. Stand 05:45: YouTube+Instagram „queued“ zum Termin, TikTok vom Orchestrator wegen Plattform-Takt abgebrochen -> Nachschieben 16:12 per vf-cancel requeue (geplante Aufgabe in der Produktionssitzung)"
     }
    ],
    "winner": null,
-   "analysis": ""
+   "analysis": "VORAB (Produktion 07.12. 03:00–05:45, noch keine Zahlen): Basis = vorläufiger Gewinner von Tag 1 (Marble Race, nach ~12 h vorn mit 3.052 Aufrufen).\n1) Marble Race #4 „The Trapdoor“ (16:00, 16,3 s): neue Bahn mit Falltür-Abkürzung kurz vor dem Ziel (öffnet alle 1,4 s, Warnlampe), Stahl-Bumper im Nagelfeld; ausgewählt aus 30 simulierten Rennen: 5 Führungswechsel, Rot kommt als Dritter durch die Falltür und gewinnt mit 4 Frames Vorsprung. Neu: Kommentar-Auslöser im Intro („Comment it before the gate opens“). Getestet wird, ob Überraschung + konkreter Kommentar-Auslöser Kommentare und Reichweite heben.\n2) NEU IMPOSSIBLE 001 (16:05, 16 s): echte 3D-Illusionen – Penrose-Dreieck, das sich nur aus einem Blickwinkel schließt, und ein Objekt, das vorn ein Quadrat und im Spiegel ein Kreis ist (dreht sich: die Formen tauschen). Pastell-Isometrie, weibliche Stimme, Frage „1 or 2?“. Hypothese: Aha-Moment -> Wiederholen/Teilen.\n3) NEU ONE VALLEY 001 (16:10, 22,4 s): Miniatur-Diorama vom Jahr 1000 bis 3000 (Siedler, Burg, Industrie, leuchtende Stadt, Stromausfall, Wald kehrt zurück); Cold Open mit der leuchtenden Stadt („This was once a forest“) und Rücklauf. Hypothese: Staunen + „wait for the year 3000“ hält Zuschauer trotz 22 s.\nAlle drei sind grundverschieden: Wettkampf (Physik, realistisch) / Wahrnehmungs-Trick (abstrakt, hell) / Zeitraffer-Geschichte (Diorama, Tag-Nacht)."
   }
  ],
  "bonus": [
