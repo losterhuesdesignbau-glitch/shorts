@@ -183,14 +183,17 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
                 e.append(f'Dialogue: 2,{T(t0)},{T(f / FPS)},Rank,,0,0,0,,' + '\\N'.join(f'{k + 1}  {{\\c{col[names[i]]}}}{names[i]}{{\\c&HFFFFFF&}}' for k, i in enumerate(cur)))
             cur, t0 = top, f / FPS
     e.append(f'Dialogue: 2,{T(t0)},{T(win_f / FPS)},Rank,,0,0,0,,' + '\\N'.join(f'{k + 1}  {{\\c{col[names[i]]}}}{names[i]}{{\\c&HFFFFFF&}}' for k, i in enumerate(cur)))
+    stops = sorted(f / FPS for k, f, *r in ev if k in ('lead', 'trap') or (k == 'finish' and r[1] == 1))
+    def until(t, dur):   # Einblendung endet spätestens, wenn die nächste beginnt
+        nx = [x for x in stops if x > t + 0.01]; return min(t + dur, nx[0] - 0.03) if nx else t + dur
     for kind, f, *rest in ev:
         t = f / FPS
         if kind == 'lead':
             nm = rest[0]
-            e.append(f'Dialogue: 4,{T(t)},{T(t + 1.3)},Call,,0,0,0,,{{\\fscx70\\fscy70\\t(0,120,\\fscx100\\fscy100)\\fad(0,150)\\c{col[nm]}}}{nm}{{\\c&HFFFFFF&}} TAKES THE LEAD!')
+            e.append(f'Dialogue: 4,{T(t)},{T(until(t, 1.3))},Call,,0,0,0,,{{\\fscx70\\fscy70\\t(0,120,\\fscx100\\fscy100)\\fad(0,150)\\c{col[nm]}}}{nm}{{\\c&HFFFFFF&}} TAKES THE LEAD!')
         elif kind == 'trap':
             nm = rest[0]
-            e.append(f'Dialogue: 4,{T(t)},{T(t + 1.5)},Call,,0,0,0,,{{\\fscx70\\fscy70\\t(0,120,\\fscx100\\fscy100)\\fad(0,150)\\c{col[nm]}}}{nm}{{\\c&HFFFFFF&}} TAKES THE\\NTRAPDOOR!')
+            e.append(f'Dialogue: 4,{T(t)},{T(until(t, 1.5))},Call,,0,0,0,,{{\\fscx70\\fscy70\\t(0,120,\\fscx100\\fscy100)\\fad(0,150)\\c{col[nm]}}}{nm}{{\\c&HFFFFFF&}} TAKES THE\\NTRAPDOOR!')
         elif kind == 'finish':
             nm, place = rest
             if place == 1:
