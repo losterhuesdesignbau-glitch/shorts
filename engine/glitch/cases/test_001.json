@@ -10,6 +10,6 @@
  "glitch": {"test": "TEST 01 · THE COLOR THAT ISN'T THERE", "voice": "af_nicole", "speed": 0.95,
   "dur": 35.0, "stare": [4.8, 24.8], "end_card": 31.6,
   "lines": [[0.25, "This picture is black and white."], [2.4, "In twenty seconds... you'll see it in color."],
-            [5.1, "Stare at the red dot. Don't move your eyes."], [14.5, "Keep going."], [21.6, "Almost."],
+            [5.1, "Look at the red dot. Do not move your eyes."], [14.5, "Keep going."], [21.6, "Almost."],
             [24.95, "Now."], [29.0, "It was never in color."]]}
 }
