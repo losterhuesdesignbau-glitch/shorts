@@ -235,15 +235,21 @@ def animate_char(ch, spec, n, lines, who, seed):
         f0 = int(round(ln['t0'] * FPS))
         for i, v in enumerate(ln['env']):
             if 0 <= f0 + i < len(env): env[f0 + i] = v
-    prev = None
+    # Gesten-Hüllkurve: Sprechen geglättet (≈0,7 s), damit Arme sich ruhig bewegen
+    import numpy as _np
+    ge = _np.convolve(_np.array(env), _np.hanning(17) / _np.hanning(17).sum(), 'same')
+    gest_env = [min(1.0, float(x) * 1.6) for x in ge]
     for f in range(1, n + 1):
         t = (f - 1) / FPS
-        e = dict(expr_at(t)); e_prev = expr_at(max(0, t - 0.25))
-        # weicher Übergang zwischen Ausdrücken (0.25 s)
+        # Ausdruck weich überblenden (0,6 s, smoothstep) – Mund öffnet/schließt gleichmäßig
+        cur_t, cur_n, prev_n = 0.0, sched[0][1], sched[0][1]
+        for tt, nm in sched:
+            if t >= tt and nm != cur_n: prev_n, cur_n, cur_t = cur_n, nm, tt
+        k = min(1.0, max(0.0, (t - cur_t) / 0.6)) if cur_t > 0 else 1.0; k = k * k * (3 - 2 * k)
         def g(key):
-            a = e.get(key, 0.0); b = e_prev.get(key, 0.0); return 0.5 * (a + b) if a != b else a
+            return EXPR[prev_n].get(key, 0.0) * (1 - k) + EXPR[cur_n].get(key, 0.0) * k
         talk = env[f]
-        jaw = g('jaw') + 16 * talk * (0.75 + 0.25 * math.sin(f * 1.7))
+        jaw = g('jaw') + 14 * talk
         for b in F['corner']: b.location = (0, g('corner') + (0.003 * talk if g('corner') >= 0 else 0), -0.004 * talk * (1 if f % 7 < 3 else 0))
         bl = 0.0
         if f in blinks:
@@ -262,6 +268,15 @@ def animate_char(ch, spec, n, lines, who, seed):
         F['head'].rotation_euler = (math.radians(hd[0] + 1.6 * math.sin(t * 0.9 + seed) + 3 * talk), math.radians(hd[1] + 1.2 * math.sin(t * 0.6 + seed * 2)),
                                     math.radians(hd[2] + 2.0 * math.sin(t * 0.45 + seed)))
         F['chest'].rotation_euler = (math.radians(1.2 * math.sin(t * 2 * math.pi / 4.2 + seed)), math.radians(1.0 * math.sin(t * 0.55 + seed * 1.3)), math.radians(1.5 * math.sin(t * 0.38 + seed)))
+        if not spec.get('mocap'):
+            gest = gest_env[f]
+            for s_, sg in (('L', -1), ('R', 1)):
+                ph = seed * 1.7 + (0 if s_ == 'L' else 2.1)
+                ua = R.rot(ch, 'upperarm', (5 + 7 * gest * (1 if s_ == 'R' else 0.5) + 1.2 * math.sin(t * 0.7 + ph), 0,
+                                            sg * (72 - 3 * gest + 1.0 * math.sin(t * 0.5 + ph))), s_)
+                fa = R.rot(ch, 'forearm', (18 + 22 * gest * (1 if s_ == 'R' else 0.45) + 3 * math.sin(t * 0.9 + ph), 0, 0), s_)
+                for b_ in (ua, fa):
+                    if b_ is not None: b_.keyframe_insert('rotation_euler', frame=f)
         for b in [*F['corner'], *F['lid'], *F['brow'], F['eyes']]: b.keyframe_insert('location', frame=f)
         for b in ((F['jaw'],) if spec.get('mocap') else (F['jaw'], F['head'], F['chest'])): b.keyframe_insert('rotation_euler', frame=f)
     # Ganzkörper-Drehung (z. B. wegdrehen)

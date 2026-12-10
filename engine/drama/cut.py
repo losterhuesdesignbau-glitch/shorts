@@ -138,14 +138,17 @@ def main(cp, src, out):
     rise = starts[[s['shot'] for s in case['shots']].index(case.get('music_rise', case['shots'][-1]['shot']))]
     mus = music(total, rise); rn = rain_noise(total)
     env = np.convolve(np.abs(vo) > 0.02, np.ones(int(0.3 * SR)) / (0.3 * SR), 'same'); duck = np.clip(1 - env * 0.45, 0.55, 1)
-    # Handy-Vibration
+    # Handy-Vibration (Lukas' Sound)
     sfx = np.zeros_like(vo)
+    with wave.open(str(HERE / 'sfx' / 'phone_vibration.wav')) as w_:
+        raw = np.frombuffer(w_.readframes(w_.getnframes()), np.int16).astype(np.float32) / 32768
+        if w_.getnchannels() == 2: raw = raw.reshape(-1, 2).mean(1)
     for i, s in enumerate(case['shots']):
         if s.get('phone_on') is not None:
-            p = int((starts[i] + s['phone_on']) * SR); L = int(0.5 * SR); tt = np.arange(L) / SR
-            buzz = np.sign(np.sin(2 * np.pi * 150 * tt)) * (np.sin(2 * np.pi * 4 * tt) > 0) * 0.5
-            sfx[p:p + L] += buzz[:max(0, len(sfx) - p)]
-    mix = vo * 1.0 + mus * 0.22 * duck + rn * 0.05 + sfx * 0.25
+            for rep in range(2):   # zweimal kurz vibrieren
+                p = int((starts[i] + s['phone_on'] + rep * 0.7) * SR); L = min(len(raw), len(sfx) - p)
+                if L > 0: sfx[p:p + L] += raw[:L]
+    mix = vo * 1.0 + mus * 0.22 * duck + sfx * 0.9   # kein Regenrauschen mehr
     st = np.stack([mix, mix], 1); st /= np.abs(st).max() + 1e-9; st *= 0.9
     work = Path(tempfile.mkdtemp(prefix='drama_'))
     with wave.open(str(work / 'a.wav'), 'wb') as w:
@@ -163,7 +166,7 @@ def main(cp, src, out):
     for i, s in enumerate(case['shots']):
         end = starts[i] + s['dur']; need = int(round(end * FPS)) - nfr; fr = listing(s['shot'])
         lst += [fr[min(k, len(fr) - 1)] for k in range(need)]; nfr += need
-    vf = (f"scale={W}:{H}:flags=lanczos,eq=saturation=1.06,unsharp=5:5:0.35,noise=alls=3:allf=t,vignette=PI/6,"
+    vf = (f"scale={W}:{H}:flags=lanczos,eq=saturation=1.06,unsharp=5:5:0.35,vignette=PI/6,"
           f"subtitles={work / 's.ass'}:fontsdir={A.FONT_DIR}")
     args = ['-vf', vf, '-af', 'loudnorm=I=-14:TP=-1.5:LRA=11', '-r', str(FPS), '-t', f'{total:.3f}', '-c:v', 'libx264', '-preset', 'slow',
             '-crf', '18', '-maxrate', '16M', '-bufsize', '32M', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-ar', '48000', '-b:a', '192k', '-movflags', '+faststart', str(out)]
