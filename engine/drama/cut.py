@@ -158,7 +158,7 @@ def main(cp, src, out):
     if git_ref:
         tree = subprocess.run(['git', 'ls-tree', '-r', git_ref], capture_output=True, text=True, check=True).stdout.split('\n')
         blobs = {ln.split('\t')[1]: ln.split()[2] for ln in tree if '\t' in ln}
-        listing = lambda sh: sorted(k for k in blobs if k.startswith(sh + '/') and k.endswith('.png'))
+        listing = lambda sh: sorted(k for k in blobs if k.startswith(sh + '/') and k.endswith(('.png', '.jpg')))
     else:
         listing = lambda sh: [str(p) for p in sorted((Path(src) / sh).glob('*.png'))]
     lst = []; nfr = 0
@@ -171,7 +171,8 @@ def main(cp, src, out):
             '-crf', '18', '-maxrate', '16M', '-bufsize', '32M', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-ar', '48000', '-b:a', '192k', '-movflags', '+faststart', str(out)]
     Path(out).parent.mkdir(parents=True, exist_ok=True)
     if git_ref:
-        ff = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'image2pipe', '-framerate', str(FPS), '-c:v', 'png', '-i', '-', '-i', str(work / 'a.wav')] + args, stdin=subprocess.PIPE)
+        codec = 'mjpeg' if lst[0].endswith('.jpg') else 'png'
+        ff = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'image2pipe', '-framerate', str(FPS), '-c:v', codec, '-i', '-', '-i', str(work / 'a.wav')] + args, stdin=subprocess.PIPE)
         cat = subprocess.Popen(['git', 'cat-file', '--batch'], stdin=subprocess.PIPE, stdout=subprocess.PIPE); last = (None, None)
         for pth in lst:
             if last[0] != pth:

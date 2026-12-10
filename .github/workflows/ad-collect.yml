@@ -7,6 +7,9 @@ on:
       run_id:
         description: "Run-ID von ad-render"
         required: true
+      jpeg:
+        description: "PNG → JPG (Qualität 92) umwandeln – spart ~85 % Platz"
+        default: "nein"
 permissions:
   contents: write
   actions: read
@@ -23,6 +26,9 @@ jobs:
           # Eigener Branch je Render-Lauf (ad-run-<run_id>): nur dessen Bilder, kein Klonen des großen Sammel-Branches mehr.
           R="https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git"
           mkdir out && for d in art/*/; do cp -r "$d". out/; done
+          if [ "${{ inputs.jpeg }}" = "ja" ]; then
+            find out -name "*.png" -print0 | xargs -0 -P 4 -I{} sh -c 'convert "$1" -quality 92 "${1%.png}.jpg" && rm "$1"' _ {}
+          fi
           cd out && git init -q && git checkout -q -b "ad-run-${{ inputs.run_id }}"
           git config user.name "afterdark-bot" && git config user.email "actions@users.noreply.github.com"
           # In Paketen pushen (große Bildfolgen > 2 GB scheitern sonst mit HTTP 500)
