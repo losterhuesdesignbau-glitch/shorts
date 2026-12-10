@@ -81,7 +81,7 @@ jobs:
       - if: contains(inputs.module, 'drama')
         run: pip install -q pillow && python tools/fetch_chars.py chars
       - id: r
-        env: { JOB: "${{ matrix.job }}", CASE: "${{ inputs.case }}", DRAMA_CHARS: "chars" }
+        env: { JOB: "${{ matrix.job }}", CASE: "${{ inputs.case }}", DRAMA_CHARS: "chars", DRAMA_MOCAP: "mocap" }
         run: |
           SHOT="${JOB%%:*}"; RANGE=""; [ "$JOB" != "$SHOT" ] && RANGE="--range ${JOB#*:}"
           C=""; [ -n "$CASE" ] && C="--case $CASE"
