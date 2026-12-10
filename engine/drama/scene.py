@@ -261,7 +261,7 @@ def animate_char(ch, spec, n, lines, who, seed):
         hd = spec.get('head', [0, 0, 0])
         F['head'].rotation_euler = (math.radians(hd[0] + 1.6 * math.sin(t * 0.9 + seed) + 3 * talk), math.radians(hd[1] + 1.2 * math.sin(t * 0.6 + seed * 2)),
                                     math.radians(hd[2] + 2.0 * math.sin(t * 0.45 + seed)))
-        F['chest'].rotation_euler = (math.radians(1.2 * math.sin(t * 2 * math.pi / 4.2 + seed)), 0, 0)
+        F['chest'].rotation_euler = (math.radians(1.2 * math.sin(t * 2 * math.pi / 4.2 + seed)), math.radians(1.0 * math.sin(t * 0.55 + seed * 1.3)), math.radians(1.5 * math.sin(t * 0.38 + seed)))
         for b in [*F['corner'], *F['lid'], *F['brow'], F['eyes']]: b.keyframe_insert('location', frame=f)
         for b in ((F['jaw'],) if spec.get('mocap') else (F['jaw'], F['head'], F['chest'])): b.keyframe_insert('rotation_euler', frame=f)
     # Ganzkörper-Drehung (z. B. wegdrehen)
