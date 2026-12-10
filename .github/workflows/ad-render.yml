@@ -29,7 +29,7 @@ jobs:
       jobs: ${{ steps.p.outputs.jobs }}
     steps:
       - uses: actions/checkout@v4
-        with: { sparse-checkout: "engine/afterdark\nengine/marbles\nengine/town\nengine/particles\nengine/saga\nengine/museum\nengine/valley\nengine/illusion\nengine/whatif\nengine/drama\ntools" }
+        with: { sparse-checkout: "engine/afterdark\nengine/marbles\nengine/town\nengine/particles\nengine/saga\nengine/museum\nengine/valley\nengine/illusion\nengine/whatif\nengine/drama\nengine/choose\ntools" }
       - id: p
         env: { SHOTS: "${{ inputs.shots }}", CASE: "${{ inputs.case }}", CHUNK: "${{ inputs.chunk }}", MODULE: "${{ inputs.module }}" }
         run: |
@@ -63,7 +63,7 @@ jobs:
         job: ${{ fromJson(needs.plan.outputs.jobs) }}
     steps:
       - uses: actions/checkout@v4
-        with: { sparse-checkout: "engine/afterdark\nengine/marbles\nengine/town\nengine/particles\nengine/saga\nengine/museum\nengine/valley\nengine/illusion\nengine/whatif\nengine/drama\ntools" }
+        with: { sparse-checkout: "engine/afterdark\nengine/marbles\nengine/town\nengine/particles\nengine/saga\nengine/museum\nengine/valley\nengine/illusion\nengine/whatif\nengine/drama\nengine/choose\ntools" }
       - uses: actions/setup-python@v5
         with: { python-version: '3.13' }
       - run: |
@@ -82,8 +82,13 @@ jobs:
         with: { path: chars, key: "chars-${{ hashFiles('tools/fetch_chars.py') }}" }
       - if: contains(inputs.module, 'drama')
         run: pip install -q pillow && python tools/fetch_chars.py chars
+      - if: contains(inputs.module, 'choose')
+        uses: actions/cache@v4
+        with: { path: tex, key: "tex-${{ hashFiles('tools/fetch_textures.py') }}" }
+      - if: contains(inputs.module, 'choose')
+        run: python tools/fetch_textures.py tex
       - id: r
-        env: { JOB: "${{ matrix.job }}", CASE: "${{ inputs.case }}", DRAMA_CHARS: "chars", DRAMA_MOCAP: "mocap" }
+        env: { JOB: "${{ matrix.job }}", CASE: "${{ inputs.case }}", DRAMA_CHARS: "chars", DRAMA_MOCAP: "mocap", CHOOSE_TEX: "tex" }
         run: |
           SHOT="${JOB%%:*}"; RANGE=""; [ "$JOB" != "$SHOT" ] && RANGE="--range ${JOB#*:}"
           C=""; [ -n "$CASE" ] && C="--case $CASE"
