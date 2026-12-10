@@ -17,6 +17,7 @@ from mathutils import Euler, Vector
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import rigs as R  # noqa: E402
+import mocap as M  # noqa: E402
 
 FPS = 24
 
@@ -262,7 +263,7 @@ def animate_char(ch, spec, n, lines, who, seed):
                                     math.radians(hd[2] + 2.0 * math.sin(t * 0.45 + seed)))
         F['chest'].rotation_euler = (math.radians(1.2 * math.sin(t * 2 * math.pi / 4.2 + seed)), 0, 0)
         for b in [*F['corner'], *F['lid'], *F['brow'], F['eyes']]: b.keyframe_insert('location', frame=f)
-        for b in (F['jaw'], F['head'], F['chest']): b.keyframe_insert('rotation_euler', frame=f)
+        for b in ((F['jaw'],) if spec.get('mocap') else (F['jaw'], F['head'], F['chest'])): b.keyframe_insert('rotation_euler', frame=f)
     # Ganzkörper-Drehung (z. B. wegdrehen)
     if spec.get('turn'):
         t0, t1, deg = spec['turn']; a = ch['arm']
@@ -285,7 +286,7 @@ def pose_arms(ch, spec):
 
 
 # ---------------------------------------------------------------- Shot bauen
-def build(case, shot):
+def build(case, shot, frames=None):
     bpy.ops.wm.read_factory_settings(use_empty=True)
     sc = bpy.context.scene; sc.render.fps = FPS
     n = max(2, round(shot['dur'] * FPS)); sc.frame_start, sc.frame_end = 1, n
@@ -294,7 +295,13 @@ def build(case, shot):
     cast = case['cast']; chars = {}
     for i, (who, spec) in enumerate(shot.get('chars', {}).items()):
         c = R.load(cast[who]['rig'], who, loc=tuple(spec['pos']), rot_z=math.radians(spec.get('rot', 0)))
-        pose_arms(c, spec); animate_char(c, spec, n, shot.get('lines_t', []), who, seed=i + 1); chars[who] = c
+        if spec.get('mocap'):
+            mc = spec['mocap']; need = sorted({x for f in (frames or range(1, n + 1)) for x in (f - 1, f, f + 1) if 1 <= x <= n})
+            M.apply(c, mc['clip'], n, src_start=mc.get('start', 0.0), fps=FPS, yaw=mc.get('yaw', 0.0), frames=need,
+                    speed=mc.get('speed', 1.0), keep_root=mc.get('root', False), weights=mc.get('weights'))
+        else:
+            pose_arms(c, spec)
+        animate_char(c, spec, n, shot.get('lines_t', []), who, seed=i + 1); chars[who] = c
     if shot.get('phone_on') is not None:
         s = S['screen_strength']; f = max(1, int(shot['phone_on'] * FPS))
         s.default_value = 0.0; s.keyframe_insert('default_value', frame=f); s.default_value = 3.0; s.keyframe_insert('default_value', frame=f + 2)
@@ -327,13 +334,14 @@ def main():
     ap.add_argument('--case', required=True); ap.add_argument('--range'); ap.add_argument('--frames')
     a = ap.parse_args(); case = json.loads(Path(a.case).read_text(encoding='utf-8'))
     shot = next(s for s in case['shots'] if s['shot'] == a.shot)
-    n = build(case, shot); render_setup(a.pct, a.spp); sc = bpy.context.scene
-    out = Path(a.out) / a.shot; out.mkdir(parents=True, exist_ok=True)
+    n = max(2, round(shot['dur'] * FPS))
     if a.frames or (not a.range and case.get('preview_frames')):
         fr = [int(x) for x in a.frames.split(',')] if a.frames else case['preview_frames']
         frames = [n if f < 0 else min(f, n) for f in fr]
     else:
-        f0, f1 = map(int, a.range.split('-')) if a.range else (1, n); frames = range(f0, min(f1, n) + 1)
+        f0, f1 = map(int, a.range.split('-')) if a.range else (1, n); frames = list(range(f0, min(f1, n) + 1))
+    build(case, shot, frames); render_setup(a.pct, a.spp); sc = bpy.context.scene
+    out = Path(a.out) / a.shot; out.mkdir(parents=True, exist_ok=True)
     for f in frames:
         sc.frame_set(f); sc.render.filepath = str(out / f'{f:04d}.png'); bpy.ops.render.render(write_still=True)
 
