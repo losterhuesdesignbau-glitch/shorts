@@ -29,7 +29,7 @@ jobs:
       jobs: ${{ steps.p.outputs.jobs }}
     steps:
       - uses: actions/checkout@v4
-        with: { sparse-checkout: "engine/afterdark\nengine/marbles\nengine/town\nengine/particles\nengine/saga\nengine/museum\nengine/valley\nengine/illusion\nengine/whatif\ntools" }
+        with: { sparse-checkout: "engine/afterdark\nengine/marbles\nengine/town\nengine/particles\nengine/saga\nengine/museum\nengine/valley\nengine/illusion\nengine/whatif\nengine/drama\ntools" }
       - id: p
         env: { SHOTS: "${{ inputs.shots }}", CASE: "${{ inputs.case }}", CHUNK: "${{ inputs.chunk }}", MODULE: "${{ inputs.module }}" }
         run: |
@@ -47,7 +47,7 @@ jobs:
           ch = int(os.environ['CHUNK'] or 10); jobs = []
           for s in shots:
               if s in durs:
-                  n = math.ceil(durs[s] * 30) + 1
+                  n = math.ceil(durs[s] * c.get('fps', 30)) + 1
                   jobs += [f'{s}:{a}-{min(n, a + ch - 1)}' for a in range(1, n + 1, ch)]
               else:
                   jobs.append(s)
@@ -63,7 +63,7 @@ jobs:
         job: ${{ fromJson(needs.plan.outputs.jobs) }}
     steps:
       - uses: actions/checkout@v4
-        with: { sparse-checkout: "engine/afterdark\nengine/marbles\nengine/town\nengine/particles\nengine/saga\nengine/museum\nengine/valley\nengine/illusion\nengine/whatif\ntools" }
+        with: { sparse-checkout: "engine/afterdark\nengine/marbles\nengine/town\nengine/particles\nengine/saga\nengine/museum\nengine/valley\nengine/illusion\nengine/whatif\nengine/drama\ntools" }
       - uses: actions/setup-python@v5
         with: { python-version: '3.13' }
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libsm6 libxkbcommon0 libegl1 fonts-inter fonts-dejavu-core >/dev/null
@@ -75,8 +75,13 @@ jobs:
         with: { path: assets, key: "assets-${{ hashFiles('tools/fetch_assets.py') }}" }
       - if: contains(inputs.module, 'whatif')
         run: python tools/fetch_assets.py assets
+      - if: contains(inputs.module, 'drama')
+        uses: actions/cache@v4
+        with: { path: chars, key: "chars-${{ hashFiles('tools/fetch_chars.py') }}" }
+      - if: contains(inputs.module, 'drama')
+        run: python tools/fetch_chars.py chars
       - id: r
-        env: { JOB: "${{ matrix.job }}", CASE: "${{ inputs.case }}" }
+        env: { JOB: "${{ matrix.job }}", CASE: "${{ inputs.case }}", DRAMA_CHARS: "chars" }
         run: |
           SHOT="${JOB%%:*}"; RANGE=""; [ "$JOB" != "$SHOT" ] && RANGE="--range ${JOB#*:}"
           C=""; [ -n "$CASE" ] && C="--case $CASE"
