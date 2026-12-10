@@ -79,7 +79,7 @@ jobs:
         uses: actions/cache@v4
         with: { path: chars, key: "chars-${{ hashFiles('tools/fetch_chars.py') }}" }
       - if: contains(inputs.module, 'drama')
-        run: python tools/fetch_chars.py chars
+        run: pip install -q pillow && python tools/fetch_chars.py chars
       - id: r
         env: { JOB: "${{ matrix.job }}", CASE: "${{ inputs.case }}", DRAMA_CHARS: "chars" }
         run: |
