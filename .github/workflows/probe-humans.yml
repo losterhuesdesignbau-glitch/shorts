@@ -1,0 +1,28 @@
+name: Realistische Menschen prüfen (MPFB2 + MakeHuman CC0-Assets)
+# Baut zwei Test-Figuren mit MPFB2 und rendert Porträts (Artefakt ad-humans). Veröffentlicht nichts.
+on: { workflow_dispatch: {} }
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: "engine/drama" }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.13' }
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libsm6 libxkbcommon0 zip >/dev/null || true
+      - uses: actions/cache@v4
+        with: { path: ~/.cache/pip, key: bpy-5.3.0 }
+      - run: pip install -q bpy==5.3.0
+      - uses: actions/cache@v4
+        with: { path: mh, key: mh-assets-v1 }
+      - name: MPFB2 + System-Assets holen
+        run: |
+          mkdir -p mh
+          [ -f mh/assets.zip ] || curl -sSL -o mh/assets.zip https://files.makehumancommunity.org/asset_packs/makehuman_system_assets/makehuman_system_assets_cc0.zip
+          rm -rf /tmp/mpfb2 && git clone -q --depth 1 https://github.com/makehumancommunity/mpfb2 /tmp/mpfb2
+          (cd /tmp/mpfb2/src && zip -qr "$GITHUB_WORKSPACE/mh/mpfb.zip" mpfb)
+          ls -la mh
+      - run: python engine/drama/mh_probe.py mh/mpfb.zip mh/assets.zip out 2>&1 | grep -E "USERDATA|ASSETS|^ok|FEHLER|BONES|Error|rror|Saved" | cut -c1-3000
+      - uses: actions/upload-artifact@v4
+        with: { name: ad-humans, path: out/ }

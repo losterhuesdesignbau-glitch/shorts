@@ -23,9 +23,7 @@ SR, W, H, FPS = A.SR, A.W, A.H, 24
 def say(voice, text, speed=1.0):
     words = text.split()
     audio, times, how, _ = tts.synth_kokoro(voice, [{'raw': w} for w in words], speed)
-    a = np.asarray(audio, np.float32)
-    if SR != 24000:
-        a = np.interp(np.arange(int(len(a) * SR / 24000)) * 24000 / SR, np.arange(len(a)), a).astype(np.float32)
+    a = np.asarray(audio, np.float32)   # tts liefert bereits 44,1 kHz – NICHT nochmal umrechnen (sonst tief/langsam)
     return a, times
 
 
