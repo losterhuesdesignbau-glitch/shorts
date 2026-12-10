@@ -27,7 +27,14 @@ jobs:
           R="https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git"
           mkdir out && for d in art/*/; do cp -r "$d". out/; done
           if [ "${{ inputs.jpeg }}" = "ja" ]; then
-            find out -name "*.png" -print0 | xargs -0 -P 4 -I{} sh -c 'convert "$1" -quality 92 "${1%.png}.jpg" && rm "$1"' _ {}
+            pip install -q pillow
+            python3 -c "
+          import pathlib, concurrent.futures as cf
+          from PIL import Image
+          def f(p):
+              Image.open(p).convert('RGB').save(p.with_suffix('.jpg'), quality=92); p.unlink()
+          list(cf.ThreadPoolExecutor(4).map(f, pathlib.Path('out').rglob('*.png')))
+          "
           fi
           cd out && git init -q && git checkout -q -b "ad-run-${{ inputs.run_id }}"
           git config user.name "afterdark-bot" && git config user.email "actions@users.noreply.github.com"
