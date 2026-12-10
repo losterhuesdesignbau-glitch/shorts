@@ -59,7 +59,8 @@
    "vo": [
     0.25,
     "Only one of these doors gets you out alive."
-   ]
+   ],
+   "exposure": 0.5
   },
   {
    "shot": "d1",
@@ -100,7 +101,8 @@
    "vo": [
     0.2,
     "An old wooden door..."
-   ]
+   ],
+   "exposure": 0.35
   },
   {
    "shot": "d2",
@@ -141,12 +143,13 @@
    "vo": [
     0.2,
     "a steel vault..."
-   ]
+   ],
+   "exposure": 0.35
   },
   {
    "shot": "d3",
    "t0": 8.8,
-   "dur": 2.8,
+   "dur": 3.4,
    "cam": {
     "keys": [
      [
@@ -180,9 +183,10 @@
    },
    "anim": true,
    "vo": [
-    0.2,
+    0.1,
     "or a glass door, with sunlight behind it."
-   ]
+   ],
+   "exposure": 0.35
   },
   {
    "shot": "pick",
@@ -224,7 +228,8 @@
    "vo": [
     0.3,
     "Choose. Now."
-   ]
+   ],
+   "exposure": 0.35
   },
   {
    "shot": "c1",
@@ -235,9 +240,9 @@
      [
       0,
       [
-       0.4,
-       1.4,
-       1.4
+       -1.2,
+       2.6,
+       1.2
       ],
       [
        -2.6,
@@ -246,16 +251,29 @@
       ]
      ],
      [
-      0.35,
+      0.25,
       [
-       0.8,
-       0.2,
-       1.6
+       -0.6,
+       1.6,
+       1.4
       ],
       [
-       -2.4,
-       5,
-       1.0
+       -2.5,
+       5.5,
+       1.1
+      ]
+     ],
+     [
+      0.55,
+      [
+       0.6,
+       -0.4,
+       1.8
+      ],
+      [
+       -2.2,
+       4.5,
+       0.8
       ]
      ],
      [
@@ -279,7 +297,8 @@
    "vo": [
     1.6,
     "Door one. The room behind it was holding back a lake."
-   ]
+   ],
+   "exposure": 0.35
   },
   {
    "shot": "c2",
@@ -321,7 +340,8 @@
    "vo": [
     0.4,
     "Door two. All the gold you could ever want... and a ceiling that doesn't stop."
-   ]
+   ],
+   "exposure": 0.35
   },
   {
    "shot": "c3",
@@ -402,7 +422,8 @@
    "vo": [
     0.6,
     "Door three. The sunlight... was fake."
-   ]
+   ],
+   "exposure": 0.35
   },
   {
    "shot": "twist",
@@ -424,49 +445,49 @@
       ]
      ],
      [
-      0.3,
+      0.15,
       [
        0,
-       1.4,
+       1.45,
        1.6
       ],
       [
        0,
        6,
-       1.4
+       1.35
       ]
      ],
      [
-      0.55,
+      0.3,
       [
        0,
-       1.2,
+       1.3,
        1.6
       ],
       [
        3,
-       1.2,
+       1.3,
        1.6
       ]
      ],
      [
-      0.75,
+      0.45,
       [
        0,
-       1.0,
+       1.1,
        1.6
       ],
       [
        0,
        -10,
-       1.6
+       1.7
       ]
      ],
      [
       1,
       [
        0,
-       -2.0,
+       -2.4,
        1.5
       ],
       [
@@ -483,7 +504,8 @@
    "vo": [
     1.6,
     "The only way out... was behind you the whole time."
-   ]
+   ],
+   "exposure": 0.35
   },
   {
    "shot": "cta",
@@ -525,7 +547,8 @@
    "vo": [
     0.4,
     "Be honest. Which door did you pick? One, two, or three?"
-   ]
+   ],
+   "exposure": 0.35
   }
  ]
 }

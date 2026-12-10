@@ -258,7 +258,8 @@ def room_water(S):
     # Gischt: Partikel aus der Türöffnung
     bpy.ops.mesh.primitive_plane_add(size=1, location=(x, WALL_Y - 0.25, 1.3), rotation=(math.radians(90), 0, 0)); emi = bpy.context.object
     emi.scale = (1.2, 2.4, 1); emi.name = 'spray_em'; emi.hide_render = True
-    bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=2, radius=0.045, location=(0, 0, -20)); drop = bpy.context.object; drop.data.materials.append(water)
+    bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=2, radius=0.06, location=(0, 0, -20)); drop = bpy.context.object
+    drop.data.materials.append(pbr('spray', None, (0.8, 0.88, 0.9), 0.3))
     psys = emi.modifiers.new('spray', 'PARTICLE_SYSTEM').particle_system; ps = psys.settings
     ps.count = 9000; ps.frame_start = F(15.6); ps.frame_end = F(18.5); ps.lifetime = 30; ps.normal_factor = -7.5
     ps.factor_random = 1.6; ps.render_type = 'OBJECT'; ps.instance_object = drop; ps.particle_size = 1.0; ps.size_random = 0.8
@@ -385,7 +386,7 @@ def blackout_and_exit(S):
     seq = [(1, 0), (F(35.3), 0), (F(35.4), 30), (F(35.5), 2), (F(35.65), 35), (F(35.75), 6), (F(35.9), 30), (F(42), 30), (F(42) + 1, 0)]
     key(se.inputs['Strength'], 'default_value', seq, 'CONSTANT')
     gl = light('POINT', (0, -10.0, 3.0), 0, (0.2, 1.0, 0.4), 0.2, name='exitglow')
-    key(gl.data, 'energy', [(f, v * 3) for f, v in seq], 'CONSTANT')
+    key(gl.data, 'energy', [(f, v * 18) for f, v in seq], 'CONSTANT')
     # Tageslicht dahinter
     bpy.ops.mesh.primitive_plane_add(size=1, location=(0, -12.5, 1.6), rotation=(math.radians(90), 0, 0))
     day, de = emit_mat('day', (0.75, 0.85, 1.0), 4.0); dp = bpy.context.object; dp.scale = (4, 4, 1); dp.data.materials.append(day)
