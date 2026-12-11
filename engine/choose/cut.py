@@ -98,7 +98,32 @@ def rise(d=5.0):
     return (np.sin(2 * np.pi * np.cumsum(f) / SR) + 0.5 * np.sin(4 * np.pi * np.cumsum(f) / SR)) * (t / d) ** 2 * 0.4
 
 
-SFX = {'boom': boom, 'click': click, 'creak': creak, 'clank': clank, 'birds': birds, 'tick': tick, 'water': water, 'coins': coins,
+def laser(d=5.5):
+    n = int(d * SR); t = np.arange(n) / SR; y = np.sin(2 * np.pi * 120 * t) * 0.25 + np.sin(2 * np.pi * 240.7 * t) * 0.15 + np.sin(2 * np.pi * 1210 * t) * 0.04
+    y *= 0.7 + 0.3 * np.sin(2 * np.pi * 6 * t); return y * np.minimum(1, t / 0.05) * np.clip((d - t) / 0.4, 0, 1)
+
+
+def zap(): n = int(0.35 * SR); t = np.arange(n) / SR; f = 2400 * np.exp(-t * 9) + 200; return np.sign(np.sin(2 * np.pi * np.cumsum(f) / SR)) * env(n, 0.001, 0.12) * 0.35
+
+
+def hum(d=3.0):
+    n = int(d * SR); t = np.arange(n) / SR; return (np.sin(2 * np.pi * 58 * t) + 0.4 * np.sin(2 * np.pi * 116 * t)) * 0.3 * np.minimum(1, t / 0.4) * np.clip((d - t) / 0.4, 0, 1)
+
+
+def float_(d=4.5):
+    n = int(d * SR); t = np.arange(n) / SR; f = 220 * 2 ** (t / d)
+    y = sum(np.sin(2 * np.pi * np.cumsum(f * k) / SR) / k for k in (1, 1.5, 2.01)) * 0.18
+    return y * np.minimum(1, t / 0.6) * np.clip((d - t) / 0.8, 0, 1)
+
+
+def thunk(): n = int(0.5 * SR); t = np.arange(n) / SR; return np.sin(2 * np.pi * (90 * np.exp(-t * 6) + 45) * t) * env(n, 0.002, 0.12)
+
+
+def rumble(d=4.0):
+    n = int(d * SR); t = np.arange(n) / SR; return lp(rng.standard_normal(n), 300) * 6 * np.minimum(1, t / 1.0) * np.clip((d - t) / 0.6, 0, 1)
+
+
+SFX = {'laser': laser, 'zap': zap, 'hum': hum, 'float': float_, 'thunk': thunk, 'rumble': rumble, 'boom': boom, 'click': click, 'creak': creak, 'clank': clank, 'birds': birds, 'tick': tick, 'water': water, 'coins': coins,
        'gears': gears, 'slam': slam, 'buzz': buzz, 'rise': rise}
 # globale Zeitpunkte (Sekunden) passend zur Animation in doors.py
 EVENTS = [(0.0, 'boom', 0.9), (0.7, 'click', 0.7), (1.45, 'click', 0.7), (2.2, 'click', 0.7), (3.7, 'creak', 0.5), (6.6, 'clank', 0.6),
@@ -191,7 +216,7 @@ def main(cp, src, out):
     vo = vo[:int(total * SR)]
     # Geräusche: globale Zeit → Schnittzeit (je Shot-Fenster)
     sfx = np.zeros_like(vo)
-    for tg, name, vol in EVENTS:
+    for tg, name, vol in case.get('events', EVENTS):
         for i, s in enumerate(shots):
             if s['t0'] <= tg < s['t0'] + s['dur']:
                 p = int((starts[i] + tg - s['t0']) * SR); y = SFX[name]() * vol; L = min(len(y), len(sfx) - p)

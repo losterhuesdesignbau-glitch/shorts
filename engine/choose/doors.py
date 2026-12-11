@@ -122,7 +122,11 @@ def hall(S):
     stone = pbr('brick', 'brick', (0.32, 0.27, 0.24), 0.85, scale=0.55, bump=1.2, tint=(0.75, 0.72, 0.7))
     floor = pbr('floor', 'concrete', (0.25, 0.25, 0.26), 0.45, scale=0.4, bump=0.6, coat=0.35)
     ceil = pbr('ceil', 'concrete', (0.2, 0.2, 0.2), 0.8, scale=0.4)
-    box('floor', (0, -2, -0.05), (8.4, 17, 0.1), floor)
+    if S.get('trap'):   # Boden mit Falltür-Öffnung (1.4 × 1.4 bei x=0, y=0)
+        box('floor_a', (0, -5.85, -0.05), (8.4, 9.3, 0.1), floor); box('floor_b', (0, 3.6, -0.05), (8.4, 5.8, 0.1), floor)
+        box('floor_l', (-2.45, 0, -0.05), (3.5, 1.4, 0.1), floor); box('floor_r', (2.45, 0, -0.05), (3.5, 1.4, 0.1), floor)
+    else:
+        box('floor', (0, -2, -0.05), (8.4, 17, 0.1), floor)
     box('ceiling', (0, -2, 5.55), (8.4, 17, 0.1), ceil)
     for x in (-4.1, 4.1): box('side', (x, -2, 2.75), (0.2, 17, 5.6), stone)
     # Rückwand hinten (Ausgang) mit Öffnung
@@ -142,8 +146,9 @@ def hall(S):
     # Pfützen-Glanz bleibt über das Bodenmaterial (Coat) – dazu ein paar Trümmer/Steine
     rr = random.Random(4)
     for i in range(26):
-        s = rr.uniform(0.04, 0.16)
-        bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=2, radius=s, location=(rr.uniform(-3.6, 3.6), rr.uniform(-9, 5.2), s * 0.4))
+        s = rr.uniform(0.04, 0.16); px, py = rr.uniform(-3.6, 3.6), rr.uniform(-9, 5.2)
+        if S.get('trap') and abs(px) < 1.0 and abs(py) < 1.0: continue
+        bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=2, radius=s, location=(px, py, s * 0.4))
         o = bpy.context.object; o.scale = (1, rr.uniform(0.6, 1.3), rr.uniform(0.4, 0.8)); o.data.materials.append(frame)
     # Wandleuchten (warm, praktisch) – Glühlampen-Kugeln + Punktlicht
     S['sconces'] = []
@@ -404,6 +409,10 @@ def build(case, shot):
     sc = bpy.context.scene; sc.render.fps = FPS
     S = {}
     hall(S); door_beams(S); door_wood(S); door_vault(S); door_glass(S); room_water(S); room_gold(S); room_sun(S); blackout_and_exit(S)
+    return setup_camera(sc, shot)
+
+
+def setup_camera(sc, shot):
     t0 = shot['t0']; n = max(2, round(shot['dur'] * FPS))
     f0 = F(t0)
     cm = shot['cam']; cd = bpy.data.cameras.new('cam'); cd.lens = cm.get('lens', 30); cd.sensor_width = 36
@@ -458,7 +467,12 @@ def main():
     ap.add_argument('--case', required=True); ap.add_argument('--range'); ap.add_argument('--frames')
     a = ap.parse_args(); case = json.loads(Path(a.case).read_text(encoding='utf-8'))
     shot = next(s for s in case['shots'] if s['shot'] == a.shot)
-    f0, n = build(case, shot); render_setup(a.pct, a.spp); sc = bpy.context.scene
+    f0, n = build(case, shot); render_setup(a.pct, a.spp)
+    render_frames(case, shot, a, f0, n)
+
+
+def render_frames(case, shot, a, f0, n):
+    sc = bpy.context.scene
     out = Path(a.out) / a.shot; out.mkdir(parents=True, exist_ok=True)
     if a.frames or (not a.range and case.get('preview_frames')):
         fr = [int(x) for x in a.frames.split(',')] if a.frames else case['preview_frames']
