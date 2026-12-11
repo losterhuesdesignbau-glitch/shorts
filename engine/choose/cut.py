@@ -206,8 +206,10 @@ def main(cp, src, out):
     subs(work / 's.ass', case, starts, total, vo_words)
     git_ref = src[4:] if src.startswith('git:') else None
     if git_ref:
-        tree = subprocess.run(['git', 'ls-tree', '-r', git_ref], capture_output=True, text=True, check=True).stdout.split('\n')
-        blobs = {ln.split('\t')[1]: ln.split()[2] for ln in tree if '\t' in ln}
+        blobs = {}
+        for ref in git_ref.split('+'):   # mehrere Läufe: spätere Ref überschreibt gleiche Bilder
+            tree = subprocess.run(['git', 'ls-tree', '-r', ref], capture_output=True, text=True, check=True).stdout.split('\n')
+            blobs.update({ln.split('\t')[1]: ln.split()[2] for ln in tree if '\t' in ln})
         listing = lambda sh: sorted(k for k in blobs if k.startswith(sh + '/') and k.endswith(('.png', '.jpg')))
     else:
         listing = lambda sh: [str(p) for p in sorted((Path(src) / sh).glob('*.png'))]
