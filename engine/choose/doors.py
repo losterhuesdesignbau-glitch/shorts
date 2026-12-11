@@ -239,7 +239,7 @@ def room_water(S):
     """Raum 1: Wasserwand bricht heraus, Halle läuft voll (Ozean-Modifier + Gischt-Partikel)."""
     x = DOOR_X[0]
     water = bpy.data.materials.new('water'); nt, nd, lk = nodes(water); out = n_(nd, 'ShaderNodeOutputMaterial')
-    P = n_(nd, 'ShaderNodeBsdfPrincipled'); P.inputs['Base Color'].default_value = (0.05, 0.13, 0.13, 1); P.inputs['Roughness'].default_value = 0.06
+    P = n_(nd, 'ShaderNodeBsdfPrincipled'); P.inputs['Base Color'].default_value = (0.08, 0.2, 0.21, 1); P.inputs['Roughness'].default_value = 0.05
     P.inputs['IOR'].default_value = 1.333; P.inputs['Specular IOR Level'].default_value = 0.7
     tc = n_(nd, 'ShaderNodeTexCoord'); nz = n_(nd, 'ShaderNodeTexNoise'); nz.inputs['Scale'].default_value = 9.0; nz.inputs['Detail'].default_value = 10; nz.inputs['Distortion'].default_value = 2.0
     lk.new(tc.outputs['Object'], nz.inputs['Vector'])
@@ -257,14 +257,18 @@ def room_water(S):
     fl.scale = (0.42, 0.85, 1); fl.location.y = -2.2
     # Gischt: Partikel aus der Türöffnung
     bpy.ops.mesh.primitive_plane_add(size=1, location=(x, WALL_Y - 0.25, 1.3), rotation=(math.radians(90), 0, 0)); emi = bpy.context.object
-    emi.scale = (1.2, 2.4, 1); emi.name = 'spray_em'; emi.hide_render = True
-    bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=2, radius=0.06, location=(0, 0, -20)); drop = bpy.context.object
-    drop.data.materials.append(pbr('spray', None, (0.8, 0.88, 0.9), 0.3))
+    emi.scale = (1.2, 2.4, 1); emi.name = 'spray_em'
+    bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=2, radius=0.03, location=(0, 0, -20)); drop = bpy.context.object
+    sm_ = bpy.data.materials.new('spraym'); nt_, nd_, lk_ = nodes(sm_); o_ = n_(nd_, 'ShaderNodeOutputMaterial'); P_ = n_(nd_, 'ShaderNodeBsdfPrincipled')
+    P_.inputs['Base Color'].default_value = (0.85, 0.95, 1.0, 1); P_.inputs['Roughness'].default_value = 0.05; P_.inputs['Transmission Weight'].default_value = 0.85
+    lk_.new(P_.outputs[0], o_.inputs['Surface']); drop.data.materials.append(sm_)
     psys = emi.modifiers.new('spray', 'PARTICLE_SYSTEM').particle_system; ps = psys.settings
-    ps.count = 9000; ps.frame_start = F(15.6); ps.frame_end = F(18.5); ps.lifetime = 30; ps.normal_factor = -7.5
-    ps.factor_random = 1.6; ps.render_type = 'OBJECT'; ps.instance_object = drop; ps.particle_size = 1.0; ps.size_random = 0.8
+    ps.count = 14000; ps.frame_start = F(15.55); ps.frame_end = F(18.5); ps.lifetime = 30; ps.normal_factor = 7.5
+    ps.factor_random = 1.8; ps.render_type = 'OBJECT'; ps.instance_object = drop; ps.particle_size = 1.0; ps.size_random = 0.8
     ps.use_dead = False; ps.physics_type = 'NEWTON'
     emi.show_instancer_for_render = False
+    bl = light('POINT', (x, WALL_Y + 1.6, 1.6), 0, (0.6, 0.9, 1.0), 0.4, name='r1light')
+    key(bl.data, 'energy', [(1, 0), (F(15.4), 0), (F(15.6), 2200), (F(17.5), 1500), (F(21.0), 1200), (F(21.0) + 1, 0)])
     # dunkler Raum dahinter
     box('r1', (x, WALL_Y + 2.5, 1.3), (2.4, 4.5, 2.8), pbr('r1w', 'stone', (0.1, 0.12, 0.13), 0.6), 0)
 
@@ -380,10 +384,10 @@ def blackout_and_exit(S):
     piv = link(bpy.data.objects.new('exitpiv', None)); piv.location = (-0.6, -10.45, 0)
     steel = pbr('exitdoor', 'metal', (0.25, 0.27, 0.27), 0.5, 0.8)
     box('exitdoor', (0, -10.45, 1.4), (1.2, 0.08, 2.8), steel, 0.01, parent=piv)
-    key(piv, 'rotation_euler', [(1, 0), (F(38.4), 0), (F(40.6), math.radians(-95)), (F(42), math.radians(-95)), (F(42) + 1, 0)], index=2)
+    key(piv, 'rotation_euler', [(1, 0), (F(37.0), 0), (F(39.2), math.radians(-95)), (F(42), math.radians(-95)), (F(42) + 1, 0)], index=2)
     sm, se = emit_mat('exit', (0.1, 1.0, 0.35), 0.0)
     box('exitsign', (0, -10.32, 3.15), (0.7, 0.05, 0.25), sm)
-    seq = [(1, 0), (F(35.3), 0), (F(35.4), 30), (F(35.5), 2), (F(35.65), 35), (F(35.75), 6), (F(35.9), 30), (F(42), 30), (F(42) + 1, 0)]
+    seq = [(1, 0), (F(34.55), 0), (F(34.65), 30), (F(34.75), 2), (F(34.9), 35), (F(35.0), 6), (F(35.15), 30), (F(42), 30), (F(42) + 1, 0)]
     key(se.inputs['Strength'], 'default_value', seq, 'CONSTANT')
     gl = light('POINT', (0, -10.0, 3.0), 0, (0.2, 1.0, 0.4), 0.2, name='exitglow')
     key(gl.data, 'energy', [(f, v * 18) for f, v in seq], 'CONSTANT')
@@ -391,7 +395,7 @@ def blackout_and_exit(S):
     bpy.ops.mesh.primitive_plane_add(size=1, location=(0, -12.5, 1.6), rotation=(math.radians(90), 0, 0))
     day, de = emit_mat('day', (0.75, 0.85, 1.0), 4.0); dp = bpy.context.object; dp.scale = (4, 4, 1); dp.data.materials.append(day)
     dl = light('AREA', (0, -11.2, 1.5), 0, (1.0, 0.92, 0.8), 1.3, look=(0, -5, 1.0), name='daylight')
-    key(dl.data, 'energy', [(1, 0), (F(38.4), 0), (F(40.6), 450), (F(42), 450), (F(42) + 1, 0)])
+    key(dl.data, 'energy', [(1, 0), (F(37.0), 0), (F(39.2), 450), (F(42), 450), (F(42) + 1, 0)])
 
 
 # ---------------------------------------------------------------- Shot

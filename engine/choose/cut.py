@@ -104,8 +104,8 @@ SFX = {'boom': boom, 'click': click, 'creak': creak, 'clank': clank, 'birds': bi
 EVENTS = [(0.0, 'boom', 0.9), (0.7, 'click', 0.7), (1.45, 'click', 0.7), (2.2, 'click', 0.7), (3.7, 'creak', 0.5), (6.6, 'clank', 0.6),
           (8.9, 'birds', 0.5), (12.1, 'tick', 0.6), (13.1, 'tick', 0.6), (14.1, 'tick', 0.6), (15.4, 'slam', 0.9), (15.5, 'water', 0.9),
           (21.2, 'gears', 0.6), (22.2, 'creak', 0.4), (22.6, 'coins', 0.4), (24.2, 'gears', 0.7), (26.45, 'slam', 1.0), (26.5, 'coins', 0.6),
-          (28.0, 'creak', 0.35), (28.2, 'birds', 0.4), (31.0, 'buzz', 0.6), (32.4, 'slam', 0.9), (32.7, 'click', 0.9), (35.35, 'buzz', 0.4),
-          (36.5, 'rise', 0.7), (38.4, 'creak', 0.5), (42.0, 'boom', 0.6)]
+          (28.0, 'creak', 0.35), (28.2, 'birds', 0.4), (31.0, 'buzz', 0.6), (32.4, 'slam', 0.9), (32.7, 'click', 0.9), (34.6, 'buzz', 0.4),
+          (35.5, 'rise', 0.7), (37.0, 'creak', 0.5), (42.0, 'boom', 0.6)]
 
 
 class Band(A.Orchestra):
@@ -118,7 +118,7 @@ def music(total, starts, shots):
     sec = {s['shot']: (starts[i], starts[i] + s['dur']) for i, s in enumerate(shots)}
     while t < total:
         name = next((k for k, (a, b) in sec.items() if a <= t < b), 'cta')
-        if name == 'twist' and t < sec['twist'][0] + 3.0:
+        if name == 'twist' and t < sec['twist'][0] + 1.6:
             t += 0.5; continue                                 # Stille vor dem Twist
         bar = 2.0
         ch = [38, 45, 50] if name not in ('twist', 'cta') else [43, 50, 55, 59]
