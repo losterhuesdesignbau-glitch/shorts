@@ -212,7 +212,7 @@ def main(cp, src, out):
             blobs.update({ln.split('\t')[1]: ln.split()[2] for ln in tree if '\t' in ln})
         listing = lambda sh: sorted(k for k in blobs if k.startswith(sh + '/') and k.endswith(('.png', '.jpg')))
     else:
-        listing = lambda sh: [str(p) for p in sorted((Path(src) / sh).glob('*.png'))]
+        listing = lambda sh: [str(p) for p in sorted(list((Path(src) / sh).glob('*.png')) + list((Path(src) / sh).glob('*.jpg')))]
     lst = []; nfr = 0
     for i, s in enumerate(shots):
         need = int(round((starts[i] + s['dur']) * FPS)) - nfr; fr = listing(s['shot'])
