@@ -13,6 +13,9 @@ on:
       pattern:
         description: "nur Artefakte nach Muster (z. B. ad-{hook,d1}_*) – bei >100 Artefakten nötig"
         default: ""
+      ids:
+        description: "nur diese Artefakt-IDs (Komma)"
+        default: ""
       suffix:
         description: "Branch-Zusatz (ad-run-<id><suffix>), z. B. -b"
         default: ""
@@ -27,6 +30,7 @@ jobs:
         with:
           run-id: ${{ inputs.run_id }}
           pattern: ${{ inputs.pattern }}
+          artifact-ids: ${{ inputs.ids }}
           github-token: ${{ secrets.GITHUB_TOKEN }}
           path: art
       - run: |
