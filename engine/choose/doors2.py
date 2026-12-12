@@ -163,7 +163,7 @@ def trapdoor(S):
     for sg in (-1, 1):   # zwei Klappen, Scharniere an den Seiten x = ±0.7
         piv = link(bpy.data.objects.new(f'trap{sg}', None)); piv.location = (sg * 0.7, 0, 0)
         box('trapplate', (sg * 0.35, 0, -0.05), (0.69, 1.38, 0.1), floor, 0.005, parent=piv)
-        key(piv, 'rotation_euler', [(1, 0), (F(37.2), 0), (F(38.9), sg * math.radians(-100)), (F(42), sg * math.radians(-100)), (F(42) + 1, 0)], index=1)
+        key(piv, 'rotation_euler', [(1, 0), (F(36.4), 0), (F(38.0), sg * math.radians(-100)), (F(42), sg * math.radians(-100)), (F(42) + 1, 0)], index=1)
         pl.append(piv)
     # Schacht mit Treppe nach unten, warmes Licht
     shaft = pbr('shaft', 'brick', (0.3, 0.25, 0.2), 0.8, scale=0.6)
@@ -172,7 +172,12 @@ def trapdoor(S):
     for k in range(10):
         box('step', (0, 0.55 - k * 0.12, -0.25 - k * 0.22), (1.3, 0.3, 0.06), pbr('stepm', 'wood', (0.3, 0.2, 0.1), 0.6))
     wl = light('POINT', (0, 0, -1.2), 0, (1.0, 0.65, 0.3), 0.3, name='traplight')
-    key(wl.data, 'energy', [(1, 0), (F(34.5), 0), (F(34.9), 60), (F(36.0), 120), (F(37.2), 150), (F(38.9), 260), (F(42), 260), (F(42) + 1, 0)])
+    key(wl.data, 'energy', [(1, 0), (F(34.5), 0), (F(34.9), 60), (F(36.0), 120), (F(37.2), 150), (F(38.0), 260), (F(42), 260), (F(42) + 1, 0)])
+    sm, se = emit_mat('trapseam', (1.0, 0.55, 0.2), 0.0)   # glühende Fugen der Falltür, bevor sie aufgeht
+    for loc, sz in (((0, 0, 0.004), (0.025, 1.4, 0.01)), ((0, 0.7, 0.004), (1.42, 0.025, 0.01)), ((0, -0.7, 0.004), (1.42, 0.025, 0.01)),
+                    ((0.7, 0, 0.004), (0.025, 1.42, 0.01)), ((-0.7, 0, 0.004), (0.025, 1.42, 0.01))):
+        box('seam', loc, sz, sm)
+    key(se.inputs['Strength'], 'default_value', [(1, 0), (F(33.9), 0), (F(34.1), 6), (F(34.25), 1), (F(34.5), 9), (F(36.3), 14), (F(36.6), 0), (F(42), 0)])
     gm, ge = emit_mat('trapglow', (1.0, 0.6, 0.25), 0.0)
     box('glowfloor', (0, 0, -3.9), (1.4, 1.4, 0.05), gm)
     key(ge.inputs['Strength'], 'default_value', [(1, 0), (F(34.5), 0), (F(35.5), 8), (F(38.9), 10), (F(42), 10), (F(42) + 1, 0)])
