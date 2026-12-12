@@ -10,6 +10,12 @@ on:
       jpeg:
         description: "PNG → JPG (Qualität 92) umwandeln – spart ~85 % Platz"
         default: "nein"
+      pattern:
+        description: "nur Artefakte nach Muster (z. B. ad-{hook,d1}_*) – bei >100 Artefakten nötig"
+        default: ""
+      suffix:
+        description: "Branch-Zusatz (ad-run-<id><suffix>), z. B. -b"
+        default: ""
 permissions:
   contents: write
   actions: read
@@ -20,6 +26,7 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           run-id: ${{ inputs.run_id }}
+          pattern: ${{ inputs.pattern }}
           github-token: ${{ secrets.GITHUB_TOKEN }}
           path: art
       - run: |
@@ -36,10 +43,10 @@ jobs:
           list(cf.ThreadPoolExecutor(4).map(f, pathlib.Path('out').rglob('*.png')))
           "
           fi
-          cd out && git init -q && git checkout -q -b "ad-run-${{ inputs.run_id }}"
+          cd out && git init -q && git checkout -q -b "ad-run-${{ inputs.run_id }}${{ inputs.suffix }}"
           git config user.name "afterdark-bot" && git config user.email "actions@users.noreply.github.com"
           # In Paketen pushen (große Bildfolgen > 2 GB scheitern sonst mit HTTP 500)
-          B="ad-run-${{ inputs.run_id }}"; F="-f"
+          B="ad-run-${{ inputs.run_id }}${{ inputs.suffix }}"; F="-f"
           find . -path ./.git -prune -o -type f -print | sort > /tmp/files.txt
           split -l 200 /tmp/files.txt /tmp/part_
           for p in /tmp/part_*; do
