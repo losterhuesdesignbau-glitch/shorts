@@ -13,6 +13,7 @@ Andere Serien/Engines: weiterhin nur mit Einzelfreigabe.
 ## Bereits benutzt
 - 001: Wasserflut / Goldraum mit Stachel-Decke / Filmset-Sonne · Twist: EXIT-Tür hinter dir
 - 002: Lasergitter / Schwerkraft aus / Spiegelsaal ohne Spiegelbild · Twist: Falltür unter dir
+- 003: Lavasee (glühende Tür fällt um, Trittsteine versinken) / Riesen-Felskugel rollt auf dich zu / Eiskammer (Blizzard, Frost über Boden + Linse) · Twist: Dachluke über dir (Mondstrahl, Leiter)
 
 ## Zeitplan (Europe/Berlin)
 1. ~22:15 Folge schreiben, lokal Lookdev-Stills (pct 15–25, spp 8–16), Fehler beheben, committen, auf `main` pushen.
@@ -29,6 +30,8 @@ Andere Serien/Engines: weiterhin nur mit Einzelfreigabe.
 - Job-Limit 150 min; ein Frame dauert ~5–9 min bei spp 64, Spiegelräume deutlich länger (c3 in Folge 2: Abbruch bei 10er-Chunks).
 - Dinge, die sich drehen sollen: `box()` backt die Position ins Mesh → danach `bpy.ops.object.origin_set(type='ORIGIN_GEOMETRY', center='BOUNDS')`.
 - Objekte über einer Himmels-Ebene verschwinden; Emitter von Partikeln nicht `hide_render`.
+- `box()` backt auch die Lage ins Mesh → Shader-Masken mit Object-Koordinaten in Weltkoordinaten rechnen (z. B. `X - DOOR_X`). Eigene Ebenen mit `o.scale` haben dagegen unskalierte Koordinaten.
+- Himmels-Ebene/Mond über einer Öffnung: `visible_shadow = False`, sonst blockieren sie das Sonnen-/Mondlicht.
 - Nach Blackouts nie >2 s komplett schwarz (glühende Fugen/Notlicht).
 - Geometrie, die nach einem Öffnen im Bild stört (z. B. Fugen über dem Schacht), per `hide_render`-Key ausblenden.
 - `cut.py` warnt „Sprecher zu lang“ → Text kürzen.

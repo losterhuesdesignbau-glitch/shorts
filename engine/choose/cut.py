@@ -123,8 +123,31 @@ def rumble(d=4.0):
     n = int(d * SR); t = np.arange(n) / SR; return lp(rng.standard_normal(n), 300) * 6 * np.minimum(1, t / 1.0) * np.clip((d - t) / 0.6, 0, 1)
 
 
+def wind(d=5.0):
+    n = int(d * SR); x = rng.standard_normal(n); y = lp(x, 6) - lp(x, 48); t = np.arange(n) / SR
+    m = 0.65 + 0.35 * np.sin(2 * np.pi * 0.6 * t + 1.3) * np.sin(2 * np.pi * 0.21 * t + 0.4)
+    return y * m * np.minimum(1, t / 0.35) * np.clip((d - t) / 0.8, 0, 1) * 1.6
+
+
+def crack(d=0.7):
+    n = int(d * SR); y = np.zeros(n)
+    for _ in range(16):
+        p = rng.integers(0, n - 2000); m = int(rng.uniform(150, 900))
+        y[p:p + m] += rng.standard_normal(m) * np.exp(-np.arange(m) / (m / 5)) * rng.uniform(0.3, 1.0)
+    return lp(y, 2) * 0.8
+
+
+def bubble(d=2.5):
+    n = int(d * SR); y = lp(rng.standard_normal(n), 200) * 3
+    for _ in range(int(d * 8)):
+        m = int(rng.uniform(1500, 5000)); p = rng.integers(0, n - m); t = np.arange(m) / SR; f = rng.uniform(60, 150) * (1 + 4 * t)
+        y[p:p + m] += np.sin(2 * np.pi * np.cumsum(f) / SR) * np.hanning(m) * rng.uniform(0.25, 0.55)
+    return y * np.minimum(1, np.arange(n) / (0.2 * SR)) * np.clip((d - np.arange(n) / SR) / 0.5, 0, 1)
+
+
 SFX = {'laser': laser, 'zap': zap, 'hum': hum, 'float': float_, 'thunk': thunk, 'rumble': rumble, 'boom': boom, 'click': click, 'creak': creak, 'clank': clank, 'birds': birds, 'tick': tick, 'water': water, 'coins': coins,
-       'gears': gears, 'slam': slam, 'buzz': buzz, 'rise': rise}
+       'gears': gears, 'slam': slam, 'buzz': buzz, 'rise': rise,
+       'wind': wind, 'crack': crack, 'bubble': bubble}
 # globale Zeitpunkte (Sekunden) passend zur Animation in doors.py
 EVENTS = [(0.0, 'boom', 0.9), (0.7, 'click', 0.7), (1.45, 'click', 0.7), (2.2, 'click', 0.7), (3.7, 'creak', 0.5), (6.6, 'clank', 0.6),
           (8.9, 'birds', 0.5), (12.1, 'tick', 0.6), (13.1, 'tick', 0.6), (14.1, 'tick', 0.6), (15.4, 'slam', 0.9), (15.5, 'water', 0.9),
