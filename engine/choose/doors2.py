@@ -176,7 +176,8 @@ def trapdoor(S):
     sm, se = emit_mat('trapseam', (1.0, 0.55, 0.2), 0.0)   # glühende Fugen der Falltür, bevor sie aufgeht
     for loc, sz in (((0, 0, 0.004), (0.025, 1.4, 0.01)), ((0, 0.7, 0.004), (1.42, 0.025, 0.01)), ((0, -0.7, 0.004), (1.42, 0.025, 0.01)),
                     ((0.7, 0, 0.004), (0.025, 1.42, 0.01)), ((-0.7, 0, 0.004), (0.025, 1.42, 0.01))):
-        box('seam', loc, sz, sm)
+        so = box('seam', loc, sz, sm)
+        key(so, 'hide_render', [(1, False), (F(36.45), True), (F(42) + 1, False)], 'CONSTANT')   # sonst Strich über dem offenen Schacht
     key(se.inputs['Strength'], 'default_value', [(1, 0), (F(33.9), 0), (F(34.1), 6), (F(34.25), 1), (F(34.5), 9), (F(36.3), 14), (F(36.6), 0), (F(42), 0)])
     gm, ge = emit_mat('trapglow', (1.0, 0.6, 0.25), 0.0)
     box('glowfloor', (0, 0, -3.9), (1.4, 1.4, 0.05), gm)
