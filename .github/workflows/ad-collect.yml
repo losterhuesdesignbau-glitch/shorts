@@ -26,7 +26,17 @@ jobs:
   collect:
     runs-on: ubuntu-latest
     steps:
+      - name: Artefakte per ID (download-artifact sieht nur die ersten 100)
+        if: inputs.ids != ''
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          mkdir -p art
+          for id in $(echo "${{ inputs.ids }}" | tr ',' ' '); do
+            mkdir -p "art/$id" && gh api "repos/${{ github.repository }}/actions/artifacts/$id/zip" > a.zip && unzip -qo a.zip -d "art/$id" && rm a.zip
+          done
       - uses: actions/download-artifact@v4
+        if: inputs.ids == ''
         with:
           run-id: ${{ inputs.run_id }}
           pattern: ${{ inputs.pattern }}
