@@ -34,3 +34,8 @@ Andere Serien/Engines: weiterhin nur mit Einzelfreigabe.
 - `cut.py` warnt „Sprecher zu lang“ → Text kürzen.
 - Schnitt lokal: `python engine/choose/cut.py <case> "git:refA+refB+…" out.mp4` (spätere Refs überschreiben frühere). Keine MP4s ins Repo.
 - Zusammenführen: temporärer `GIT_INDEX_FILE`, `read-tree` erster Ref, `ls-tree -r <ref> | update-index --index-info` je weiterer Ref, `commit-tree`, `push -f origin <c>:refs/heads/ad-run-choose<NNN>`.
+
+## Keine Doppel-Uploads (22:13-Lauf und 06:31-Kontrolle)
+- Der 22:13-Lauf schreibt bei jedem Nachsehen `Stand: <HH:MM> <was>` in die Statusdatei und pusht.
+- Die 06:31-Kontrolle übernimmt nur, wenn der letzte `Stand` älter als 100 min ist (oder keine Statusdatei existiert), und schreibt dann sofort `ÜBERNOMMEN von Kontrolle <HH:MM>` + pusht.
+- Vor jedem ad-publish: `git pull`, Statusdatei lesen – steht dort schon eine Video-ID oder `ÜBERNOMMEN` (vom jeweils anderen Lauf), **nicht** veröffentlichen.
