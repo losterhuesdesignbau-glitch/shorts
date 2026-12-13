@@ -54,7 +54,7 @@ def underwater(depth=0.0, snow=True, center=(0, 0, 0), span=(60, 60, 140), seed=
         add = n_(nd, 'ShaderNodeAddShader'); lk.new(mx.outputs[0], add.inputs[0]); lk.new(tr.outputs[0], add.inputs[1])
         lk.new(mx.outputs[0], out.inputs['Surface'])
         rr = random.Random(seed)
-        for i in range(9):
+        for i in range(0):   # Lichtstrahlen-Flächen sahen wie Balken aus → aus
             x = center[0] + rr.uniform(-40, 40); y = center[1] + rr.uniform(5, 60)
             o = box('ray', (x, y, center[2] + 20), (rr.uniform(1.5, 4), 0.05, 90), rm, rot=(0, rr.uniform(-0.25, 0.25), rr.uniform(-0.5, 0.5)))
             o.visible_shadow = False
