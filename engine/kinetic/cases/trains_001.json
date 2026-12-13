@@ -1,0 +1,466 @@
+{
+ "fps": 24,
+ "voice": "kokoro:am_michael",
+ "speed": 1.05,
+ "meta": {
+  "title": "The 3 weirdest trains ever built 🚂",
+  "description": "A train on stilts in the sea, a train with propellers and a train balancing on one rail – all real. Which one would you ride? 👇",
+  "hashtags": [
+   "trains",
+   "history",
+   "engineering",
+   "3d",
+   "blender",
+   "weirdhistory"
+  ],
+  "language": "en"
+ },
+ "shots": [
+  {
+   "shot": "s01",
+   "set": "sea",
+   "anim": true,
+   "vo": [
+    0.15,
+    "These are the *three* weirdest trains ever built."
+   ],
+   "dur": 3.35,
+   "sfx": [
+    [
+     0,
+     "sea",
+     0.5
+    ]
+   ]
+  },
+  {
+   "shot": "s02",
+   "set": "sea",
+   "anim": true,
+   "vo": [
+    0.15,
+    "And every single one of them failed."
+   ],
+   "dur": 2.85,
+   "sfx": [
+    [
+     0,
+     "sea",
+     0.5
+    ]
+   ]
+  },
+  {
+   "shot": "s03",
+   "set": "sea",
+   "anim": true,
+   "vo": [
+    0.15,
+    "In *{1896|eighteen ninety-six}*, Magnus Volk built a railway... through the sea."
+   ],
+   "dur": 6.38,
+   "title": [
+    "DADDY LONG LEGS",
+    "SEASHORE RAILWAY, 1896"
+   ],
+   "sfx": [
+    [
+     0,
+     "sea",
+     0.5
+    ]
+   ]
+  },
+  {
+   "shot": "s04",
+   "set": "sea",
+   "anim": true,
+   "vo": [
+    0.15,
+    "His car stood on four legs, *seven* meters tall,"
+   ],
+   "dur": 3.98,
+   "counter": [
+    "7 M",
+    "LEG HEIGHT",
+    1.2
+   ],
+   "sfx": [
+    [
+     0,
+     "sea",
+     0.5
+    ]
+   ]
+  },
+  {
+   "shot": "s05",
+   "set": "lab",
+   "anim": true,
+   "vo": [
+    0.15,
+    "while the rails ran along the seabed."
+   ],
+   "dur": 3.0,
+   "sfx": [
+    [
+     0,
+     "hum",
+     0.25
+    ]
+   ]
+  },
+  {
+   "shot": "s06",
+   "set": "sea",
+   "anim": true,
+   "vo": [
+    0.15,
+    "Legally it was a ship. So a real sea captain rode along, with lifeboats."
+   ],
+   "dur": 5.38,
+   "sfx": [
+    [
+     0,
+     "sea",
+     0.5
+    ]
+   ]
+  },
+  {
+   "shot": "s07",
+   "set": "storm",
+   "anim": true,
+   "vo": [
+    0.15,
+    "*Six* days after opening, a storm almost destroyed it."
+   ],
+   "dur": 4.25,
+   "counter": [
+    "6",
+    "DAYS AFTER OPENING",
+    0.3
+   ],
+   "sfx": [
+    [
+     0,
+     "wind",
+     0.9
+    ],
+    [
+     0,
+     "sea",
+     0.8
+    ],
+    [
+     0.935,
+     "boom",
+     1.0
+    ],
+    [
+     3.06,
+     "boom",
+     0.9
+    ]
+   ]
+  },
+  {
+   "shot": "s08",
+   "set": "sea",
+   "anim": true,
+   "vo": [
+    0.15,
+    "It was shut down after just *five* years."
+   ],
+   "dur": 3.18,
+   "counter": [
+    "5",
+    "YEARS IN SERVICE",
+    1.0
+   ],
+   "sfx": [
+    [
+     0,
+     "sea",
+     0.5
+    ]
+   ]
+  },
+  {
+   "shot": "s09",
+   "set": "scot",
+   "anim": true,
+   "vo": [
+    0.15,
+    "In Scotland, George Bennie hung a train under a rail,"
+   ],
+   "dur": 4.1,
+   "title": [
+    "RAILPLANE",
+    "BENNIE RAILPLANE, 1930"
+   ],
+   "sfx": [
+    [
+     0,
+     "prop",
+     0.35
+    ]
+   ]
+  },
+  {
+   "shot": "s10",
+   "set": "scot",
+   "anim": true,
+   "vo": [
+    0.15,
+    "and pushed it with propellers."
+   ],
+   "dur": 2.48,
+   "sfx": [
+    [
+     0,
+     "prop",
+     0.35
+    ]
+   ]
+  },
+  {
+   "shot": "s11",
+   "set": "scot",
+   "anim": true,
+   "vo": [
+    0.15,
+    "It flew right above a normal railway."
+   ],
+   "dur": 3.05,
+   "sfx": [
+    [
+     0,
+     "prop",
+     0.35
+    ]
+   ]
+  },
+  {
+   "shot": "s12",
+   "set": "scot",
+   "anim": true,
+   "vo": [
+    0.15,
+    "It was designed for *{190|one hundred and ninety}* kilometers per hour."
+   ],
+   "dur": 4.43,
+   "counter": [
+    "190 KM/H",
+    "DESIGN SPEED",
+    0.9
+   ],
+   "sfx": [
+    [
+     0,
+     "prop",
+     0.35
+    ]
+   ]
+  },
+  {
+   "shot": "s13",
+   "set": "scot",
+   "anim": true,
+   "vo": [
+    0.15,
+    "But his test track was only *{120|one hundred and twenty}* meters long."
+   ],
+   "dur": 4.35,
+   "counter": [
+    "120 M",
+    "TEST TRACK",
+    1.4
+   ],
+   "sfx": [
+    [
+     0,
+     "prop",
+     0.35
+    ]
+   ]
+  },
+  {
+   "shot": "s14",
+   "set": "gloom",
+   "anim": true,
+   "vo": [
+    0.15,
+    "Nobody invested. Bennie went bankrupt."
+   ],
+   "dur": 3.48,
+   "sfx": [
+    [
+     0,
+     "wind",
+     0.3
+    ]
+   ]
+  },
+  {
+   "shot": "s15",
+   "set": "kent",
+   "anim": true,
+   "vo": [
+    0.15,
+    "Louis Brennan built a *{22|twenty-two}* ton train,"
+   ],
+   "dur": 3.58,
+   "title": [
+    "GYRO MONORAIL",
+    "BRENNAN MONORAIL, 1909"
+   ],
+   "counter": [
+    "22 T",
+    "WEIGHT",
+    0.8
+   ],
+   "sfx": [
+    [
+     0,
+     "rumble",
+     0.35
+    ]
+   ]
+  },
+  {
+   "shot": "s16",
+   "set": "kent",
+   "anim": true,
+   "vo": [
+    0.15,
+    "that balanced on a single rail."
+   ],
+   "dur": 2.7,
+   "sfx": [
+    [
+     0,
+     "rumble",
+     0.35
+    ]
+   ]
+  },
+  {
+   "shot": "s17",
+   "set": "lab",
+   "anim": true,
+   "vo": [
+    0.15,
+    "Inside, two gyroscopes spun at *{3,000|three thousand}* RPM,"
+   ],
+   "dur": 5.5,
+   "counter": [
+    "3,000",
+    "RPM",
+    1.7
+   ],
+   "sfx": [
+    [
+     0,
+     "hum",
+     0.25
+    ],
+    [
+     0.2,
+     "spin",
+     0.5
+    ]
+   ]
+  },
+  {
+   "shot": "s18",
+   "set": "lab",
+   "anim": true,
+   "vo": [
+    0.15,
+    "and held it upright, like a spinning top."
+   ],
+   "dur": 3.15,
+   "sfx": [
+    [
+     0,
+     "hum",
+     0.25
+    ]
+   ]
+  },
+  {
+   "shot": "s19",
+   "set": "kent",
+   "anim": true,
+   "vo": [
+    0.15,
+    "*{40|Forty}* passengers walked from side to side, and it never tipped."
+   ],
+   "dur": 4.65,
+   "counter": [
+    "40",
+    "PASSENGERS",
+    0.2
+   ],
+   "sfx": [
+    [
+     0,
+     "rumble",
+     0.35
+    ]
+   ]
+  },
+  {
+   "shot": "s20",
+   "set": "kent",
+   "anim": true,
+   "vo": [
+    0.15,
+    "But nobody ever bought one."
+   ],
+   "dur": 2.8,
+   "sfx": [
+    [
+     0,
+     "rumble",
+     0.35
+    ]
+   ]
+  },
+  {
+   "shot": "s21",
+   "set": "lab",
+   "anim": true,
+   "vo": [
+    0.15,
+    "*None* of the three survived."
+   ],
+   "dur": 2.4,
+   "sfx": [
+    [
+     0,
+     "hum",
+     0.25
+    ]
+   ]
+  },
+  {
+   "shot": "s22",
+   "set": "lab",
+   "anim": true,
+   "vo": [
+    0.15,
+    "So which one would you ride?"
+   ],
+   "dur": 2.4,
+   "sfx": [
+    [
+     0,
+     "hum",
+     0.25
+    ]
+   ]
+  }
+ ]
+}

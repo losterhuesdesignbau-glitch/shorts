@@ -29,7 +29,7 @@ jobs:
       jobs: ${{ steps.p.outputs.jobs }}
     steps:
       - uses: actions/checkout@v4
-        with: { sparse-checkout: "engine/afterdark\nengine/marbles\nengine/town\nengine/particles\nengine/saga\nengine/museum\nengine/valley\nengine/illusion\nengine/whatif\nengine/drama\nengine/choose\ntools" }
+        with: { sparse-checkout: "engine/afterdark\nengine/marbles\nengine/town\nengine/particles\nengine/saga\nengine/museum\nengine/valley\nengine/illusion\nengine/whatif\nengine/drama\nengine/choose\nengine/kinetic\ntools" }
       - id: p
         env: { SHOTS: "${{ inputs.shots }}", CASE: "${{ inputs.case }}", CHUNK: "${{ inputs.chunk }}", MODULE: "${{ inputs.module }}" }
         run: |
@@ -64,7 +64,7 @@ jobs:
         job: ${{ fromJson(needs.plan.outputs.jobs) }}
     steps:
       - uses: actions/checkout@v4
-        with: { sparse-checkout: "engine/afterdark\nengine/marbles\nengine/town\nengine/particles\nengine/saga\nengine/museum\nengine/valley\nengine/illusion\nengine/whatif\nengine/drama\nengine/choose\ntools" }
+        with: { sparse-checkout: "engine/afterdark\nengine/marbles\nengine/town\nengine/particles\nengine/saga\nengine/museum\nengine/valley\nengine/illusion\nengine/whatif\nengine/drama\nengine/choose\nengine/kinetic\ntools" }
       - uses: actions/setup-python@v5
         with: { python-version: '3.13' }
       - run: |
