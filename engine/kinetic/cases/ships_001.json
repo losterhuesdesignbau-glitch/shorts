@@ -23,7 +23,14 @@
     0.15,
     "These three ships are designed to sink... on purpose."
    ],
-   "dur": 3.95
+   "dur": 3.95,
+   "sfx": [
+    [
+     0,
+     "sea",
+     0.35
+    ]
+   ]
   },
   {
    "shot": "a02",
@@ -32,7 +39,14 @@
     0.15,
     "And every single one of them worked."
    ],
-   "dur": 2.8
+   "dur": 2.8,
+   "sfx": [
+    [
+     0,
+     "sea",
+     0.35
+    ]
+   ]
   },
   {
    "shot": "a03",
@@ -41,7 +55,23 @@
     0.15,
     "This is FLIP. A *{108|one hundred and eight}* meter ship, with no engine."
    ],
-   "dur": 4.8
+   "dur": 4.8,
+   "title": [
+    "FLIP",
+    "FLOATING INSTRUMENT PLATFORM, 1962"
+   ],
+   "counter": [
+    "108 M",
+    "LENGTH",
+    1.2
+   ],
+   "sfx": [
+    [
+     0,
+     "sea",
+     0.35
+    ]
+   ]
   },
   {
    "shot": "a04",
@@ -50,7 +80,19 @@
     0.15,
     "Out at sea, it floods its tanks, and tips backwards... ninety degrees."
    ],
-   "dur": 5.13
+   "dur": 5.13,
+   "sfx": [
+    [
+     0,
+     "sea",
+     0.35
+    ],
+    [
+     0.5,
+     "creak",
+     0.5
+    ]
+   ]
   },
   {
    "shot": "a05",
@@ -59,7 +101,19 @@
     0.15,
     "Only *{17|seventeen}* meters stay above the water. The other *{91|ninety-one}* hang below."
    ],
-   "dur": 5.73
+   "dur": 5.73,
+   "counter": [
+    "91 M",
+    "UNDER WATER",
+    3.0
+   ],
+   "sfx": [
+    [
+     0,
+     "hum",
+     0.2
+    ]
+   ]
   },
   {
    "shot": "a06",
@@ -68,7 +122,19 @@
     0.15,
     "Passing ships thought it was sinking."
    ],
-   "dur": 2.68
+   "dur": 2.68,
+   "sfx": [
+    [
+     0,
+     "sea",
+     0.35
+    ],
+    [
+     0.4,
+     "buzz",
+     0.0
+    ]
+   ]
   },
   {
    "shot": "a07",
@@ -77,7 +143,14 @@
     0.15,
     "The idea came from... a floating mop."
    ],
-   "dur": 3.28
+   "dur": 3.28,
+   "sfx": [
+    [
+     0,
+     "hum",
+     0.2
+    ]
+   ]
   },
   {
    "shot": "b01",
@@ -86,7 +159,18 @@
     0.15,
     "This is Trieste."
    ],
-   "dur": 1.88
+   "dur": 1.88,
+   "title": [
+    "TRIESTE",
+    "BATHYSCAPHE, 1960"
+   ],
+   "sfx": [
+    [
+     0,
+     "sea",
+     0.35
+    ]
+   ]
   },
   {
    "shot": "b02",
@@ -95,7 +179,14 @@
     0.15,
     "Its giant float is filled with gasoline, because gasoline is lighter than water."
    ],
-   "dur": 5.58
+   "dur": 5.58,
+   "sfx": [
+    [
+     0,
+     "rumble",
+     0.3
+    ]
+   ]
   },
   {
    "shot": "b03",
@@ -104,7 +195,19 @@
     0.15,
     "Two men squeezed into a steel ball, barely *{2|two}* meters wide."
    ],
-   "dur": 4.78
+   "dur": 4.78,
+   "counter": [
+    "2 M",
+    "CREW SPHERE",
+    0.8
+   ],
+   "sfx": [
+    [
+     0,
+     "hum",
+     0.2
+    ]
+   ]
   },
   {
    "shot": "b04",
@@ -113,7 +216,14 @@
     0.15,
     "In *{1960|nineteen sixty}*, it sank to the deepest point on Earth."
    ],
-   "dur": 4.4
+   "dur": 4.4,
+   "sfx": [
+    [
+     0,
+     "rumble",
+     0.3
+    ]
+   ]
   },
   {
    "shot": "b05",
@@ -122,7 +232,19 @@
     0.15,
     "*{10,916|ten thousand nine hundred and sixteen}* meters down."
    ],
-   "dur": 4.2
+   "dur": 4.2,
+   "counter": [
+    "10,916 M",
+    "DEPTH",
+    0.2
+   ],
+   "sfx": [
+    [
+     0,
+     "rumble",
+     0.3
+    ]
+   ]
   },
   {
    "shot": "b06",
@@ -131,7 +253,14 @@
     0.15,
     "The trip down took almost *{5|five}* hours."
    ],
-   "dur": 3.18
+   "dur": 3.18,
+   "sfx": [
+    [
+     0,
+     "rumble",
+     0.3
+    ]
+   ]
   },
   {
    "shot": "c01",
@@ -140,7 +269,23 @@
     0.15,
     "This is Blue Marlin. *{224|two hundred and twenty-four}* meters long."
    ],
-   "dur": 4.75
+   "dur": 4.75,
+   "title": [
+    "BLUE MARLIN",
+    "HEAVY LIFT SHIP"
+   ],
+   "counter": [
+    "224 M",
+    "LENGTH",
+    1.6
+   ],
+   "sfx": [
+    [
+     0,
+     "sea",
+     0.35
+    ]
+   ]
   },
   {
    "shot": "c02",
@@ -149,7 +294,19 @@
     0.15,
     "It floods itself, until its whole deck is underwater."
    ],
-   "dur": 4.2
+   "dur": 4.2,
+   "sfx": [
+    [
+     0,
+     "sea",
+     0.35
+    ],
+    [
+     0.3,
+     "water",
+     0.4
+    ]
+   ]
   },
   {
    "shot": "c03",
@@ -158,7 +315,14 @@
     0.15,
     "Then a giant oil platform floats right on top."
    ],
-   "dur": 3.78
+   "dur": 3.78,
+   "sfx": [
+    [
+     0,
+     "sea",
+     0.35
+    ]
+   ]
   },
   {
    "shot": "c04",
@@ -167,7 +331,19 @@
     0.15,
     "It pumps the water out... and rises again."
    ],
-   "dur": 3.58
+   "dur": 3.58,
+   "sfx": [
+    [
+     0,
+     "sea",
+     0.35
+    ],
+    [
+     0.3,
+     "water",
+     0.4
+    ]
+   ]
   },
   {
    "shot": "c05",
@@ -176,7 +352,19 @@
     0.15,
     "In *{2004|two thousand four}*, it carried a *{60,000|sixty thousand}* ton platform halfway around the world."
    ],
-   "dur": 6.35
+   "dur": 6.35,
+   "counter": [
+    "60,000 T",
+    "PLATFORM WEIGHT",
+    2.6
+   ],
+   "sfx": [
+    [
+     0,
+     "sea",
+     0.35
+    ]
+   ]
   },
   {
    "shot": "e01",
@@ -185,7 +373,14 @@
     0.15,
     "Three ships that sink on purpose."
    ],
-   "dur": 2.73
+   "dur": 2.73,
+   "sfx": [
+    [
+     0,
+     "hum",
+     0.2
+    ]
+   ]
   },
   {
    "shot": "e02",
@@ -194,7 +389,14 @@
     0.15,
     "So which one would you board?"
    ],
-   "dur": 2.35
+   "dur": 2.35,
+   "sfx": [
+    [
+     0,
+     "hum",
+     0.2
+    ]
+   ]
   }
  ]
 }
