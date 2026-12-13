@@ -19,6 +19,9 @@ on:
       chunk:
         description: "Frames pro Job (Animation)"
         default: "10"
+      parallel:
+        description: "max. gleichzeitige Render-Jobs (Rest bleibt frei, z. B. für die Tagesfolge)"
+        default: "20"
       module:
         description: "Shot-Datei"
         default: "engine/afterdark/shots.py"
@@ -60,6 +63,7 @@ jobs:
     timeout-minutes: 150
     strategy:
       fail-fast: false
+      max-parallel: ${{ fromJSON(inputs.parallel || '20') }}
       matrix:
         job: ${{ fromJson(needs.plan.outputs.jobs) }}
     steps:
