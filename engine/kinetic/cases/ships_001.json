@@ -1,0 +1,200 @@
+{
+ "fps": 24,
+ "voice": "kokoro:am_michael",
+ "speed": 1.05,
+ "meta": {
+  "title": "These 3 ships sink on purpose 🌊",
+  "description": "A ship that flips upright, a sub that dove 10,916 m deep and a ship that sinks itself to carry oil platforms. Which one would you board? 👇",
+  "hashtags": [
+   "ships",
+   "ocean",
+   "engineering",
+   "3d",
+   "blender",
+   "history"
+  ],
+  "language": "en"
+ },
+ "shots": [
+  {
+   "shot": "a01",
+   "anim": true,
+   "vo": [
+    0.15,
+    "These three ships are designed to sink... on purpose."
+   ],
+   "dur": 3.95
+  },
+  {
+   "shot": "a02",
+   "anim": true,
+   "vo": [
+    0.15,
+    "And every single one of them worked."
+   ],
+   "dur": 2.8
+  },
+  {
+   "shot": "a03",
+   "anim": true,
+   "vo": [
+    0.15,
+    "This is FLIP. A *{108|one hundred and eight}* meter ship, with no engine."
+   ],
+   "dur": 4.8
+  },
+  {
+   "shot": "a04",
+   "anim": true,
+   "vo": [
+    0.15,
+    "Out at sea, it floods its tanks, and tips backwards... ninety degrees."
+   ],
+   "dur": 5.13
+  },
+  {
+   "shot": "a05",
+   "anim": true,
+   "vo": [
+    0.15,
+    "Only *{17|seventeen}* meters stay above the water. The other *{91|ninety-one}* hang below."
+   ],
+   "dur": 5.73
+  },
+  {
+   "shot": "a06",
+   "anim": true,
+   "vo": [
+    0.15,
+    "Passing ships thought it was sinking."
+   ],
+   "dur": 2.68
+  },
+  {
+   "shot": "a07",
+   "anim": true,
+   "vo": [
+    0.15,
+    "The idea came from... a floating mop."
+   ],
+   "dur": 3.28
+  },
+  {
+   "shot": "b01",
+   "anim": true,
+   "vo": [
+    0.15,
+    "This is Trieste."
+   ],
+   "dur": 1.88
+  },
+  {
+   "shot": "b02",
+   "anim": true,
+   "vo": [
+    0.15,
+    "Its giant float is filled with gasoline, because gasoline is lighter than water."
+   ],
+   "dur": 5.58
+  },
+  {
+   "shot": "b03",
+   "anim": true,
+   "vo": [
+    0.15,
+    "Two men squeezed into a steel ball, barely *{2|two}* meters wide."
+   ],
+   "dur": 4.78
+  },
+  {
+   "shot": "b04",
+   "anim": true,
+   "vo": [
+    0.15,
+    "In *{1960|nineteen sixty}*, it sank to the deepest point on Earth."
+   ],
+   "dur": 4.4
+  },
+  {
+   "shot": "b05",
+   "anim": true,
+   "vo": [
+    0.15,
+    "*{10,916|ten thousand nine hundred and sixteen}* meters down."
+   ],
+   "dur": 4.2
+  },
+  {
+   "shot": "b06",
+   "anim": true,
+   "vo": [
+    0.15,
+    "The trip down took almost *{5|five}* hours."
+   ],
+   "dur": 3.18
+  },
+  {
+   "shot": "c01",
+   "anim": true,
+   "vo": [
+    0.15,
+    "This is Blue Marlin. *{224|two hundred and twenty-four}* meters long."
+   ],
+   "dur": 4.75
+  },
+  {
+   "shot": "c02",
+   "anim": true,
+   "vo": [
+    0.15,
+    "It floods itself, until its whole deck is underwater."
+   ],
+   "dur": 4.2
+  },
+  {
+   "shot": "c03",
+   "anim": true,
+   "vo": [
+    0.15,
+    "Then a giant oil platform floats right on top."
+   ],
+   "dur": 3.78
+  },
+  {
+   "shot": "c04",
+   "anim": true,
+   "vo": [
+    0.15,
+    "It pumps the water out... and rises again."
+   ],
+   "dur": 3.58
+  },
+  {
+   "shot": "c05",
+   "anim": true,
+   "vo": [
+    0.15,
+    "In *{2004|two thousand four}*, it carried a *{60,000|sixty thousand}* ton platform halfway around the world."
+   ],
+   "dur": 6.35
+  },
+  {
+   "shot": "e01",
+   "anim": true,
+   "vo": [
+    0.15,
+    "Three ships that sink on purpose."
+   ],
+   "dur": 2.73
+  },
+  {
+   "shot": "e02",
+   "anim": true,
+   "vo": [
+    0.15,
+    "So which one would you board?"
+   ],
+   "dur": 2.35
+  }
+ ]
+}

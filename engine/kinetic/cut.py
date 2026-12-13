@@ -52,7 +52,7 @@ def whoosh(d=0.55):
 def sea(d=6.0):
     n = int(d * SR); t = np.arange(n) / SR; x = rng.standard_normal(n)
     y = CC.lp(x, 12) * (0.55 + 0.45 * np.sin(2 * np.pi * 0.16 * t) ** 2) + CC.lp(x, 3) * 0.12 * (np.sin(2 * np.pi * 0.16 * t + 0.6) ** 8)
-    return y * np.minimum(1, t / 0.3) * np.clip((d - t) / 0.3, 0, 1) * 1.4
+    return y * np.minimum(1, t / 0.3) * np.clip((d - t) / 0.3, 0, 1) * 0.7
 
 
 def prop(d=5.0):
@@ -170,7 +170,7 @@ def main(cp, src, out):
             tm = times[j] if j < len(times) and times[j] else (0.0,)
             cw.append((starts[i] + off + tm[0], disp, hi)); j += len(sp)
         caps.append(cw)
-        if i: w = whoosh() * 0.35; q = int((starts[i] - 0.25) * SR); sfx[q:q + len(w)] += w[:max(0, n - q)]
+        if i: w = whoosh() * 0.25; q = int((starts[i] - 0.25) * SR); sfx[q:q + len(w)] += w[:max(0, n - q)]
         for o, nm, vol in s.get('sfx', []):
             d = s['dur'] - o + 0.15
             y = (SFX[nm](d) if nm in LOOPS else SFX[nm]()) * vol; q = int((starts[i] + o) * SR); L = min(len(y), n - q)
@@ -181,7 +181,8 @@ def main(cp, src, out):
     vo, sfx = vo[:int(total * SR)], sfx[:int(total * SR)]
     mus = music(total, starts, shots)
     duck = np.clip(1 - np.convolve(np.abs(vo) > 0.02, np.ones(int(0.3 * SR)) / (0.3 * SR), 'same') * 0.4, 0.6, 1)
-    mix = vo * 1.0 + mus * 0.22 * duck + sfx * 0.45
+    sfx = np.tanh(sfx * 1.2) / 1.2                 # Spitzen der Geräusche zähmen
+    mix = vo * 1.35 + mus * 0.15 * duck + sfx * 0.17 * duck
     st = np.stack([mix, mix], 1); st /= np.abs(st).max() + 1e-9; st *= 0.9
     work = Path(tempfile.mkdtemp(prefix='kinetic_'))
     with wave.open(str(work / 'a.wav'), 'wb') as w:
