@@ -104,7 +104,7 @@ Style: Cap,Poppins,112,&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,-1,0,0,0,100,
 Style: TBox,Poppins,84,&H00111111,&H00111111,&H0018C8F7,&H0018C8F7,-1,0,0,0,100,100,1,0,3,14,0,7,0,0,0,1
 Style: TSub,DejaVu Sans Mono,38,&H00FFFFFF,&H00FFFFFF,&H00202020,&H00202020,-1,0,0,0,100,100,1,0,3,8,0,7,0,0,0,1
 Style: CNum,Poppins,150,&H0018C8F7,&H0018C8F7,&H00101010,&H64000000,-1,0,0,0,100,100,2,0,1,4,3,5,0,0,0,1
-Style: CLab,DejaVu Sans Mono,30,&H00FFFFFF,&H00FFFFFF,&H00111111,&H00111111,-1,0,0,0,100,100,2,0,3,8,0,5,0,0,0,1
+Style: CLab,DejaVu Sans Mono,40,&H00FFFFFF,&H00FFFFFF,&H00111111,&H00111111,-1,0,0,0,100,100,2,0,3,8,0,5,0,0,0,1
 Style: Br,Poppins,10,&H0018C8F7,&H0018C8F7,&H00000000,&H00000000,0,0,0,0,100,100,0,0,1,0,0,7,0,0,0,1
 
 [Events]
@@ -132,7 +132,7 @@ def overlays(case, starts, caps):
         if s.get('counter'):
             val, lab, off = s['counter']; ta = a + off; tb = min(b, ta + 2.6)
             if tb - ta < 1.0: ta = max(a, tb - 1.6)
-            cx, cy = W // 2, int(H * 0.15)
+            cx, cy = W // 2, int(H * (0.33 if s.get('title') else 0.15))
             m = re.match(r'^([\d,]+)(.*)$', val); num = int(m.group(1).replace(',', '')) if m else None
             steps = 12
             for k in range(steps + 1):
@@ -142,7 +142,7 @@ def overlays(case, starts, caps):
                     v = round(num * (k / steps) ** 0.6); txt = (f'{v:,}' if ',' in m.group(1) else str(v)) + m.group(2)
                 e.append(f'Dialogue: 7,{Tm(t0)},{Tm(t1)},CNum,,0,0,0,,{{\\pos({cx},{cy})' + ('\\fad(80,0)' if k == 0 else '') + (f'\\fad(0,200)' if k == steps else '') + f'}}{txt}')
             bw = max(360, 95 * len(val)); e.append(f'Dialogue: 6,{Tm(ta)},{Tm(tb)},Br,,0,0,0,,{{\\pos(0,0)\\fad(80,200)\\p1}}{brackets(cx, cy + 6, bw, 210)}')
-            e.append(f'Dialogue: 7,{Tm(ta + 0.25)},{Tm(tb)},CLab,,0,0,0,,{{\\pos({cx},{cy + 128})\\fad(120,200)}}{lab}')
+            e.append(f'Dialogue: 7,{Tm(ta + 0.25)},{Tm(tb)},CLab,,0,0,0,,{{\\pos({cx},{cy + 140})\\fad(120,200)}}{lab}')
     Y = int(H * 0.60)
     for words in caps:
         g = []

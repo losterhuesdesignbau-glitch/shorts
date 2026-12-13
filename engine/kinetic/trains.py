@@ -473,8 +473,8 @@ SH = {
     's18': dict(set='lab_gy', veh=None, lens=30, spin=True, cam=[[0, (-2.6, -4.4, 3.4), (-0.8, 0, 2.85)], [1, (0.8, -4.2, 3.2), (0.2, 0, 2.85)]]),
     's19': dict(set='kent', veh=('gy', 0, 1.2), follow=True, lens=24, shift=True, cam=[[0, (7.5, -7.5, 3.6), (4.2, 0, 2.3)], [1, (6.5, -8, 3.4), (4.0, 0, 2.3)]]),
     's20': dict(set='kent', veh=('gy', 2, 5.0), follow=False, lens=26, cam=[[0, (-26, -9, 3.2), (6, 0, 2.2)], [1, (-25, -9, 3.0), (14, 0, 2.2)]]),
-    's21': dict(set='lab_all', veh=None, lens=30, cam=[[0, (-5, -31, 10), (0, 0, 4)], [1, (1, -30, 9.5), (0, 0, 4)]]),
-    's22': dict(set='lab_all', veh=None, lens=30, cam=[[0, (1, -30, 9.5), (0, 0, 4)], [1, (7, -26, 8), (0, 0, 4.2)]]),
+    's21': dict(set='lab_all', veh=None, lens=29, cam=[[0, (-5, -38, 8), (0, 1, 0.6)], [1, (0, -37, 7.5), (0, 1, 0.6)]]),
+    's22': dict(set='lab_all', veh=None, lens=29, cam=[[0, (0, -37, 7.5), (0, 1, 0.6)], [1, (5, -35, 7), (0, 1, 0.6)]]),
 }
 
 
@@ -532,15 +532,16 @@ def build(case, shot):
             gv, gyros, _ = gyro_car('gyx', xray=True, passengers=False); extra['gyros'] = gyros
             box('mrailc', (0, 0, 0.44), (20, 0.18, 0.22), mat('railc', (0.3, 0.28, 0.25), 0.4, 0.8))
         elif st == 'lab_all':
-            d = daddy_long_legs(); d.location = (-11, 2, 0); d.scale = (0.62, 0.62, 0.62); d.rotation_euler.z = 0.35
-            gv, gyros, _ = gyro_car('gyo', passengers=False); gv.rotation_euler.z = -0.3
-            box('mrailc', (0, 0, 0.44), (16, 0.18, 0.22), mat('railc', (0.3, 0.28, 0.25), 0.4, 0.8)).rotation_euler.z = -0.3
-            rp, props = railplane('rpo'); rp.location = (11, 2, 4.0); rp.scale = (0.7, 0.7, 0.7); rp.rotation_euler.z = -0.35
+            d = daddy_long_legs(); d.location = (-8.8, 3, 0); d.scale = (0.5, 0.5, 0.5); d.rotation_euler.z = 0.35
+            gv, gyros, _ = gyro_car('gyo', passengers=False); gv.rotation_euler.z = -0.3; gv.scale = (0.62, 0.62, 0.62); gv.location = (0, -2, 0)
+            box('mrailc', (0, -2, 0.28), (11, 0.12, 0.14), mat('railc', (0.3, 0.28, 0.25), 0.4, 0.8)).rotation_euler.z = -0.3
+            rp, props = railplane('rpo'); rp.location = (8.8, 3, 3.2); rp.scale = (0.55, 0.55, 0.55); rp.rotation_euler.z = -0.35
             gst = mat('gantryc', (0.22, 0.24, 0.24), 0.5, 0.6)
             for dx in (-4.0, 4.0):
-                c, s_ = math.cos(-0.35), math.sin(-0.35); x, y = 11 + dx * c, 2 + dx * s_
-                for yy in (-2.6, 2.6): box('gl', (x - yy * s_, y + yy * c, 3.4), (0.25, 0.25, 6.8), gst)
-            box('bm', (11, 2, 6.45), (12, 0.35, 0.6), gst, rot=(0, 0, -0.35))
+                c, s_ = math.cos(-0.35), math.sin(-0.35); x, y = 8.8 + dx * 0.8 * c, 3 + dx * 0.8 * s_
+                for yy in (-2.0, 2.0): box('gl', (x - yy * s_, y + yy * c, 2.75), (0.2, 0.2, 5.5), gst)
+                box('gt', (x, y, 5.55), (0.25, 4.4, 0.25), gst, rot=(0, 0, -0.35))
+            box('bm', (8.8, 3, 5.25), (9.5, 0.28, 0.45), gst, rot=(0, 0, -0.35))
             extra['props'] = props; extra['gyros'] = gyros
     # Fahrzeugbewegung
     vx = lambda f: 0.0
