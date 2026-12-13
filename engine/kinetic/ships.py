@@ -525,8 +525,8 @@ def build(case, shot):
         for x, nm, val in ((-8, 'FLIP', '108 M'), (0, 'TRIESTE', '10,916 M'), (8, 'BLUE MARLIN', '224 M')):
             a = text3d(nm, (x, -3.8, 1.9), 1.05, (1, 1, 1), rot=(math.radians(80), 0, 0), strength=2.0)
             b = text3d(val, (x, -3.8, 0.85), 0.85, fx.YEL, rot=(math.radians(80), 0, 0), strength=2.5)
-        keys = ([[0, (-6, -30, 9), (0, 0, 3.0)], [1, (-1, -29, 8.5), (0, 0, 3.0)]] if k == 'e01'
-                else [[0, (-1, -29, 8.5), (0, 0, 3.0)], [1, (4, -26, 7.5), (0, 0, 3.0)]]); lens = 30
+        keys = ([[0, (-7, -42, 11), (0, 0, 3.4)], [1, (-2, -41, 10.5), (0, 0, 3.4)]] if k == 'e01'
+                else [[0, (-2, -41, 10.5), (0, 0, 3.4)], [1, (3, -38, 9.5), (0, 0, 3.4)]]); lens = 30
     # Kamera
     cd = bpy.data.cameras.new('cam'); cam = link(bpy.data.objects.new('cam', cd)); sc.camera = cam
     cd.lens = lens; cd.clip_start = 0.05; cd.clip_end = 8000; cd.sensor_width = 36
