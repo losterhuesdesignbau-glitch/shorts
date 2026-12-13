@@ -195,14 +195,14 @@ def ice_mat(name, col=(0.55, 0.74, 0.92), rough=0.18, glow=0.03):
     lk.new(P.outputs[0], out.inputs['Surface']); return m
 
 
-def frost_shader(nd, lk, fac_socket):
+def frost_shader(nd, lk, fac_socket, emit=0.06, bump=0.6, col=(0.86, 0.93, 1.0)):
     """Mix aus Transparent und Reif (fac 1 = Reif)."""
     out = n_(nd, 'ShaderNodeOutputMaterial'); tr = n_(nd, 'ShaderNodeBsdfTransparent')
-    P = n_(nd, 'ShaderNodeBsdfPrincipled'); P.inputs['Base Color'].default_value = (0.86, 0.93, 1.0, 1); P.inputs['Roughness'].default_value = 0.32
-    P.inputs['Emission Color'].default_value = (0.6, 0.8, 1.0, 1); P.inputs['Emission Strength'].default_value = 0.06
+    P = n_(nd, 'ShaderNodeBsdfPrincipled'); P.inputs['Base Color'].default_value = (*col, 1); P.inputs['Roughness'].default_value = 0.32
+    P.inputs['Emission Color'].default_value = (0.7, 0.85, 1.0, 1); P.inputs['Emission Strength'].default_value = emit
     tc = n_(nd, 'ShaderNodeTexCoord'); vo = n_(nd, 'ShaderNodeTexVoronoi'); vo.feature = 'DISTANCE_TO_EDGE'; vo.inputs['Scale'].default_value = 26
     lk.new(tc.outputs['Object'], vo.inputs['Vector'])
-    bp = n_(nd, 'ShaderNodeBump'); bp.inputs['Strength'].default_value = 0.6; lk.new(vo.outputs['Distance'], bp.inputs['Height']); lk.new(bp.outputs['Normal'], P.inputs['Normal'])
+    bp = n_(nd, 'ShaderNodeBump'); bp.inputs['Strength'].default_value = bump; lk.new(vo.outputs['Distance'], bp.inputs['Height']); lk.new(bp.outputs['Normal'], P.inputs['Normal'])
     mx = n_(nd, 'ShaderNodeMixShader'); lk.new(fac_socket, mx.inputs[0]); lk.new(tr.outputs[0], mx.inputs[1]); lk.new(P.outputs[0], mx.inputs[2])
     lk.new(mx.outputs[0], out.inputs['Surface'])
 
@@ -228,9 +228,9 @@ def room_ice(S):
         bpy.context.object.data.materials.append(icic)
     a, b = snap(34.0)
     l1 = light('AREA', (x, (Y0 + Y1) / 2, H - 0.1), 80, (0.55, 0.78, 1.0), 1.8, look=(x, (Y0 + Y1) / 2, 0), name='icelight')
-    key(l1.data, 'energy', [(1, 80), (F(33.5), 80), (F(33.7), 15), (F(42), 15), (F(42) + 1, 80)])
+    key(l1.data, 'energy', [(1, 80), (F(34.0) - 1, 80), (F(34.0), 15), (F(42), 15), (F(42) + 1, 80)])
     l2 = light('POINT', (x, Y1 - 0.6, 1.0), 35, (0.5, 0.75, 1.0), 0.5, name='icelight2')
-    key(l2.data, 'energy', [(1, 35), (F(28.75), 35), (F(28.9), 80), (F(33.5), 80), (F(33.7), 12), (F(42), 12), (F(42) + 1, 35)])
+    key(l2.data, 'energy', [(1, 35), (F(28.75), 35), (F(28.9), 80), (F(34.0) - 1, 80), (F(34.0), 12), (F(42), 12), (F(42) + 1, 35)])
     # Glastür: Reif wächst von den Kanten (Hinweis), friert in c3 ganz zu, Tür fliegt auf
     g = bpy.data.objects['glass']; mt = bpy.data.materials.new('iceglass'); nt, nd, lk = nodes(mt); out = n_(nd, 'ShaderNodeOutputMaterial')
     G = n_(nd, 'ShaderNodeBsdfPrincipled'); G.inputs['Transmission Weight'].default_value = 1.0; G.inputs['Roughness'].default_value = 0.22
@@ -296,7 +296,7 @@ def lens_frost(sc):
     mr = n_(nd, 'ShaderNodeMapRange'); lk.new(ad.outputs[0], mr.inputs['Value'])
     Rc = [(1, 3.0), (F(31.4), 3.0), (F(32.6), 1.0), (F(33.96), 0.42)]
     key(mr.inputs['From Min'], 'default_value', Rc); key(mr.inputs['From Max'], 'default_value', [(f, v + 0.12) for f, v in Rc])
-    frost_shader(nd, lk, mr.outputs[0])
+    frost_shader(nd, lk, mr.outputs[0], emit=0.9, bump=0.12, col=(0.8, 0.88, 1.0))   # selbstleuchtend: sonst schwarze Flecken
     p = plane('lensfrost', (0, 0, 0), 0.3, 0.4); bpy.ops.object.transform_apply(scale=True); p.data.materials.append(mt)
     p.parent = cam; p.matrix_parent_inverse.identity(); p.location = (0, 0, -0.12); p.rotation_euler = (0, 0, 0)
     for s in ('visible_shadow', 'visible_diffuse', 'visible_glossy', 'visible_transmission', 'visible_volume_scatter'): setattr(p, s, False)
@@ -304,7 +304,7 @@ def lens_frost(sc):
 
 # ---------------------------------------------------------------- Twist: Dachluke
 def roof_hatch(S):
-    t_off = 33.5
+    t_off = 33.96   # Licht geht genau an der Grenze c3 → twist aus (c3 endet hell, Frost ohne schwarze Flecken)
     for l, em in S['sconces']:
         key(l.data, 'energy', [(1, 25), (F(t_off), 25), (F(t_off) + 1, 0), (F(42), 0), (F(42) + 1, 25)], 'CONSTANT')
         key(em.inputs['Strength'], 'default_value', [(1, 25), (F(t_off), 25), (F(t_off) + 1, 0), (F(42), 0), (F(42) + 1, 25)], 'CONSTANT')
@@ -333,10 +333,10 @@ def roof_hatch(S):
     for loc, sz in (((0, HY, 5.497), (0.02, 1.2, 0.004)), ((0, y0 + 0.005, 5.497), (1.22, 0.015, 0.004)), ((0, y1 - 0.005, 5.497), (1.22, 0.015, 0.004)),
                     ((-0.595, HY, 5.497), (0.015, 1.2, 0.004)), ((0.595, HY, 5.497), (0.015, 1.2, 0.004))):
         so = box('seam', loc, sz, sm)
-        key(so, 'hide_render', [(1, False), (F(36.6), True), (F(42) + 1, False)], 'CONSTANT')
-    key(se.inputs['Strength'], 'default_value', [(1, 0), (F(34.15), 0), (F(34.3), 7), (F(34.45), 1.5), (F(34.7), 10), (F(35.6), 14), (F(36.4), 22), (F(36.6), 0)])
+        key(so, 'hide_render', [(1, False), (F(36.85), True), (F(42) + 1, False)], 'CONSTANT')
+    key(se.inputs['Strength'], 'default_value', [(1, 0), (F(34.15), 0), (F(34.3), 7), (F(34.45), 1.5), (F(34.7), 10), (F(35.6), 14), (F(36.4), 22), (F(36.8), 22), (F(36.86), 0)])   # Fugen leuchten, bis die Klappen offen sind
     gl = light('POINT', (0, HY, 5.3), 0, (0.65, 0.8, 1.0), 0.4, name='seamglow')
-    key(gl.data, 'energy', [(1, 0), (F(34.15), 0), (F(34.3), 25), (F(34.45), 6), (F(34.7), 35), (F(36.4), 60), (F(36.6), 0)])
+    key(gl.data, 'energy', [(1, 0), (F(34.15), 0), (F(34.3), 25), (F(34.45), 6), (F(34.7), 35), (F(36.4), 60), (F(36.85), 60), (F(37.3), 0)])
     # Nachthimmel + Mond über dem Dach
     sky = bpy.data.materials.new('nightsky'); nt, nd, lk = nodes(sky); out = n_(nd, 'ShaderNodeOutputMaterial')
     tc = n_(nd, 'ShaderNodeTexCoord'); vo = n_(nd, 'ShaderNodeTexVoronoi'); vo.inputs['Scale'].default_value = 3.0; lk.new(tc.outputs['Object'], vo.inputs['Vector'])
@@ -350,7 +350,7 @@ def roof_hatch(S):
     # Mondstrahl: Sonnenlicht (parallel) fällt schräg durch die Luke in den Nebel
     d = (0, HY - 6.2, 5.5 - 19.8)
     sun = light('SUN', (0, 6.2, 19.0), 0, (0.72, 0.82, 1.0), look=(d[0], 6.2 + d[1], 19.0 + d[2]), name='moonbeam'); sun.data.angle = math.radians(0.8)
-    key(sun.data, 'energy', [(1, 0), (F(36.7), 0), (F(36.9), 6), (F(37.4), 22), (F(42), 22), (F(42) + 1, 0)])
+    key(sun.data, 'energy', [(1, 0), (F(36.5), 0), (F(36.65), 8), (F(36.9), 14), (F(37.4), 22), (F(42), 22), (F(42) + 1, 0)])
     # Leiter rutscht herunter
     lad = link(bpy.data.objects.new('ladder', None)); lad.location = (0, 0, 0)
     for sx in (-0.22, 0.22): box('rail', (sx, y0 + 0.12, 2.95), (0.045, 0.06, 5.9), iron, 0.008, parent=lad)
