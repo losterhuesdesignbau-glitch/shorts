@@ -18,10 +18,13 @@ neu rendern und dann hochladen – auch wenn es später als 08:00 wird. (Ersetzt
 ## Bausteine
 - `trains.py` (Grundbausteine: box/cyl/sph/rod/key/Licht/Himmel/Gelände/Labor-Raster) – Vorlage Folge „trains_001“.
 - `fx.py` (Wolken, Inseln, Hafen, Schlepper, Möwen, Kielwasser, Bojen, `text3d`, `measure`, `arrow`, `curved_arrow`, `pop`, Hochhaus, Fußballfeld).
+- `lakes.py` (Seen-Gelände per Höhenfunktion, Flamingos, Dörfer/Häuser als Instanzen, Gaswolke, Querschnitt-Blöcke, Nacht-/Dämmerungs-Welt).
 - `ships.py` = beste Vorlage (v2, nach STIL.md): pro Shot eigene Szene in `build()`, Kamera-Keys `[u, pos, look]`, optional `follow`.
 - `cut.py`: Text-Syntax im `vo`: `*wort*` = gelb, `{anzeige|gesprochen}` (Zahlen IMMER ausschreiben, z. B. `{10,916|ten thousand nine hundred and sixteen}`).
+  Namen, die nicht im Kokoro-Wörterbuch stehen, werden sonst stumm übersprungen (GitHub hat kein espeak): per Lautschrift aus bekannten Wörtern sprechen, z. B. `{Nyos|knee-ohs}`,
+  oder umformulieren. Prüfen: `grep -i '^wort ' ~/.cache/block_studio/kokoro/kokoro-multi-lang-v1_0/lexicon-us-en.txt`.
   Shot-Felder: `title` [Name, Unterzeile], `counter` [Wert, Label, Startsekunde], `sfx` [[Sek, Name, Laut]].
-- Neue Folge: `engine/kinetic/<thema>.py` + `cases/<thema>_001.json` (Pflichtfelder für ad-publish: `case_id`, `case_no`, `meta`). Dauer je Shot aus der Sprecherlänge berechnen (siehe Verlauf: tokens/say aus cut.py, dur = Länge + vo-Versatz + 0.3).
+- Neue Folge: `engine/kinetic/<thema>.py` + `cases/<thema>_001.json` (Pflichtfelder für ad-publish: `case_id`, `case_no`, `meta`). Dauer je Shot aus der Sprecherlänge berechnen (siehe Verlauf: tokens/say aus cut.py, dur = Länge + vo-Versatz + 0.3; Länge = len(audio) / A.SR – Audio ist auf 44,1 kHz umgerechnet, nicht 24 kHz).
 
 ## Tagesablauf (Europe/Berlin)
 1. ~21:45 Thema wählen (nicht in „Bereits benutzt“), Fakten prüfen, Skript + Szenen bauen.
@@ -45,3 +48,4 @@ neu rendern und dann hochladen – auch wenn es später als 08:00 wird. (Ersetzt
 - trains_001: The 3 weirdest trains (Daddy Long Legs, Bennie Railplane, Brennan-Gyro-Einschienenbahn) – nicht veröffentlicht
 - ships_001: These 3 ships sink on purpose (FLIP, Trieste, Blue Marlin) – Upload 14.12. 08:00
 - places_001: 3 places you are NOT allowed to visit (Snake Island, Surtsey, Svalbard Seed Vault) – 14.12. für Lukas gerendert
+- lakes_001: These 3 lakes can kill you (Lake Natron, Lake Nyos 1986, Lake Kivu) – Upload 15.12. 08:00

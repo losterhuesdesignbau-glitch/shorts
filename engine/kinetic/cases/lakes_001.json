@@ -1,0 +1,426 @@
+{
+ "case_id": "kinetic_lakes_001",
+ "case_no": "KINETIC · LAKES 001",
+ "fps": 24,
+ "voice": "kokoro:am_michael",
+ "speed": 1.05,
+ "meta": {
+  "title": "These 3 lakes can kill you ☠️",
+  "description": "A blood-red lake that turns animals to stone, a lake that wiped out villages in one night, and a giant lake full of deadly gas. Which one would you dare to visit? 👇",
+  "hashtags": [
+   "lakes",
+   "lakenyos",
+   "lakenatron",
+   "3d",
+   "facts",
+   "didyouknow"
+  ],
+  "language": "en"
+ },
+ "shots": [
+  {
+   "shot": "l01",
+   "anim": true,
+   "vo": [
+    0.12,
+    "These three lakes can *kill* you."
+   ],
+   "dur": 2.45,
+   "sfx": [
+    [
+     0,
+     "hum",
+     0.2
+    ]
+   ]
+  },
+  {
+   "shot": "l02",
+   "anim": true,
+   "vo": [
+    0.12,
+    "And one wiped out whole villages... *overnight*."
+   ],
+   "dur": 3.45,
+   "sfx": [
+    [
+     0,
+     "wind",
+     0.25
+    ]
+   ]
+  },
+  {
+   "shot": "l03",
+   "anim": true,
+   "vo": [
+    0.12,
+    "Lake Natron, in Tanzania. Its water is *blood* red."
+   ],
+   "dur": 4.5,
+   "title": [
+    "LAKE NATRON",
+    "TANZANIA, EAST AFRICA"
+   ],
+   "sfx": [
+    [
+     0,
+     "wind",
+     0.25
+    ],
+    [
+     0.3,
+     "birds",
+     0.25
+    ]
+   ]
+  },
+  {
+   "shot": "l04",
+   "anim": true,
+   "vo": [
+    0.12,
+    "Up to *{60|sixty}* degrees hot, and almost as caustic as ammonia."
+   ],
+   "dur": 4.77,
+   "counter": [
+    "60 °C",
+    "WATER TEMPERATURE",
+    0.5
+   ],
+   "sfx": [
+    [
+     0,
+     "hum",
+     0.2
+    ],
+    [
+     0.6,
+     "bubble",
+     0.3
+    ]
+   ]
+  },
+  {
+   "shot": "l05",
+   "anim": true,
+   "vo": [
+    0.12,
+    "Animals that die here... end up like *stone* statues."
+   ],
+   "dur": 4.05,
+   "sfx": [
+    [
+     0,
+     "wind",
+     0.3
+    ],
+    [
+     1.2,
+     "crack",
+     0.35
+    ]
+   ]
+  },
+  {
+   "shot": "l06",
+   "anim": true,
+   "vo": [
+    0.12,
+    "Yet *{75|seventy-five}* percent of all lesser flamingos hatch here."
+   ],
+   "dur": 4.47,
+   "counter": [
+    "75%",
+    "OF ALL LESSER FLAMINGOS",
+    1.0
+   ],
+   "sfx": [
+    [
+     0,
+     "birds",
+     0.35
+    ],
+    [
+     0,
+     "wind",
+     0.2
+    ]
+   ]
+  },
+  {
+   "shot": "l07",
+   "anim": true,
+   "vo": [
+    0.12,
+    "Lake {Nyos|knee-ohs}, Cameroon. Looks peaceful, right?"
+   ],
+   "dur": 3.52,
+   "title": [
+    "LAKE NYOS",
+    "CAMEROON, CENTRAL AFRICA"
+   ],
+   "sfx": [
+    [
+     0,
+     "wind",
+     0.25
+    ],
+    [
+     0.4,
+     "birds",
+     0.3
+    ]
+   ]
+  },
+  {
+   "shot": "l08",
+   "anim": true,
+   "vo": [
+    0.12,
+    "But *{208|two hundred and eight}* meters down, its water was full of carbon dioxide."
+   ],
+   "dur": 5.75,
+   "counter": [
+    "208 M",
+    "MAXIMUM DEPTH",
+    0.6
+   ],
+   "sfx": [
+    [
+     0,
+     "hum",
+     0.25
+    ],
+    [
+     1.5,
+     "bubble",
+     0.3
+    ]
+   ]
+  },
+  {
+   "shot": "l09",
+   "anim": true,
+   "vo": [
+    0.12,
+    "In *{1986|nineteen eighty-six}*, it all burst out, in a fountain *{100|one hundred}* meters high."
+   ],
+   "dur": 5.75,
+   "title": [
+    "AUGUST 21, 1986",
+    "LIMNIC ERUPTION"
+   ],
+   "sfx": [
+    [
+     0,
+     "rumble",
+     0.45
+    ],
+    [
+     1.2,
+     "boom",
+     0.45
+    ],
+    [
+     1.4,
+     "water",
+     0.35
+    ]
+   ]
+  },
+  {
+   "shot": "l10",
+   "anim": true,
+   "vo": [
+    0.12,
+    "Heavier than air, it rolled down the valleys at up to *{50|fifty}* kilometers an hour."
+   ],
+   "dur": 5.72,
+   "counter": [
+    "50 KM/H",
+    "GAS CLOUD SPEED",
+    2.0
+   ],
+   "sfx": [
+    [
+     0,
+     "wind",
+     0.4
+    ]
+   ]
+  },
+  {
+   "shot": "l11",
+   "anim": true,
+   "vo": [
+    0.12,
+    "It suffocated *{1,746|seventeen hundred and forty-six}* people, up to *{25|twenty-five}* kilometers away."
+   ],
+   "dur": 6.55,
+   "counter": [
+    "1,746",
+    "VICTIMS",
+    0.5
+   ],
+   "sfx": [
+    [
+     0,
+     "hum",
+     0.25
+    ]
+   ]
+  },
+  {
+   "shot": "l12",
+   "anim": true,
+   "vo": [
+    0.12,
+    "Today, pipes let the gas escape, day and night."
+   ],
+   "dur": 3.6,
+   "sfx": [
+    [
+     0,
+     "water",
+     0.3
+    ],
+    [
+     0,
+     "wind",
+     0.2
+    ]
+   ]
+  },
+  {
+   "shot": "l13",
+   "anim": true,
+   "vo": [
+    0.12,
+    "But a lake in Rwanda holds the same deadly gas..."
+   ],
+   "dur": 3.92,
+   "title": [
+    "LAKE KIVU",
+    "RWANDA / DR CONGO"
+   ],
+   "sfx": [
+    [
+     0,
+     "wind",
+     0.25
+    ]
+   ]
+  },
+  {
+   "shot": "l14",
+   "anim": true,
+   "vo": [
+    0.12,
+    "and it's over a *thousand* times bigger."
+   ],
+   "dur": 2.92,
+   "counter": [
+    "1,000×",
+    "MORE AREA THAN NYOS",
+    0.4
+   ],
+   "sfx": [
+    [
+     0,
+     "hum",
+     0.25
+    ]
+   ]
+  },
+  {
+   "shot": "l15",
+   "anim": true,
+   "vo": [
+    0.12,
+    "Deep down, it holds *{65|sixty-five}* cubic kilometers of methane."
+   ],
+   "dur": 4.65,
+   "counter": [
+    "65 KM³",
+    "OF METHANE",
+    0.6
+   ],
+   "sfx": [
+    [
+     0,
+     "hum",
+     0.25
+    ],
+    [
+     0.8,
+     "bubble",
+     0.3
+    ]
+   ]
+  },
+  {
+   "shot": "l16",
+   "anim": true,
+   "vo": [
+    0.12,
+    "And about *{2|two}* million people live around it."
+   ],
+   "dur": 3.17,
+   "counter": [
+    "2,000,000",
+    "PEOPLE AROUND THE LAKE",
+    0.4
+   ],
+   "sfx": [
+    [
+     0,
+     "wind",
+     0.2
+    ],
+    [
+     0.2,
+     "birds",
+     0.2
+    ]
+   ]
+  },
+  {
+   "shot": "l17",
+   "anim": true,
+   "vo": [
+    0.12,
+    "So now, they pump the gas out... and make electricity."
+   ],
+   "dur": 4.12,
+   "sfx": [
+    [
+     0,
+     "hum",
+     0.3
+    ],
+    [
+     1.8,
+     "zap",
+     0.25
+    ]
+   ]
+  },
+  {
+   "shot": "e01",
+   "anim": true,
+   "vo": [
+    0.12,
+    "So, which lake would you dare to visit?"
+   ],
+   "dur": 2.8,
+   "sfx": [
+    [
+     0,
+     "hum",
+     0.2
+    ]
+   ]
+  }
+ ]
+}
