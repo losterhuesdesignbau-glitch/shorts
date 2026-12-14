@@ -9,7 +9,9 @@ neu rendern und dann hochladen – auch wenn es später als 08:00 wird. (Ersetzt
   vereinfachter, aber sauber gestalteter 3D-Look, reiche Umgebungen (Vorder-/Mittel-/Hintergrund, Wolken, Inseln, Möwen, Häfen …),
   jede Szene zeigt das Gesprochene (Maßlinien, Pfeile, Querschnitte/Röntgen, Größenvergleiche, Vorher/Nachher), bewegte Kamera, nie lange statisch.
 - Grafik: gelbe Titelkarte + Mono-Unterzeile, gelbe Zähler mit Ecken, weiße Untertitel (Zahlen gelb) – alles macht `cut.py`.
-- Englisch, Stimme `kokoro:am_michael`, ca. 70–85 s, Format: „The 3 most … ever built/made“ – drei echte Dinge + Hook + Schlussfrage.
+- Englisch, Stimme `kokoro:am_michael`, ca. 60–80 s: drei echte Dinge + Hook + Schlussfrage.
+- **Themen müssen sofort packen** (Lukas 14.12.: „irgendwas, was die Leute direkt catcht“, Schiffe waren ihm zu wenig): verboten/gefährlich/geheim/unglaublich,
+  Neugier-Lücke in Sekunde 0–2 („You are NOT allowed to …“, „This should not exist …“). Keine trockenen Technik-Themen.
 - **Ton:** Stimme klar vorne, Atmo/Effekte leise (Lukas: Meeresrauschen darf nie die Stimme übertönen) – Werte in `cut.py` nicht lauter drehen.
 - Fakten per Websuche prüfen (Zahlen, Jahre). Keine Waffen/Militär-Themen, keine echten Personen zeigen, keine Marken/Logos.
 
@@ -42,3 +44,4 @@ neu rendern und dann hochladen – auch wenn es später als 08:00 wird. (Ersetzt
 ## Bereits benutzt
 - trains_001: The 3 weirdest trains (Daddy Long Legs, Bennie Railplane, Brennan-Gyro-Einschienenbahn) – nicht veröffentlicht
 - ships_001: These 3 ships sink on purpose (FLIP, Trieste, Blue Marlin) – Upload 14.12. 08:00
+- places_001: 3 places you are NOT allowed to visit (Snake Island, Surtsey, Svalbard Seed Vault) – 14.12. für Lukas gerendert
