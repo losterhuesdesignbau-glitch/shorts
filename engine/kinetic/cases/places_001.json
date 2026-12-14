@@ -1,0 +1,351 @@
+{
+ "case_id": "kinetic_places_001",
+ "case_no": "KINETIC · PLACES 001",
+ "fps": 24,
+ "voice": "kokoro:am_michael",
+ "speed": 1.05,
+ "meta": {
+  "title": "You are NOT allowed to visit these 3 places 🚫",
+  "description": "An island full of deadly vipers, a volcano island only scientists may enter and a doomsday vault deep inside an Arctic mountain. Which one would you sneak into? 👇",
+  "hashtags": [
+   "forbiddenplaces",
+   "snakeisland",
+   "doomsdayvault",
+   "3d",
+   "facts",
+   "didyouknow"
+  ],
+  "language": "en"
+ },
+ "shots": [
+  {
+   "shot": "p01",
+   "anim": true,
+   "vo": [
+    0.12,
+    "You are *not* allowed to visit these three places."
+   ],
+   "dur": 3.45,
+   "sfx": [
+    [
+     0,
+     "hum",
+     0.2
+    ]
+   ]
+  },
+  {
+   "shot": "p02",
+   "anim": true,
+   "vo": [
+    0.12,
+    "And one of them... could kill you."
+   ],
+   "dur": 2.55,
+   "sfx": [
+    [
+     0,
+     "sea",
+     0.3
+    ]
+   ]
+  },
+  {
+   "shot": "p03",
+   "anim": true,
+   "vo": [
+    0.12,
+    "This is Snake Island, *{33|thirty-three}* kilometers off the coast of Brazil."
+   ],
+   "dur": 5.15,
+   "title": [
+    "SNAKE ISLAND",
+    "ILHA DA QUEIMADA GRANDE, BRAZIL"
+   ],
+   "sfx": [
+    [
+     0,
+     "sea",
+     0.3
+    ]
+   ]
+  },
+  {
+   "shot": "p04",
+   "anim": true,
+   "vo": [
+    0.12,
+    "Up to *{4,000|four thousand}* golden lancehead vipers live here."
+   ],
+   "dur": 4.4,
+   "counter": [
+    "4,000",
+    "GOLDEN LANCEHEADS",
+    0.6
+   ],
+   "sfx": [
+    [
+     0,
+     "wind",
+     0.25
+    ]
+   ]
+  },
+  {
+   "shot": "p05",
+   "anim": true,
+   "vo": [
+    0.12,
+    "Their venom is so dangerous, only the navy and scientists may land."
+   ],
+   "dur": 5.2,
+   "sfx": [
+    [
+     0,
+     "sea",
+     0.3
+    ]
+   ]
+  },
+  {
+   "shot": "p06",
+   "anim": true,
+   "vo": [
+    0.12,
+    "Even the lighthouse runs on its own."
+   ],
+   "dur": 3.05,
+   "sfx": [
+    [
+     0,
+     "sea",
+     0.3
+    ]
+   ]
+  },
+  {
+   "shot": "p07",
+   "anim": true,
+   "vo": [
+    0.12,
+    "In *{1963|nineteen sixty-three}*, the sea off Iceland started to boil."
+   ],
+   "dur": 4.55,
+   "title": [
+    "SURTSEY",
+    "ICELAND, 1963"
+   ],
+   "sfx": [
+    [
+     0,
+     "sea",
+     0.3
+    ],
+    [
+     0.2,
+     "rumble",
+     0.6
+    ],
+    [
+     1.0,
+     "boom",
+     0.5
+    ]
+   ]
+  },
+  {
+   "shot": "p08",
+   "anim": true,
+   "vo": [
+    0.12,
+    "A volcano grew from *{130|one hundred and thirty}* meters below the waves... until a brand new island appeared."
+   ],
+   "dur": 7.45,
+   "counter": [
+    "130 M",
+    "BELOW SEA LEVEL",
+    0.6
+   ],
+   "sfx": [
+    [
+     0,
+     "hum",
+     0.2
+    ],
+    [
+     2.5,
+     "boom",
+     0.5
+    ]
+   ]
+  },
+  {
+   "shot": "p09",
+   "anim": true,
+   "vo": [
+    0.12,
+    "Scientists locked it while it was still erupting, to watch how life arrives on new land."
+   ],
+   "dur": 5.92,
+   "sfx": [
+    [
+     0,
+     "sea",
+     0.3
+    ]
+   ]
+  },
+  {
+   "shot": "p10",
+   "anim": true,
+   "vo": [
+    0.12,
+    "Visitors can't even bring a single seed."
+   ],
+   "dur": 3.22,
+   "sfx": [
+    [
+     0,
+     "hum",
+     0.2
+    ]
+   ]
+  },
+  {
+   "shot": "p11",
+   "anim": true,
+   "vo": [
+    0.12,
+    "And this is the Doomsday Vault, inside an Arctic mountain."
+   ],
+   "dur": 4.47,
+   "title": [
+    "SEED VAULT",
+    "SVALBARD, NORWAY"
+   ],
+   "sfx": [
+    [
+     0,
+     "wind",
+     0.35
+    ]
+   ]
+  },
+  {
+   "shot": "p12",
+   "anim": true,
+   "vo": [
+    0.12,
+    "A tunnel leads *{120|one hundred and twenty}* meters into the rock,"
+   ],
+   "dur": 4.3,
+   "counter": [
+    "120 M",
+    "INTO THE ROCK",
+    0.5
+   ],
+   "sfx": [
+    [
+     0,
+     "hum",
+     0.2
+    ]
+   ]
+  },
+  {
+   "shot": "p13",
+   "anim": true,
+   "vo": [
+    0.12,
+    "past four locked doors,"
+   ],
+   "dur": 2.3,
+   "sfx": [
+    [
+     0,
+     "hum",
+     0.3
+    ],
+    [
+     0.3,
+     "clank",
+     0.4
+    ],
+    [
+     1.0,
+     "clank",
+     0.4
+    ]
+   ]
+  },
+  {
+   "shot": "p14",
+   "anim": true,
+   "vo": [
+    0.12,
+    "to over *{1.2|one point two}* million seed samples, frozen at minus *{18|eighteen}* degrees."
+   ],
+   "dur": 6.02,
+   "counter": [
+    "-18 °C",
+    "STORAGE TEMPERATURE",
+    2.2
+   ],
+   "sfx": [
+    [
+     0,
+     "hum",
+     0.3
+    ]
+   ]
+  },
+  {
+   "shot": "p15",
+   "anim": true,
+   "vo": [
+    0.12,
+    "If the world ever loses its crops... this is the backup."
+   ],
+   "dur": 4.7,
+   "sfx": [
+    [
+     0,
+     "hum",
+     0.2
+    ]
+   ]
+  },
+  {
+   "shot": "e01",
+   "anim": true,
+   "vo": [
+    0.12,
+    "Three places. Zero tourists."
+   ],
+   "dur": 2.77,
+   "sfx": [
+    [
+     0,
+     "hum",
+     0.2
+    ]
+   ]
+  },
+  {
+   "shot": "e02",
+   "anim": true,
+   "vo": [
+    0.12,
+    "So which one would you sneak into?"
+   ],
+   "dur": 2.6,
+   "sfx": [
+    [
+     0,
+     "hum",
+     0.2
+    ]
+   ]
+  }
+ ]
+}
