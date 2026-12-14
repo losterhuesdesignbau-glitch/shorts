@@ -298,7 +298,7 @@ def build(case, shot):
         elif k == 'p03':
             fx.gulls(6, (0, -150, 60), 60, n)
             nv = navy_ship(); nv.location = (-150, -300, 0); nv.rotation_euler.z = 0.3
-            r, tx = measure((0, 220, 20), (0, 2700, 20), '33 KM', n, 1.6, 0.9, YEL, size=90, face_rot=(math.radians(90), 0, math.radians(0)), thick=3.0, label_off=(0, 0, 110))
+            r, tx = measure((0, 220, 20), (0, 2700, 20), '33 KM', n, 1.6, 0.9, YEL, size=170, face_rot=(math.radians(90), 0, math.radians(0)), thick=7.0, label_off=(0, 0, 190))
             keys = [[0, (160, -560, 250), (0, 700, 20)], [1, (110, -500, 220), (0, 900, 20)]]; lens = 26
         elif k == 'p05':
             nv = navy_ship(); fx.wake(70, 10, (-27, 0, 0.06), 0, nv); kf(nv, 1, loc=(-170, -190, 0), rot=(0, 0, 0.5)); kf(nv, n, loc=(-170 + 4 * T * math.cos(0.5), -190 + 4 * T * math.sin(0.5), 0))
@@ -329,10 +329,10 @@ def build(case, shot):
     elif k in ('p07', 'p09'):
         ocean(1.2 if k == 'p07' else 0.8); fx.clouds(20, 5, behind=math.pi / 2); fx.islands(4, 11, behind=math.pi / 2, rmin=2800, rmax=3800)
         if k == 'p07':
-            plume((0, 0, 0), n, 0.0, 420, 4, True, 1.0); plume((40, 20, 0), n, 0.3, 200, 8, False, 0.8)
+            plume((0, 0, 0), n, 0.0, 380, 4, True, 1.5); plume((20, -10, 0), n, 0.1, 160, 8, False, 1.3); plume((-25, 10, 0), n, 0.5, 120, 12, False, 1.0)
             fb = bpy.data.objects.new('fb', None)
             sh = small_ship('trawler'); sh.scale = (0.4, 0.4, 0.4); sh.location = (-180, -260, 0); sh.rotation_euler.z = 0.4
-            keys = [[0, (-260, -520, 40), (0, 0, 80)], [1, (-220, -480, 34), (0, 0, 120)]]; lens = 26
+            keys = [[0, (-150, -330, 22), (0, 0, 70)], [1, (-120, -290, 18), (0, 0, 110)]]; lens = 24
         else:
             s = surtsey(); bpy.context.view_layer.update()
             hz_ = ground_z(s, -40, -30); hut((-40, -30, hz_ - 0.3))
@@ -352,7 +352,7 @@ def build(case, shot):
         anim(n, grow)
         plume((0, 0, 20), n, T * 0.62, 160, 6, True, 0.8)
         measure((95, -31, -130), (95, -31, 0), '130 M', n, 0.6, 1.0, YEL, size=16, label_off=(40, 0, 0), thick=1.2)
-        keys = [[0, (-60, -620, -40), (0, 0, -55)], [1, (-30, -560, -30), (0, 0, -45)]]; lens = 28
+        keys = [[0, (-50, -360, -45), (0, 0, -60)], [1, (-25, -320, -35), (0, 0, -50)]]; lens = 24
     elif k == 'p10':
         lab_big(1)
         seed = sph('seed', (0, 0, 1.25), (0.5, 0.32, 0.3), mat('seedm', (0.55, 0.38, 0.18), 0.5), seg=24)
