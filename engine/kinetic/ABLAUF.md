@@ -19,7 +19,7 @@ neu rendern und dann hochladen – auch wenn es später als 08:00 wird. (Ersetzt
 - `ships.py` = beste Vorlage (v2, nach STIL.md): pro Shot eigene Szene in `build()`, Kamera-Keys `[u, pos, look]`, optional `follow`.
 - `cut.py`: Text-Syntax im `vo`: `*wort*` = gelb, `{anzeige|gesprochen}` (Zahlen IMMER ausschreiben, z. B. `{10,916|ten thousand nine hundred and sixteen}`).
   Shot-Felder: `title` [Name, Unterzeile], `counter` [Wert, Label, Startsekunde], `sfx` [[Sek, Name, Laut]].
-- Neue Folge: `engine/kinetic/<thema>.py` + `cases/<thema>_001.json`. Dauer je Shot aus der Sprecherlänge berechnen (siehe Verlauf: tokens/say aus cut.py, dur = Länge + vo-Versatz + 0.3).
+- Neue Folge: `engine/kinetic/<thema>.py` + `cases/<thema>_001.json` (Pflichtfelder für ad-publish: `case_id`, `case_no`, `meta`). Dauer je Shot aus der Sprecherlänge berechnen (siehe Verlauf: tokens/say aus cut.py, dur = Länge + vo-Versatz + 0.3).
 
 ## Tagesablauf (Europe/Berlin)
 1. ~21:45 Thema wählen (nicht in „Bereits benutzt“), Fakten prüfen, Skript + Szenen bauen.
