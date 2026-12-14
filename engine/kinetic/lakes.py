@@ -316,11 +316,11 @@ def fountain(loc, H, n, t0, t_rise, seed=2, night=True):
     if night:
         P = foam.node_tree.nodes['Principled BSDF']; P.inputs['Emission Color'].default_value = (0.7, 0.82, 1.0, 1); P.inputs['Emission Strength'].default_value = 0.7
     bpy.ops.mesh.primitive_cone_add(vertices=32, radius1=26, radius2=7, depth=H, location=(loc[0], loc[1], loc[2] + H / 2)); c = bpy.context.object; c.data.materials.append(foam)
-    for v in c.data.vertices: v.co.z += H / 2; v.co.x += noise.noise(Vector((v.co.x / 9, v.co.y / 9, v.co.z / 9))) * 4; v.co.y += noise.noise(Vector((v.co.y / 9, v.co.z / 9, 1))) * 4
+    for v in c.data.vertices: v.co.z += H / 2; v.co.x += noise.noise(Vector((v.co.x / 9, v.co.y / 9, v.co.z / 9))) * 8; v.co.y += noise.noise(Vector((v.co.y / 9, v.co.z / 9, 1))) * 8
     c.location.z = loc[2]
     kf(c, 1, scale=(0.4, 0.4, 0.001)); kf(c, F_(t0), scale=(0.4, 0.4, 0.001)); kf(c, F_(t0 + t_rise), scale=(1, 1, 1))
     anim(n, lambda f, u: kf(c, f, rot=(0, 0, f * 0.05)) if f > F_(t0) else None)
-    plume(loc, n, t0, H * 1.1, seed, False, 0.9)
+    plume(loc, n, t0, H * 1.15, seed, False, 0.7)
     if night:
         st_ = bpy.data.materials.get('steam')
         if st_:
@@ -729,7 +729,7 @@ def build(case, shot):
         bpy.data.objects['moonlight'].data.energy = 2.2
         fountain((0, 0, 0), 100, n, 0.5, 1.5)
         cam0 = (-270, -430, 115)
-        measure((170, 0, 0), (170, 0, 100), '100 M', n, 1.8, 0.8, YEL, size=26, face_rot=face((170, 0, 50), cam0), thick=2.0, label_off=(48, 0, 0))
+        measure((150, 0, 0), (150, 0, 100), '100 M', n, 1.8, 0.8, YEL, size=26, face_rot=face((150, 0, 50), cam0), thick=2.0, label_off=(0, 0, 66))
         keys = [[0, cam0, (0, 0, 55)], [1, (-200, -340, 100), (0, 0, 60)]]; lens = 26
     elif k == 'l10':
         g = nyos_set(n, night=True, lit=True)
