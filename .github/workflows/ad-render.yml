@@ -92,8 +92,13 @@ jobs:
         with: { path: tex, key: "tex-${{ hashFiles('tools/fetch_textures.py') }}" }
       - if: contains(inputs.module, 'choose')
         run: python tools/fetch_textures.py tex
+      - if: contains(inputs.module, 'kinetic')
+        uses: actions/cache@v4
+        with: { path: ph, key: "ph-${{ hashFiles(inputs.case, 'tools/fetch_polyhaven.py') }}", restore-keys: "ph-" }
+      - if: contains(inputs.module, 'kinetic')
+        run: python tools/fetch_polyhaven.py ph $(python -c "import json;print(' '.join(json.load(open('${{ inputs.case }}')).get('assets',[])))")
       - id: r
-        env: { JOB: "${{ matrix.job }}", CASE: "${{ inputs.case }}", DRAMA_CHARS: "chars", DRAMA_MOCAP: "mocap", CHOOSE_TEX: "tex" }
+        env: { JOB: "${{ matrix.job }}", CASE: "${{ inputs.case }}", DRAMA_CHARS: "chars", DRAMA_MOCAP: "mocap", CHOOSE_TEX: "tex", KINETIC_PH: "ph" }
         run: |
           SHOT="${JOB%%:*}"; RANGE=""; [ "$JOB" != "$SHOT" ] && RANGE="--range ${JOB#*:}"
           C=""; [ -n "$CASE" ] && C="--case $CASE"

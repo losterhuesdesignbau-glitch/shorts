@@ -1,0 +1,13 @@
+{
+ "case_id": "kinetic_real_preview",
+ "case_no": "KINETIC · REAL PREVIEW",
+ "fps": 24,
+ "voice": "kokoro:am_michael",
+ "assets": ["hdri:forest_slope|phalzer_forest_01|birchwood|autumn_forest_01",
+            "tex:forest_ground_01|forrest_ground_01|forest_leaves_02|brown_mud_leaves_01",
+            "model:nettle_plant", "model:fern_02", "model:moss_01", "model:dead_tree_trunk", "model:root_cluster_01",
+            "model:tree_stump_01", "model:shrub_02", "model:grass_medium_02", "model:celandine_01", "model:boulder_01",
+            "model:bark_debris_01", "model:island_tree_01"],
+ "meta": {"title": "Realism preview", "description": "", "hashtags": [], "language": "en"},
+ "shots": [{"shot": "r01", "dur": 5.0, "anim": true, "vo": [0, ""]}]
+}
