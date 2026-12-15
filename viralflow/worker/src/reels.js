@@ -170,7 +170,7 @@ export async function reelCron(e) {
 }
 
 export async function transfer(e,id) {
-  return one(e,"SELECT storage_key FROM reel_imports WHERE id=? AND state IN ('sending','syncing','reading','result') AND EXISTS (SELECT 1 FROM reel_results WHERE reel=? AND platform IN ('tiktok','instagram') AND state IN ('uploading','queued','pending','sent','unknown'))",id,id);
+  return one(e,"SELECT storage_key, 'stored' AS storage_state FROM reel_imports WHERE id=? AND state IN ('sending','syncing','reading','result') AND EXISTS (SELECT 1 FROM reel_results WHERE reel=? AND platform IN ('tiktok','instagram') AND state IN ('uploading','queued','pending','sent','unknown'))",id,id);
 }
 
 const links = {
