@@ -99,6 +99,32 @@ def receipt(p, remote, account, tok):
     return state,link
 
 
+
+def safe_delivery_diagnostic(platform, exc):
+    """Fixed labels only: never print provider payloads, URLs, credentials or IDs."""
+    msg = str(exc)
+    if platform == 'instagram':
+        for prefix, stage in (
+            ('Reel: quota or AI disclosure unsupported','instagram_policy_preflight'),
+            ('Instagram Container:','instagram_container'),
+            ('Instagram Upload:','instagram_media_upload'),
+            ('Instagram-Verarbeitung','instagram_processing'),
+            ('Instagram Veröffentlichen:','instagram_submit_unconfirmed'),
+        ):
+            if msg.startswith(prefix):
+                return stage
+    if platform == 'tiktok':
+        if msg.startswith('Buffer: API-Schlüssel ungültig'):
+            return 'buffer_auth_denied'
+        if type(exc).__name__ == 'KeyError' and exc.args and exc.args[0] in ('createPost','post','id','status'):
+            return 'buffer_create_no_receipt'
+        if msg.startswith('Buffer:'):
+            return 'buffer_api_unconfirmed'
+    if type(exc).__name__ in ('Timeout','ReadTimeout','ConnectTimeout','ConnectionError'):
+        return 'transport_unconfirmed'
+    return 'provider_unconfirmed'
+
+
 def fetch_delivery(storage, job, path):
     """One bounded GET keeps R2 full-object checksums paired with the full body."""
     size=job['size']
@@ -155,7 +181,8 @@ def run(rid, mode, nonce, api=None, storage=None, polls=5):
                     try:
                         result=post(p,job,path,targets[p],tokens[p])
                         remote=result['remote_id']
-                    except Exception:
+                    except Exception as exc:
+                        print('Reel delivery diagnostic:', p, safe_delivery_diagnostic(p,exc), flush=True)
                         call('report',platform=p,state='unknown')
                         continue
                     state='queued' if result.get('status') in ('scheduled','sending') else 'pending'
@@ -193,3 +220,4 @@ if __name__=='__main__':
         run(os.environ['REEL_ID'],os.environ['REEL_MODE'],os.environ['REEL_NONCE'])
     except Exception:
         raise SystemExit('Reel stopped. Check the dashboard for the scoped status.') from None
+
