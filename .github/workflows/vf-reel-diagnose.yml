@@ -39,7 +39,14 @@ jobs:
                       print(label, r.status, flush=True)
                       return r.read(maximum), ct
               except HTTPError as e:
-                  print(label,e.code,flush=True)
+                  raw=e.read(8192)
+                  try:
+                      msg=json.loads(raw).get("error","")
+                  except Exception:
+                      msg=""
+                  allowed={"Ungültige Signatur","Signatur ungültig","Signatur fehlt","Zeitstempel ungültig","Zeitstempel fehlt","Nicht autorisiert","Video unbekannt","Signatur abgelaufen"}
+                  kind=msg if msg in allowed else ("provider challenge" if e.headers.get("cf-mitigated")=="challenge" else "unexpected response")
+                  print(label,e.code,kind,flush=True)
               except Exception:
                   print(label,"transport error",flush=True)
               return b"", ""
