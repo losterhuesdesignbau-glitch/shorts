@@ -1,5 +1,6 @@
 // VIRALFLOW CLOUD – Orchestrator (Cloudflare Worker)
 // Routen: Dashboard (Login), Dashboard-API, Engine-API (HMAC-signiert), OAuth, Cron.
+import { reelDashboard, reelEngine, reelCron, transfer } from './reels.js';
 import dashboardHtml from './dashboard.html';
 import { json, HttpError, nowIso, verifySignedRequest, hmacHex, safeEqual, PLATFORMS } from './util.js';
 import {
@@ -46,6 +47,7 @@ export default {
     }
   },
   async scheduled(event, env, ctx) {
+    ctx.waitUntil(reelCron(env).catch(() => logEvent(env, 'REEL_CRON_ERROR', { level: 'error', message: 'Import prüfen' })));
     ctx.waitUntil(tick(env).catch((e) => logEvent(env, 'CRON_ERROR', { level: 'error', message: e.message })));
   },
 };
@@ -93,7 +95,8 @@ async function route(req, env) {
     if (Number(exp) < Date.now() / 1000) throw new HttpError(410, 'Link abgelaufen');
     const want = await hmacHex(env.VF_WEBHOOK_SECRET, `media.${vid}.${exp}`);
     if (!safeEqual(sig, want)) throw new HttpError(403, 'Ungültige Signatur');
-    const v = await env.DB.prepare('SELECT * FROM videos WHERE id = ?').bind(decodeURIComponent(vid)).first();
+    const v = vid.startsWith('ri-') && /^ri-[a-f0-9]{64}$/.test(vid) ? await transfer(env, vid) :
+      await env.DB.prepare('SELECT * FROM videos WHERE id = ?').bind(decodeURIComponent(vid)).first();
     if (!v) throw new HttpError(404, 'Video unbekannt');
     if (method === 'HEAD') {
       const h = await env.VIDEOS.head(v.storage_key);
@@ -108,6 +111,7 @@ async function route(req, env) {
     const body = method === 'GET' ? '' : await req.text();
     await verifySignedRequest(req, env.VF_WEBHOOK_SECRET, body);
     const data = body ? JSON.parse(body) : {};
+    if (path.startsWith('/api/engine/reels/')) return reelEngine(env, method, path, data);
     return engineApi(env, method, path, data);
   }
 
@@ -126,6 +130,7 @@ async function route(req, env) {
   if (path.startsWith('/api/')) {
     if (!(await isLoggedIn(env, req))) throw new HttpError(401, 'Bitte anmelden');
     if (method !== 'GET' && req.headers.get('x-vf') !== '1') throw new HttpError(403, 'CSRF-Schutz');
+    if (path === '/api/reels' || path.startsWith('/api/reels/')) return reelDashboard(env, req, path);
     return dashboardApi(env, req, method, path, url);
   }
   return json({ error: 'Nicht gefunden' }, 404);

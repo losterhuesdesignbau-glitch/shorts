@@ -67,6 +67,8 @@ def publish(path, size, tok, meta, settings, pub_id, attempt):
         },
         'status': {'privacyStatus': settings.get('youtube_privacy', 'public'), 'selfDeclaredMadeForKids': False, 'embeddable': True},
     }
+    if meta.get('_reel_ai'):
+        body['status']['containsSyntheticMedia'] = True
     h = {'authorization': f'Bearer {token}', 'content-type': 'application/json; charset=UTF-8',
          'x-upload-content-length': str(size), 'x-upload-content-type': 'video/mp4'}
     r = http('POST', f'{API}/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status', headers=h, json=body)

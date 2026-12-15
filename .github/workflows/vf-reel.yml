@@ -1,0 +1,36 @@
+name: "VIRALFLOW · Engine 2 · Scoped Reel"
+on:
+  repository_dispatch:
+    types: [vf-reel]
+permissions:
+  contents: read
+jobs:
+  reel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 38
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: viralflow
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: |
+          command -v ffmpeg && command -v ffprobe || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
+          pip install -q -r viralflow/requirements-publish.txt
+      - name: Single verified import
+        env:
+          VF_API_URL: ${{ secrets.VF_API_URL }}
+          VF_WEBHOOK_SECRET: ${{ secrets.VF_WEBHOOK_SECRET }}
+          R2_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          R2_BUCKET: viralflow-videos
+          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+          PYTHONPATH: ${{ github.workspace }}/viralflow
+          REEL_ID: ${{ github.event.client_payload.id }}
+          REEL_MODE: ${{ github.event.client_payload.mode }}
+          REEL_NONCE: ${{ github.event.client_payload.nonce }}
+          BUFFER_TIKTOK_CHANNEL_ID: ${{ vars.BUFFER_TIKTOK_CHANNEL_ID }}
+        run: python -m vf.reel

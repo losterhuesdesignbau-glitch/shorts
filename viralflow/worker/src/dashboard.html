@@ -78,6 +78,7 @@ table{width:100%;border-collapse:collapse}td,th{padding:8px 6px;border-bottom:1p
 
 <script>
 const SECTIONS = [
+  ['reels','◉','Reel Engine','Reels'],
   ['uebersicht', '◎', 'Übersicht', 'Start'], ['analysen', '▲', 'Analysen', 'Analysen'], ['verdienst', '€', 'Verdienst', 'Geld'], ['produktion', '⚙', 'Video-Produktion', 'Produktion'], ['bibliothek', '▦', 'Video-Bibliothek', 'Videos'],
   ['warteschlange', '⇅', 'Upload-Warteschlange', 'Queue'], ['plan', '◷', 'Veröffentlichungsplan', 'Plan'], ['verbindungen', '⛓', 'Plattformverbindungen', 'Konten'],
   ['protokoll', '≣', 'Upload-Protokoll', 'Protokoll'], ['einstellungen', '⚑', 'Einstellungen', 'Setup'],
@@ -381,6 +382,94 @@ function editMeta(id) {
     try { await api(`/api/videos/${encodeURIComponent(id)}/metadata`, { method: 'PUT', body }); closeModal(); toast('Gespeichert'); render(); } catch (e) { toast(e.message); }
   };
 }
+VIEWS.reels = async () => {
+  const {limit,items}=await api('/api/reels');
+  return `<h1>Reel Engine</h1>
+    <div class="card"><h3>Privater Import</h3>
+      <div class="mute">MP4 und passendes JSON aus der Reel Engine · 60 s · 1080 × 1920 · höchstens ${esc(limit)} Byte</div>
+      <p><label>Auslieferung <input id="rf" type="file" accept=".mp4"></label></p>
+      <p><label>Prüfbericht <input id="rj" type="file" accept=".json"></label></p>
+      <video id="rv" controls playsinline style="max-height:36vh;max-width:100%" hidden></video>
+      <p><button id="importReel" data-limit="${limit}" class="btn pri">Privat speichern</button></p>
+      <div id="reelMsg" role="status"></div></div>
+    <section id="reelDetail"></section><div class="card"><h3>Letzte Importe</h3>
+      ${items.map(r=>`<p><button class="btn" data-reel="${esc(r.id)}">${esc(JSON.parse(r.metadata).title)} · ${esc(r.state)} · ${fmt(r.updated)}</button></p>`).join('')}</div>`;
+};
+
+AFTER.reels = () => {
+  const detail=$('#reelDetail'), msg=$('#reelMsg');
+  let selected=null, busy=false;
+  const status={private:'Privat · noch ungeprüft',checking:'Prüfung angefordert',validating:'Prüfung läuft',
+    blocked:'Gesperrt',ready:'Geprüft · wartet auf Freigabe',scheduled:'Eingeplant',starting:'Start angefordert',
+    sending:'Übertragung läuft',result:'Ergebnis je Ziel',syncing:'Abgleich angefordert',reading:'Belege werden geprüft',
+    queued:'In der Buffer-Warteschlange',sent:'Gesendet · öffentliche Sichtbarkeit unbestätigt',pending:'Verarbeitung offen',
+    nonpublic:'Nicht öffentlich',public:'Öffentlich bestätigt',reserved:'Reserviert',unknown:'Unklar · Anbieter prüfen',
+    uploading:'Übertragung unbestätigt',failed:'Fehlgeschlagen'};
+  const run=async fn=>{
+    if(busy)return;
+    busy=true; msg.textContent='';
+    try { await fn(); } catch(e){ msg.textContent=e.message; } finally { busy=false; }
+  };
+  async function show(id) {
+    const r=await api('/api/reels/'+id);
+    selected=id;
+    const buttons=[];
+    if(['private','blocked','ready'].includes(r.state) && r.results.every(d=>d.state==='reserved'))buttons.push(['check','Datei und Konten prüfen']);
+    if(r.state==='ready')buttons.push(['approve','Öffentlich auf allen drei Kanälen einplanen']);
+    if(r.state==='scheduled')buttons.push(['cancel','Freigabe zurücknehmen']);
+    if(r.state==='result' && r.results.some(t=>['pending','sent','queued'].includes(t.state)))buttons.push(['sync','Belege abgleichen']);
+    detail.dataset.id=id; detail.dataset.updated=r.updated; detail.dataset.state=r.state; detail.dataset.sha=r.sha; detail.dataset.targets=JSON.stringify(r.targets);
+    detail.innerHTML=`<div class="card" style="overflow-wrap:anywhere">
+      <h2>${esc(r.metadata.title)}</h2><b>${esc(status[r.state])}</b> ${r.slot?fmt(r.slot):''}
+      ${r.problem?'<p>Prüfpunkt '+esc(r.problem)+' · keine automatische Wiederholung</p>':''}
+      <p class="mute">${esc(r.size)} Byte · SHA-256 ${esc(r.sha)}</p>
+      ${['tiktok','instagram','youtube'].map(p=>{
+        const t=r.targets?.[p], d=r.results.find(x=>x.platform===p);
+        const md=r.metadata[p];
+        return `<div class="item"><div class="sp"><b>${PNAME[p]}${p==='tiktok'?' über Buffer':''}</b>
+          ${t?esc(t.name)+' · '+esc(t.id)+(t.channel?' · Buffer '+esc(t.channel):''):''}<p style="white-space:pre-wrap">${esc([md.title,md.caption,md.description].filter(Boolean).join('\n'))}</p>
+          ${d?esc(status[d.state])+' '+esc(d.remote):''}
+          ${d?.link?'<a class="btn sm" rel="noopener noreferrer" target="_blank" href="'+esc(d.link)+'">Beleg</a>':''}</div></div>`;
+      }).join('')}
+      <p class="mute">KI-Kennzeichnung für den Upload vorgesehen. Die Prüfung liest die Zielkonten. Erst die Freigabe reserviert den nächsten gemeinsamen Termin. Buffer kann die Sichtbarkeit einschränken.</p>
+      ${buttons.map(([action,label])=>`<button class="btn" data-action="${action}">${label}</button>`).join(' ')}
+      <button class="btn" id="reloadReel">Aktualisieren</button></div>`;
+    $('#reloadReel').onclick=()=>run(()=>show(id));
+    detail.querySelectorAll('[data-action]').forEach(b=>b.onclick=()=>run(async()=>{
+      const action=b.dataset.action, body={id,sha:r.sha,updated:r.updated};
+      if(action==='approve'){
+        if(!confirm('Nur dieses Reel öffentlich einplanen?\n'+r.metadata.title+'\n'+
+          Object.entries(r.targets).map(([p,t])=>PNAME[p]+' · '+t.name+' ('+t.id+')').join('\n')))return;
+        Object.assign(body,{intent:'PUBLIC_ALL_THREE',targets:r.targets});
+      }
+      await api('/api/reels/'+id+'/'+action,{method:'POST',body});
+      await show(id);
+    }));
+  }
+  $('#rf').onchange=()=>{
+    const video=$('#rv'), file=$('#rf').files[0];
+    if(video.src)URL.revokeObjectURL(video.src);
+    video.hidden=!file;
+    if(file)video.src=URL.createObjectURL(file);
+  };
+  $('#importReel').onclick=()=>run(async()=>{
+    const file=$('#rf').files[0], j=$('#rj').files[0];
+    if(!file || !j || file.size>Number($('#importReel').dataset.limit) || j.size>8000)throw Error('Dateien und Größen prüfen');
+    const bytes=new Uint8Array(await j.arrayBuffer()), m=JSON.parse(new TextDecoder().decode(bytes));
+    msg.textContent='Prüfsumme wird kontrolliert …';
+    const sha=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',await file.arrayBuffer())),n=>n.toString(16).padStart(2,'0')).join('');
+    if(m.size!==file.size || sha!==m.sha)throw Error('Prüfsumme stimmt nicht');
+    msg.textContent='Privater Import läuft …';
+    const res=await fetch('/api/reels',{method:'POST',headers:{'x-vf':'1','content-type':'video/mp4','x-reel':btoa(String.fromCharCode(...bytes))},body:file});
+    const answer=await res.json().catch(()=>({}));
+    if(!res.ok)throw Error(answer.error || 'Import fehlgeschlagen');
+    msg.textContent=answer.duplicate?'Bereits vorhanden':'Privat gespeichert';
+    await show(answer.id);
+  });
+  document.querySelectorAll('[data-reel]').forEach(b=>b.onclick=()=>run(()=>show(b.dataset.reel)));
+  timer=setInterval(()=>{if(selected && detail.isConnected && !busy)run(()=>show(selected));},20000);
+};
+
 api('/api/settings').then(() => boot()).catch(() => showLogin());
 </script>
 </body>

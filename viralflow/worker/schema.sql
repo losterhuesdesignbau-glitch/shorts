@@ -122,3 +122,16 @@ CREATE TABLE IF NOT EXISTS earnings (
   created_at  TEXT NOT NULL
 );
 CREATE UNIQUE INDEX IF NOT EXISTS idx_earn_auto ON earnings(platform, day, source) WHERE source = 'auto';
+
+
+-- Reel Engine. Separate quarantine and queue, never selected by legacy retry/story jobs.
+CREATE TABLE IF NOT EXISTS reel_imports (
+ id TEXT PRIMARY KEY, sha TEXT UNIQUE NOT NULL, size INTEGER NOT NULL,
+ storage_key TEXT NOT NULL, metadata TEXT NOT NULL, state TEXT NOT NULL,
+ updated TEXT NOT NULL, nonce TEXT, targets TEXT, slot TEXT UNIQUE, problem TEXT
+);
+CREATE TABLE IF NOT EXISTS reel_results (
+ reel TEXT NOT NULL REFERENCES reel_imports(id), platform TEXT NOT NULL,
+ state TEXT NOT NULL, remote TEXT, link TEXT, updated TEXT NOT NULL,
+ PRIMARY KEY(reel,platform)
+);

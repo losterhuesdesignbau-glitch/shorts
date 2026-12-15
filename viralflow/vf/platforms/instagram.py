@@ -25,6 +25,10 @@ def publish(path, size, tok, meta, settings, pub_id, attempt):
             raise PublishError('Instagram-Tageslimit für API-Posts erreicht')
 
     base = {'media_type': 'REELS', 'caption': meta['instagram']['caption'][:2200], 'share_to_feed': 'true', 'access_token': token}
+    if meta.get('_reel_ai'):
+        if not (g == 'https://graph.facebook.com/v27.0' and lim.status_code == 200 and total):
+            raise PublishError('Reel: quota or AI disclosure unsupported', retryable=False)
+        base['is_ai_generated'] = 'true'
     if meta.get('_thumb_ms') is not None: base['thumb_offset'] = str(int(meta['_thumb_ms']))   # Cover = Vorschaubild-Moment (Lukas 26.11.)
     if meta.get('_media_url'):
         # Instagram holt das Video selbst über den signierten Orchestrator-Link
@@ -56,10 +60,12 @@ def publish(path, size, tok, meta, settings, pub_id, attempt):
             raise PublishError('Instagram-Verarbeitung dauert zu lange (>15 min)')
         time.sleep(POLL_S)
 
-    r = http('POST', f'{g}/{ig_id}/media_publish', data={'creation_id': cid, 'access_token': token}, retries=1)
+    r = http('POST', f'{g}/{ig_id}/media_publish', data={'creation_id': cid, 'access_token': token}, retries=0 if meta.get('_reel_ai') else 1)
     if r.status_code != 200:
         raise PublishError(f'Instagram Veröffentlichen: {err_text(r)}', retryable=False)
     mid = r.json()['id']
+    if meta.get('_reel_ai'):
+        return {'remote_id': mid}
     url = None
     p = http('GET', f'{g}/{mid}', params={'fields': 'permalink', 'access_token': token})
     if p.status_code == 200:

@@ -30,8 +30,8 @@ def enabled():
     return bool(os.environ.get('BUFFER_API_KEY'))
 
 
-def gql(query, variables=None):
-    r = http('POST', API, json={'query': query, 'variables': variables or {}},
+def gql(query, variables=None, *, retries=3):
+    r = http('POST', API, retries=retries, json={'query': query, 'variables': variables or {}},
              headers={'authorization': f'Bearer {os.environ["BUFFER_API_KEY"]}', 'content-type': 'application/json'})
     try:
         j = r.json()
@@ -80,6 +80,8 @@ def publish(path, size, tok, meta, settings, pub_id, attempt):
     url = meta.get('_media_url')
     if not url:
         raise PublishError('Buffer: kein öffentlicher Video-Link (R2) verfügbar', retryable=False)
+    if meta.get('_reel_ai'):
+        return create_disclosed(meta, url)
     channel, _ = tiktok_channel()
     text = meta['tiktok']['title'][:2200]
     d, errs = gql(CREATE, {'input': {'text': text, 'channelId': channel, 'schedulingType': 'automatic', 'mode': 'shareNow',
@@ -102,3 +104,57 @@ def publish(path, size, tok, meta, settings, pub_id, attempt):
 if __name__ == '__main__' and '--check' in sys.argv:
     cid, ch = tiktok_channel()
     print(json.dumps({'ok': True, 'tiktok_channel_id': cid, 'channel': ch}, ensure_ascii=False))
+
+
+
+def reel_channel(service, handle=None):
+    """Exactly one eligible channel. Never silently pick the first one."""
+    data, errors = gql('query { account { organizations { id } } }')
+    if errors:
+        raise PublishError('Buffer account')
+    matches = []
+    for org in data['account']['organizations']:
+        detail, errors = gql('''query ($org: OrganizationId!) {
+          channels(input: {organizationId:$org}) {
+            id name service isQueuePaused isLocked isDisconnected
+          }
+        }''', {'org':org['id']})
+        if errors:
+            raise PublishError('Buffer channels')
+        for c in detail['channels']:
+            if c['service'].lower() != service:
+                continue
+            if handle and c['name'].lower().lstrip('@') != handle.lower().lstrip('@'):
+                continue
+            pin = os.getenv('BUFFER_TIKTOK_CHANNEL_ID') if service == 'tiktok' else None
+            if pin and c['id'] != pin:
+                continue
+            matches.append(c)
+    if len(matches) != 1 or any(matches[0][k] is not False for k in ('isLocked','isDisconnected','isQueuePaused')):
+        raise PublishError('Missing, ambiguous or unavailable Buffer channel')
+    return {'id':matches[0]['id'],'name':matches[0]['name']}
+
+
+def create_disclosed(meta,url):
+    service = meta['_buffer_service']
+    channel = meta['_buffer_channel']
+    fields = {'isAiGenerated':True}
+    if service == 'instagram':
+        fields.update(type='reel',shouldShareToFeed=True)
+    text = meta[service]['title' if service == 'tiktok' else 'caption']
+    payload = {'channelId':channel,'schedulingType':'automatic','mode':'shareNow',
+               'text':text,'assets':[{'video':{'url':url}}],'metadata':{service:fields}}
+    data, errors = gql(CREATE, {'input':payload}, retries=0)
+    post = data['createPost']['post']
+    return {'remote_id':'buffer:'+post['id'], 'status':post['status']}
+
+
+def reel_receipt(remote, channel):
+    post_id = remote.split(':',1)[1]
+    data, errors = gql('''query ($id: PostId!) {
+      post(input: {id:$id}) { id status externalLink channelId }
+    }''', {'id':post_id})
+    post = data['post']
+    if errors or post['id'] != post_id or post['channelId'] != channel:
+        raise PublishError('Buffer receipt mismatch')
+    return post

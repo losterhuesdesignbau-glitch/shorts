@@ -1,5 +1,8 @@
 """Publisher-Tests gegen die Plattform-Mocks (python -m unittest discover -s viralflow/tests)."""
 import os
+from contextlib import ExitStack
+from unittest.mock import patch
+import requests
 import subprocess
 import tempfile
 import unittest
@@ -26,10 +29,23 @@ class PublisherTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.mc = MockCloud().start()
-        os.environ.update(cls.mc.env())
+        isolation=ExitStack()
+        cls.addClassCleanup(isolation.close)
+        isolation.enter_context(patch.dict(os.environ, {**cls.mc.env(), 'NO_PROXY':'127.0.0.1', 'no_proxy':'127.0.0.1'}))
+        original=requests.adapters.HTTPAdapter.send
+        def local_only(adapter, request, **kwargs):
+            if not request.url.startswith(cls.mc.base+'/') or kwargs.get('proxies'):
+                raise AssertionError('MockCloud allows only its own loopback server')
+            return original(adapter,request,**kwargs)
+        isolation.enter_context(patch.object(requests.adapters.HTTPAdapter,'send',local_only))
         # Module erst nach dem Setzen der Basis-URLs laden
         global youtube, instagram, tiktok, validate, PublishError
         from vf.platforms import youtube, instagram, tiktok  # noqa
+        # Discovery may have imported a platform before the mock server was started.
+        for module, attribute in [(youtube,'API'), (tiktok,'API'), (instagram,'GRAPH'), (instagram,'RUPLOAD')]:
+            isolation.enter_context(patch.object(module, attribute, cls.mc.base))
+        for module in (instagram,tiktok):
+            isolation.enter_context(patch.object(module,'POLL_S',0.1))
         from vf.platforms.base import PublishError  # noqa
         from vf import validate  # noqa
         cls.tmp = Path(tempfile.mkdtemp())
@@ -40,6 +56,7 @@ class PublisherTest(unittest.TestCase):
     @classmethod
     def tearDownClass(cls):
         cls.mc.stop()
+        cls.mc.srv.server_close()
 
     def test_validate_ok(self):
         info, warn = validate.check(self.video, validate.sha256_file(self.video))

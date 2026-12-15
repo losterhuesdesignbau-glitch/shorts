@@ -1,0 +1,165 @@
+"""Scoped Engine 2 entry point. Every permission comes from an atomic Worker claim."""
+import os
+from pathlib import Path
+import re
+import tempfile
+import time
+from .client import Orchestrator
+from .storage import Storage
+from .platforms import buffer_tiktok as buffer, youtube, instagram
+from .platforms.base import http
+from .reel_check import check_delivery, require
+
+PLATFORMS = ('instagram','tiktok','youtube')
+LINKS = {
+    'instagram':r'https://(?:www\.)?instagram\.com/(?:reel|p)/[\w-]+/?',
+    'tiktok':r'https://(?:www\.)?tiktok\.com/@[\w.]+/video/\d+/?',
+    'youtube':r'https://youtube\.com/shorts/[\w-]+',
+}
+
+
+def get(url, tok, **params):
+    r = http('GET',url,headers={'Authorization':'Bearer '+tok['access_token']},
+             params=params,retries=1,timeout=30,allow_redirects=False)
+    require(r.status_code == 200)
+    return r.json()
+
+
+def target(api, platform, *, reading=False):
+    if platform == 'tiktok':
+        require(buffer.enabled())
+        return buffer.reel_channel('tiktok'), {}
+    tok = api.token(platform)
+    account = str(tok['account_id'])
+    if platform == 'youtube':
+        channels = get(youtube.API+'/youtube/v3/channels',tok,part='id,snippet',mine='true')['items']
+        require(len(channels) == 1 and channels[0]['id']==account)
+        name = channels[0]['snippet']['title']
+        return {'id':account,'name':name},tok
+    # Native AI claim is documented on the Facebook Graph IGUser edge.
+    # The Instagram Login hostname is a different product. Require a matching
+    # already-connected Buffer channel there instead of guessing parameters.
+    native = tok.get('graph_base')=='https://graph.facebook.com'
+    if native:
+        tok = dict(tok,graph_version='v27.0')
+    base = (tok.get('graph_base') or instagram.GRAPH)+'/'+tok['graph_version']
+    require(base.split('/')[2] in ('graph.facebook.com','graph.instagram.com') and base.startswith('https://'))
+    profile = get(base+('/'+account if native else '/me'),tok,fields='id,username' if native else 'user_id,username')
+    require(str(profile.get('user_id') or profile['id'])==account)
+    if not reading:
+        quota=get(base+'/'+account+'/content_publishing_limit',tok,fields='quota_usage,config')['data'][0]
+        require(int(quota['quota_usage']) < int(quota['config']['quota_total']))
+    dest = {'id':account,'name':profile['username']}
+    if not native:
+        dest['channel']=buffer.reel_channel('instagram',profile['username'])['id']
+    return dest,tok
+
+
+def post(p, job, path, account, token):
+    meta = dict(job['metadata'],_reel_ai=True)
+    adapter = {'instagram':instagram, 'youtube':youtube, 'tiktok':buffer}[p]
+    if p=='tiktok' or account.get('channel'):
+        adapter = buffer
+        meta.update(_media_url=buffer.media_url(job['id']), _buffer_service=p,
+                    _buffer_channel=account.get('channel') or account['id'])
+    return adapter.publish(path,job['size'],token,meta,{'youtube_privacy':'public'},job['id']+':'+p,0)
+
+
+def receipt(p, remote, account, tok):
+    link=None
+    if remote.startswith('buffer:'):
+        result=buffer.reel_receipt(remote,account.get('channel') or account['id'])
+        state={'scheduled':'queued','sending':'queued','sent':'sent','error':'failed',
+               'draft':'nonpublic','needs_approval':'nonpublic'}.get(result['status'],'pending')
+        if state=='sent':
+            link=(result.get('externalLink') or '').split('?')[0]
+            if not re.fullmatch(LINKS[p],link):
+                link=None
+    elif p=='youtube':
+        data=get(youtube.API+'/youtube/v3/videos',tok,part='status,snippet',id=remote)['items']
+        if not data:
+            return 'pending',None
+        v=data[0]
+        require(v['id']==remote and v['snippet']['channelId']==account['id'])
+        status=v['status']
+        if status['uploadStatus'] in ('rejected','failed','deleted'):
+            return 'failed',None
+        if status['privacyStatus']!='public':
+            return 'nonpublic',None
+        if status['uploadStatus']!='processed':
+            return 'pending',None
+        state,link='public','https://youtube.com/shorts/'+remote
+    else:
+        require(p=='instagram')
+        data=get(tok['graph_base']+'/'+tok['graph_version']+'/'+remote,tok,fields='id,owner,permalink,media_product_type')
+        require(str(data['id'])==remote and str(data['owner']['id'])==account['id'] and data['media_product_type']=='REELS')
+        state,link='sent',data['permalink'].split('?')[0]
+    require(not link or re.fullmatch(LINKS[p],link))
+    return state,link
+
+
+def run(rid, mode, nonce, api=None, storage=None, polls=5):
+    require(re.fullmatch('ri-[a-f0-9]{64}',rid) and mode in ('send','check','sync') and re.fullmatch('[a-f0-9-]{36}',nonce))
+    api=api or Orchestrator()
+    def call(op,**fields):
+        return api.call('POST','/api/engine/reels/'+rid+'/'+op,dict(fields,nonce=nonce),retries=0 if op in ('begin','claim') else 2)
+    job=call('begin',mode=mode)
+    problem='file'
+    try:
+        with tempfile.TemporaryDirectory() as tmp:
+            path=Path(tmp)/'delivery.mp4'
+            if mode!='sync':
+                require(job['id']==rid and re.fullmatch('[a-f0-9]{64}',job['sha']) and job['key']=='reels/'+job['sha']+'.mp4')
+                (storage or Storage()).download(job['key'],path)
+                proof=check_delivery(path,job['sha'],job['size'],job['limit'])
+            targets,tokens={},{}
+            pending={x['platform']:x['remote'] for x in job['results']
+                     if x['remote'] and x['state'] in ('queued','pending','sent')}
+            for p in PLATFORMS:
+                if mode=='sync' and p not in pending:
+                    continue
+                problem=p
+                targets[p],tokens[p]=target(api,p,reading=mode=='sync')
+                if mode!='check':
+                    require(targets[p]==job['targets'][p])
+            problem='policy'
+            if mode=='check':
+                return call('verified',targets=targets,**proof)
+            if mode=='send':
+                require(len(job['results'])==3 and all(x['state']=='reserved' for x in job['results']))
+                for p in PLATFORMS:
+                    call('claim',platform=p,target=targets[p]['id'],sha=job['sha'])
+                    try:
+                        result=post(p,job,path,targets[p],tokens[p])
+                        remote=result['remote_id']
+                    except Exception:
+                        call('report',platform=p,state='unknown')
+                        continue
+                    state='queued' if result.get('status') in ('scheduled','sending') else 'pending'
+                    call('report',platform=p,remote=remote,state=state)
+                    pending[p]=remote
+            problem='receipt'
+            for i in range(polls):
+                if not pending:
+                    break
+                if i:
+                    time.sleep(15)
+                for p,remote in list(pending.items()):
+                    try:
+                        state,link=receipt(p,remote,targets[p],tokens[p])
+                    except Exception:
+                        continue
+                    call('report',platform=p,state=state,remote=remote,link=link)
+                    if state not in ('queued','pending'):
+                        pending.pop(p)
+            return call('finish')
+    except Exception:
+        call('fail',problem=problem)
+        raise RuntimeError('Reel blocked') from None
+
+
+if __name__=='__main__':
+    try:
+        run(os.environ['REEL_ID'],os.environ['REEL_MODE'],os.environ['REEL_NONCE'])
+    except Exception:
+        raise SystemExit('Reel stopped. Check the dashboard for the scoped status.') from None

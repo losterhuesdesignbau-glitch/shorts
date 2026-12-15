@@ -1,0 +1,235 @@
+import { HttpError, json, nowIso, unb64url } from './util.js';
+import { buildMetadata } from './metadata.js';
+import { getSettings, takenSlots } from './core.js';
+import { dispatchGithub } from './github.js';
+import { nextFreeSlot, normalizeSlots, formatLocal } from './schedule.js';
+
+const dest = ['instagram','tiktok','youtube'];
+const hash = /^[a-f0-9]{64}$/;
+const must = (ok, msg='Zustand geändert. Bitte neu laden.', code=409) => {
+  if (!ok) throw new HttpError(code, msg);
+};
+const stmt = (e, sql, ...args) => e.DB.prepare(sql).bind(...args);
+const one = (e, ...args) => stmt(e,...args).first();
+const all = async (e, ...args) => (await stmt(e,...args).all()).results;
+const find = (e,id) => one(e,'SELECT * FROM reel_imports WHERE id=?',id);
+const results = (e,id) => all(e,'SELECT platform,state,remote,link,updated FROM reel_results WHERE reel=? ORDER BY platform',id);
+const limit = e => Math.min(92000000, Math.max(0, Math.trunc(Number(e.REEL_MAX_BYTES ?? 92000000)) || 0));
+const age = row => Date.now() - Date.parse(row.updated);
+const choices = s => normalizeSlots(s.slots).filter(t => dest.every(p => {
+  const ps = s.platform_slots?.[p];
+  return !ps?.length || normalizeSlots(ps).includes(t);
+}));
+
+async function policy(e,r) {
+  const s = await getSettings(e);
+  must(s.engine2_paused === false && dest.every(p => s.platforms_enabled[p] === true), 'Engine 2 oder Plattform pausiert');
+  must(s.youtube_privacy === 'public' && s.tiktok_privacy === 'PUBLIC_TO_EVERYONE' &&
+       ['auto','direct'].includes(s.tiktok_mode), 'Öffentlicher Modus gesperrt');
+  must(choices(s).length, 'Kein gemeinsamer Termin');
+  must(r.size <= limit(e), 'Upload-Limit geändert');
+  must(!await one(e,'SELECT id FROM videos WHERE id=? OR sha256 IN (?,?) LIMIT 1',r.id,r.sha,r.id.slice(3)), 'Bereits in ViralFlow');
+  if (r.slot) {
+    must(choices(s).includes(formatLocal(r.slot,s.timezone).slice(-5)), 'Termin geändert');
+    must(!await one(e,"SELECT id FROM publications WHERE scheduled_at=? AND status NOT IN ('failed','cancelled')",r.slot),'Termin belegt');
+  }
+  if (r.targets) {
+    const targets = JSON.parse(r.targets);
+    for (const p of ['instagram','youtube']) {
+      const conn = await one(e,'SELECT account_id FROM connections WHERE platform=?',p);
+      must(conn?.account_id === targets[p].id,'Verbindung geändert');
+    }
+  }
+  return s;
+}
+
+async function ingest(e,req) {
+  let m;
+  try { m = JSON.parse(new TextDecoder().decode(unb64url(req.headers.get('x-reel') || ''))); }
+  catch { throw new HttpError(400,'Manifest fehlt'); }
+  must(m?.version===1 && typeof m.sha==='string' && typeof m.source==='string' && hash.test(m.sha) && hash.test(m.source) && m.source!==m.sha &&
+    typeof m.script==='string' && m.script.trim().length>=12 && m.script.length<=1600 &&
+    m.frames===1440 && m.duration===60 && req.headers.get('content-type')==='video/mp4' &&
+    !req.headers.has('content-encoding'), 'Ungültige Lieferung',400);
+  must(m.size===Number(req.headers.get('content-length')) && m.size>=65536 && m.size<=limit(e),'Dateigröße ungültig',413);
+  const id='ri-'+m.source, key='reels/'+m.sha+'.mp4';
+  const previous = await one(e,'SELECT id,sha FROM reel_imports WHERE id=? OR sha=?',id,m.sha);
+  if (previous) {
+    must(previous.id===id && previous.sha===m.sha,'Andere Fassung vorhanden');
+    return json({id,duplicate:true});
+  }
+  // R2 verifies SHA-256 during streaming. Never buffer a full video in the isolate.
+  const object = await e.VIDEOS.put(key,req.body,{sha256:m.sha,httpMetadata:{contentType:'video/mp4'}});
+  must(object?.size===m.size,'Prüfsumme oder Länge falsch',422);
+  const prefix = (m.script.match(/^.{1,78}?[?!.](?=\s|$)/)?.[0] || 'Reality Repair');
+  const md = buildMetadata({script:m.script,settings:await getSettings(e),meta:{
+    language:'en', title:prefix + ' | Reality Repair', description:m.script.split(/(?<=[.!?])\s+/).slice(1,4).join(' ')+' AI-generated short with synthetic narration.',
+    hashtags:['RealityRepair','AIGenerated',...(/dryer/i.test(m.script)?['NightLaundry','Dryer','Shadows']:['ShortFilm'])]}});
+  md.instagram.caption=md.instagram.caption.split(/\s+#/)[0]+'\n\n'+md.hashtags.slice(0,5).map(t=>'#'+t).join(' ');
+  await stmt(e,"INSERT OR IGNORE INTO reel_imports(id,sha,size,storage_key,metadata,state,updated) VALUES(?,?,?,?,?,'private',?)",
+    id,m.sha,m.size,key,JSON.stringify(md),nowIso()).run();
+  must((await find(e,id))?.sha===m.sha);
+  return json({id});
+}
+
+async function dispatch(e,r,mode) {
+  const nonce = crypto.randomUUID();
+  const phase = {check:'checking',send:'starting',sync:'syncing'}[mode];
+  const change = await stmt(e,'UPDATE reel_imports SET state=?,nonce=?,updated=?,problem=NULL WHERE id=? AND state=? AND updated=?',
+    phase,nonce,nowIso(),r.id,r.state,r.updated).run();
+  must(change.meta.changes===1);
+  try { await dispatchGithub(e,'vf-reel',{id:r.id,mode,nonce}); }
+  catch {
+    // No re-dispatch when acknowledgement is lost. Invalidate only an unclaimed intent.
+    await stmt(e,"UPDATE reel_imports SET state=?,nonce=NULL,problem='dispatch',updated=? WHERE id=? AND state=? AND nonce=?",
+      mode==='sync'?'result':'blocked',nowIso(),r.id,phase,nonce).run();
+    throw new HttpError(503,'Dispatch unbestätigt. Status prüfen.');
+  }
+}
+
+// Only an authenticated dashboard request can create an approval.
+export async function reelDashboard(e,req,path) {
+  if(req.method==='GET' && path==='/api/reels') {
+    return json({limit:limit(e),items:await all(e,'SELECT id,state,updated,metadata FROM reel_imports ORDER BY updated DESC LIMIT 30')});
+  }
+  if(req.method==='POST') {
+    must(req.headers.get('origin')===new URL(req.url).origin,'Herkunft ungültig',403);
+    if(path==='/api/reels') {
+      try { return await ingest(e,req); }
+      catch(err) { if(err instanceof HttpError) throw err; throw new HttpError(422,'Datei oder Prüfsumme nicht angenommen'); }
+    }
+  }
+  const match=path.match(/^\/api\/reels\/(ri-[a-f0-9]{64})(?:\/(check|approve|sync|cancel))?$/);
+  must(match,'Unbekannter Import',404);
+  const [,id,action]=match, r=await find(e,id);
+  must(r,'Unbekannter Import',404);
+  if(!action && req.method==='GET') {
+    const {state,sha,size,updated,slot,problem}=r;
+    return json({id,state,sha,size,updated,slot,problem,metadata:JSON.parse(r.metadata),targets:JSON.parse(r.targets),results:await results(e,id)});
+  }
+  must(action && req.method==='POST','Methode',405);
+  const body=await req.json().catch(()=>({}));
+  must(body.sha===r.sha && body.updated===r.updated);
+  if(action==='check') {
+    must(['private','blocked','ready'].includes(r.state));
+    const old=await results(e,id);
+    must(old.every(d=>d.state==='reserved'));
+    if(old.length) await stmt(e,"DELETE FROM reel_results WHERE reel=? AND state='reserved' AND EXISTS(SELECT 1 FROM reel_imports WHERE id=? AND state='blocked')",id,id).run();
+    await dispatch(e,r,'check');
+  } else if(action==='approve') {
+    must(r.state==='ready' && age(r)<1800000 && r.targets && body.intent==='PUBLIC_ALL_THREE' &&
+      JSON.stringify(body.targets)===r.targets && body.id===id,'Freigabe fehlt oder ist abgelaufen');
+    const s=await policy(e,r);
+    const slot=nextFreeSlot({slots:choices(s),tz:s.timezone,taken:await takenSlots(e)});
+    const batch=await e.DB.batch([
+      stmt(e,"UPDATE OR IGNORE reel_imports SET state='scheduled',slot=?,updated=? WHERE id=? AND state='ready' AND updated=? AND NOT EXISTS (SELECT 1 FROM publications WHERE scheduled_at=? AND status NOT IN ('failed','cancelled'))",slot,nowIso(),id,r.updated,slot),
+      ...dest.map(p=>stmt(e,"INSERT OR IGNORE INTO reel_results SELECT id,?,'reserved',NULL,NULL,? FROM reel_imports WHERE id=? AND state='scheduled' AND slot=?",p,nowIso(),id,slot))
+    ]);
+    must(batch[0].meta.changes===1);
+    return json({slot});
+  } else if(action==='cancel') {
+    must(r.state==='scheduled');
+    const batch=await e.DB.batch([
+      stmt(e,"UPDATE reel_imports SET state='private',slot=NULL,targets=NULL,updated=? WHERE id=? AND state='scheduled' AND updated=?",nowIso(),id,r.updated),
+      stmt(e,"DELETE FROM reel_results WHERE reel=? AND state='reserved' AND EXISTS(SELECT 1 FROM reel_imports WHERE id=? AND state='private')",id,id)
+    ]);
+    must(batch[0].meta.changes===1);
+  } else {
+    must(r.state==='result' && (await results(e,id)).some(x=>x.remote && ['pending','queued','sent'].includes(x.state)));
+    await dispatch(e,r,'sync');
+  }
+  return json({ok:true});
+}
+
+export async function reelCron(e) {
+  // Fenced timeouts. Never repeat an upload. Checking and syncing have no publish permission.
+  const expiry=nowIso(new Date(Date.now()-45*60000));
+  await stmt(e,"UPDATE reel_imports SET nonce=NULL,state=CASE WHEN state IN ('sending','syncing','reading') THEN 'result' ELSE 'blocked' END,problem='timeout',updated=? WHERE updated<? AND state IN ('checking','validating','starting','sending','syncing','reading')",nowIso(),expiry).run();
+  const rows=await all(e,"SELECT * FROM reel_imports WHERE state='scheduled' AND slot<=? ORDER BY slot LIMIT 3",nowIso());
+  for(const r of rows) {
+    try {
+      await policy(e,r);
+      must(Date.now()-Date.parse(r.slot)<15*60000);
+      await dispatch(e,r,'send');
+    } catch {
+      await stmt(e,"UPDATE reel_imports SET state='blocked',problem='policy',updated=? WHERE id=? AND state='scheduled' AND updated=?",nowIso(),r.id,r.updated).run();
+    }
+  }
+}
+
+export async function transfer(e,id) {
+  return one(e,"SELECT storage_key FROM reel_imports WHERE id=? AND state IN ('sending','syncing','reading','result') AND EXISTS (SELECT 1 FROM reel_results WHERE reel=? AND platform IN ('tiktok','instagram') AND state IN ('uploading','queued','pending','sent','unknown'))",id,id);
+}
+
+const links = {
+  youtube:/^https:\/\/youtube\.com\/shorts\/[\w-]+$/,
+  instagram:/^https:\/\/(?:www\.)?instagram\.com\/(?:reel|p)\/[\w-]+\/?$/,
+  tiktok:/^https:\/\/(?:www\.)?tiktok\.com\/@[\w.]+\/video\/\d+\/?$/,
+};
+
+export async function reelEngine(e,method,path,d) {
+  const m=path.match(/^\/api\/engine\/reels\/(ri-[a-f0-9]{64})\/(begin|verified|fail|claim|report|finish)$/);
+  must(m && method==='POST','Unbekannter Auftrag',404);
+  const [,id,op]=m, r=await find(e,id);
+  must(r && r.nonce && r.nonce===d.nonce && age(r)<45*60000);
+  const update=async (sql,...args)=>{
+    const res=await stmt(e,'UPDATE reel_imports SET '+sql+' WHERE id=? AND nonce=? AND state=?',
+      ...args,id,r.nonce,r.state).run();
+    must(res.meta.changes===1);
+    return json({ok:true});
+  };
+  if(op==='begin') {
+    const mode={checking:'check',starting:'send',syncing:'sync'}[r.state];
+    must(mode && mode===d.mode);
+    if(mode==='send') {
+      must(r.targets && Date.parse(r.slot)<=Date.now() && Date.now()-Date.parse(r.slot)<30*60000);
+      await policy(e,r);
+    }
+    await update('state=?,updated=?',{check:'validating',send:'sending',sync:'reading'}[mode],nowIso());
+    return json({id,sha:r.sha,size:r.size,key:r.storage_key,metadata:JSON.parse(r.metadata),
+      targets:JSON.parse(r.targets),results:await results(e,id),limit:limit(e)});
+  }
+  if(op==='fail') {
+    must(['validating','sending','reading','starting','syncing','checking'].includes(r.state));
+    const started=await one(e,"SELECT reel FROM reel_results WHERE reel=? AND state<>'reserved'",id);
+    const problem=['file','youtube','instagram','tiktok','policy','receipt'].includes(d.problem)?d.problem:'runner';
+    return update('nonce=NULL,state=?,problem=?,updated=?',started?'result':'blocked',problem,nowIso());
+  }
+  if(op==='verified') {
+    must(r.state==='validating' && d.sha===r.sha && d.frames===1440 && d.size===r.size && d.duration===60);
+    const targets={};
+    for(const p of dest) {
+      const t=d.targets?.[p];
+      must(t && typeof t.id==='string' && /^[\w.-]{1,128}$/.test(t.id) && typeof t.name==='string' && t.name.length>0 && t.name.length<=180);
+      targets[p]={id:t.id,name:t.name};
+      if(p==='instagram' && t.channel) {
+        must(/^[\w.-]{1,128}$/.test(t.channel));
+        targets[p].channel=t.channel;
+      }
+    }
+    const target=JSON.stringify(targets);
+    await policy(e,{...r,targets:target,slot:null});
+    return update("state='ready',targets=?,nonce=NULL,updated=?,slot=NULL",target,nowIso());
+  }
+  must(['sending','reading'].includes(r.state));
+  if(op==='finish') return update("state='result',nonce=NULL,updated=?",nowIso());
+  const p=d.platform;
+  must(dest.includes(p));
+  if(op==='claim') {
+    must(r.state==='sending' && r.sha===d.sha && JSON.parse(r.targets)[p].id===d.target);
+    await policy(e,r);
+    const res=await stmt(e,"UPDATE reel_results SET state='uploading',updated=? WHERE reel=? AND platform=? AND state='reserved' AND EXISTS (SELECT 1 FROM reel_imports WHERE id=? AND nonce=? AND state='sending')",nowIso(),id,p,id,r.nonce).run();
+    must(res.meta.changes===1);
+    return json({ok:true});
+  }
+  const {state,remote=null,link=null}=d;
+  must(['unknown','failed','pending','queued','sent','nonpublic','public'].includes(state));
+  must((remote && /^[\w:.-]{1,150}$/.test(remote)) || (!remote && ['unknown','failed'].includes(state)));
+  must((!link || links[p].test(link)) && (state!=='public' || (remote && link)));
+  if(p!=='youtube') must(state!=='public'); // A permalink alone cannot prove visibility.
+  if(state==='public') must(link==='https://youtube.com/shorts/'+remote);
+  const res=await stmt(e,"UPDATE reel_results SET state=?,remote=?,link=?,updated=? WHERE reel=? AND platform=? AND (state='uploading' OR (state IN ('pending','queued','sent') AND remote=?)) AND EXISTS (SELECT 1 FROM reel_imports WHERE id=? AND nonce=? AND state=?)",
+    state,remote,link,nowIso(),id,p,remote,id,r.nonce,r.state).run();
+  must(res.meta.changes===1);
+  return json({ok:true});
+}
