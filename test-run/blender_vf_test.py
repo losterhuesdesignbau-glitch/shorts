@@ -1,3 +1,5 @@
+import os
+os.makedirs('/home/runner/work/shorts/shorts/out', exist_ok=True)
 import bpy, math, random
 from mathutils import Vector
 
