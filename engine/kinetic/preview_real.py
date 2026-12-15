@@ -27,7 +27,7 @@ def build(n):
     bpy.ops.wm.read_factory_settings(use_empty=True)
     sc = bpy.context.scene; sc.render.fps = FPS; sc.frame_start, sc.frame_end = 1, n
     R.hdri_world(first('hdri', HDRI), 0.9, rot_z=1.2)
-    R.sun(elev=32, azim=-120, energy=5.5, angle=0.8, col=(1.0, 0.93, 0.82))
+    R.sun(elev=38, azim=-150, energy=7.0, angle=0.8, col=(1.0, 0.93, 0.82))
     g = R.ground(first('tex', GROUND), size=30, res=160, scale=6.0, disp=0.12, noise_h=0.25)
     bpy.context.view_layer.update()
     # Held: Brennnessel in der Mitte, davor/dahinter Farne, Moos, Wurzeln
@@ -38,17 +38,19 @@ def build(n):
     R.place('dead_tree_trunk', (0.8, 2.6, 0), 0.4, 1.0)
     R.place('tree_stump_01', (-1.8, 3.5, 0), 2.0, 1.0)
     R.place('boulder_01', (1.9, 1.2, -0.1), 0.7, 0.6)
-    avoid = lambda x, y: abs(x) < 0.35 and abs(y) < 0.35
+    avoid = lambda x, y: (abs(x) < 0.4 and abs(y) < 0.4) or (y < 0.5 and abs(x) < 2.2 + max(0, -y))   # Sichtachse der Kamera frei
     R.scatter('fern_02', 26, (-4, 4, -0.5, 7), avoid, (0.6, 1.2), 2, ground_obj=g)
-    R.scatter('moss_01', 30, (-3, 3, -1, 5), avoid, (0.6, 1.4), 3, ground_obj=g)
+    small = lambda x, y: abs(x) < 0.4 and abs(y) < 0.4
+    R.scatter('moss_01', 30, (-3, 3, -1, 5), small, (0.6, 1.4), 3, ground_obj=g)
     R.scatter('grass_medium_02', 40, (-4, 4, -1.5, 6), avoid, (0.6, 1.0), 4, ground_obj=g)
-    R.scatter('celandine_01', 25, (-2, 2, -1.2, 2), avoid, (0.8, 1.2), 5, ground_obj=g)
-    R.scatter('bark_debris_01', 14, (-3, 3, -1, 4), avoid, (0.8, 1.3), 6, ground_obj=g)
+    R.scatter('celandine_01', 25, (-2, 2, -1.2, 2), small, (0.8, 1.2), 5, ground_obj=g)
+    R.scatter('bark_debris_01', 14, (-3, 3, -1, 4), small, (0.8, 1.3), 6, ground_obj=g)
     R.scatter('shrub_02', 10, (-8, 8, 6, 12), None, (0.9, 1.4), 7, ground_obj=g)
     R.scatter('island_tree_01', 6, (-12, 12, 10, 14), None, (0.8, 1.1), 8, ground_obj=g)
     R.haze((0, 3, 2.5), (10, 10, 5), 0.03, (0.95, 0.97, 1.0), 0.65)
-    keys = [[0, (0.55, -1.55, 0.32), (0.0, 0.1, 0.38)], [1, (0.15, -0.95, 0.42), (0.0, 0.1, 0.42)]]
-    R.camera(keys, n, lens=45, fstop=2.2)
+    keys = [[0, (1.5, -2.5, 1.15), (0.0, 0.25, 0.35)], [1, (0.75, -1.45, 0.8), (0.0, 0.2, 0.4)]]
+    R.camera(keys, n, lens=40, fstop=4.0)
+    bpy.context.scene.view_settings.exposure = 0.6
 
 
 def main():
