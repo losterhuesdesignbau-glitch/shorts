@@ -31,9 +31,10 @@ def build(n):
     g = R.ground(first('tex', GROUND), size=30, res=160, scale=6.0, disp=0.12, noise_h=0.25)
     bpy.context.view_layer.update()
     # Held: Brennnessel in der Mitte, davor/dahinter Farne, Moos, Wurzeln
-    R.place('nettle_plant', (0, 0, 0), 0.4, 1.0)
-    R.place('nettle_plant', (0.45, 0.6, 0), 2.1, 0.85)
-    R.place('nettle_plant', (-0.5, 0.9, 0), 4.0, 0.9)
+    R.place('nettle_plant', (0, 0, 0), 0.4, 2.6)
+    R.place('nettle_plant', (0.55, 0.7, 0), 2.1, 2.2)
+    R.place('nettle_plant', (-0.6, 1.0, 0), 4.0, 2.4)
+    R.place('nettle_plant', (0.9, 1.6, 0), 1.0, 2.0)
     R.place('root_cluster_01', (-2.2, 4.5, -0.05), 1.0, 0.7)
     R.place('dead_tree_trunk', (0.8, 2.6, 0), 0.4, 1.0)
     R.place('tree_stump_01', (-1.8, 3.5, 0), 2.0, 1.0)
@@ -43,11 +44,11 @@ def build(n):
     small = lambda x, y: abs(x) < 0.4 and abs(y) < 0.4
     R.scatter('grass_medium_02', 40, (-4, 4, -1.5, 6), avoid, (0.6, 1.0), 4, ground_obj=g)
     R.scatter('celandine_01', 7, (-2.5, 2.5, 0.6, 3), small, (0.4, 0.6), 5, ground_obj=g)
-    R.scatter('bark_debris_01', 14, (-3, 3, -1, 4), small, (0.8, 1.3), 6, ground_obj=g)
+    R.scatter('bark_debris_01', 5, (-3, 3, 1.2, 4), small, (0.5, 0.8), 6, ground_obj=g)
     R.scatter('shrub_02', 10, (-8, 8, 6, 12), None, (0.9, 1.4), 7, ground_obj=g)
     R.scatter('island_tree_01', 6, (-12, 12, 10, 14), None, (0.8, 1.1), 8, ground_obj=g)
-    R.haze((0, 3, 2.5), (10, 10, 5), 0.03, (0.95, 0.97, 1.0), 0.65)
-    keys = [[0, (1.5, -2.5, 1.15), (0.0, 0.25, 0.35)], [1, (0.75, -1.45, 0.8), (0.0, 0.2, 0.4)]]
+    R.haze((0, 3, 2.5), (10, 10, 5), 0.02, (0.95, 0.97, 1.0), 0.65)
+    keys = [[0, (1.3, -2.3, 1.05), (0.0, 0.3, 0.45)], [1, (0.5, -1.05, 0.6), (0.0, 0.15, 0.45)]]
     R.camera(keys, n, lens=40, fstop=4.0)
     bpy.context.scene.view_settings.exposure = 0.6
 
