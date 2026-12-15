@@ -400,7 +400,7 @@ AFTER.reels = () => {
   const detail=$('#reelDetail'), msg=$('#reelMsg');
   let selected=null, busy=false;
   const status={private:'Privat · noch ungeprüft',checking:'Prüfung angefordert',validating:'Prüfung läuft',
-    blocked:'Gesperrt',ready:'Geprüft · wartet auf Freigabe',scheduled:'Eingeplant',starting:'Start angefordert',
+    blocked:'Gesperrt',ready:'Geprüft · wartet auf Freigabe',scheduled:'Eingeplant',immediate:'Sofortstart angefordert',starting:'Start angefordert',
     sending:'Übertragung läuft',result:'Ergebnis je Ziel',syncing:'Abgleich angefordert',reading:'Belege werden geprüft',
     queued:'In der Buffer-Warteschlange',sent:'Gesendet · öffentliche Sichtbarkeit unbestätigt',pending:'Verarbeitung offen',
     nonpublic:'Nicht öffentlich',public:'Öffentlich bestätigt',reserved:'Reserviert',unknown:'Unklar · Anbieter prüfen',
@@ -416,7 +416,7 @@ AFTER.reels = () => {
     const buttons=[];
     if(['private','blocked','ready'].includes(r.state) && r.results.every(d=>d.state==='reserved'))buttons.push(['check','Datei und Konten prüfen']);
     if(r.state==='ready')buttons.push(['approve','Öffentlich auf allen drei Kanälen einplanen']);
-    if(r.state==='scheduled')buttons.push(['cancel','Freigabe zurücknehmen']);
+    if(r.state==='scheduled')buttons.push(['now','Jetzt veröffentlichen'],['cancel','Freigabe zurücknehmen']);
     if(r.state==='result' && r.results.some(t=>['pending','sent','queued'].includes(t.state)))buttons.push(['sync','Belege abgleichen']);
     detail.dataset.id=id; detail.dataset.updated=r.updated; detail.dataset.state=r.state; detail.dataset.sha=r.sha; detail.dataset.targets=JSON.stringify(r.targets);
     detail.innerHTML=`<div class="card" style="overflow-wrap:anywhere">
@@ -437,6 +437,11 @@ AFTER.reels = () => {
     $('#reloadReel').onclick=()=>run(()=>show(id));
     detail.querySelectorAll('[data-action]').forEach(b=>b.onclick=()=>run(async()=>{
       const action=b.dataset.action, body={id,sha:r.sha,updated:r.updated};
+      if(action==='now'){
+        if(!confirm('Nur dieses Reel jetzt auf allen drei Kanälen veröffentlichen und den Termin '+fmt(r.slot)+' aufheben?\n'+r.metadata.title+'\n'+
+          Object.entries(r.targets).map(([p,t])=>PNAME[p]+' · '+t.name+' ('+t.id+')').join('\n')))return;
+        Object.assign(body,{intent:'SEND_APPROVED_NOW',targets:r.targets,slot:r.slot});
+      }
       if(action==='approve'){
         if(!confirm('Nur dieses Reel öffentlich einplanen?\n'+r.metadata.title+'\n'+
           Object.entries(r.targets).map(([p,t])=>PNAME[p]+' · '+t.name+' ('+t.id+')').join('\n')))return;

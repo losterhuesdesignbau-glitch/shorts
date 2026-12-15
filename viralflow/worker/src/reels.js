@@ -72,11 +72,16 @@ async function ingest(e,req) {
   return json({id});
 }
 
-async function dispatch(e,r,mode) {
+async function dispatch(e,r,mode,immediate=false) {
   const nonce = crypto.randomUUID();
-  const phase = {check:'checking',send:'starting',sync:'syncing'}[mode];
-  const change = await stmt(e,'UPDATE reel_imports SET state=?,nonce=?,updated=?,problem=NULL WHERE id=? AND state=? AND updated=?',
-    phase,nonce,nowIso(),r.id,r.state,r.updated).run();
+  const phase = immediate ? 'immediate' : {check:'checking',send:'starting',sync:'syncing'}[mode];
+  // The slot and the right to dispatch move together. Cron, cancel and repeat clicks
+  // compete for the same scheduled row and only a single transition can succeed.
+  const change = immediate
+    ? await stmt(e,"UPDATE reel_imports SET state=?,nonce=?,updated=?,problem=NULL,slot=NULL WHERE id=? AND state='scheduled' AND updated=? AND slot=? AND sha=? AND targets=? AND (SELECT COUNT(*) FROM reel_results WHERE reel=? AND state='reserved' AND remote IS NULL)=3",
+        phase,nonce,nowIso(),r.id,r.updated,r.slot,r.sha,r.targets,r.id).run()
+    : await stmt(e,'UPDATE reel_imports SET state=?,nonce=?,updated=?,problem=NULL WHERE id=? AND state=? AND updated=?',
+        phase,nonce,nowIso(),r.id,r.state,r.updated).run();
   must(change.meta.changes===1);
   try { await dispatchGithub(e,'vf-reel',{id:r.id,mode,nonce}); }
   catch {
@@ -99,7 +104,7 @@ export async function reelDashboard(e,req,path) {
       catch(err) { if(err instanceof HttpError) throw err; throw new HttpError(422,'Datei oder Prüfsumme nicht angenommen'); }
     }
   }
-  const match=path.match(/^\/api\/reels\/(ri-[a-f0-9]{64})(?:\/(check|approve|sync|cancel))?$/);
+  const match=path.match(/^\/api\/reels\/(ri-[a-f0-9]{64})(?:\/(check|approve|sync|cancel|now))?$/);
   must(match,'Unbekannter Import',404);
   const [,id,action]=match, r=await find(e,id);
   must(r,'Unbekannter Import',404);
@@ -127,6 +132,13 @@ export async function reelDashboard(e,req,path) {
     ]);
     must(batch[0].meta.changes===1);
     return json({slot});
+  } else if(action==='now') {
+    must(r.state==='scheduled' && r.slot && r.targets && body.intent==='SEND_APPROVED_NOW' &&
+      body.id===id && body.slot===r.slot && JSON.stringify(body.targets)===r.targets);
+    const rows=await results(e,id);
+    must(rows.length===3 && dest.every(p=>rows.some(x=>x.platform===p && x.state==='reserved' && !x.remote)));
+    await policy(e,r);
+    await dispatch(e,r,'send',true);
   } else if(action==='cancel') {
     must(r.state==='scheduled');
     const batch=await e.DB.batch([
@@ -144,7 +156,7 @@ export async function reelDashboard(e,req,path) {
 export async function reelCron(e) {
   // Fenced timeouts. Never repeat an upload. Checking and syncing have no publish permission.
   const expiry=nowIso(new Date(Date.now()-45*60000));
-  await stmt(e,"UPDATE reel_imports SET nonce=NULL,state=CASE WHEN state IN ('sending','syncing','reading') THEN 'result' ELSE 'blocked' END,problem='timeout',updated=? WHERE updated<? AND state IN ('checking','validating','starting','sending','syncing','reading')",nowIso(),expiry).run();
+  await stmt(e,"UPDATE reel_imports SET nonce=NULL,state=CASE WHEN state IN ('sending','syncing','reading') THEN 'result' ELSE 'blocked' END,problem='timeout',updated=? WHERE updated<? AND state IN ('checking','validating','starting','immediate','sending','syncing','reading')",nowIso(),expiry).run();
   const rows=await all(e,"SELECT * FROM reel_imports WHERE state='scheduled' AND slot<=? ORDER BY slot LIMIT 3",nowIso());
   for(const r of rows) {
     try {
@@ -179,10 +191,11 @@ export async function reelEngine(e,method,path,d) {
     return json({ok:true});
   };
   if(op==='begin') {
-    const mode={checking:'check',starting:'send',syncing:'sync'}[r.state];
+    const mode={checking:'check',starting:'send',immediate:'send',syncing:'sync'}[r.state];
     must(mode && mode===d.mode);
     if(mode==='send') {
-      must(r.targets && Date.parse(r.slot)<=Date.now() && Date.now()-Date.parse(r.slot)<30*60000);
+      const due=r.state==='immediate' && r.slot===null ? Date.parse(r.updated) : Date.parse(r.slot);
+      must(r.targets && due<=Date.now() && Date.now()-due<30*60000);
       await policy(e,r);
     }
     await update('state=?,updated=?',{check:'validating',send:'sending',sync:'reading'}[mode],nowIso());
@@ -190,7 +203,7 @@ export async function reelEngine(e,method,path,d) {
       targets:JSON.parse(r.targets),results:await results(e,id),limit:limit(e)});
   }
   if(op==='fail') {
-    must(['validating','sending','reading','starting','syncing','checking'].includes(r.state));
+    must(['validating','sending','reading','starting','immediate','syncing','checking'].includes(r.state));
     const started=await one(e,"SELECT reel FROM reel_results WHERE reel=? AND state<>'reserved'",id);
     const problem=['file','youtube','instagram','tiktok','policy','receipt'].includes(d.problem)?d.problem:'runner';
     return update('nonce=NULL,state=?,problem=?,updated=?',started?'result':'blocked',problem,nowIso());

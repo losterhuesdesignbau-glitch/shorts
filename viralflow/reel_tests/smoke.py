@@ -132,6 +132,21 @@ def test(bucket,proc):
             assert not calls
             print('PASS pinned operator flow, simulated approval, no upload before slot')
             assert control('count')==[0,0,0,1,3]
+            if '--now' in sys.argv:
+                r=view()
+                now=endpoint.rsplit('/',1)[0]+'/now'
+                expedite=dict(body,updated=r['updated'],slot=r['slot'],intent='SEND_APPROVED_NOW')
+                assert session.post(now,headers=headers,json=dict(expedite,targets={})).status_code==409
+                control('pause')
+                assert session.post(now,headers=headers,json=expedite).status_code==409
+                control('resume')
+                assert control('pop') is None
+                page.once('dialog',lambda d:d.accept())
+                click('now')
+                state('immediate')
+                assert view()['slot'] is None
+                assert session.post(now,headers=headers,json=expedite).status_code==409
+                print('PASS immediate release, old slot released, duplicate and paused requests rejected')
             control('due')
             send=control('pop')
             assert send['mode']=='send' and control('pop') is None
