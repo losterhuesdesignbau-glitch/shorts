@@ -34,16 +34,15 @@ def build(n):
     R.place('nettle_plant', (0, 0, 0), 0.4, 1.0)
     R.place('nettle_plant', (0.45, 0.6, 0), 2.1, 0.85)
     R.place('nettle_plant', (-0.5, 0.9, 0), 4.0, 0.9)
-    R.place('root_cluster_01', (-0.6, 0.2, -0.02), 1.0, 1.0)
+    R.place('root_cluster_01', (-2.2, 4.5, -0.05), 1.0, 0.7)
     R.place('dead_tree_trunk', (0.8, 2.6, 0), 0.4, 1.0)
     R.place('tree_stump_01', (-1.8, 3.5, 0), 2.0, 1.0)
     R.place('boulder_01', (1.9, 1.2, -0.1), 0.7, 0.6)
     avoid = lambda x, y: (abs(x) < 0.4 and abs(y) < 0.4) or (y < 0.5 and abs(x) < 2.2 + max(0, -y))   # Sichtachse der Kamera frei
     R.scatter('fern_02', 26, (-4, 4, -0.5, 7), avoid, (0.6, 1.2), 2, ground_obj=g)
     small = lambda x, y: abs(x) < 0.4 and abs(y) < 0.4
-    R.scatter('moss_01', 30, (-3, 3, -1, 5), small, (0.6, 1.4), 3, ground_obj=g)
     R.scatter('grass_medium_02', 40, (-4, 4, -1.5, 6), avoid, (0.6, 1.0), 4, ground_obj=g)
-    R.scatter('celandine_01', 25, (-2, 2, -1.2, 2), small, (0.8, 1.2), 5, ground_obj=g)
+    R.scatter('celandine_01', 7, (-2.5, 2.5, 0.6, 3), small, (0.4, 0.6), 5, ground_obj=g)
     R.scatter('bark_debris_01', 14, (-3, 3, -1, 4), small, (0.8, 1.3), 6, ground_obj=g)
     R.scatter('shrub_02', 10, (-8, 8, 6, 12), None, (0.9, 1.4), 7, ground_obj=g)
     R.scatter('island_tree_01', 6, (-12, 12, 10, 14), None, (0.8, 1.1), 8, ground_obj=g)
