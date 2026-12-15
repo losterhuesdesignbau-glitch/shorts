@@ -21,22 +21,26 @@ def check_delivery(file, sha, size, limit=MAX):
     require(header[4:8] == b'ftyp' and header[8:] in (b'isom', b'iso2', b'mp41', b'mp42', b'avc1'))
     # Force the MOV demuxer. No playlists or network protocols for imported media.
     args = ['-v', 'error', '-protocol_whitelist', 'file', '-f', 'mov']
+    print('Container and digest verified', flush=True)
     data = json.loads(subprocess.check_output(
         ['ffprobe', *args, '-show_format', '-show_streams', '-of', 'json', str(p)],
         timeout=45, stderr=subprocess.DEVNULL))
+    print('FFprobe completed', flush=True)
     streams = data['streams']
     require(len(streams) == 2)
     v, a = sorted(streams, key=lambda s: s['codec_type'], reverse=True)
     require((v['codec_name'], v['codec_tag_string'], v['width'], v['height'], v['pix_fmt'],
              v['avg_frame_rate'], v['nb_frames']) == ('h264','avc1',1080,1920,'yuv420p','24/1','1440'))
+    print('Video profile verified', flush=True)
     require(v.get('sample_aspect_ratio', '1:1') in ('1:1', 'N/A'))
     require(not any(s.get('rotation') for s in v.get('side_data_list', [])))
     require((a['codec_name'], a['channels'], a['sample_rate']) == ('aac',2,'48000'))
     for track in (data['format'], a, v):
         require(abs(float(track['duration']) - 60) < 0.025 and abs(float(track.get('start_time', 0))) < 0.025)
+    print('Geometry, audio and timings verified', flush=True)
     progress = subprocess.check_output(
         ['ffmpeg','-nostdin','-xerror', *args, '-threads','3','-i',str(p),'-map','0:v','-map','0:a',
-         '-vsync','0','-progress','pipe:1','-f','null','-'], timeout=240, stderr=subprocess.DEVNULL, text=True)
+         '-fps_mode','passthrough','-progress','pipe:1','-f','null','-'], timeout=240, stderr=subprocess.DEVNULL, text=True)
     values = dict(line.split('=',1) for line in progress.splitlines() if '=' in line)
     require(int(values['frame']) == 1440 and values['progress'] == 'end')
     return {'sha':sha,'size':size,'frames':1440,'duration':60}

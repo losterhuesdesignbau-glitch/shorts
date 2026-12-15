@@ -1,5 +1,6 @@
 """Scoped Engine 2 entry point. Every permission comes from an atomic Worker claim."""
 import os
+from contextlib import closing
 from pathlib import Path
 import re
 import tempfile
@@ -98,6 +99,23 @@ def receipt(p, remote, account, tok):
     return state,link
 
 
+def fetch_delivery(storage, job, path):
+    """One bounded GET keeps R2 full-object checksums paired with the full body."""
+    size=job['size']
+    require(65536 <= size <= min(job['limit'], 92_000_000))
+    if storage.local is not None:
+        storage.download(job['key'],path)
+        return
+    result=storage.s3.get_object(Bucket=storage.bucket, Key=job['key'], ChecksumMode='ENABLED')
+    with closing(result['Body']) as stream:
+        require(result['ContentLength']==size)
+        with path.open('xb') as out:
+            for chunk in stream.iter_chunks(chunk_size=1024*1024):
+                require(out.tell()+len(chunk)<=size)
+                out.write(chunk)
+            require(out.tell()==size)
+
+
 def run(rid, mode, nonce, api=None, storage=None, polls=5):
     require(re.fullmatch('ri-[a-f0-9]{64}',rid) and mode in ('send','check','sync') and re.fullmatch('[a-f0-9-]{36}',nonce))
     api=api or Orchestrator()
@@ -105,12 +123,15 @@ def run(rid, mode, nonce, api=None, storage=None, polls=5):
         return api.call('POST','/api/engine/reels/'+rid+'/'+op,dict(fields,nonce=nonce),retries=0 if op in ('begin','claim') else 2)
     job=call('begin',mode=mode)
     problem='file'
+    stage='manifest'
     try:
         with tempfile.TemporaryDirectory() as tmp:
             path=Path(tmp)/'delivery.mp4'
             if mode!='sync':
                 require(job['id']==rid and re.fullmatch('[a-f0-9]{64}',job['sha']) and job['key']=='reels/'+job['sha']+'.mp4')
-                (storage or Storage()).download(job['key'],path)
+                stage='storage'
+                fetch_delivery(storage or Storage(),job,path)
+                stage='validation'
                 proof=check_delivery(path,job['sha'],job['size'],job['limit'])
             targets,tokens={},{}
             pending={x['platform']:x['remote'] for x in job['results']
@@ -119,10 +140,12 @@ def run(rid, mode, nonce, api=None, storage=None, polls=5):
                 if mode=='sync' and p not in pending:
                     continue
                 problem=p
+                stage=p
                 targets[p],tokens[p]=target(api,p,reading=mode=='sync')
                 if mode!='check':
                     require(targets[p]==job['targets'][p])
             problem='policy'
+            stage='policy'
             if mode=='check':
                 return call('verified',targets=targets,**proof)
             if mode=='send':
@@ -153,7 +176,14 @@ def run(rid, mode, nonce, api=None, storage=None, polls=5):
                     if state not in ('queued','pending'):
                         pending.pop(p)
             return call('finish')
-    except Exception:
+    except Exception as exc:
+        # Public Actions logs must never contain exception text, file IDs or provider responses.
+        if mode=='check':
+            kind=type(exc).__name__
+            safe={'ClientError','IncompleteReadError','FlexibleChecksumError','InvalidVideo',
+                  'CalledProcessError','TimeoutExpired','KeyError','ValueError','PublishError',
+                  'OrchestratorError','FileNotFoundError','TypeError','ConnectionError'}
+            print('Private preflight stopped', stage, kind if kind in safe else 'other',flush=True)
         call('fail',problem=problem)
         raise RuntimeError('Reel blocked') from None
 

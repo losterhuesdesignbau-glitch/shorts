@@ -126,3 +126,23 @@ class Contracts(unittest.TestCase):
         api.token.return_value=dict(account_id='one',graph_version='v24.0')
         get.side_effect=[{'user_id':'one','username':'creator'},{'data':[{'quota_usage':10,'config':{'quota_total':10}}]}]
         with self.assertRaises(InvalidVideo):reel.target(api,'instagram')
+
+    def test_single_get_integrity(self):
+        mock=Mock(local=None,bucket='test')
+        size=70000
+        job={'key':'reels/test.mp4','size':size,'limit':92000000}
+        obj={'Body':Mock(),'ContentLength':size}
+        mock.s3.get_object.return_value=obj
+        for i,n in enumerate([size-1,size+1,size]):
+            out=self.file.with_name('delivery'+str(i)+'.mp4')
+            obj['Body'].iter_chunks.return_value=[b'a'*n]
+            if n==size:
+                reel.fetch_delivery(mock,job,out)
+                self.assertEqual(out.stat().st_size,n)
+            else:
+                with self.assertRaises(InvalidVideo):
+                    reel.fetch_delivery(mock,job,out)
+            mock.s3.get_object.assert_called_once_with(Bucket='test',Key=job['key'],ChecksumMode='ENABLED')
+            obj['Body'].close.assert_called_once()
+            mock.reset_mock()
+            obj['Body'].reset_mock()
