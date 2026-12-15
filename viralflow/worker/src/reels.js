@@ -7,7 +7,7 @@ import { nextFreeSlot, normalizeSlots, formatLocal } from './schedule.js';
 
 const dest = ['instagram','tiktok','youtube'];
 const recoveryId='ri-db6771525a20c8a143eccaa80b230e7ffae41777952917565131494dac50bd5b';
-const retrying=r=>r.id===recoveryId && r.problem==='retry-tiktok';
+const retrying=r=>r.id===recoveryId ? (r.problem?.match(/^retry-(tiktok|instagram)$/)?.[1] || null) : null;
 const hash = /^[a-f0-9]{64}$/;
 const must = (ok, msg='Zustand geändert. Bitte neu laden.', code=409) => {
   if (!ok) throw new HttpError(code, msg);
@@ -159,7 +159,7 @@ export async function reelDashboard(e,req,path) {
       catch(err) { if(err instanceof HttpError) throw err; throw new HttpError(422,'Datei oder Prüfsumme nicht angenommen'); }
     }
   }
-  const match=path.match(/^\/api\/reels\/(ri-[a-f0-9]{64})(?:\/(check|approve|sync|cancel|now|retry-tiktok))?$/);
+  const match=path.match(/^\/api\/reels\/(ri-[a-f0-9]{64})(?:\/(check|approve|sync|cancel|now|retry-tiktok|retry-instagram))?$/);
   must(match,'Unbekannter Import',404);
   const [,id,action]=match, r=await find(e,id);
   must(r,'Unbekannter Import',404);
@@ -195,16 +195,17 @@ export async function reelDashboard(e,req,path) {
     must(rows.length===3 && dest.every(p=>rows.some(x=>x.platform===p && x.state==='reserved' && !x.remote)));
     await policy(e,r);
     await dispatch(e,r,'send',true);
-  } else if(action==='retry-tiktok') {
-    must(r.id===recoveryId && r.state==='result' && body.intent==='RETRY_TIKTOK_ONLY' && body.id===id &&
-      JSON.stringify(body.targets)===r.targets,'Keine Freigabe für diesen TikTok-Neuversuch');
+  } else if(action==='retry-tiktok' || action==='retry-instagram') {
+    const platform=action.slice(6);
+    must(r.id===recoveryId && r.state==='result' && body.intent==='RETRY_ONE_PLATFORM' && body.id===id &&
+      JSON.stringify(body.targets)===r.targets,'Keine Freigabe für diesen Einzel-Neuversuch');
     const rows=await results(e,id);
-    must(rows.some(x=>x.platform==='tiktok' && x.state==='unknown' && !x.remote) &&
+    must(rows.some(x=>x.platform===platform && x.state==='unknown' && !x.remote) &&
       rows.some(x=>x.platform==='youtube' && x.state==='public' && x.remote==='aA2440rr6zE'));
     await policy(e,r);
     const nonce=crypto.randomUUID();
-    const st=await stmt(e,"UPDATE reel_imports SET state='immediate',slot=NULL,nonce=?,problem='retry-tiktok',updated=? WHERE id=? AND state='result' AND updated=? AND nonce IS NULL AND EXISTS (SELECT 1 FROM reel_results WHERE reel=? AND platform='tiktok' AND state='unknown' AND remote IS NULL)",
-                         nonce,nowIso(),id,r.updated,id).run();
+    const st=await stmt(e,"UPDATE reel_imports SET state='immediate',slot=NULL,nonce=?,problem=?,updated=? WHERE id=? AND state='result' AND updated=? AND nonce IS NULL AND EXISTS (SELECT 1 FROM reel_results WHERE reel=? AND platform=? AND state='unknown' AND remote IS NULL)",
+                         nonce,action,nowIso(),id,r.updated,id,platform).run();
     must(st.meta.changes===1);
     try { await dispatchGithub(e,'vf-reel',{id,mode:'send',nonce}); }
     catch {
@@ -303,12 +304,12 @@ export async function reelEngine(e,method,path,d) {
   if(op==='claim') {
     must(r.state==='sending' && r.sha===d.sha && JSON.parse(r.targets)[p].id===d.target);
     await policy(e,r);
-    if(retrying(r)) must(p==='tiktok');
+    if(retrying(r)) must(p===retrying(r));
     const res=await stmt(e,"UPDATE reel_results SET state='uploading',updated=? WHERE reel=? AND platform=? AND state=? AND remote IS NULL AND EXISTS (SELECT 1 FROM reel_imports WHERE id=? AND nonce=? AND state='sending')",nowIso(),id,p,retrying(r)?'unknown':'reserved',id,r.nonce).run();
     must(res.meta.changes===1);
     return json({ok:true});
   }
-  if(r.state==='sending' && retrying(r)) must(p==='tiktok');
+  if(r.state==='sending' && retrying(r)) must(p===retrying(r));
   const {state,remote=null,link=null}=d;
   must(['unknown','failed','pending','queued','sent','nonpublic','public'].includes(state));
   must((remote && /^[\w:.-]{1,150}$/.test(remote)) || (!remote && ['unknown','failed'].includes(state)));

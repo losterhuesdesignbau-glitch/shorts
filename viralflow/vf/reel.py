@@ -63,6 +63,9 @@ def post(p, job, path, account, token):
         adapter = buffer
         meta.update(_media_url=buffer.media_url(job['id']), _buffer_service=p,
                     _buffer_channel=account.get('channel') or account['id'])
+    if p=='instagram' and job.get('hosted_instagram'):
+        require(adapter is instagram)
+        meta['_media_url']=buffer.media_url(job['id'])
     return adapter.publish(path,job['size'],token,meta,{'youtube_privacy':'public'},job['id']+':'+p,0)
 
 
@@ -155,6 +158,14 @@ def check_tiktok_absent(job,account):
     require(not any(title in (x['node']['text'] or '').casefold() for x in data['posts']['edges']))
 
 
+def check_instagram_absent(job,account,tok):
+    require(account['id']=='17841432202896108' and not account.get('channel') and tok.get('graph_base')=='https://graph.facebook.com')
+    title=job['metadata']['title'].split(' | ')[0].casefold()
+    rows=get('https://graph.facebook.com/v27.0/'+account['id']+'/media',tok,limit=50,fields='caption,timestamp,media_product_type')
+    require(not rows.get('paging',{}).get('next') or any(x.get('timestamp','')[:16]<'2026-12-15T21:15' for x in rows['data']))
+    require(not any(x.get('media_product_type')=='REELS' and title in (x.get('caption') or '').casefold() for x in rows['data']))
+
+
 def run(rid, mode, nonce, api=None, storage=None, polls=5):
     require(re.fullmatch('ri-[a-f0-9]{64}',rid) and mode in ('send','check','sync') and re.fullmatch('[a-f0-9-]{36}',nonce))
     api=api or Orchestrator()
@@ -175,12 +186,13 @@ def run(rid, mode, nonce, api=None, storage=None, polls=5):
             targets,tokens={},{}
             pending={x['platform']:x['remote'] for x in job['results']
                      if x['remote'] and x['state'] in ('queued','pending','sent')}
-            retry=job.get('retry') is True
+            retry=job.get('retry')
+            if retry is True: retry='tiktok'
             if retry:
-                require(mode=='send')
+                require(mode=='send' and retry in ('tiktok','instagram'))
                 pending={}
             for p in PLATFORMS:
-                if retry and p!='tiktok':
+                if retry and p!=retry:
                     continue
                 if mode=='sync' and p not in pending:
                     continue
@@ -195,14 +207,18 @@ def run(rid, mode, nonce, api=None, storage=None, polls=5):
                 return call('verified',targets=targets,**proof)
             if mode=='send':
                 if retry:
-                    problem='tiktok'
+                    problem=retry
                     stage='prior_post_check'
                     require(job['id']=='ri-db6771525a20c8a143eccaa80b230e7ffae41777952917565131494dac50bd5b')
-                    require(any(x['platform']=='tiktok' and x['state']=='unknown' and not x['remote'] for x in job['results']))
-                    check_tiktok_absent(job,targets['tiktok'])
+                    require(any(x['platform']==retry and x['state']=='unknown' and not x['remote'] for x in job['results']))
+                    if retry=='tiktok':
+                        check_tiktok_absent(job,targets[retry])
+                    else:
+                        check_instagram_absent(job,targets[retry],tokens[retry])
+                        job=dict(job, hosted_instagram=True)
                 else:
                     require(len(job['results'])==3 and all(x['state']=='reserved' for x in job['results']))
-                for p in (('tiktok',) if retry else PLATFORMS):
+                for p in ((retry,) if retry else PLATFORMS):
                     call('claim',platform=p,target=targets[p]['id'],sha=job['sha'])
                     try:
                         result=post(p,job,path,targets[p],tokens[p])
@@ -231,7 +247,7 @@ def run(rid, mode, nonce, api=None, storage=None, polls=5):
             return call('finish')
     except Exception as exc:
         # Public Actions logs must never contain exception text, file IDs or provider responses.
-        if mode=='check' or job.get('retry') is True:
+        if mode=='check' or job.get('retry'):
             kind=type(exc).__name__
             safe={'ClientError','IncompleteReadError','FlexibleChecksumError','InvalidVideo',
                   'CalledProcessError','TimeoutExpired','KeyError','ValueError','PublishError',

@@ -418,8 +418,9 @@ AFTER.reels = () => {
     if(r.state==='ready')buttons.push(['approve','Öffentlich auf allen drei Kanälen einplanen']);
     if(r.state==='scheduled')buttons.push(['now','Jetzt veröffentlichen'],['cancel','Freigabe zurücknehmen']);
     if(r.state==='result' && r.results.some(t=>['pending','sent','queued'].includes(t.state)))buttons.push(['sync','Belege abgleichen']);
-    if(id==='ri-db6771525a20c8a143eccaa80b230e7ffae41777952917565131494dac50bd5b' && r.state==='result' && r.results.some(x=>x.platform==='youtube' && x.state==='public' && x.remote==='aA2440rr6zE') &&
-       r.results.some(x=>x.platform==='tiktok' && x.state==='unknown' && !x.remote)) buttons.push(['retry-tiktok','Nur TikTok erneut versuchen']);
+    if(id==='ri-db6771525a20c8a143eccaa80b230e7ffae41777952917565131494dac50bd5b' && r.state==='result' && r.results.some(x=>x.platform==='youtube' && x.state==='public' && x.remote==='aA2440rr6zE')) {
+      for(const p of ['tiktok','instagram']) if(r.results.some(x=>x.platform===p && x.state==='unknown' && !x.remote)) buttons.push(['retry-'+p,'Nur '+PNAME[p]+' erneut versuchen']);
+    }
     detail.dataset.id=id; detail.dataset.updated=r.updated; detail.dataset.state=r.state; detail.dataset.sha=r.sha; detail.dataset.targets=JSON.stringify(r.targets);
     detail.innerHTML=`<div class="card" style="overflow-wrap:anywhere">
       <h2>${esc(r.metadata.title)}</h2><b>${esc(status[r.state])}</b> ${r.slot?fmt(r.slot):''}
@@ -444,9 +445,10 @@ AFTER.reels = () => {
           Object.entries(r.targets).map(([p,t])=>PNAME[p]+' · '+t.name+' ('+t.id+')').join('\n')))return;
         Object.assign(body,{intent:'SEND_APPROVED_NOW',targets:r.targets,slot:r.slot});
       }
-      if(action==='retry-tiktok'){
-        if(!confirm('Nur TikTok prüfen und bei eindeutig fehlendem Post einmalig veröffentlichen? Instagram und YouTube bleiben unverändert.')) return;
-        Object.assign(body,{intent:'RETRY_TIKTOK_ONLY',targets:r.targets});
+      if(action.startsWith('retry-')){
+        const platform=action.slice(6);
+        if(!confirm('Nur '+PNAME[platform]+' prüfen und bei eindeutig fehlendem Post einmalig veröffentlichen? Die anderen Plattformen bleiben unverändert.')) return;
+        Object.assign(body,{intent:'RETRY_ONE_PLATFORM',targets:r.targets});
       }
       if(action==='approve'){
         if(!confirm('Nur dieses Reel öffentlich einplanen?\n'+r.metadata.title+'\n'+
