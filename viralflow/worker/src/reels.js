@@ -1,6 +1,7 @@
 import { HttpError, json, nowIso, unb64url } from './util.js';
 import { buildMetadata } from './metadata.js';
 import { getSettings, takenSlots } from './core.js';
+import { accessToken } from './oauth.js';
 import { dispatchGithub } from './github.js';
 import { nextFreeSlot, normalizeSlots, formatLocal } from './schedule.js';
 
@@ -92,6 +93,49 @@ async function dispatch(e,r,mode,immediate=false) {
   }
 }
 
+// Diagnostic only for the existing Night Laundry delivery. Authenticated dashboard,
+// never dispatches, exposes no tokens and returns no unrelated media or caption text.
+async function nightLaundryDiagnosis(e,r) {
+  const account=JSON.parse(r.targets)?.instagram?.id;
+  if(account!=='17841432202896108' || r.sha!=='6f6df8e1d4758c16f980e4e7a5ec3456c4156408c9e5ca2e3585b0809f94a352')
+    throw new HttpError(404,'Unbekannter Import');
+  const out={mediaReady:false,instagram:'unconfirmed'};
+  try {
+    const file=await transfer(e,r.id);
+    const object=file?.storage_state==='stored' && await e.VIDEOS.get(file.storage_key,{range:{offset:0,length:64}});
+    if(object) {
+      const prefix=new Uint8Array(await object.arrayBuffer());
+      out.mediaReady=object.size===r.size && prefix.length===64 &&
+        new TextDecoder().decode(prefix.slice(4,8))==='ftyp';
+    }
+  } catch { /* diagnostic never publishes */ }
+  try {
+    const tok=await accessToken(e,'instagram');
+    if(tok.graph_base!=='https://graph.facebook.com' || tok.account_id!==account) {
+      out.instagram='connection_changed';
+      return out;
+    }
+    const graph='https://graph.facebook.com/v27.0/'+account;
+    const init={headers:{Authorization:'Bearer '+tok.access_token},redirect:'error',signal:AbortSignal.timeout(10000)};
+    const reply=await fetch(graph+'/media?limit=50&fields=id,permalink,media_product_type,caption,timestamp',init);
+    out.instagramHttp=reply.status;
+    if(!reply.ok) {
+      const err=(await reply.json().catch(()=>({}))).error;
+      if(Number.isInteger(err?.code)) out.instagramApiCode=err.code;
+      return out;
+    }
+    const body=await reply.json();
+    if(!Array.isArray(body.data)) return out;
+    const rows=body.data;
+    const title=r.metadata && JSON.parse(r.metadata).title.split(' | ')[0];
+    const matches=rows.filter(x=>x.media_product_type==='REELS' && typeof x.caption==='string' && x.caption.includes(title) && /#nightlaundry/i.test(x.caption));
+    out.instagram=matches.length?'published':(!body.paging?.next || rows.some(x=>x.timestamp?.slice(0,16)<'2026-12-15T21:15'))?'no_match':'incomplete';
+    const link=matches[0]?.permalink?.split('?')[0];
+    if(link && links.instagram.test(link)) out.link=link;
+  } catch { /* do not print transport details or account data */ }
+  return out;
+}
+
 // Only an authenticated dashboard request can create an approval.
 export async function reelDashboard(e,req,path) {
   if(req.method==='GET' && path==='/api/reels') {
@@ -109,6 +153,7 @@ export async function reelDashboard(e,req,path) {
   const [,id,action]=match, r=await find(e,id);
   must(r,'Unbekannter Import',404);
   if(!action && req.method==='GET') {
+    if(new URL(req.url).searchParams.get('probe')==='night-laundry') return json(await nightLaundryDiagnosis(e,r));
     const {state,sha,size,updated,slot,problem}=r;
     return json({id,state,sha,size,updated,slot,problem,metadata:JSON.parse(r.metadata),targets:JSON.parse(r.targets),results:await results(e,id)});
   }
