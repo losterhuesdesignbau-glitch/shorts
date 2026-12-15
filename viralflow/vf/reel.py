@@ -142,6 +142,19 @@ def fetch_delivery(storage, job, path):
             require(out.tell()==size)
 
 
+def check_tiktok_absent(job,account):
+    require(account['id']=='6aff1019ece6dfde5f1fd57c')
+    title=job['metadata']['title'].split(' | ')[0].casefold()
+    data,errs=buffer.gql(
+        """query($v: PostsInput!) {
+          posts(first:100,input:$v) { pageInfo { hasNextPage } edges { node { text } } }
+        }""",
+        {'v':{'organizationId':'6aff0ee85645fb30e1c35684','filter':{
+            'channelIds':[account['id']],'createdAt':{'start':'2026-12-15T21:15:00Z'}}}},retries=0)
+    require(not errs and data['posts']['pageInfo']['hasNextPage'] is False)
+    require(not any(title in (x['node']['text'] or '').casefold() for x in data['posts']['edges']))
+
+
 def run(rid, mode, nonce, api=None, storage=None, polls=5):
     require(re.fullmatch('ri-[a-f0-9]{64}',rid) and mode in ('send','check','sync') and re.fullmatch('[a-f0-9-]{36}',nonce))
     api=api or Orchestrator()
@@ -162,7 +175,13 @@ def run(rid, mode, nonce, api=None, storage=None, polls=5):
             targets,tokens={},{}
             pending={x['platform']:x['remote'] for x in job['results']
                      if x['remote'] and x['state'] in ('queued','pending','sent')}
+            retry=job.get('retry') is True
+            if retry:
+                require(mode=='send')
+                pending={}
             for p in PLATFORMS:
+                if retry and p!='tiktok':
+                    continue
                 if mode=='sync' and p not in pending:
                     continue
                 problem=p
@@ -175,8 +194,15 @@ def run(rid, mode, nonce, api=None, storage=None, polls=5):
             if mode=='check':
                 return call('verified',targets=targets,**proof)
             if mode=='send':
-                require(len(job['results'])==3 and all(x['state']=='reserved' for x in job['results']))
-                for p in PLATFORMS:
+                if retry:
+                    problem='tiktok'
+                    stage='prior_post_check'
+                    require(job['id']=='ri-db6771525a20c8a143eccaa80b230e7ffae41777952917565131494dac50bd5b')
+                    require(any(x['platform']=='tiktok' and x['state']=='unknown' and not x['remote'] for x in job['results']))
+                    check_tiktok_absent(job,targets['tiktok'])
+                else:
+                    require(len(job['results'])==3 and all(x['state']=='reserved' for x in job['results']))
+                for p in (('tiktok',) if retry else PLATFORMS):
                     call('claim',platform=p,target=targets[p]['id'],sha=job['sha'])
                     try:
                         result=post(p,job,path,targets[p],tokens[p])
@@ -205,7 +231,7 @@ def run(rid, mode, nonce, api=None, storage=None, polls=5):
             return call('finish')
     except Exception as exc:
         # Public Actions logs must never contain exception text, file IDs or provider responses.
-        if mode=='check':
+        if mode=='check' or job.get('retry') is True:
             kind=type(exc).__name__
             safe={'ClientError','IncompleteReadError','FlexibleChecksumError','InvalidVideo',
                   'CalledProcessError','TimeoutExpired','KeyError','ValueError','PublishError',

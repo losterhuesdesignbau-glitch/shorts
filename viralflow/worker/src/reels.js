@@ -6,6 +6,8 @@ import { dispatchGithub } from './github.js';
 import { nextFreeSlot, normalizeSlots, formatLocal } from './schedule.js';
 
 const dest = ['instagram','tiktok','youtube'];
+const recoveryId='ri-db6771525a20c8a143eccaa80b230e7ffae41777952917565131494dac50bd5b';
+const retrying=r=>r.id===recoveryId && r.problem==='retry-tiktok';
 const hash = /^[a-f0-9]{64}$/;
 const must = (ok, msg='Zustand geändert. Bitte neu laden.', code=409) => {
   if (!ok) throw new HttpError(code, msg);
@@ -110,6 +112,7 @@ async function nightLaundryDiagnosis(e,r) {
     }
   } catch { /* diagnostic never publishes */ }
   try {
+    out.instagramStage='connection';
     const tok=await accessToken(e,'instagram');
     if(tok.graph_base!=='https://graph.facebook.com' || tok.account_id!==account) {
       out.instagram='connection_changed';
@@ -117,6 +120,7 @@ async function nightLaundryDiagnosis(e,r) {
     }
     const graph='https://graph.facebook.com/v27.0/'+account;
     const init={headers:{Authorization:'Bearer '+tok.access_token},redirect:'error',signal:AbortSignal.timeout(10000)};
+    out.instagramStage='meta_media';
     const reply=await fetch(graph+'/media?limit=50&fields=id,permalink,media_product_type,caption,timestamp',init);
     out.instagramHttp=reply.status;
     if(!reply.ok) {
@@ -132,7 +136,7 @@ async function nightLaundryDiagnosis(e,r) {
     out.instagram=matches.length?'published':(!body.paging?.next || rows.some(x=>x.timestamp?.slice(0,16)<'2026-12-15T21:15'))?'no_match':'incomplete';
     const link=matches[0]?.permalink?.split('?')[0];
     if(link && links.instagram.test(link)) out.link=link;
-  } catch { /* do not print transport details or account data */ }
+  } catch (err) { if(err instanceof HttpError) out.instagramHttp=err.status; }
   return out;
 }
 
@@ -148,7 +152,7 @@ export async function reelDashboard(e,req,path) {
       catch(err) { if(err instanceof HttpError) throw err; throw new HttpError(422,'Datei oder Prüfsumme nicht angenommen'); }
     }
   }
-  const match=path.match(/^\/api\/reels\/(ri-[a-f0-9]{64})(?:\/(check|approve|sync|cancel|now))?$/);
+  const match=path.match(/^\/api\/reels\/(ri-[a-f0-9]{64})(?:\/(check|approve|sync|cancel|now|retry-tiktok))?$/);
   must(match,'Unbekannter Import',404);
   const [,id,action]=match, r=await find(e,id);
   must(r,'Unbekannter Import',404);
@@ -184,6 +188,22 @@ export async function reelDashboard(e,req,path) {
     must(rows.length===3 && dest.every(p=>rows.some(x=>x.platform===p && x.state==='reserved' && !x.remote)));
     await policy(e,r);
     await dispatch(e,r,'send',true);
+  } else if(action==='retry-tiktok') {
+    must(r.id===recoveryId && r.state==='result' && body.intent==='RETRY_TIKTOK_ONLY' && body.id===id &&
+      JSON.stringify(body.targets)===r.targets,'Keine Freigabe für diesen TikTok-Neuversuch');
+    const rows=await results(e,id);
+    must(rows.some(x=>x.platform==='tiktok' && x.state==='unknown' && !x.remote) &&
+      rows.some(x=>x.platform==='youtube' && x.state==='public' && x.remote==='aA2440rr6zE'));
+    await policy(e,r);
+    const nonce=crypto.randomUUID();
+    const st=await stmt(e,"UPDATE reel_imports SET state='immediate',slot=NULL,nonce=?,problem='retry-tiktok',updated=? WHERE id=? AND state='result' AND updated=? AND nonce IS NULL AND EXISTS (SELECT 1 FROM reel_results WHERE reel=? AND platform='tiktok' AND state='unknown' AND remote IS NULL)",
+                         nonce,nowIso(),id,r.updated,id).run();
+    must(st.meta.changes===1);
+    try { await dispatchGithub(e,'vf-reel',{id,mode:'send',nonce}); }
+    catch {
+      await stmt(e,"UPDATE reel_imports SET state='result',nonce=NULL,problem='dispatch',updated=? WHERE id=? AND state='immediate' AND nonce=?",nowIso(),id,nonce).run();
+      throw new HttpError(503,'Neuversuch nicht bestätigt. Status prüfen.');
+    }
   } else if(action==='cancel') {
     must(r.state==='scheduled');
     const batch=await e.DB.batch([
@@ -245,7 +265,7 @@ export async function reelEngine(e,method,path,d) {
     }
     await update('state=?,updated=?',{check:'validating',send:'sending',sync:'reading'}[mode],nowIso());
     return json({id,sha:r.sha,size:r.size,key:r.storage_key,metadata:JSON.parse(r.metadata),
-      targets:JSON.parse(r.targets),results:await results(e,id),limit:limit(e)});
+      targets:JSON.parse(r.targets),results:await results(e,id),limit:limit(e),retry:mode==='send' && retrying(r)});
   }
   if(op==='fail') {
     must(['validating','sending','reading','starting','immediate','syncing','checking'].includes(r.state));
@@ -276,10 +296,12 @@ export async function reelEngine(e,method,path,d) {
   if(op==='claim') {
     must(r.state==='sending' && r.sha===d.sha && JSON.parse(r.targets)[p].id===d.target);
     await policy(e,r);
-    const res=await stmt(e,"UPDATE reel_results SET state='uploading',updated=? WHERE reel=? AND platform=? AND state='reserved' AND EXISTS (SELECT 1 FROM reel_imports WHERE id=? AND nonce=? AND state='sending')",nowIso(),id,p,id,r.nonce).run();
+    if(retrying(r)) must(p==='tiktok');
+    const res=await stmt(e,"UPDATE reel_results SET state='uploading',updated=? WHERE reel=? AND platform=? AND state=? AND remote IS NULL AND EXISTS (SELECT 1 FROM reel_imports WHERE id=? AND nonce=? AND state='sending')",nowIso(),id,p,retrying(r)?'unknown':'reserved',id,r.nonce).run();
     must(res.meta.changes===1);
     return json({ok:true});
   }
+  if(r.state==='sending' && retrying(r)) must(p==='tiktok');
   const {state,remote=null,link=null}=d;
   must(['unknown','failed','pending','queued','sent','nonpublic','public'].includes(state));
   must((remote && /^[\w:.-]{1,150}$/.test(remote)) || (!remote && ['unknown','failed'].includes(state)));
@@ -287,7 +309,7 @@ export async function reelEngine(e,method,path,d) {
   if(p!=='youtube') must(state!=='public'); // A permalink alone cannot prove visibility.
   if(state==='public') must(link==='https://youtube.com/shorts/'+remote);
   const res=await stmt(e,"UPDATE reel_results SET state=?,remote=?,link=?,updated=? WHERE reel=? AND platform=? AND (state='uploading' OR (state IN ('pending','queued','sent') AND remote=?)) AND EXISTS (SELECT 1 FROM reel_imports WHERE id=? AND nonce=? AND state=?)",
-    state,remote,link,nowIso(),id,p,remote,id,r.nonce,r.state).run();
+    r.state==='sending' && retrying(r) && state==='unknown'?'retry_unknown':state,remote,link,nowIso(),id,p,remote,id,r.nonce,r.state).run();
   must(res.meta.changes===1);
   return json({ok:true});
 }
