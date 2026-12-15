@@ -28,7 +28,7 @@ def build(n):
     sc = bpy.context.scene; sc.render.fps = FPS; sc.frame_start, sc.frame_end = 1, n
     R.hdri_world(first('hdri', HDRI), 0.9, rot_z=1.2)
     R.sun(elev=32, azim=-120, energy=5.5, angle=0.8, col=(1.0, 0.93, 0.82))
-    g = R.ground(first('tex', GROUND), size=30, res=240, scale=6.0, disp=0.12, noise_h=0.25)
+    g = R.ground(first('tex', GROUND), size=30, res=160, scale=6.0, disp=0.12, noise_h=0.25)
     bpy.context.view_layer.update()
     # Held: Brennnessel in der Mitte, davor/dahinter Farne, Moos, Wurzeln
     R.place('nettle_plant', (0, 0, 0), 0.4, 1.0)
@@ -46,7 +46,7 @@ def build(n):
     R.scatter('bark_debris_01', 14, (-3, 3, -1, 4), avoid, (0.8, 1.3), 6, ground_obj=g)
     R.scatter('shrub_02', 10, (-8, 8, 6, 12), None, (0.9, 1.4), 7, ground_obj=g)
     R.scatter('island_tree_01', 6, (-12, 12, 10, 14), None, (0.8, 1.1), 8, ground_obj=g)
-    R.haze((0, 4, 4), (30, 30, 10), 0.018, (0.95, 0.97, 1.0), 0.65)
+    R.haze((0, 3, 2.5), (10, 10, 5), 0.03, (0.95, 0.97, 1.0), 0.65)
     keys = [[0, (0.55, -1.55, 0.32), (0.0, 0.1, 0.38)], [1, (0.15, -0.95, 0.42), (0.0, 0.1, 0.42)]]
     R.camera(keys, n, lens=45, fstop=2.2)
 

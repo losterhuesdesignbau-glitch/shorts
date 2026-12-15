@@ -67,8 +67,8 @@ def pbr(i, scale=1.0, disp=0.0, tint=None, name=None):
     if disp and (d / 'disp.jpg').exists():
         dn = nd.new('ShaderNodeDisplacement'); dn.inputs['Scale'].default_value = disp; dn.inputs['Midlevel'].default_value = 0.5
         lk.new(img('disp.jpg', True).outputs['Color'], dn.inputs['Height']); lk.new(dn.outputs[0], out.inputs['Displacement'])
-        if hasattr(m, 'displacement_method'): m.displacement_method = 'BOTH'
-        elif hasattr(m.cycles, 'displacement_method'): m.cycles.displacement_method = 'BOTH'
+        if hasattr(m, 'displacement_method'): m.displacement_method = 'BUMP'   # echte Verschiebung war zu langsam (>60 min/Bild)
+        elif hasattr(m.cycles, 'displacement_method'): m.cycles.displacement_method = 'BUMP'
     return m
 
 
@@ -154,9 +154,8 @@ def camera(keys, n, lens=35, fstop=2.8, focus=None, sensor=36):
 def render_real(pct, spp):
     sc = bpy.context.scene; r = sc.render; r.engine = 'CYCLES'; r.resolution_x, r.resolution_y = 1080, 1920; r.resolution_percentage = pct
     cy = sc.cycles; cy.samples = spp; cy.use_denoising = True; cy.device = 'CPU'; cy.use_adaptive_sampling = True; cy.adaptive_threshold = 0.015
-    cy.max_bounces = 12; cy.diffuse_bounces = 4; cy.glossy_bounces = 4; cy.transmission_bounces = 8; cy.transparent_max_bounces = 32
+    cy.max_bounces = 8; cy.diffuse_bounces = 3; cy.glossy_bounces = 3; cy.transmission_bounces = 6; cy.transparent_max_bounces = 24
     cy.volume_bounces = 1; cy.sample_clamp_indirect = 10.0
-    if hasattr(cy, 'feature_set'): cy.feature_set = 'EXPERIMENTAL'   # Adaptive Subdivision für echte Displacement
     r.use_motion_blur = True; r.motion_blur_shutter = 0.5
     try:
         sc.view_settings.view_transform = 'AgX'; sc.view_settings.look = 'AgX - Medium High Contrast'
