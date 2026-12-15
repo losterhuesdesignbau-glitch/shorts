@@ -1,0 +1,75 @@
+name: ViralFlow read-only Reel delivery diagnosis
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/vf-reel-diagnose.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  diagnose:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check signed media range and existing Instagram receipt
+        env:
+          VF_API_URL: ${{ secrets.VF_API_URL }}
+          VF_WEBHOOK_SECRET: ${{ secrets.VF_WEBHOOK_SECRET }}
+        shell: bash
+        run: |
+          python - <<'PY'
+          import hashlib, hmac, json, os, re, time
+          from urllib.request import Request, build_opener, HTTPRedirectHandler
+          from urllib.error import HTTPError
+          class NoRedirect(HTTPRedirectHandler):
+              def redirect_request(self, *args, **kwargs):
+                  return None
+          opener=build_opener(NoRedirect())
+          base=os.environ["VF_API_URL"].rstrip("/")
+          secret=os.environ["VF_WEBHOOK_SECRET"].encode()
+          rid="ri-db6771525a20c8a143eccaa80b230e7ffae41777952917565131494dac50bd5b"
+          account="17841432202896108"
+          assert base=="https://viralflow.losterhues-design-bau.workers.dev"
+          def sign(message):
+              return hmac.new(secret,message.encode(),hashlib.sha256).hexdigest()
+          def get(label, req, maximum=400000):
+              try:
+                  with opener.open(req,timeout=25) as r:
+                      ct=r.headers.get("Content-Range","")
+                      print(label, r.status, flush=True)
+                      return r.read(maximum), ct
+              except HTTPError as e:
+                  print(label,e.code,flush=True)
+              except Exception:
+                  print(label,"transport error",flush=True)
+              return b"", ""
+          exp=int(time.time())+60
+          media=base+"/m/"+str(exp)+"/"+sign(f"media.{rid}.{exp}")+"/"+rid+".mp4"
+          data, rng=get("ViralFlow media",Request(media,headers={"Range":"bytes=0-63"}),64)
+          print("Media file verified:",len(data)==64 and data[4:8]==b"ftyp" and rng=="bytes 0-63/74005022",flush=True)
+          ts=str(int(time.time()))
+          raw,_=get("ViralFlow Instagram access",Request(base+"/api/engine/token/instagram", data=b"{}",headers={"Content-Type":"application/json","X-VF-Timestamp":ts,"X-VF-Signature":sign(ts+".{}")}))
+          if not raw:
+              raise SystemExit(1)
+          tok=json.loads(raw)
+          if str(tok["account_id"])!=account or tok["graph_base"]!="https://graph.facebook.com":
+              print("Unexpected Instagram destination",flush=True)
+              raise SystemExit(1)
+          graph="https://graph.facebook.com/v27.0/"+account
+          headers={"Authorization":"Bearer "+tok["access_token"]}
+          raw,_=get("Instagram publication quota",Request(graph+"/content_publishing_limit?fields=quota_usage,config",headers=headers))
+          if raw:
+              q=json.loads(raw)["data"][0]
+              print("Instagram room under quota:", q["quota_usage"] < q["config"]["quota_total"],flush=True)
+          raw,_=get("Instagram account Reels",Request(graph+"/media?limit=50&fields=id,permalink,media_product_type,caption,timestamp",headers=headers))
+          if not raw:
+              raise SystemExit(1)
+          rows=json.loads(raw)["data"]
+          matches=[x for x in rows if x.get("media_product_type")=="REELS" and "Why aren't the shadows moving?" in x.get("caption","") and "#nightlaundry" in x.get("caption","").lower()]
+          print("Matching published Instagram Reels:",len(matches),flush=True)
+          print("Recent review covers original attempt:", bool(rows) and rows[-1].get("timestamp","")[:16]<"2026-12-15T21:15",flush=True)
+          for row in matches:
+              link=row.get("permalink","").split("?")[0]
+              if re.fullmatch(r"https://(?:www\.)?instagram\.com/(?:reel|p)/[\w-]+/?",link):
+                  print("Published Instagram:",link,flush=True)
+          PY
