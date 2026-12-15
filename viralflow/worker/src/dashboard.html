@@ -235,7 +235,8 @@ const VIEWS = {
       <label>Uhrzeiten (${esc(p.timezone)})</label><div id="slots">${p.slots.map((s) => slotInput(s)).join('')}</div>
       <div class="row" style="margin-top:8px"><button class="btn sm" onclick="addSlot()">+ Uhrzeit</button><span class="sp"></span>
       <label style="margin:0">Zeitzone</label><input id="tz" value="${esc(p.timezone)}" style="width:200px">
-      <button class="btn pri" onclick="saveSlots()">Speichern</button></div></div>
+      <button class="btn pri" onclick="saveSlots()">Speichern</button></div>
+      <label class="row"><input id="allPlatformSlots" type="checkbox" style="width:auto"> Gleiche Uhrzeiten für alle Plattformen verwenden</label></div>
     <h2>Kommende Termine</h2><div class="list">${p.upcoming.map((u) => { const s = byIso[u.iso]; return `<div class="item"><div style="width:150px" class="t">${fmt(u.iso)}</div>
       <div class="sp">${s ? esc(title(s.metadata) || s.id) : '<span class="mute">frei</span>'}</div>${s ? (s.pubs || '').split(',').map((x) => { const [pl, st] = x.split(':'); return `<span class="badge">${pdot(pl)} ${(ST[st] || [st])[0]}</span>`; }).join('') : ''}</div>`; }).join('')}</div>`;
   },
@@ -357,7 +358,9 @@ const slotInput = (s) => `<div class="slot"><input type="time" value="${esc(s)}"
 function addSlot() { $('#slots').insertAdjacentHTML('beforeend', slotInput('12:00')); }
 async function saveSlots() {
   const slots = [...document.querySelectorAll('#slots input')].map((i) => i.value).filter(Boolean);
-  try { await api('/api/settings', { method: 'PUT', body: { slots, timezone: $('#tz').value } }); toast('Plan gespeichert'); render(); } catch (e) { toast(e.message); }
+  const body = { slots, timezone: $('#tz').value };
+  if ($('#allPlatformSlots')?.checked) body.platform_slots = {};
+  try { await api('/api/settings', { method: 'PUT', body }); toast('Plan gespeichert'); render(); } catch (e) { toast(e.message); }
 }
 async function togglePlatform(p, on) {
   try { await api('/api/settings', { method: 'PUT', body: { platforms_enabled: { ...SETTINGS.platforms_enabled, [p]: on } } }); toast(on ? 'Aktiviert' : 'Deaktiviert'); } catch (e) { toast(e.message); }
