@@ -15,6 +15,10 @@ neu rendern und dann hochladen – auch wenn es später als 08:00 wird. (Ersetzt
 - **Ton:** Stimme klar vorne, Atmo/Effekte leise (Lukas: Meeresrauschen darf nie die Stimme übertönen) – Werte in `cut.py` nicht lauter drehen.
 - Fakten per Websuche prüfen (Zahlen, Jahre). Keine Waffen/Militär-Themen, keine echten Personen zeigen, keine Marken/Logos.
 
+## Bühne statt Raster (Lukas 15.12.)
+- Für Studio-/Infografik-Shots **`fx.stage()`** nutzen (Hex-Kacheln mit Kanten, Lichtleisten, Partikel, Intro-Welle `ripple_t=0`), NICHT mehr den flachen Rastergrund `set_lab()`.
+- Mehr Tempo: kurze Sätze, Shots 2–5 s, ~50–60 s gesamt, jede Szene mit Bewegung/Pop-in. Vorlage: `plants.py`.
+
 ## Bausteine
 - `trains.py` (Grundbausteine: box/cyl/sph/rod/key/Licht/Himmel/Gelände/Labor-Raster) – Vorlage Folge „trains_001“.
 - `fx.py` (Wolken, Inseln, Hafen, Schlepper, Möwen, Kielwasser, Bojen, `text3d`, `measure`, `arrow`, `curved_arrow`, `pop`, Hochhaus, Fußballfeld).
@@ -47,5 +51,6 @@ neu rendern und dann hochladen – auch wenn es später als 08:00 wird. (Ersetzt
 ## Bereits benutzt
 - trains_001: The 3 weirdest trains (Daddy Long Legs, Bennie Railplane, Brennan-Gyro-Einschienenbahn) – nicht veröffentlicht
 - ships_001: These 3 ships sink on purpose (FLIP, Trieste, Blue Marlin) – Upload 14.12. 08:00
-- places_001: 3 places you are NOT allowed to visit (Snake Island, Surtsey, Svalbard Seed Vault) – 14.12. für Lukas gerendert
+- places_001: 3 places you are NOT allowed to visit (Snake Island, Surtsey, Svalbard Seed Vault) – 14.12. veröffentlicht
+- plants_001: NEVER touch these 3 plants (Gympie-Gympie, Riesen-Bärenklau, Manchinelbaum) – 15.12. für Lukas gerendert
 - lakes_001: These 3 lakes can kill you (Lake Natron, Lake Nyos 1986, Lake Kivu) – Upload 15.12. 08:00

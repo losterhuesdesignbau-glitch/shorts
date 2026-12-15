@@ -1,0 +1,299 @@
+{
+ "case_id": "kinetic_plants_001",
+ "case_no": "KINETIC · PLANTS 001",
+ "fps": 24,
+ "voice": "kokoro:am_michael",
+ "speed": 1.07,
+ "meta": {
+  "title": "NEVER touch these 3 plants ☠️",
+  "description": "A tree whose sting lasts for months, a plant that burns you with sunlight and the most dangerous tree in the world. Which one scares you the most? 👇",
+  "hashtags": [
+   "dangerousplants",
+   "nature",
+   "facts",
+   "didyouknow",
+   "3d",
+   "manchineel"
+  ],
+  "language": "en"
+ },
+ "shots": [
+  {
+   "shot": "n01",
+   "anim": true,
+   "vo": [
+    0.1,
+    "Never touch these three plants."
+   ],
+   "dur": 2.45,
+   "sfx": [
+    [
+     0,
+     "hum",
+     0.18
+    ],
+    [
+     0.3,
+     "boom",
+     0.5
+    ]
+   ]
+  },
+  {
+   "shot": "n02",
+   "anim": true,
+   "vo": [
+    0.1,
+    "One of them can hurt you... for months."
+   ],
+   "dur": 2.8,
+   "sfx": [
+    [
+     0,
+     "wind",
+     0.2
+    ]
+   ]
+  },
+  {
+   "shot": "n03",
+   "anim": true,
+   "vo": [
+    0.1,
+    "This is the gympie-gympie. It looks soft. Almost fluffy."
+   ],
+   "dur": 4.53,
+   "title": [
+    "GYMPIE-GYMPIE",
+    "STINGING TREE, AUSTRALIA"
+   ],
+   "sfx": [
+    [
+     0,
+     "wind",
+     0.2
+    ]
+   ]
+  },
+  {
+   "shot": "n04",
+   "anim": true,
+   "vo": [
+    0.1,
+    "But every leaf is covered in tiny glass-like hairs that work like needles."
+   ],
+   "dur": 5.28,
+   "sfx": [
+    [
+     0,
+     "hum",
+     0.18
+    ]
+   ]
+  },
+  {
+   "shot": "n05",
+   "anim": true,
+   "vo": [
+    0.1,
+    "They can stay in your skin for up to *{six|six}* months."
+   ],
+   "dur": 3.15,
+   "counter": [
+    "6",
+    "MONTHS OF PAIN",
+    0.9
+   ],
+   "sfx": [
+    [
+     0,
+     "hum",
+     0.18
+    ]
+   ]
+  },
+  {
+   "shot": "n06",
+   "anim": true,
+   "vo": [
+    0.1,
+    "This is giant hogweed. Up to *{5|five}* meters tall."
+   ],
+   "dur": 3.9,
+   "title": [
+    "GIANT HOGWEED",
+    "HERACLEUM MANTEGAZZIANUM"
+   ],
+   "counter": [
+    "5 M",
+    "HEIGHT",
+    1.5
+   ],
+   "sfx": [
+    [
+     0,
+     "wind",
+     0.2
+    ]
+   ]
+  },
+  {
+   "shot": "n07",
+   "anim": true,
+   "vo": [
+    0.1,
+    "Its sap is clear, and harmless in the dark."
+   ],
+   "dur": 3.3,
+   "sfx": [
+    [
+     0,
+     "hum",
+     0.18
+    ]
+   ]
+  },
+  {
+   "shot": "n08",
+   "anim": true,
+   "vo": [
+    0.1,
+    "But add sunlight... and your skin starts to burn."
+   ],
+   "dur": 3.73,
+   "sfx": [
+    [
+     0,
+     "hum",
+     0.18
+    ]
+   ]
+  },
+  {
+   "shot": "n09",
+   "anim": true,
+   "vo": [
+    0.1,
+    "And this is the manchineel. The most dangerous tree in the world."
+   ],
+   "dur": 4.58,
+   "title": [
+    "MANCHINEEL",
+    "'LITTLE APPLE OF DEATH'"
+   ],
+   "sfx": [
+    [
+     0,
+     "sea",
+     0.22
+    ]
+   ]
+  },
+  {
+   "shot": "n10",
+   "anim": true,
+   "vo": [
+    0.1,
+    "Its fruit looks like a little green apple."
+   ],
+   "dur": 3.05,
+   "sfx": [
+    [
+     0,
+     "sea",
+     0.22
+    ]
+   ]
+  },
+  {
+   "shot": "n11",
+   "anim": true,
+   "vo": [
+    0.1,
+    "One bite can be deadly."
+   ],
+   "dur": 2.23,
+   "sfx": [
+    [
+     0,
+     "hum",
+     0.18
+    ],
+    [
+     0.3,
+     "boom",
+     0.45
+    ]
+   ]
+  },
+  {
+   "shot": "n12",
+   "anim": true,
+   "vo": [
+    0.1,
+    "Even standing under it in the rain can give you blisters."
+   ],
+   "dur": 4.18,
+   "sfx": [
+    [
+     0,
+     "sea",
+     0.22
+    ],
+    [
+     0,
+     "water",
+     0.3
+    ]
+   ]
+  },
+  {
+   "shot": "n13",
+   "anim": true,
+   "vo": [
+    0.1,
+    "That's why some of these trees carry warning signs."
+   ],
+   "dur": 3.35,
+   "sfx": [
+    [
+     0,
+     "sea",
+     0.22
+    ]
+   ]
+  },
+  {
+   "shot": "e01",
+   "anim": true,
+   "vo": [
+    0.1,
+    "Three plants. Zero touching."
+   ],
+   "dur": 2.6,
+   "sfx": [
+    [
+     0,
+     "hum",
+     0.18
+    ]
+   ]
+  },
+  {
+   "shot": "e02",
+   "anim": true,
+   "vo": [
+    0.1,
+    "Which one scares you the most?"
+   ],
+   "dur": 2.38,
+   "sfx": [
+    [
+     0,
+     "hum",
+     0.18
+    ]
+   ]
+  }
+ ]
+}

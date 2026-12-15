@@ -256,3 +256,76 @@ def football_field(loc, rot_z=0.0, parent=None):
         box('pbox', (loc[0] + s * 44, loc[1], loc[2] + 0.2), (0.6, 40, 0.1), w, R)
     if parent: R.parent = parent; R.matrix_parent_inverse = parent.matrix_world.inverted()
     return R
+
+
+# ------------------------------------------------------------------ Bühne (ersetzt den flachen Rastergrund)
+def stage(n_frames=1, scale=1.0, radius=26, ripple_t=None, accent=(0.2, 0.85, 1.0), seed=1):
+    """Hochwertige Infografik-Bühne: abgeschrägte Hex-Kacheln (Kanten fangen Licht), glänzend, leuchtende Fugen-Akzente,
+    Lichtleisten-Rückwand im Halbkreis, schwebende Partikel. ripple_t = Sekunde einer Welle durch die Kacheln (Intro)."""
+    sc = bpy.context.scene
+    w = bpy.data.worlds.new('stage'); sc.world = w; nt, nd, lk = nodes(w)
+    out = n_(nd, 'ShaderNodeOutputWorld'); bg = n_(nd, 'ShaderNodeBackground')
+    tc = n_(nd, 'ShaderNodeTexCoord'); sp = n_(nd, 'ShaderNodeSeparateXYZ'); lk.new(tc.outputs['Generated'], sp.inputs[0])
+    mr = n_(nd, 'ShaderNodeMapRange'); mr.inputs['From Min'].default_value = -0.1; mr.inputs['From Max'].default_value = 0.7; lk.new(sp.outputs['Z'], mr.inputs['Value'])
+    cr = n_(nd, 'ShaderNodeValToRGB'); cr.color_ramp.elements[0].color = (0.035, 0.045, 0.07, 1); cr.color_ramp.elements[1].color = (0.004, 0.005, 0.01, 1)
+    lk.new(mr.outputs[0], cr.inputs[0]); lk.new(cr.outputs[0], bg.inputs['Color']); lk.new(bg.outputs[0], out.inputs['Surface'])
+    root = empty('Plane_stage')
+    # Kachel-Material: dunkler Schiefer, glänzend, je Kachel leicht anders (Object Info Random)
+    tm = bpy.data.materials.new('hextile'); nt, nd, lk = nodes(tm); out = n_(nd, 'ShaderNodeOutputMaterial')
+    P = n_(nd, 'ShaderNodeBsdfPrincipled'); P.inputs['Roughness'].default_value = 0.22; P.inputs['Metallic'].default_value = 0.35
+    oi = n_(nd, 'ShaderNodeObjectInfo'); cr2 = n_(nd, 'ShaderNodeValToRGB')
+    cr2.color_ramp.elements[0].color = (0.018, 0.022, 0.03, 1); cr2.color_ramp.elements[1].color = (0.05, 0.058, 0.075, 1)
+    lk.new(oi.outputs['Random'], cr2.inputs[0]); lk.new(cr2.outputs[0], P.inputs['Base Color'])
+    nz = n_(nd, 'ShaderNodeTexNoise'); nz.inputs['Scale'].default_value = 18; bm = n_(nd, 'ShaderNodeBump'); bm.inputs['Strength'].default_value = 0.08
+    lk.new(nz.outputs['Fac'], bm.inputs['Height']); lk.new(bm.outputs['Normal'], P.inputs['Normal'])
+    lk.new(P.outputs[0], out.inputs['Surface'])
+    glow = emit('hexglow', accent, 2.2)
+    r = 1.0 * scale; h = 0.3 * scale
+    bpy.ops.mesh.primitive_cylinder_add(vertices=6, radius=r * 0.96, depth=h, location=(0, 0, -900))
+    proto = bpy.context.object; proto.name = 'hexproto'; proto.data.materials.append(tm)
+    bv = proto.modifiers.new('bev', 'BEVEL'); bv.width = 0.07 * scale; bv.segments = 3; bv.limit_method = 'ANGLE'
+    coll = bpy.data.collections.new('hexc'); coll.objects.link(proto); sc.collection.objects.unlink(proto); proto.location = (0, 0, -h / 2)
+    bpy.ops.mesh.primitive_cylinder_add(vertices=6, radius=r * 0.99, depth=h * 0.6, location=(0, 0, -900))
+    gp = bpy.context.object; gp.name = 'hexglowproto'; gp.data.materials.append(glow)
+    collg = bpy.data.collections.new('hexg'); collg.objects.link(gp); sc.collection.objects.unlink(gp); gp.location = (0, 0, -h * 0.55)
+    rr = random.Random(seed); dx = r * math.sqrt(3); tiles = []
+    N = int(radius / (r * 1.5)) + 1
+    for q in range(-N * 2, N * 2 + 1):
+        for k in range(-N * 2, N * 2 + 1):
+            x = dx * (q + k / 2.0); y = 1.5 * r * k
+            d = math.hypot(x, y)
+            if d > radius * scale: continue
+            accent_tile = rr.random() < 0.05 and d > 3 * scale
+            o = link(bpy.data.objects.new('hex', None)); o.instance_type = 'COLLECTION'; o.instance_collection = collg if accent_tile else coll
+            z = -rr.uniform(0, 0.06) * scale - max(0, d - radius * scale * 0.6) * 0.04
+            o.location = (x, y, z); o.parent = root; tiles.append((o, d, z))
+    if ripple_t is not None:
+        f0 = 1 + int(ripple_t * FPS)
+        for o, d, z in tiles:
+            if d > 18 * scale: continue
+            fd = f0 + int(d / scale * 0.9)
+            for f, dz in ((1, 0), (fd - 4, 0), (fd, 0.45 * scale), (fd + 5, -0.05 * scale), (fd + 9, 0)):
+                o.location.z = z + dz; o.keyframe_insert('location', index=2, frame=max(1, min(n_frames, f)))
+    # Rückwand: Halbkreis aus senkrechten Lichtleisten + dunklen Paneelen
+    pm = mat('panel', (0.02, 0.022, 0.03), 0.35, 0.5); strip = emit('strip', (0.85, 0.92, 1.0), 4.0)
+    R = radius * scale * 1.15
+    for i in range(36):
+        a = math.radians(20 + i * (140 / 35))
+        x, y = math.cos(a) * R, math.sin(a) * R
+        box('panel', (x, y, 7 * scale), (0.2 * scale, R * 0.085, 14 * scale), pm, rot=(0, 0, a))
+        if i % 3 == 0: box('strip', (x * 0.995, y * 0.995, 7 * scale), (0.12 * scale, 0.18 * scale, 13 * scale), strip, rot=(0, 0, a))
+    # schwebende Partikel
+    mm = emit('mote', (0.75, 0.85, 1.0), 1.5)
+    bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=1, radius=0.025 * scale, location=(0, 0, -900)); mp = bpy.context.object; mp.data.materials.append(mm)
+    cm = bpy.data.collections.new('motec'); cm.objects.link(mp); sc.collection.objects.unlink(mp); mp.location = (0, 0, 0)
+    for i in range(160):
+        o = link(bpy.data.objects.new('mote', None)); o.instance_type = 'COLLECTION'; o.instance_collection = cm
+        p = (rr.uniform(-radius, radius) * scale * 0.7, rr.uniform(-radius * 0.5, radius) * scale * 0.7, rr.uniform(0.5, 9) * scale)
+        o.location = p; o.keyframe_insert('location', frame=1)
+        o.location = (p[0] + rr.uniform(-0.3, 0.3) * scale, p[1], p[2] + rr.uniform(0.2, 0.8) * scale); o.keyframe_insert('location', frame=n_frames)
+    # Licht: Key, zwei farbige Kanten-Lichter, weicher Fill
+    light('AREA', (-10 * scale, -12 * scale, 16 * scale), 2600 * scale * scale, (1.0, 0.96, 0.9), 10 * scale, look=(0, 0, 1 * scale), name='key')
+    light('AREA', (14 * scale, 8 * scale, 5 * scale), 1600 * scale * scale, accent, 8 * scale, look=(0, 0, 1.5 * scale), name='rim')
+    light('AREA', (-14 * scale, 10 * scale, 4 * scale), 1100 * scale * scale, (1.0, 0.55, 0.2), 8 * scale, look=(0, 0, 1.5 * scale), name='rim2')
+    light('AREA', (0, -22 * scale, 3 * scale), 500 * scale * scale, (1, 1, 1), 14 * scale, look=(0, 0, 2 * scale), name='fill')
+    return root
