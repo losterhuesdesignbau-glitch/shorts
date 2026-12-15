@@ -118,17 +118,24 @@ async function nightLaundryDiagnosis(e,r) {
       out.instagram='connection_changed';
       return out;
     }
-    const graph='https://graph.facebook.com/v27.0/'+account;
-    const init={headers:{Authorization:'Bearer '+tok.access_token},redirect:'error',signal:AbortSignal.timeout(10000)};
+    // Compare the provider's configured API version with the disclosure version.
+    // Read only; never follow redirects carrying an authorization header.
+    const versions=[...new Set(['v27.0',tok.graph_version])].filter(v=>/^v[0-9]{2}\.0$/.test(v));
+    const checks=await Promise.all(versions.map(async v=>{
+      try {
+        const response=await fetch('https://graph.facebook.com/'+v+'/'+account+'/media?limit=50&fields=id,permalink,media_product_type,caption,timestamp',
+          {headers:{Authorization:'Bearer '+tok.access_token},redirect:'manual',signal:AbortSignal.timeout(8000)});
+        const payload=await response.json().catch(()=>({}));
+        const code=payload.error?.code;
+        return {v,status:response.status,code:Number.isInteger(code)?code:undefined,rows:response.ok && Array.isArray(payload.data)?payload:null};
+      } catch(err) {
+        return {v,status:0,kind:['TimeoutError','AbortError','TypeError'].includes(err?.name)?err.name:'transport'};
+      }
+    }));
     out.instagramStage='meta_media';
-    const reply=await fetch(graph+'/media?limit=50&fields=id,permalink,media_product_type,caption,timestamp',init);
-    out.instagramHttp=reply.status;
-    if(!reply.ok) {
-      const err=(await reply.json().catch(()=>({}))).error;
-      if(Number.isInteger(err?.code)) out.instagramApiCode=err.code;
-      return out;
-    }
-    const body=await reply.json();
+    out.instagramChecks=checks.map(({rows,...status})=>status);
+    const body=checks.find(x=>x.rows)?.rows;
+    if(!body) return out;
     if(!Array.isArray(body.data)) return out;
     const rows=body.data;
     const title=r.metadata && JSON.parse(r.metadata).title.split(' | ')[0];
