@@ -391,7 +391,7 @@ VIEWS.reels = async () => {
   const {limit,items}=await api('/api/reels');
   return `<h1>Reel Engine</h1>
     <div class="card"><h3>Privater Import</h3>
-      <div class="mute">MP4 und passendes JSON aus der Reel Engine · 60 s · 1080 × 1920 · höchstens ${esc(limit)} Byte</div>
+      <div class="mute">MP4 und passendes JSON · 60 s/24 fps oder MiiTown Games 61 s/60 fps · 1080 × 1920 · höchstens ${esc(limit)} Byte</div>
       <p><label>Auslieferung <input id="rf" type="file" accept=".mp4"></label></p>
       <p><label>Prüfbericht <input id="rj" type="file" accept=".json"></label></p>
       <video id="rv" controls playsinline style="max-height:36vh;max-width:100%" hidden></video>

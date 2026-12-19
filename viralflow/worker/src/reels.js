@@ -18,6 +18,7 @@ const all = async (e, ...args) => (await stmt(e,...args).all()).results;
 const find = (e,id) => one(e,'SELECT * FROM reel_imports WHERE id=?',id);
 const results = (e,id) => all(e,'SELECT platform,state,remote,link,updated FROM reel_results WHERE reel=? ORDER BY platform',id);
 const limit = e => Math.min(92000000, Math.max(0, Math.trunc(Number(e.REEL_MAX_BYTES ?? 92000000)) || 0));
+const deliveryProfile = (duration,frames) => (duration===60 && frames===1440) || (duration===61 && frames===3660);
 const age = row => Date.now() - Date.parse(row.updated);
 const choices = s => normalizeSlots(s.slots).filter(t => dest.every(p => {
   const ps = s.platform_slots?.[p];
@@ -52,7 +53,10 @@ async function ingest(e,req) {
   catch { throw new HttpError(400,'Manifest fehlt'); }
   must(m?.version===1 && typeof m.sha==='string' && typeof m.source==='string' && hash.test(m.sha) && hash.test(m.source) && m.source!==m.sha &&
     typeof m.script==='string' && m.script.trim().length>=12 && m.script.length<=1600 &&
-    m.frames===1440 && m.duration===60 && req.headers.get('content-type')==='video/mp4' &&
+    deliveryProfile(m.duration,m.frames) &&
+    (m.duration===60 ? m.series===undefined : m.series==='miitown-games' &&
+      typeof m.title==='string' && /^[A-Za-z0-9][A-Za-z0-9 .&!?'-]{0,59}$/.test(m.title)) &&
+    req.headers.get('content-type')==='video/mp4' &&
     !req.headers.has('content-encoding'), 'Ungültige Lieferung',400);
   must(m.size===Number(req.headers.get('content-length')) && m.size>=65536 && m.size<=limit(e),'Dateigröße ungültig',413);
   const id='ri-'+m.source, key='reels/'+m.sha+'.mp4';
@@ -65,9 +69,10 @@ async function ingest(e,req) {
   const object = await e.VIDEOS.put(key,req.body,{sha256:m.sha,httpMetadata:{contentType:'video/mp4'}});
   must(object?.size===m.size,'Prüfsumme oder Länge falsch',422);
   const prefix = (m.script.match(/^.{1,78}?[?!.](?=\s|$)/)?.[0] || 'Reality Repair');
+  const mii = m.series==='miitown-games';
   const md = buildMetadata({script:m.script,settings:await getSettings(e),meta:{
-    language:'en', title:prefix + ' | Reality Repair', description:m.script.split(/(?<=[.!?])\s+/).slice(1,4).join(' ')+' AI-generated short with synthetic narration.',
-    hashtags:['RealityRepair','AIGenerated',...(/dryer/i.test(m.script)?['NightLaundry','Dryer','Shadows']:['ShortFilm'])]}});
+    language:'en', title:mii ? m.title + ' | MiiTown Games' : prefix + ' | Reality Repair', description:m.script.split(/(?<=[.!?])\s+/).slice(1,4).join(' ')+' AI-generated short with synthetic narration.',
+    hashtags:mii ? ['MiiTownGames','AnimatedChallenge','AIGenerated'] : ['RealityRepair','AIGenerated',...(/dryer/i.test(m.script)?['NightLaundry','Dryer','Shadows']:['ShortFilm'])]}});
   md.instagram.caption=md.instagram.caption.split(/\s+#/)[0]+'\n\n'+md.hashtags.slice(0,5).map(t=>'#'+t).join(' ');
   await stmt(e,"INSERT OR IGNORE INTO reel_imports(id,sha,size,storage_key,metadata,state,updated) VALUES(?,?,?,?,?,'private',?)",
     id,m.sha,m.size,key,JSON.stringify(md),nowIso()).run();
@@ -282,7 +287,7 @@ export async function reelEngine(e,method,path,d) {
     return update('nonce=NULL,state=?,problem=?,updated=?',started?'result':'blocked',problem,nowIso());
   }
   if(op==='verified') {
-    must(r.state==='validating' && d.sha===r.sha && d.frames===1440 && d.size===r.size && d.duration===60);
+    must(r.state==='validating' && d.sha===r.sha && d.size===r.size && deliveryProfile(d.duration,d.frames));
     const targets={};
     for(const p of dest) {
       const t=d.targets?.[p];

@@ -29,18 +29,21 @@ def check_delivery(file, sha, size, limit=MAX):
     streams = data['streams']
     require(len(streams) == 2)
     v, a = sorted(streams, key=lambda s: s['codec_type'], reverse=True)
-    require((v['codec_name'], v['codec_tag_string'], v['width'], v['height'], v['pix_fmt'],
-             v['avg_frame_rate'], v['nb_frames']) == ('h264','avc1',1080,1920,'yuv420p','24/1','1440'))
+    require((v['codec_name'], v['codec_tag_string'], v['width'], v['height'], v['pix_fmt']) == ('h264','avc1',1080,1920,'yuv420p'))
+    profile = {('24/1', '1440'): (60, 1440), ('60/1', '3660'): (61, 3660)}.get(
+        (v['avg_frame_rate'], v['nb_frames']))
+    require(profile is not None)
+    duration, frames = profile
     print('Video profile verified', flush=True)
     require(v.get('sample_aspect_ratio', '1:1') in ('1:1', 'N/A'))
     require(not any(s.get('rotation') for s in v.get('side_data_list', [])))
     require((a['codec_name'], a['channels'], a['sample_rate']) == ('aac',2,'48000'))
     for track in (data['format'], a, v):
-        require(abs(float(track['duration']) - 60) < 0.025 and abs(float(track.get('start_time', 0))) < 0.025)
+        require(abs(float(track['duration']) - duration) < 0.025 and abs(float(track.get('start_time', 0))) < 0.025)
     print('Geometry, audio and timings verified', flush=True)
     progress = subprocess.check_output(
         ['ffmpeg','-nostdin','-xerror', *args, '-threads','3','-i',str(p),'-map','0:v','-map','0:a',
          '-fps_mode','passthrough','-progress','pipe:1','-f','null','-'], timeout=240, stderr=subprocess.DEVNULL, text=True)
     values = dict(line.split('=',1) for line in progress.splitlines() if '=' in line)
-    require(int(values['frame']) == 1440 and values['progress'] == 'end')
-    return {'sha':sha,'size':size,'frames':1440,'duration':60}
+    require(int(values['frame']) == frames and values['progress'] == 'end')
+    return {'sha':sha,'size':size,'frames':frames,'duration':duration}
