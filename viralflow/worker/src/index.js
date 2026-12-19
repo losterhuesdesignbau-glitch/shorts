@@ -2,6 +2,7 @@
 // Routen: Dashboard (Login), Dashboard-API, Engine-API (HMAC-signiert), OAuth, Cron.
 import { reelDashboard, reelEngine, reelCron, transfer } from './reels.js';
 import dashboardHtml from './dashboard.html';
+import { coverDashboard } from './covers.js';
 import { json, HttpError, nowIso, verifySignedRequest, hmacHex, safeEqual, PLATFORMS } from './util.js';
 import {
   getSettings, saveSettings, logEvent, handleVideoReady, claimPublication, reportPublication, tick,
@@ -130,6 +131,7 @@ async function route(req, env) {
   if (path.startsWith('/api/')) {
     if (!(await isLoggedIn(env, req))) throw new HttpError(401, 'Bitte anmelden');
     if (method !== 'GET' && req.headers.get('x-vf') !== '1') throw new HttpError(403, 'CSRF-Schutz');
+    if (path === '/api/covers/miitown-template') return coverDashboard(env, req, url);
     if (path === '/api/reels' || path.startsWith('/api/reels/')) return reelDashboard(env, req, path);
     return dashboardApi(env, req, method, path, url);
   }

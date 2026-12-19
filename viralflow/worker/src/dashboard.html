@@ -54,6 +54,7 @@ table{width:100%;border-collapse:collapse}td,th{padding:8px 6px;border-bottom:1p
 .seg{display:inline-flex;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:3px;gap:2px}.seg button{background:none;border:0;padding:6px 11px;border-radius:8px;cursor:pointer;color:var(--mute)}.seg button.on{background:var(--accent);color:#fff}
 .chart{width:100%;height:190px}.chart text{fill:var(--mute);font-size:11px}.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--mute);margin-top:6px}
 .vt{display:grid;grid-template-columns:1fr repeat(4,auto);gap:4px 14px;align-items:center}.vt .h{color:var(--mute);font-size:12px}.num{text-align:right;font-variant-numeric:tabular-nums}
+.cover-card{margin:12px 0}.cover-card h3{margin-top:0}.cover-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,230px);gap:18px;align-items:start}.cover-layout input{margin-bottom:10px}.cover-layout canvas{width:100%;height:auto;border-radius:12px;box-shadow:0 6px 26px #0005}.cover-layout a{text-decoration:none}.cover-layout button:disabled{opacity:.5;cursor:default}@media(max-width:640px){.cover-layout{grid-template-columns:minmax(0,1fr)}.cover-layout canvas{max-width:230px;justify-self:center}}
 </style>
 </head>
 <body>
@@ -397,12 +398,148 @@ VIEWS.reels = async () => {
       <video id="rv" controls playsinline style="max-height:36vh;max-width:100%" hidden></video>
       <p><button id="importReel" data-limit="${limit}" class="btn pri">Privat speichern</button></p>
       <div id="reelMsg" role="status"></div></div>
+    <div class="card cover-card" id="coverStudio">
+      <h3>MiiTown-Cover</h3>
+      <p class="mute">Ein festes Motiv, ein neuer Titel pro Folge. Die Vorlage bleibt privat. Der Download ändert keinen Post.</p>
+      <div class="cover-layout">
+        <div>
+          <label for="coverFile">Serienmotiv (nur einmal hinterlegen)</label>
+          <input id="coverFile" type="file" accept="image/png,image/jpeg,image/webp">
+          <button type="button" class="btn sm" id="coverSave" disabled>Serienmotiv privat speichern</button>
+          <label for="coverTitle">Folgentitel</label>
+          <input id="coverTitle" type="text" maxlength="60" placeholder="z. B. Tilt Room">
+          <div class="row"><button type="button" class="btn sm" id="coverReset" disabled>Folgentitel übernehmen</button>
+          <a class="btn pri" id="coverDownload" hidden download>Cover laden (JPG)</a></div>
+          <p class="mute" role="status" id="coverStatus">Vorlage wird geladen …</p>
+        </div>
+        <canvas id="coverCanvas" width="1080" height="1920" role="img" aria-label="9:16-Vorschau" hidden></canvas>
+      </div>
+    </div>
     <section id="reelDetail"></section><div class="card"><h3>Letzte Importe</h3>
       ${items.map(r=>`<p><button class="btn" data-reel="${esc(r.id)}">${esc(JSON.parse(r.metadata).title)} · ${esc(r.state)} · ${fmt(r.updated)}</button></p>`).join('')}</div>`;
 };
 
+// The same R2 artwork is used on every device. Episode text is rendered locally;
+// exporting never sends a publication request or modifies previously posted videos.
+function mountCoverStudio() {
+  const panel=$('#coverStudio'), file=$('#coverFile'), input=$('#coverTitle');
+  const save=$('#coverSave'), reset=$('#coverReset'), download=$('#coverDownload');
+  const canvas=$('#coverCanvas'), ctx=canvas.getContext('2d'), status=$('#coverStatus');
+  const endpoint='/api/covers/miitown-template', width=1080, height=1920;
+  let art=null, candidate=null, artworkRevision=0, exportRevision=0, suggested='', choiceKey=null, override=false;
+  const jpeg=(surface,q)=>new Promise((yes,no)=>surface.toBlob(x=>x ? yes(x) : no(Error('JPEG-Erstellung fehlgeschlagen')), 'image/jpeg',q));
+  const readImage=blob=>new Promise((yes,no)=>{
+    const reader=new FileReader();
+    reader.onerror=()=>no(Error('Das Motiv konnte nicht gelesen werden.'));
+    reader.onload=()=>{
+      const img=new Image();
+      img.onload=()=>yes(img);
+      img.onerror=()=>no(Error('Das Motiv konnte nicht geöffnet werden.'));
+      img.src=reader.result;
+    };
+    reader.readAsDataURL(blob);
+  });
+  const clean=value=>String(value||'').trim().replace(/\s+/gu,' ').slice(0,60);
+  function paint() {
+    const rev=++exportRevision;
+    if(download.hasAttribute('href')) URL.revokeObjectURL(download.href);
+    download.removeAttribute('href'); download.hidden=true;
+    if (!art || !ctx) {canvas.hidden=true;return;}
+    const title=clean(input.value);
+    canvas.hidden=false;
+    const sw=art.naturalWidth, sh=art.naturalHeight, scale=Math.max(width/sw,height/sh);
+    ctx.drawImage(art,(width-sw*scale)/2,(height-sh*scale)/2,sw*scale,sh*scale);
+    canvas.setAttribute('aria-label',title?'Cover-Vorschau: '+title:'Cover-Vorschau: Serienmotiv');
+    if (!title) return;
+    const caps=title.toLocaleUpperCase('de');
+    // Keep the text plate inside both the 3:4 profile crop and square center crop.
+    ctx.save(); ctx.textAlign='center'; ctx.textBaseline='middle';
+    let size=94, lines=[caps];
+    const font=()=>{ctx.font='900 '+size+'px system-ui, sans-serif';};
+    const maxWidth=734, measured=()=>Math.max(...lines.map(line=>ctx.measureText(line).width));
+    font();
+    while (size>62 && measured()>maxWidth) {size-=2;font();}
+    if(measured()>maxWidth){
+      const words=caps.split(' ');
+      if(words.length>1){
+        const splits=words.slice(1).map((_,i)=>[words.slice(0,i+1).join(' '),words.slice(i+1).join(' ')]);
+        const widest=pair=>Math.max(...pair.map(line=>ctx.measureText(line).width));
+        lines=splits.reduce((best,pair)=>widest(pair)<widest(best)?pair:best);
+      }
+      while(size>44 && measured()>maxWidth){size-=2;font();}
+    }
+    const box=Math.min(834,Math.max(756,measured()+92)), left=(width-box)/2;
+    const h=lines.length===2?154:124, centerY=1394;
+    ctx.beginPath();ctx.roundRect(left,centerY-h/2,box,h,44);
+    ctx.fillStyle='#102242';ctx.shadowColor='#080c22';ctx.shadowBlur=14;ctx.shadowOffsetY=6;ctx.fill();
+    ctx.shadowColor='transparent';ctx.lineWidth=7;ctx.strokeStyle='#35e0d1';ctx.stroke();
+    ctx.fillStyle='#fff1d2';
+    lines.forEach((line,i)=>ctx.fillText(line,width/2,centerY+4+(i-(lines.length-1)/2)*size*.98,box-74));
+    ctx.restore();
+    jpeg(canvas,.93).then(blob=>{
+      if(rev!==exportRevision || !panel.isConnected)return;
+      const name=title.normalize('NFKD').replace(/[^a-zA-Z0-9]+/g,'-').replace(/^-|-$/g,'') || 'Folge';
+      download.download='MiiTown-Games-'+name+'.jpg';
+      download.href=URL.createObjectURL(blob);download.hidden=false;
+    }).catch(e=>{if(rev===exportRevision)status.textContent=e.message;});
+  }
+  function select(key,title,previousKey) {
+    if(previousKey && choiceKey===previousKey){choiceKey=key;return;}
+    if(!title || key===choiceKey)return;
+    const handEdited=override && choiceKey===null;
+    choiceKey=key; suggested=clean(title); override=handEdited;
+    reset.disabled=!suggested;
+    if(!override){input.value=suggested;paint();}
+  }
+  input.addEventListener('input',()=>{override=true;paint();});
+  reset.onclick=()=>{override=false;input.value=suggested;paint();};
+  file.onchange=async()=>{
+    const chosen=file.files[0]; if(!chosen)return;
+    const rev=++artworkRevision;
+    candidate=null;save.disabled=true;
+    try {
+      if(!['image/png','image/jpeg','image/webp'].includes(chosen.type) || chosen.size>10_000_000)
+        throw Error('Bitte PNG, JPG oder WebP bis 10 MB wählen.');
+      const img=await readImage(chosen);
+      if (img.naturalWidth*img.naturalHeight>24_000_000 ||
+          Math.abs(img.naturalWidth/img.naturalHeight-9/16)>0.015)
+        throw Error('Bitte ein Motiv im Hochformat 9:16 wählen.');
+      if(rev!==artworkRevision || !panel.isConnected)return;
+      const template=document.createElement('canvas');
+      template.width=width;template.height=height;
+      const scale=Math.max(width/img.naturalWidth,height/img.naturalHeight);
+      template.getContext('2d').drawImage(img,(width-img.naturalWidth*scale)/2,(height-img.naturalHeight*scale)/2,img.naturalWidth*scale,img.naturalHeight*scale);
+      const encoded=await jpeg(template,.92);
+      if(encoded.size>2_000_000)throw Error('Das Serienmotiv ist zu groß.');
+      if(rev!==artworkRevision || !panel.isConnected)return;
+      candidate=encoded;art=img;save.disabled=false;
+      status.textContent='Vorschau bereit. Das Serienmotiv ist noch nicht gespeichert.';
+      paint();
+    }catch(e){if(rev===artworkRevision)status.textContent=e.message;}
+  };
+  save.onclick=async()=>{
+    if(!candidate)return;
+    const item=candidate, rev=artworkRevision;
+    save.disabled=true;file.disabled=true;
+    try{
+      const response=await fetch(endpoint,{method:'PUT',headers:{'x-vf':'1','content-type':'image/jpeg'},body:item});
+      if(!response.ok)throw Error((await response.json().catch(()=>({}))).error || 'Speichern fehlgeschlagen.');
+      if(rev===artworkRevision){candidate=null;status.textContent='Serienmotiv privat gespeichert.';}
+    }catch(e){status.textContent=e.message;}
+    finally{file.disabled=false;save.disabled=!candidate;}
+  };
+  fetch(endpoint,{cache:'no-store'}).then(async response=>{
+    if(response.status===404){if(artworkRevision===0)status.textContent='Noch kein Serienmotiv gespeichert.';return;}
+    if(!response.ok)throw Error('Serienmotiv konnte nicht geladen werden.');
+    const img=await readImage(await response.blob());
+    if(artworkRevision===0 && panel.isConnected){art=img;status.textContent='Gespeichertes Serienmotiv geladen.';paint();}
+  }).catch(e=>{if(artworkRevision===0)status.textContent=e.message;});
+  return {select};
+}
+
 AFTER.reels = () => {
   const detail=$('#reelDetail'), msg=$('#reelMsg');
+  const covers=mountCoverStudio();
   let selected=null, busy=false;
   const status={private:'Privat · noch ungeprüft',checking:'Prüfung angefordert',validating:'Prüfung läuft',
     blocked:'Gesperrt',ready:'Geprüft · wartet auf Freigabe',scheduled:'Eingeplant',immediate:'Sofortstart angefordert',starting:'Start angefordert',
@@ -415,9 +552,11 @@ AFTER.reels = () => {
     busy=true; msg.textContent='';
     try { await fn(); } catch(e){ msg.textContent=e.message; } finally { busy=false; }
   };
-  async function show(id) {
+  async function show(id,chooseCover=false) {
     const r=await api('/api/reels/'+id);
     selected=id;
+    const coverTitle=r.metadata.title.match(/^(.+) \| MiiTown Games$/u)?.[1];
+    if(chooseCover && coverTitle)covers.select(id,coverTitle);
     const buttons=[];
     if(['private','blocked','ready'].includes(r.state) && r.results.every(d=>d.state==='reserved'))buttons.push(['check','Datei und Konten prüfen']);
     if(r.state==='ready')buttons.push(['approve','Öffentlich auf allen drei Kanälen einplanen']);
@@ -470,6 +609,15 @@ AFTER.reels = () => {
     video.hidden=!file;
     if(file)video.src=URL.createObjectURL(file);
   };
+  $('#rj').onchange=async()=>{
+    const selectedFile=$('#rj').files[0];
+    if(!selectedFile || selectedFile.size>8000)return;
+    try{
+      const report=JSON.parse(await selectedFile.text());
+      if($('#rj')?.files[0]===selectedFile && report.series==='miitown-games' && typeof report.title==='string')
+        covers.select('report:'+report.source,report.title);
+    }catch{} // The import button handles malformed reports independently.
+  };
   $('#importReel').onclick=()=>run(async()=>{
     const file=$('#rf').files[0], j=$('#rj').files[0];
     if(!file || !j || file.size>Number($('#importReel').dataset.limit) || j.size>8000)throw Error('Dateien und Größen prüfen');
@@ -482,9 +630,10 @@ AFTER.reels = () => {
     const answer=await res.json().catch(()=>({}));
     if(!res.ok)throw Error(answer.error || 'Import fehlgeschlagen');
     msg.textContent=answer.duplicate?'Bereits vorhanden':'Privat gespeichert';
+    if(m.series==='miitown-games')covers.select(answer.id,m.title,'report:'+m.source);
     await show(answer.id);
   });
-  document.querySelectorAll('[data-reel]').forEach(b=>b.onclick=()=>run(()=>show(b.dataset.reel)));
+  document.querySelectorAll('[data-reel]').forEach(b=>b.onclick=()=>run(()=>show(b.dataset.reel,true)));
   timer=setInterval(()=>{if(selected && detail.isConnected && !busy)run(()=>show(selected));},20000);
 };
 
