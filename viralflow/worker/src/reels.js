@@ -7,7 +7,17 @@ import { nextFreeSlot, normalizeSlots, formatLocal } from './schedule.js';
 
 const dest = ['instagram','tiktok','youtube'];
 const recoveryId='ri-db6771525a20c8a143eccaa80b230e7ffae41777952917565131494dac50bd5b';
-const retrying=r=>r.id===recoveryId ? (r.problem?.match(/^retry-(tiktok|instagram)$/)?.[1] || null) : null;
+const tiltRetryId='ri-06165792b3c6d2ebfaea79f6edf6b7f0d52cfee1a67f18da854d046c0fb9956a';
+const tiltRetrySha='8ca7ac8d347eb864a4fcc091babb21023f9e0e3f3bd1a5d1c8e417baae51a453';
+export function scopedRecovery(r,platform) {
+  if (r.id===recoveryId && ['tiktok','instagram'].includes(platform)) return 'aA2440rr6zE';
+  if (r.id===tiltRetryId && r.sha===tiltRetrySha && platform==='instagram') return 'iiX9iToEbus';
+  return null;
+}
+const retrying=r=>{
+  const target=r.problem?.match(/^retry-(tiktok|instagram)$/)?.[1];
+  return scopedRecovery(r,target) ? target : null;
+};
 const hash = /^[a-f0-9]{64}$/;
 const must = (ok, msg='Zustand geändert. Bitte neu laden.', code=409) => {
   if (!ok) throw new HttpError(code, msg);
@@ -202,11 +212,12 @@ export async function reelDashboard(e,req,path) {
     await dispatch(e,r,'send',true);
   } else if(action==='retry-tiktok' || action==='retry-instagram') {
     const platform=action.slice(6);
-    must(r.id===recoveryId && r.state==='result' && body.intent==='RETRY_ONE_PLATFORM' && body.id===id &&
+    const youtubeReceipt=scopedRecovery(r,platform);
+    must(youtubeReceipt && r.state==='result' && body.intent==='RETRY_ONE_PLATFORM' && body.id===id &&
       JSON.stringify(body.targets)===r.targets,'Keine Freigabe für diesen Einzel-Neuversuch');
     const rows=await results(e,id);
     must(rows.some(x=>x.platform===platform && x.state==='unknown' && !x.remote) &&
-      rows.some(x=>x.platform==='youtube' && x.state==='public' && x.remote==='aA2440rr6zE'));
+      rows.some(x=>x.platform==='youtube' && x.state==='public' && x.remote===youtubeReceipt));
     await policy(e,r);
     const nonce=crypto.randomUUID();
     const st=await stmt(e,"UPDATE reel_imports SET state='immediate',slot=NULL,nonce=?,problem=?,updated=? WHERE id=? AND state='result' AND updated=? AND nonce IS NULL AND EXISTS (SELECT 1 FROM reel_results WHERE reel=? AND platform=? AND state='unknown' AND remote IS NULL)",

@@ -161,8 +161,14 @@ def check_tiktok_absent(job,account):
 def check_instagram_absent(job,account,tok):
     require(account['id']=='17841432202896108' and not account.get('channel') and tok.get('graph_base')=='https://graph.facebook.com')
     title=job['metadata']['title'].split(' | ')[0].casefold()
+    tilt = job['id']=='ri-06165792b3c6d2ebfaea79f6edf6b7f0d52cfee1a67f18da854d046c0fb9956a'
+    if tilt:
+        require(title=='tilt room' and job['sha']=='8ca7ac8d347eb864a4fcc091babb21023f9e0e3f3bd1a5d1c8e417baae51a453')
+    cutoff='2026-12-19T19:36' if tilt else '2026-12-15T21:15'
     rows=get('https://graph.facebook.com/v27.0/'+account['id']+'/media',tok,limit=50,fields='caption,timestamp,media_product_type')
-    require(not rows.get('paging',{}).get('next') or any(x.get('timestamp','')[:16]<'2026-12-15T21:15' for x in rows['data']))
+    require(isinstance(rows.get('data'),list))
+    require(not rows.get('paging',{}).get('next') or any(
+        len(x.get('timestamp') or '')>=16 and x['timestamp'][:16]<cutoff for x in rows['data']))
     require(not any(x.get('media_product_type')=='REELS' and title in (x.get('caption') or '').casefold() for x in rows['data']))
 
 

@@ -562,8 +562,12 @@ AFTER.reels = () => {
     if(r.state==='ready')buttons.push(['approve','Öffentlich auf allen drei Kanälen einplanen']);
     if(r.state==='scheduled')buttons.push(['now','Jetzt veröffentlichen'],['cancel','Freigabe zurücknehmen']);
     if(r.state==='result' && r.results.some(t=>['pending','sent','queued'].includes(t.state)))buttons.push(['sync','Belege abgleichen']);
-    if(id==='ri-db6771525a20c8a143eccaa80b230e7ffae41777952917565131494dac50bd5b' && r.state==='result' && r.results.some(x=>x.platform==='youtube' && x.state==='public' && x.remote==='aA2440rr6zE')) {
-      for(const p of ['tiktok','instagram']) if(r.results.some(x=>x.platform===p && x.state==='unknown' && !x.remote)) buttons.push(['retry-'+p,'Nur '+PNAME[p]+' erneut versuchen']);
+    const onePlatformRecovery = id==='ri-db6771525a20c8a143eccaa80b230e7ffae41777952917565131494dac50bd5b'
+      ? {youtube:'aA2440rr6zE',platforms:['tiktok','instagram']}
+      : id==='ri-06165792b3c6d2ebfaea79f6edf6b7f0d52cfee1a67f18da854d046c0fb9956a' && r.sha==='8ca7ac8d347eb864a4fcc091babb21023f9e0e3f3bd1a5d1c8e417baae51a453'
+        ? {youtube:'iiX9iToEbus',platforms:['instagram']} : null;
+    if(onePlatformRecovery && r.state==='result' && r.results.some(x=>x.platform==='youtube' && x.state==='public' && x.remote===onePlatformRecovery.youtube)) {
+      for(const p of onePlatformRecovery.platforms) if(r.results.some(x=>x.platform===p && x.state==='unknown' && !x.remote)) buttons.push(['retry-'+p,'Nur '+PNAME[p]+' erneut versuchen']);
     }
     detail.dataset.id=id; detail.dataset.updated=r.updated; detail.dataset.state=r.state; detail.dataset.sha=r.sha; detail.dataset.targets=JSON.stringify(r.targets);
     detail.innerHTML=`<div class="card" style="overflow-wrap:anywhere">
