@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { runInNewContext } from 'node:vm';
-import { coverDashboard } from '../src/covers.js';
+import { coverDashboard, reelCoverDashboard, reelCoverIsAttached, issueReelCoverPath, serveReelCover } from '../src/covers.js';
 
 const endpoint='https://dashboard.test/api/covers/miitown-template';
 // Minimal JPEG segment structure for shape validation; R2 write/read does not decode pixels.
@@ -86,5 +86,97 @@ test('dashboard builds different title versions, keeps an override, resets, and 
   await new Promise(resolve=>setImmediate(resolve));
   assert.equal(el('#coverDownload').download,'MiiTown-Games-Last-Grip-Express.jpg');
   URL.revokeObjectURL(el('#coverDownload').href);
-  assert.deepEqual(requests.map(([path])=>path),['/api/covers/miitown-template']);
+  const id='ri-'+'a'.repeat(64), other='ri-'+'b'.repeat(64);
+  app.select(id,'Tilt Room');
+  app.bindReel(id,'Tilt Room',false);
+  await assert.rejects(app.attach(other),/ausgewählten/);
+  await app.attach(id);
+  await app.attach(id,true); // no duplicate write for an unchanged cover
+  assert.deepEqual(requests.map(([path,options])=>[path,options?.method]),
+    [['/api/covers/miitown-template',undefined],['/api/reels/'+id+'/cover','PUT']]);
+  assert.equal(requests[1][1].headers['x-vf'],'1');
+  assert.equal(requests[1][1].body.type,'image/jpeg');
+  URL.revokeObjectURL(el('#coverDownload').href);
+});
+
+test('private per-reel asset; transfer grants require exact claimed platform and remain short-lived', async () => {
+  const id='ri-'+'a'.repeat(64), other='ri-'+'b'.repeat(64);
+  const title='Tilt Room | MiiTown Games', nonce='run1';
+  const picture=new Map(), claims=new Map();
+  let dbState='private', writes=0;
+  const env={VF_WEBHOOK_SECRET:'isolated-test-fixture',
+    DB:{prepare(sql){return{bind(key,p){return{first:async()=>{
+      if(key!==id)return null;
+      if(sql.includes("i.state='sending'"))return dbState==='sending' && claims.has(p)?{nonce:claims.get(p)}:null;
+      return {state:dbState,metadata:JSON.stringify({title}),instagram_state:'unknown',instagram_remote:null};
+    }};}};}},
+    VIDEOS:{
+      put:(key,bytes,opts)=>{writes++;picture.set(key,{body:bytes,size:bytes.length,customMetadata:opts.customMetadata});},
+      get:key=>picture.get(key),head:key=>picture.get(key),
+    }
+  };
+  const path='/api/reels/'+id+'/cover';
+  const send=(method,headers=saveHeaders,body)=>{
+    const u=new URL(path,endpoint);
+    return reelCoverDashboard(env,new Request(u,{method,headers,body,duplex:'half'}),u,id);
+  };
+  assert.equal(await reelCoverIsAttached(env,id),false);
+  await send('PUT',saveHeaders,jpeg);
+  assert.equal(await reelCoverIsAttached(env,id),true);
+  assert.equal(await reelCoverIsAttached(env,other),false);
+  assert.equal((await (await send('PUT',saveHeaders,jpeg)).json()).unchanged,true);
+  assert.equal(writes,1);
+  assert.deepEqual(new Uint8Array(await (await send('GET')).arrayBuffer()),jpeg);
+  const time=Date.now();
+  assert.equal(await issueReelCoverPath(env,id,'instagram',nonce,time),null);
+  dbState='scheduled';
+  await assert.rejects(send('PUT',saveHeaders,jpeg),e=>e.status===409);
+  dbState='sending';
+  claims.set('instagram',nonce);
+  assert.equal(await issueReelCoverPath(env,id,'youtube',nonce,time),null);
+  const sig=await issueReelCoverPath(env,id,'instagram',nonce,time);
+  assert.match(sig,/^\/c\/\d{10}\/[a-f0-9]{64}\/ri-[a-f0-9]{64}\/instagram\/[a-f0-9]{64}\.jpg$/);
+  const serve=(relative,now=time,method='GET')=>{
+    const u=new URL(relative,endpoint);
+    return serveReelCover(env,new Request(u,{method}),u,now);
+  };
+  const good=await serve(sig);
+  assert.equal(good.headers.get('cache-control'),'private, no-store');
+  assert.equal((await serve(sig,time,'HEAD')).headers.get('content-length'),String(jpeg.length));
+  assert.deepEqual(new Uint8Array(await good.arrayBuffer()),jpeg);
+  await assert.rejects(serve('/c/'+id+'.jpg'),e=>e.status===404);
+  await assert.rejects(serve(sig,time+1_201_000),e=>e.status===410);
+  claims.set('youtube',nonce);
+  await assert.rejects(serve(sig.replace('/instagram/','/youtube/')),e=>e.status===403);
+  await assert.rejects(serve(sig.replace(id,other)),e=>e.status===403);
+  const item=[...picture.values()][0];
+  const savedDigest=item.customMetadata.digest;item.customMetadata.digest='b'.repeat(64);
+  await assert.rejects(serve(sig),e=>e.status===404);
+  item.customMetadata.digest=savedDigest;
+  claims.set('instagram','later-run');
+  await assert.rejects(serve(sig),e=>e.status===403);
+  claims.set('instagram',nonce);dbState='result';
+  await assert.rejects(serve(sig),e=>e.status===403);
+});
+
+test('TikTok derived delivery URL grants only the exact asset for an eligible TikTok job', async()=>{
+  const {coveredTikTokAsset}=await import('../src/covers.js');
+  const {hmacHex}=await import('../src/util.js');
+  const id='ri-'+'a'.repeat(64),digest='b'.repeat(64),time=Date.now(),exp=Math.floor(time/1000)+21600;
+  let eligible=true,matching=true,exists=true;
+  const env={VF_WEBHOOK_SECRET:'fixture',
+    DB:{prepare(sql){assert.match(sql,/r.platform='tiktok'/);return{bind(key){return{first:async()=>eligible&&key===id?{metadata:JSON.stringify({title:'Tilt Room | MiiTown Games'})}:null};}};}},
+    VIDEOS:{head:async(key)=>key.startsWith('dashboard-assets/')?{customMetadata:{digest:matching?digest:'c'.repeat(64)}}:
+      exists&&key==='reels/tiktok/'+id+'/'+digest+'.mp4'?{size:100000,httpMetadata:{contentType:'video/mp4'}}:null}};
+  const sig=await hmacHex(env.VF_WEBHOOK_SECRET,`media.tiktok.${id}.${digest}.${exp}`);
+  const relative=`/mt/${exp}/${sig}/${id}/${digest}.mp4`;
+  const serve=(path=relative,method='GET',now=time)=>{const u=new URL(path,endpoint);return coveredTikTokAsset(env,new Request(u,{method}),u,now);};
+  assert.equal((await serve()).storage_key,'reels/tiktok/'+id+'/'+digest+'.mp4');
+  assert.equal((await serve(relative,'HEAD')).size,100000);
+  await assert.rejects(serve(relative,'PUT'),e=>e.status===404);
+  await assert.rejects(serve(relative.replace(sig,'d'.repeat(64))),e=>e.status===403);
+  await assert.rejects(serve(relative,'GET',time+21601*1000),e=>e.status===410);
+  eligible=false;await assert.rejects(serve(),e=>e.status===404);
+  eligible=true;matching=false;await assert.rejects(serve(),e=>e.status===404);
+  matching=true;exists=false;await assert.rejects(serve(),e=>e.status===404);
 });

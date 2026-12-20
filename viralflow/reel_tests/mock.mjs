@@ -34,7 +34,7 @@ const DB={
     catch(e){db.exec('ROLLBACK');throw e}
   }
 };
-const tasks=[];
+const tasks=[], coverObjects=new Map();
 globalThis.fetch=async(url,options)=>{
   assert.match(url,/^https:\/\/api.github.com\/repos\/mock\/mock\/dispatches$/);
   const event=JSON.parse(options.body);
@@ -46,7 +46,16 @@ const bucket=process.argv[2];
 mkdirSync(join(bucket,'reels'),{recursive:true});
 const env={DB,DASHBOARD_PASSWORD:'local-test',SESSION_SECRET:'local-test-session',VF_WEBHOOK_SECRET:'local-test-hmac',
   GITHUB_TOKEN:'mock',GITHUB_REPO:'mock/mock',
-  VIDEOS:{async put(k,bytes,opts){
+  VIDEOS:{
+    head:k=>coverObjects.get(k) || null,
+    get:k=>coverObjects.get(k) || null,
+    async put(k,bytes,opts){
+    if(k.startsWith('dashboard-assets/')){
+      const body=Buffer.from(await new Response(bytes).arrayBuffer());
+      const info={size:body.length,customMetadata:opts.customMetadata,body};
+      coverObjects.set(k,info);
+      return info;
+    }
     assert.match(k,/^reels\/[a-f0-9]{64}\.mp4$/);
     const body=Buffer.from(await new Response(bytes).arrayBuffer());
     assert.equal(createHash('sha256').update(body).digest('hex'),opts.sha256);

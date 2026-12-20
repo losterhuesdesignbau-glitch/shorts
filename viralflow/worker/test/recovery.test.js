@@ -10,3 +10,11 @@ test('Tilt Room only enables Instagram and requires the pinned video digest', ()
   assert.equal(scopedRecovery({...tilt,sha:'wrong'},'instagram'),null);
   assert.equal(scopedRecovery({...tilt,id:'other'},'instagram'),null);
 });
+
+test('Tilt Room 3.4 retries only its exact Instagram delivery', () => {
+  const r={id:'ri-030934b69376de7fc8361028e1bad8173dbdb5db49b7fb905680ced97a5ce26f',sha:'aa75532d0bf23f2f9b33b4637515775feb5864f559e2689e47a95a6c57254e90'};
+  assert.equal(scopedRecovery(r,'instagram'),'0Sk5X4soHLo');
+  assert.equal(scopedRecovery(r,'youtube'),null);
+  assert.equal(scopedRecovery(r,'tiktok'),null);
+  assert.equal(scopedRecovery({...r,sha:'wrong'},'instagram'),null);
+});

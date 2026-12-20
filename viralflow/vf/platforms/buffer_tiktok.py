@@ -142,11 +142,18 @@ def create_disclosed(meta,url):
     if service == 'instagram':
         fields.update(type='reel',shouldShareToFeed=True)
     text = meta[service]['title' if service == 'tiktok' else 'caption']
+    video = {'url':url}
+    cover_ms = meta.get('_cover_frame_ms')
+    if service == 'tiktok' and cover_ms is not None:
+        if type(cover_ms) is not int or cover_ms < 0:
+            raise PublishError('Buffer: ungültige Cover-Frameposition', retryable=False)
+        video['metadata'] = {'thumbnailOffset':cover_ms}
     payload = {'channelId':channel,'schedulingType':'automatic','mode':'shareNow',
-               'text':text,'assets':[{'video':{'url':url}}],'metadata':{service:fields}}
+               'text':text,'assets':[{'video':video}],'metadata':{service:fields}}
     data, errors = gql(CREATE, {'input':payload}, retries=0)
     post = data['createPost']['post']
-    return {'remote_id':'buffer:'+post['id'], 'status':post['status']}
+    return {'remote_id':'buffer:'+post['id'], 'status':post['status'],
+            **({'note':'Cover-Frame bei Buffer gewählt; öffentliche Darstellung nicht verifiziert'} if service == 'tiktok' and cover_ms is not None else {})}
 
 
 def reel_receipt(remote, channel):

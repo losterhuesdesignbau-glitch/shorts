@@ -98,14 +98,21 @@ class Contracts(unittest.TestCase):
             self.assertEqual(resp,state)
             self.assertEqual(bool(link),state=='public')
 
+    @patch.object(buffer,'media_url',return_value='https://source.test/signed.mp4')
     @patch.object(instagram,'http')
-    def test_graph_ig_label_and_publish_once(self,http):
+    def test_graph_ig_label_and_publish_once(self,http,media):
         quota=reply({'data':[{'config':{'quota_total':10},'quota_usage':1}]})
-        http.side_effect=[quota,reply({'id':'c'}),reply({}),reply({'status_code':'FINISHED'}),reply({'id':'m'})]
+        http.side_effect=[quota,reply({'id':'c'}),reply({'status_code':'FINISHED'}),reply({'id':'m'})]
         tok=dict(account_id='one',access_token='mock',graph_version='v27.0',graph_base='https://graph.facebook.com')
-        self.assertEqual(reel.post('instagram',self.job,self.file,{'id':'one'},tok),{'remote_id':'m'})
+        job=dict(self.job,_cover_url='https://source.test/scoped-cover.jpg')
+        self.assertEqual(reel.post('instagram',job,self.file,{'id':'one'},tok),{'remote_id':'m'})
         data=http.call_args_list[1].kwargs['data']
         self.assertEqual((data['media_type'],data['is_ai_generated']),('REELS','true'))
+        self.assertEqual(data['video_url'],'https://source.test/signed.mp4')
+        self.assertEqual(data['cover_url'],'https://source.test/scoped-cover.jpg')
+        self.assertNotIn('thumb_offset',data)
+        self.assertNotIn('upload_type',data)
+        self.assertEqual(http.call_count,4)
         self.assertEqual(http.call_args_list[-1].kwargs['retries'],0)
         http.side_effect=[quota]
         with self.assertRaises(PublishError):
@@ -146,3 +153,18 @@ class Contracts(unittest.TestCase):
             obj['Body'].close.assert_called_once()
             mock.reset_mock()
             obj['Body'].reset_mock()
+
+    @patch.object(reel,'get')
+    def test_verified_34_absence_fail_closed(self,get):
+        job=dict(id='ri-030934b69376de7fc8361028e1bad8173dbdb5db49b7fb905680ced97a5ce26f',
+            sha='aa75532d0bf23f2f9b33b4637515775feb5864f559e2689e47a95a6c57254e90',metadata={'title':'Tilt Room | MiiTown Games'})
+        account={'id':'17841432202896108'}
+        tok={'graph_base':'https://graph.facebook.com'}
+        get.return_value={'data':[]}
+        reel.check_instagram_absent(job,account,tok)
+        get.return_value={'data':[{'media_product_type':'REELS','caption':'Tilt Room | MiiTown Games','timestamp':'2026-12-20T13:15:00Z'}]}
+        with self.assertRaises(InvalidVideo):reel.check_instagram_absent(job,account,tok)
+        get.return_value={'data':[],'paging':{'next':'https://graph.facebook.com/page'}}
+        with self.assertRaises(InvalidVideo):reel.check_instagram_absent(job,account,tok)
+        get.return_value={'data':[]}
+        with self.assertRaises(InvalidVideo):reel.check_instagram_absent(dict(job,sha='wrong'),account,tok)

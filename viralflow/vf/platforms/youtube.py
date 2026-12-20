@@ -5,6 +5,8 @@ Googles Audit bestanden hat. Der tatsächliche Status wird ans Dashboard zurück
 """
 import hashlib
 import os
+import re
+import time
 
 from .base import PublishError, http, err_text
 
@@ -36,18 +38,52 @@ def find_existing(token, mark):
     return None
 
 
+def _wait_thumbnail_ready(token, video_id, checks=6):
+    # Shorts: thumbnails.set can be ignored before processing succeeds.
+    # This is bounded and does not retry the video upload itself.
+    h = {'authorization': f'Bearer {token}'}
+    for i in range(checks):
+        if i:
+            time.sleep(10)
+        r = http('GET', f'{API}/youtube/v3/videos', headers=h,
+                 params={'part': 'processingDetails', 'id': video_id},
+                 retries=0, timeout=15, allow_redirects=False)
+        if r.status_code != 200:
+            return False
+        rows = r.json().get('items') or []
+        if rows and rows[0].get('id') == video_id:
+            state = (rows[0].get('processingDetails') or {}).get('processingStatus')
+            if state == 'succeeded':
+                return True
+            if state in ('failed', 'terminated'):
+                return False
+    return False
+
+
 def set_thumbnail(token, video_id, meta):
-    """Eigenes Vorschaubild (Lukas 26.11.). Braucht einen bestätigten YouTube-Kanal; Fehler brechen den Upload nicht ab."""
-    p = meta.get('_thumb_path')
+    """Cover failure must not turn a successful video upload into a retry."""
+    p = meta.get('_cover_path') or meta.get('_thumb_path')
     if not p:
         return None
+    if not re.fullmatch(r'[A-Za-z0-9_-]+', video_id):
+        return 'Vorschaubild nicht gesetzt: ungültige Video-ID'
     try:
         with open(p, 'rb') as f:
-            r = http('POST', f'{API}/upload/youtube/v3/thumbnails/set?videoId={video_id}&uploadType=media',
-                     headers={'authorization': f'Bearer {token}', 'content-type': 'image/jpeg'}, data=f.read(), retries=2)
-        return 'Vorschaubild gesetzt' if r.status_code in (200, 201) else f'Vorschaubild nicht gesetzt: {err_text(r)}'
-    except Exception as e:
-        return f'Vorschaubild nicht gesetzt: {e}'
+            data = f.read(2_000_001)
+        if len(data) > 2_000_000 or not data.startswith(b'\xff\xd8') or not data.endswith(b'\xff\xd9'):
+            return 'Vorschaubild nicht gesetzt: ungültiges JPEG'
+        if not _wait_thumbnail_ready(token, video_id):
+            return 'Vorschaubild nicht gesetzt: Verarbeitung nicht bestätigt'
+        r = http('POST', f'{API}/upload/youtube/v3/thumbnails/set',
+                 params={'videoId': video_id, 'uploadType': 'media'},
+                 headers={'authorization': f'Bearer {token}', 'content-type': 'image/jpeg'},
+                 data=data, retries=1, timeout=20, allow_redirects=False)
+        if r.status_code in (200, 201) and r.json().get('items'):
+            return 'Vorschaubild von YouTube bestätigt'
+        return f'Vorschaubild nicht gesetzt: YouTube HTTP {r.status_code}'
+    except Exception:
+        # Never leak the signed URL, disk path or provider details.
+        return 'Vorschaubild nicht gesetzt: Antwort nicht bestätigt'
 
 
 def publish(path, size, tok, meta, settings, pub_id, attempt):

@@ -29,7 +29,10 @@ def publish(path, size, tok, meta, settings, pub_id, attempt):
         if not (g == 'https://graph.facebook.com/v27.0' and lim.status_code == 200 and total):
             raise PublishError('Reel: quota or AI disclosure unsupported', retryable=False)
         base['is_ai_generated'] = 'true'
-    if meta.get('_thumb_ms') is not None: base['thumb_offset'] = str(int(meta['_thumb_ms']))   # Cover = Vorschaubild-Moment (Lukas 26.11.)
+    if meta.get('_cover_url'):
+        base['cover_url'] = meta['_cover_url']
+    elif meta.get('_thumb_ms') is not None:
+        base['thumb_offset'] = str(int(meta['_thumb_ms']))
     if meta.get('_media_url'):
         # Instagram holt das Video selbst über den signierten Orchestrator-Link
         r = http('POST', f'{g}/{ig_id}/media', data=dict(base, video_url=meta['_media_url']))

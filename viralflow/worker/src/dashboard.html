@@ -250,9 +250,9 @@ const VIEWS = {
       <div class="row">${pdot(x.platform)}<b>${PNAME[x.platform]}</b><span class="sp"></span>
       <label class="row" style="margin:0;color:var(--text)"><input type="checkbox" style="width:auto" ${x.enabled ? 'checked' : ''} onchange="togglePlatform('${x.platform}',this.checked)"> aktiv</label></div>
       <div class="mute" style="margin:8px 0">${x.connection ? `Verbunden mit <b>${esc(x.connection.account_name)}</b> seit ${fmt(x.connection.connected_at)}` : (x.app_configured ? 'Nicht verbunden' : 'App-Zugangsdaten fehlen noch (siehe Anleitung)')}</div>
-      <div class="row"><a class="btn ${x.connection ? '' : 'pri'}" href="/oauth/${x.platform}/start">${x.connection ? 'Neu verbinden' : 'Verbinden'}</a>
+      <div class="row">${x.platform==='instagram' && (!x.app_configured || (x.connection?.account_name||'').includes('Systemnutzer')) ? '<a class="btn" target="_blank" rel="noopener noreferrer" href="https://developers.facebook.com/apps/">Meta-Token generieren</a> <a class="btn" target="_blank" rel="noopener noreferrer" href="https://github.com/losterhuesdesignbau-glitch/shorts/settings/secrets/actions/INSTAGRAM_ACCESS_TOKEN">Token sicher speichern</a> <a class="btn" target="_blank" rel="noopener noreferrer" href="https://github.com/losterhuesdesignbau-glitch/shorts/actions/workflows/vf-ig-token.yml">Instagram-Token übernehmen</a>' : `<a class="btn ${x.connection ? '' : 'pri'}" href="/oauth/${x.platform}/start">${x.connection ? 'Neu verbinden' : 'Verbinden'}</a>`}
       ${x.connection ? `<button class="btn danger" onclick="if(confirm('Verbindung trennen?'))api('/api/connections/${x.platform}',{method:'DELETE'}).then(render)">Trennen</button>` : ''}</div>
-      <div class="mute" style="margin-top:8px">Redirect-URI für die App: <code>${esc(c.redirect_base)}/oauth/${x.platform}/callback</code></div></div>`).join('')}</div>`;
+      <div class="mute" style="margin-top:8px">${x.platform==='instagram' && (!x.app_configured || (x.connection?.account_name||'').includes('Systemnutzer')) ? 'Diese Meta-App verwendet Unified Login. Übernimm einen Token aus Meta für mii.town über GitHub; der Workflow verbindet das Konto direkt ohne Buffer. Der bestehende Zugriff wird erst nach erfolgreicher Prüfung ersetzt.' : `Redirect-URI für die App: <code>${esc(c.redirect_base)}/oauth/${x.platform}/callback</code>`}</div></div>`).join('')}</div>`;
   },
 
   async protokoll() {
@@ -411,6 +411,13 @@ VIEWS.reels = async () => {
           <div class="row"><button type="button" class="btn sm" id="coverReset" disabled>Folgentitel übernehmen</button>
           <a class="btn pri" id="coverDownload" hidden download>Cover laden (JPG)</a></div>
           <p class="mute" role="status" id="coverStatus">Vorlage wird geladen …</p>
+          <div id="coverReelActions" hidden>
+            <p class="mute" id="coverReelLabel"></p>
+            <label for="coverReelFile">Fertiges Episoden-Cover statt Vorschau wählen (optional; JPG, 1080 × 1920)</label>
+            <input id="coverReelFile" type="file" accept="image/jpeg">
+            <button type="button" class="btn sm" id="coverAttach">Cover für dieses Reel speichern</button>
+            <p class="mute" role="status" id="coverReelStatus"></p>
+          </div>
         </div>
         <canvas id="coverCanvas" width="1080" height="1920" role="img" aria-label="9:16-Vorschau" hidden></canvas>
       </div>
@@ -426,6 +433,9 @@ function mountCoverStudio() {
   const save=$('#coverSave'), reset=$('#coverReset'), download=$('#coverDownload');
   const canvas=$('#coverCanvas'), ctx=canvas.getContext('2d'), status=$('#coverStatus');
   const endpoint='/api/covers/miitown-template', width=1080, height=1920;
+  let binding=null, customFile=null, rendered=null, dirty=false, busyAttach=false;
+  const reelStatus=()=>$('#coverReelStatus');
+  const coverChanged=()=>{if(binding && choiceKey===binding.id)dirty=true;};
   let art=null, candidate=null, artworkRevision=0, exportRevision=0, suggested='', choiceKey=null, override=false;
   const jpeg=(surface,q)=>new Promise((yes,no)=>surface.toBlob(x=>x ? yes(x) : no(Error('JPEG-Erstellung fehlgeschlagen')), 'image/jpeg',q));
   const readImage=blob=>new Promise((yes,no)=>{
@@ -442,6 +452,7 @@ function mountCoverStudio() {
   const clean=value=>String(value||'').trim().replace(/\s+/gu,' ').slice(0,60);
   function paint() {
     const rev=++exportRevision;
+    rendered=null;
     if(download.hasAttribute('href')) URL.revokeObjectURL(download.href);
     download.removeAttribute('href'); download.hidden=true;
     if (!art || !ctx) {canvas.hidden=true;return;}
@@ -476,12 +487,13 @@ function mountCoverStudio() {
     ctx.fillStyle='#fff1d2';
     lines.forEach((line,i)=>ctx.fillText(line,width/2,centerY+4+(i-(lines.length-1)/2)*size*.98,box-74));
     ctx.restore();
-    jpeg(canvas,.93).then(blob=>{
+    rendered=jpeg(canvas,.93).then(blob=>{
       if(rev!==exportRevision || !panel.isConnected)return;
       const name=title.normalize('NFKD').replace(/[^a-zA-Z0-9]+/g,'-').replace(/^-|-$/g,'') || 'Folge';
       download.download='MiiTown-Games-'+name+'.jpg';
       download.href=URL.createObjectURL(blob);download.hidden=false;
-    }).catch(e=>{if(rev===exportRevision)status.textContent=e.message;});
+      return blob;
+    }).catch(e=>{if(rev===exportRevision)status.textContent=e.message;return null;});
   }
   function select(key,title,previousKey) {
     if(previousKey && choiceKey===previousKey){choiceKey=key;return;}
@@ -491,8 +503,8 @@ function mountCoverStudio() {
     reset.disabled=!suggested;
     if(!override){input.value=suggested;paint();}
   }
-  input.addEventListener('input',()=>{override=true;paint();});
-  reset.onclick=()=>{override=false;input.value=suggested;paint();};
+  input.addEventListener('input',()=>{override=true;coverChanged();paint();});
+  reset.onclick=()=>{override=false;input.value=suggested;coverChanged();paint();};
   file.onchange=async()=>{
     const chosen=file.files[0]; if(!chosen)return;
     const rev=++artworkRevision;
@@ -512,7 +524,7 @@ function mountCoverStudio() {
       const encoded=await jpeg(template,.92);
       if(encoded.size>2_000_000)throw Error('Das Serienmotiv ist zu groß.');
       if(rev!==artworkRevision || !panel.isConnected)return;
-      candidate=encoded;art=img;save.disabled=false;
+      candidate=encoded;art=img;save.disabled=false;coverChanged();
       status.textContent='Vorschau bereit. Das Serienmotiv ist noch nicht gespeichert.';
       paint();
     }catch(e){if(rev===artworkRevision)status.textContent=e.message;}
@@ -534,7 +546,47 @@ function mountCoverStudio() {
     const img=await readImage(await response.blob());
     if(artworkRevision===0 && panel.isConnected){art=img;status.textContent='Gespeichertes Serienmotiv geladen.';paint();}
   }).catch(e=>{if(artworkRevision===0)status.textContent=e.message;});
-  return {select};
+  function bindReel(id,title,wasAttached) {
+    if(!/^ri-[a-f0-9]{64}$/.test(id))return;
+    if(binding?.id!==id){
+      binding={id,title,attached:wasAttached===true};
+      dirty=false;customFile=null;$('#coverReelFile').value='';
+    }else{
+      binding.title=title;binding.attached=wasAttached===true || binding.attached;
+    }
+    $('#coverReelActions').hidden=false;
+    $('#coverReelLabel').textContent='Ausgewähltes Reel: '+title;
+    reelStatus().textContent=binding.attached?'Episoden-Cover privat gespeichert.':'Beim Freigeben wird das Episoden-Cover automatisch vorbereitet.';
+  }
+  async function attach(id,existing=false,force=false) {
+    if(existing && (binding?.id!==id || (!dirty && !customFile)) && !force)return;
+    if(binding?.id!==id || busyAttach)throw Error('Bitte das Cover des ausgewählten MiiTown-Reels öffnen.');
+    if(binding.attached && !dirty && !customFile)return;
+    const target=binding, choice=choiceKey, revision=exportRevision, prepared=customFile;
+    const button=$('#coverAttach');button.disabled=true;busyAttach=true;
+    try{
+      const blob=prepared || (choice===id ? await rendered : null);
+      if(!blob || blob.size>2_000_000)throw Error('Bitte zuerst das Serienmotiv laden und einen Folgentitel wählen, oder ein fertiges JPG bis 2 MB auswählen.');
+      if(binding!==target || (!prepared && (exportRevision!==revision || choiceKey!==choice)) || (prepared && customFile!==prepared))
+        throw Error('Die Cover-Auswahl hat sich geändert. Bitte nochmals speichern.');
+      const result=await fetch('/api/reels/'+id+'/cover',{method:'PUT',headers:{'x-vf':'1','content-type':'image/jpeg'},body:blob});
+      if(!result.ok)throw Error((await result.json().catch(()=>({}))).error || 'Das Episoden-Cover konnte nicht gespeichert werden.');
+      if(binding===target){
+        binding.attached=true;dirty=false;customFile=null;$('#coverReelFile').value='';
+        reelStatus().textContent='Episoden-Cover privat gespeichert.';
+      }
+    }finally{busyAttach=false;button.disabled=false;}
+  }
+  $('#coverReelFile').onchange=()=>{
+    customFile=null;
+    const chosen=$('#coverReelFile').files[0];
+    if(!chosen)return;
+    if(chosen.type!=='image/jpeg' || chosen.size>2_000_000){reelStatus().textContent='Bitte ein JPG bis 2 MB auswählen.';return;}
+    customFile=chosen;
+    reelStatus().textContent='Gewählt: '+chosen.name+'.';
+  };
+  $('#coverAttach').onclick=()=>attach(binding?.id,binding?.attached,true).catch(e=>{reelStatus().textContent=e.message;});
+  return {select,bindReel,attach};
 }
 
 AFTER.reels = () => {
@@ -556,7 +608,10 @@ AFTER.reels = () => {
     const r=await api('/api/reels/'+id);
     selected=id;
     const coverTitle=r.metadata.title.match(/^(.+) \| MiiTown Games$/u)?.[1];
-    if(chooseCover && coverTitle)covers.select(id,coverTitle);
+    if(chooseCover && coverTitle){
+      covers.select(id,coverTitle);
+      covers.bindReel(id,coverTitle,r.cover);
+    }
     const buttons=[];
     if(['private','blocked','ready'].includes(r.state) && r.results.every(d=>d.state==='reserved'))buttons.push(['check','Datei und Konten prüfen']);
     if(r.state==='ready')buttons.push(['approve','Öffentlich auf allen drei Kanälen einplanen']);
@@ -565,7 +620,9 @@ AFTER.reels = () => {
     const onePlatformRecovery = id==='ri-db6771525a20c8a143eccaa80b230e7ffae41777952917565131494dac50bd5b'
       ? {youtube:'aA2440rr6zE',platforms:['tiktok','instagram']}
       : id==='ri-06165792b3c6d2ebfaea79f6edf6b7f0d52cfee1a67f18da854d046c0fb9956a' && r.sha==='8ca7ac8d347eb864a4fcc091babb21023f9e0e3f3bd1a5d1c8e417baae51a453'
-        ? {youtube:'iiX9iToEbus',platforms:['instagram']} : null;
+        ? {youtube:'iiX9iToEbus',platforms:['instagram']}
+        : id==='ri-030934b69376de7fc8361028e1bad8173dbdb5db49b7fb905680ced97a5ce26f' && r.sha==='aa75532d0bf23f2f9b33b4637515775feb5864f559e2689e47a95a6c57254e90'
+          ? {youtube:'0Sk5X4soHLo',platforms:['instagram']} : null;
     if(onePlatformRecovery && r.state==='result' && r.results.some(x=>x.platform==='youtube' && x.state==='public' && x.remote===onePlatformRecovery.youtube)) {
       for(const p of onePlatformRecovery.platforms) if(r.results.some(x=>x.platform===p && x.state==='unknown' && !x.remote)) buttons.push(['retry-'+p,'Nur '+PNAME[p]+' erneut versuchen']);
     }
@@ -603,6 +660,7 @@ AFTER.reels = () => {
           Object.entries(r.targets).map(([p,t])=>PNAME[p]+' · '+t.name+' ('+t.id+')').join('\n')))return;
         Object.assign(body,{intent:'PUBLIC_ALL_THREE',targets:r.targets});
       }
+      if(coverTitle && (action==='approve' || action==='retry-instagram'))await covers.attach(id,r.cover);
       await api('/api/reels/'+id+'/'+action,{method:'POST',body});
       await show(id);
     }));
@@ -635,7 +693,7 @@ AFTER.reels = () => {
     if(!res.ok)throw Error(answer.error || 'Import fehlgeschlagen');
     msg.textContent=answer.duplicate?'Bereits vorhanden':'Privat gespeichert';
     if(m.series==='miitown-games')covers.select(answer.id,m.title,'report:'+m.source);
-    await show(answer.id);
+    await show(answer.id,true);
   });
   document.querySelectorAll('[data-reel]').forEach(b=>b.onclick=()=>run(()=>show(b.dataset.reel,true)));
   timer=setInterval(()=>{if(selected && detail.isConnected && !busy)run(()=>show(selected));},20000);

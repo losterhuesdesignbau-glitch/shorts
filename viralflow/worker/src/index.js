@@ -2,7 +2,7 @@
 // Routen: Dashboard (Login), Dashboard-API, Engine-API (HMAC-signiert), OAuth, Cron.
 import { reelDashboard, reelEngine, reelCron, transfer } from './reels.js';
 import dashboardHtml from './dashboard.html';
-import { coverDashboard } from './covers.js';
+import { coverDashboard, reelCoverDashboard, serveReelCover, coveredTikTokAsset } from './covers.js';
 import { json, HttpError, nowIso, verifySignedRequest, hmacHex, safeEqual, PLATFORMS } from './util.js';
 import {
   getSettings, saveSettings, logEvent, handleVideoReady, claimPublication, reportPublication, tick,
@@ -69,6 +69,14 @@ async function route(req, env) {
   }
   if (path === '/tiktokIFUBXv6cR6Cy0z3e3d4aSb4357fJRqQJ.txt') return new Response('tiktok-developers-site-verification=IFUBXv6cR6Cy0z3e3d4aSb4357fJRqQJ', { headers: { 'content-type': 'text/plain' } });
   if (path === '/health') return json({ ok: true, at: nowIso() });
+  if (path.startsWith('/c/')) return serveReelCover(env, req, url);
+  if (path.startsWith('/mt/')) {
+    const v=await coveredTikTokAsset(env,req,url);
+    if(method==='HEAD')return new Response(null,{headers:{'content-type':'video/mp4','accept-ranges':'bytes','content-length':String(v.size),'cache-control':'private, no-store'}});
+    const response=await streamVideo(env,req,v);
+    response.headers.set('cache-control','private, no-store');
+    return response;
+  }
   if (path === '/privacy' || path === '/datenschutz') return htmlPage('Datenschutz – viralflow', PRIVACY);
   if (path === '/about') return htmlPage('viralflow', ABOUT);
   if (path === '/terms') return htmlPage('Nutzungsbedingungen – viralflow', TERMS);
@@ -132,6 +140,8 @@ async function route(req, env) {
     if (!(await isLoggedIn(env, req))) throw new HttpError(401, 'Bitte anmelden');
     if (method !== 'GET' && req.headers.get('x-vf') !== '1') throw new HttpError(403, 'CSRF-Schutz');
     if (path === '/api/covers/miitown-template') return coverDashboard(env, req, url);
+    const cover=path.match(/^\/api\/reels\/(ri-[a-f0-9]{64})\/cover$/);
+    if(cover) return reelCoverDashboard(env, req, url, cover[1]);
     if (path === '/api/reels' || path.startsWith('/api/reels/')) return reelDashboard(env, req, path);
     return dashboardApi(env, req, method, path, url);
   }

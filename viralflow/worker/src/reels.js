@@ -3,14 +3,18 @@ import { buildMetadata } from './metadata.js';
 import { getSettings, takenSlots } from './core.js';
 import { accessToken } from './oauth.js';
 import { dispatchGithub } from './github.js';
+import { issueReelCoverPath, reelCoverIsAttached } from './covers.js';
 import { nextFreeSlot, normalizeSlots, formatLocal } from './schedule.js';
 
 const dest = ['instagram','tiktok','youtube'];
 const recoveryId='ri-db6771525a20c8a143eccaa80b230e7ffae41777952917565131494dac50bd5b';
 const tiltRetryId='ri-06165792b3c6d2ebfaea79f6edf6b7f0d52cfee1a67f18da854d046c0fb9956a';
 const tiltRetrySha='8ca7ac8d347eb864a4fcc091babb21023f9e0e3f3bd1a5d1c8e417baae51a453';
+const tilt34RetryId='ri-030934b69376de7fc8361028e1bad8173dbdb5db49b7fb905680ced97a5ce26f';
+const tilt34RetrySha='aa75532d0bf23f2f9b33b4637515775feb5864f559e2689e47a95a6c57254e90';
 export function scopedRecovery(r,platform) {
   if (r.id===recoveryId && ['tiktok','instagram'].includes(platform)) return 'aA2440rr6zE';
+  if (r.id===tilt34RetryId && r.sha===tilt34RetrySha && platform==='instagram') return '0Sk5X4soHLo';
   if (r.id===tiltRetryId && r.sha===tiltRetrySha && platform==='instagram') return 'iiX9iToEbus';
   return null;
 }
@@ -181,7 +185,7 @@ export async function reelDashboard(e,req,path) {
   if(!action && req.method==='GET') {
     if(new URL(req.url).searchParams.get('probe')==='night-laundry') return json(await nightLaundryDiagnosis(e,r));
     const {state,sha,size,updated,slot,problem}=r;
-    return json({id,state,sha,size,updated,slot,problem,metadata:JSON.parse(r.metadata),targets:JSON.parse(r.targets),results:await results(e,id)});
+    return json({id,state,sha,size,updated,slot,problem,metadata:JSON.parse(r.metadata),targets:JSON.parse(r.targets),results:await results(e,id),cover:await reelCoverIsAttached(e,id)});
   }
   must(action && req.method==='POST','Methode',405);
   const body=await req.json().catch(()=>({}));
@@ -195,6 +199,8 @@ export async function reelDashboard(e,req,path) {
   } else if(action==='approve') {
     must(r.state==='ready' && age(r)<1800000 && r.targets && body.intent==='PUBLIC_ALL_THREE' &&
       JSON.stringify(body.targets)===r.targets && body.id===id,'Freigabe fehlt oder ist abgelaufen');
+    if(JSON.parse(r.metadata).title.endsWith(' | MiiTown Games'))
+      must(await reelCoverIsAttached(e,id),'Für MiiTown bitte zuerst ein Cover speichern');
     const s=await policy(e,r);
     const slot=nextFreeSlot({slots:choices(s),tz:s.timezone,taken:await takenSlots(e)});
     const batch=await e.DB.batch([
@@ -215,6 +221,7 @@ export async function reelDashboard(e,req,path) {
     const youtubeReceipt=scopedRecovery(r,platform);
     must(youtubeReceipt && r.state==='result' && body.intent==='RETRY_ONE_PLATFORM' && body.id===id &&
       JSON.stringify(body.targets)===r.targets,'Keine Freigabe für diesen Einzel-Neuversuch');
+    if (r.id===tilt34RetryId && platform==='instagram') must(await reelCoverIsAttached(e,id),'Für Tilt Room 3.4 bitte zuerst das Cover speichern');
     const rows=await results(e,id);
     must(rows.some(x=>x.platform===platform && x.state==='unknown' && !x.remote) &&
       rows.some(x=>x.platform==='youtube' && x.state==='public' && x.remote===youtubeReceipt));
@@ -323,7 +330,8 @@ export async function reelEngine(e,method,path,d) {
     if(retrying(r)) must(p===retrying(r));
     const res=await stmt(e,"UPDATE reel_results SET state='uploading',updated=? WHERE reel=? AND platform=? AND state=? AND remote IS NULL AND EXISTS (SELECT 1 FROM reel_imports WHERE id=? AND nonce=? AND state='sending')",nowIso(),id,p,retrying(r)?'unknown':'reserved',id,r.nonce).run();
     must(res.meta.changes===1);
-    return json({ok:true});
+    const cover_path=await issueReelCoverPath(e,id,p,r.nonce);
+    return json(cover_path?{ok:true,cover_path}:{ok:true});
   }
   if(r.state==='sending' && retrying(r)) must(p===retrying(r));
   const {state,remote=null,link=null}=d;
