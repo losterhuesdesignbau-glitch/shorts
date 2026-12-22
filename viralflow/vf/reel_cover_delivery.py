@@ -72,9 +72,9 @@ def make_tiktok_cover_copy(source, cover, dest, proof, limit):
     """
     source,cover,dest = map(Path,(source,cover,dest))
     require(source.resolve()!=dest.resolve() and not dest.exists() and not dest.is_symlink())
-    require(proof['duration'] in (60,61) and proof['frames'] in (1440,3660))
+    require((proof['duration'],proof['frames']) in ((60,1440),(61,3660),(15,450)))
     fps=proof['frames']//proof['duration']
-    require((fps,proof['duration']) in ((24,60),(60,61)))
+    require((fps,proof['duration']) in ((24,60),(60,61),(30,15)))
     require(sha256_file(source)==proof['sha'])
     inputs=_track(cover,['-select_streams','v:0','-show_streams'],image=True)['streams']
     require(len(inputs)==1 and (inputs[0]['codec_name'],inputs[0]['width'],inputs[0]['height'])==('mjpeg',1080,1920))

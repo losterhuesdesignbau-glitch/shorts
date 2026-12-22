@@ -392,15 +392,15 @@ VIEWS.reels = async () => {
   const {limit,items}=await api('/api/reels');
   return `<h1>Reel Engine</h1>
     <div class="card"><h3>Privater Import</h3>
-      <div class="mute">MP4 und passendes JSON · 60 s/24 fps oder MiiTown Games 61 s/60 fps · 1080 × 1920 · höchstens ${esc(limit)} Byte</div>
+      <div class="mute">MP4 und passendes JSON · 60 s/24 fps, MiiTown Games 61 s/60 fps oder DIRT2GLOSS 15 s/30 fps · 1080 × 1920 · höchstens ${esc(limit)} Byte</div>
       <p><label>Auslieferung <input id="rf" type="file" accept=".mp4"></label></p>
       <p><label>Prüfbericht <input id="rj" type="file" accept=".json"></label></p>
       <video id="rv" controls playsinline style="max-height:36vh;max-width:100%" hidden></video>
       <p><button id="importReel" data-limit="${limit}" class="btn pri">Privat speichern</button></p>
       <div id="reelMsg" role="status"></div></div>
     <div class="card cover-card" id="coverStudio">
-      <h3>MiiTown-Cover</h3>
-      <p class="mute">Ein festes Motiv, ein neuer Titel pro Folge. Die Vorlage bleibt privat. Der Download ändert keinen Post.</p>
+      <h3>Reel-Cover</h3>
+      <p class="mute">MiiTown: festes Serienmotiv, neuer Titel pro Folge. DIRT2GLOSS: eigenes JPG pro Reel. Die MiiTown-Vorlage bleibt unverändert.</p>
       <div class="cover-layout">
         <div>
           <label for="coverFile">Serienmotiv (nur einmal hinterlegen)</label>
@@ -455,7 +455,7 @@ function mountCoverStudio() {
     rendered=null;
     if(download.hasAttribute('href')) URL.revokeObjectURL(download.href);
     download.removeAttribute('href'); download.hidden=true;
-    if (!art || !ctx) {canvas.hidden=true;return;}
+    if (!art || !ctx || binding?.customOnly) {canvas.hidden=true;return;}
     const title=clean(input.value);
     canvas.hidden=false;
     const sw=art.naturalWidth, sh=art.naturalHeight, scale=Math.max(width/sw,height/sh);
@@ -546,27 +546,29 @@ function mountCoverStudio() {
     const img=await readImage(await response.blob());
     if(artworkRevision===0 && panel.isConnected){art=img;status.textContent='Gespeichertes Serienmotiv geladen.';paint();}
   }).catch(e=>{if(artworkRevision===0)status.textContent=e.message;});
-  function bindReel(id,title,wasAttached) {
+  function bindReel(id,title,wasAttached,customOnly=false) {
     if(!/^ri-[a-f0-9]{64}$/.test(id))return;
     if(binding?.id!==id){
-      binding={id,title,attached:wasAttached===true};
+      const wasCustomOnly=binding?.customOnly===true;
+      binding={id,title,attached:wasAttached===true,customOnly};
       dirty=false;customFile=null;$('#coverReelFile').value='';
+      if(customOnly || wasCustomOnly)paint();
     }else{
       binding.title=title;binding.attached=wasAttached===true || binding.attached;
     }
     $('#coverReelActions').hidden=false;
     $('#coverReelLabel').textContent='Ausgewähltes Reel: '+title;
-    reelStatus().textContent=binding.attached?'Episoden-Cover privat gespeichert.':'Beim Freigeben wird das Episoden-Cover automatisch vorbereitet.';
+    reelStatus().textContent=binding.attached?'Episoden-Cover privat gespeichert.':customOnly?'Bitte das passende DIRT2GLOSS-JPG auswählen und speichern.':'Beim Freigeben wird das Episoden-Cover automatisch vorbereitet.';
   }
   async function attach(id,existing=false,force=false) {
     if(existing && (binding?.id!==id || (!dirty && !customFile)) && !force)return;
-    if(binding?.id!==id || busyAttach)throw Error('Bitte das Cover des ausgewählten MiiTown-Reels öffnen.');
+    if(binding?.id!==id || busyAttach)throw Error('Bitte das Cover des ausgewählten Reels öffnen.');
     if(binding.attached && !dirty && !customFile)return;
     const target=binding, choice=choiceKey, revision=exportRevision, prepared=customFile;
     const button=$('#coverAttach');button.disabled=true;busyAttach=true;
     try{
-      const blob=prepared || (choice===id ? await rendered : null);
-      if(!blob || blob.size>2_000_000)throw Error('Bitte zuerst das Serienmotiv laden und einen Folgentitel wählen, oder ein fertiges JPG bis 2 MB auswählen.');
+      const blob=prepared || (!target.customOnly && choice===id ? await rendered : null);
+      if(!blob || blob.size>2_000_000)throw Error(target.customOnly?'Bitte ein eigenes DIRT2GLOSS-JPG bis 2 MB auswählen.':'Bitte zuerst das Serienmotiv laden und einen Folgentitel wählen, oder ein fertiges JPG bis 2 MB auswählen.');
       if(binding!==target || (!prepared && (exportRevision!==revision || choiceKey!==choice)) || (prepared && customFile!==prepared))
         throw Error('Die Cover-Auswahl hat sich geändert. Bitte nochmals speichern.');
       const result=await fetch('/api/reels/'+id+'/cover',{method:'PUT',headers:{'x-vf':'1','content-type':'image/jpeg'},body:blob});
@@ -607,10 +609,11 @@ AFTER.reels = () => {
   async function show(id,chooseCover=false) {
     const r=await api('/api/reels/'+id);
     selected=id;
-    const coverTitle=r.metadata.title.match(/^(.+) \| MiiTown Games$/u)?.[1];
+    const match=r.metadata.title.match(/^(.+) \| (MiiTown Games|DIRT2GLOSS)$/u);
+    const coverTitle=match?.[1], customOnly=match?.[2]==='DIRT2GLOSS';
     if(chooseCover && coverTitle){
-      covers.select(id,coverTitle);
-      covers.bindReel(id,coverTitle,r.cover);
+      if(!customOnly)covers.select(id,coverTitle);
+      covers.bindReel(id,coverTitle,r.cover,customOnly);
     }
     const buttons=[];
     if(['private','blocked','ready'].includes(r.state) && r.results.every(d=>d.state==='reserved'))buttons.push(['check','Datei und Konten prüfen']);

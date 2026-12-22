@@ -97,6 +97,16 @@ test('dashboard builds different title versions, keeps an override, resets, and 
   assert.equal(requests[1][1].headers['x-vf'],'1');
   assert.equal(requests[1][1].body.type,'image/jpeg');
   URL.revokeObjectURL(el('#coverDownload').href);
+  app.bindReel(other,'Guess the Color 01',false,true);
+  assert.equal(el('#coverDownload').hidden,true);
+  await assert.rejects(app.attach(other),/eigenes DIRT2GLOSS-JPG/);
+  const ownCover=new Blob([jpeg],{type:'image/jpeg'});
+  el('#coverReelFile').files=[ownCover];
+  el('#coverReelFile').onchange();
+  await app.attach(other);
+  assert.equal(requests.at(-1)[0],'/api/reels/'+other+'/cover');
+  assert.equal(requests.at(-1)[1].body,ownCover);
+  assert.equal(requests.filter(([path,options])=>path==='/api/covers/miitown-template' && options?.method==='PUT').length,0);
 });
 
 test('private per-reel asset; transfer grants require exact claimed platform and remain short-lived', async () => {

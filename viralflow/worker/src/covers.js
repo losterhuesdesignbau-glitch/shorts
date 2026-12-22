@@ -87,6 +87,7 @@ const RID = /^ri-[a-f0-9]{64}$/;
 const DIGEST = /^[a-f0-9]{64}$/;
 const TTL = 1200;
 const channelAllowed = p => ['instagram','youtube','tiktok'].includes(p);
+const allowsReelCover = row => !!row && / \| (MiiTown Games|DIRT2GLOSS)$/.test(JSON.parse(row.metadata).title);
 const reelKey = id => 'dashboard-assets/miitown/reels/'+id+'.jpg';
 const imageHeaders = { 'content-type': 'image/jpeg', 'cache-control': 'private, no-store', 'cross-origin-resource-policy': 'same-origin' };
 const coverMessage = (id, p, digest, nonce, exp) => `reel-cover.v1.${id}.${p}.${digest}.${nonce}.${exp}`;
@@ -109,7 +110,7 @@ export async function reelCoverIsAttached(env,id) {
 export async function reelCoverDashboard(env,req,url,id) {
   if(!RID.test(id)) throw new HttpError(404,'Cover unbekannt');
   const row=await env.DB.prepare("SELECT i.state,i.metadata, r.state AS instagram_state,r.remote AS instagram_remote FROM reel_imports i LEFT JOIN reel_results r ON r.reel=i.id AND r.platform='instagram' WHERE i.id=?").bind(id).first();
-  if(!row || !JSON.parse(row.metadata).title.endsWith(' | MiiTown Games')) throw new HttpError(404,'MiiTown-Reel unbekannt');
+  if(!allowsReelCover(row)) throw new HttpError(404,'Reel unbekannt');
   if(req.method==='GET'){
     const object=await env.VIDEOS.get(reelKey(id));
     if(!object)throw new HttpError(404,'Noch kein Cover gespeichert');
@@ -164,7 +165,7 @@ export async function coveredTikTokAsset(env,req,url,at=Date.now()) {
   const expected=await hmacHex(env.VF_WEBHOOK_SECRET,`media.tiktok.${id}.${digest}.${exp}`);
   if(!safeEqual(sig,expected))throw new HttpError(403,'Video-Link ungültig');
   const row=await env.DB.prepare("SELECT i.metadata FROM reel_imports i JOIN reel_results r ON r.reel=i.id WHERE i.id=? AND i.state IN ('sending','syncing','reading','result') AND r.platform='tiktok' AND r.state IN ('uploading','queued','pending','sent')").bind(id).first();
-  if(!row || !JSON.parse(row.metadata).title.endsWith(' | MiiTown Games'))throw new HttpError(404,'Video unbekannt');
+  if(!allowsReelCover(row))throw new HttpError(404,'Video unbekannt');
   const cover=await env.VIDEOS.head(reelKey(id));
   if(cover?.customMetadata?.digest!==digest)throw new HttpError(404,'Cover unbekannt');
   const storage_key='reels/tiktok/'+id+'/'+digest+'.mp4';

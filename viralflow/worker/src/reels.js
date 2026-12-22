@@ -32,7 +32,7 @@ const all = async (e, ...args) => (await stmt(e,...args).all()).results;
 const find = (e,id) => one(e,'SELECT * FROM reel_imports WHERE id=?',id);
 const results = (e,id) => all(e,'SELECT platform,state,remote,link,updated FROM reel_results WHERE reel=? ORDER BY platform',id);
 const limit = e => Math.min(92000000, Math.max(0, Math.trunc(Number(e.REEL_MAX_BYTES ?? 92000000)) || 0));
-const deliveryProfile = (duration,frames) => (duration===60 && frames===1440) || (duration===61 && frames===3660);
+const deliveryProfile = (duration,frames) => (duration===60 && frames===1440) || (duration===61 && frames===3660) || (duration===15 && frames===450);
 const age = row => Date.now() - Date.parse(row.updated);
 const choices = s => normalizeSlots(s.slots).filter(t => dest.every(p => {
   const ps = s.platform_slots?.[p];
@@ -68,7 +68,7 @@ async function ingest(e,req) {
   must(m?.version===1 && typeof m.sha==='string' && typeof m.source==='string' && hash.test(m.sha) && hash.test(m.source) && m.source!==m.sha &&
     typeof m.script==='string' && m.script.trim().length>=12 && m.script.length<=1600 &&
     deliveryProfile(m.duration,m.frames) &&
-    (m.duration===60 ? m.series===undefined : m.series==='miitown-games' &&
+    (m.duration===60 ? m.series===undefined : (m.duration===61 ? m.series==='miitown-games' : m.duration===15 && m.series==='dirt2gloss') &&
       typeof m.title==='string' && /^[A-Za-z0-9][A-Za-z0-9 .&!?'-]{0,59}$/.test(m.title)) &&
     req.headers.get('content-type')==='video/mp4' &&
     !req.headers.has('content-encoding'), 'Ungültige Lieferung',400);
@@ -84,10 +84,21 @@ async function ingest(e,req) {
   must(object?.size===m.size,'Prüfsumme oder Länge falsch',422);
   const prefix = (m.script.match(/^.{1,78}?[?!.](?=\s|$)/)?.[0] || 'Reality Repair');
   const mii = m.series==='miitown-games';
+  const car = m.series==='dirt2gloss';
   const md = buildMetadata({script:m.script,settings:await getSettings(e),meta:{
     language:'en', title:mii ? m.title + ' | MiiTown Games' : prefix + ' | Reality Repair', description:m.script.split(/(?<=[.!?])\s+/).slice(1,4).join(' ')+' AI-generated short with synthetic narration.',
     hashtags:mii ? ['MiiTownGames','AnimatedChallenge','AIGenerated'] : ['RealityRepair','AIGenerated',...(/dryer/i.test(m.script)?['NightLaundry','Dryer','Shadows']:['ShortFilm'])]}});
-  md.instagram.caption=md.instagram.caption.split(/\s+#/)[0]+'\n\n'+md.hashtags.slice(0,5).map(t=>'#'+t).join(' ');
+  if(car) {
+    // The supplied caption contains the required attributions and links. Keep it
+    // intact on every platform; never derive a shortened caption from it.
+    const title=m.title+' | DIRT2GLOSS';
+    const caption=m.script.trim()+'\n\nAI-generated 3D animation. #AIGenerated';
+    const tags=[...new Set([...caption.matchAll(/#([a-zA-Z0-9_]+)/g)].map(x=>x[1].toLowerCase()))];
+    Object.assign(md,{title,description:caption,hashtags:tags});
+    Object.assign(md.youtube,{title:title+' #Shorts',description:caption,tags});
+    md.instagram.caption=caption;
+    md.tiktok.title=caption;
+  } else md.instagram.caption=md.instagram.caption.split(/\s+#/)[0]+'\n\n'+md.hashtags.slice(0,5).map(t=>'#'+t).join(' ');
   await stmt(e,"INSERT OR IGNORE INTO reel_imports(id,sha,size,storage_key,metadata,state,updated) VALUES(?,?,?,?,?,'private',?)",
     id,m.sha,m.size,key,JSON.stringify(md),nowIso()).run();
   must((await find(e,id))?.sha===m.sha);
@@ -199,8 +210,8 @@ export async function reelDashboard(e,req,path) {
   } else if(action==='approve') {
     must(r.state==='ready' && age(r)<1800000 && r.targets && body.intent==='PUBLIC_ALL_THREE' &&
       JSON.stringify(body.targets)===r.targets && body.id===id,'Freigabe fehlt oder ist abgelaufen');
-    if(JSON.parse(r.metadata).title.endsWith(' | MiiTown Games'))
-      must(await reelCoverIsAttached(e,id),'Für MiiTown bitte zuerst ein Cover speichern');
+    if(/ \| (MiiTown Games|DIRT2GLOSS)$/.test(JSON.parse(r.metadata).title))
+      must(await reelCoverIsAttached(e,id),'Bitte zuerst ein passendes Cover für dieses Reel speichern');
     const s=await policy(e,r);
     const slot=nextFreeSlot({slots:choices(s),tz:s.timezone,taken:await takenSlots(e)});
     const batch=await e.DB.batch([
