@@ -32,7 +32,7 @@ const all = async (e, ...args) => (await stmt(e,...args).all()).results;
 const find = (e,id) => one(e,'SELECT * FROM reel_imports WHERE id=?',id);
 const results = (e,id) => all(e,'SELECT platform,state,remote,link,updated FROM reel_results WHERE reel=? ORDER BY platform',id);
 const limit = e => Math.min(92000000, Math.max(0, Math.trunc(Number(e.REEL_MAX_BYTES ?? 92000000)) || 0));
-const deliveryProfile = (duration,frames) => (duration===60 && frames===1440) || (duration===61 && frames===3660) || (duration===15 && frames===450);
+const deliveryProfile = (duration,frames) => (duration===60 && frames===1440) || (duration===61 && frames===3660) || (duration===14 && frames===420) || (duration===15 && frames===450);
 const age = row => Date.now() - Date.parse(row.updated);
 const choices = s => normalizeSlots(s.slots).filter(t => dest.every(p => {
   const ps = s.platform_slots?.[p];
@@ -68,8 +68,8 @@ async function ingest(e,req) {
   must(m?.version===1 && typeof m.sha==='string' && typeof m.source==='string' && hash.test(m.sha) && hash.test(m.source) && m.source!==m.sha &&
     typeof m.script==='string' && m.script.trim().length>=12 && m.script.length<=1600 &&
     deliveryProfile(m.duration,m.frames) &&
-    (m.duration===60 ? m.series===undefined : (m.duration===61 ? m.series==='miitown-games' : m.duration===15 && m.series==='dirt2gloss') &&
-      typeof m.title==='string' && /^[A-Za-z0-9][A-Za-z0-9 .&!?'-]{0,59}$/.test(m.title)) &&
+    (m.duration===60 ? m.series===undefined : (m.duration===61 ? m.series==='miitown-games' : (m.duration===14 || m.duration===15) && m.series==='dirt2gloss') &&
+      typeof m.title==='string' && (m.series==='dirt2gloss' ? /^[A-Za-z0-9][A-Za-z0-9 .:&!?'-]{0,59}$/ : /^[A-Za-z0-9][A-Za-z0-9 .&!?'-]{0,59}$/).test(m.title)) &&
     req.headers.get('content-type')==='video/mp4' &&
     !req.headers.has('content-encoding'), 'Ungültige Lieferung',400);
   must(m.size===Number(req.headers.get('content-length')) && m.size>=65536 && m.size<=limit(e),'Dateigröße ungültig',413);

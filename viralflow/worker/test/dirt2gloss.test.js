@@ -38,6 +38,16 @@ test('accepts 15s/450 frames only in DIRT2GLOSS and retains complete credits on 
  const duplicate=await reelDashboard(e,input(m),path);
  assert.equal((await duplicate.json()).duplicate,true);assert.equal(e.writes,1);
 });
+test('accepts 14s/420 frames only with the car series profile',async()=>{
+ const e=mock();
+ for(const wrong of [{...m,duration:14,frames:419},{...m,duration:14,frames:420,series:'miitown-games'},{...m,duration:13,frames:390}]){
+  await assert.rejects(reelDashboard(e,input(wrong),path),err=>err.status===400);
+ }
+ assert.equal(e.writes,0);
+ const res=await reelDashboard(e,input({...m,duration:14,frames:420,title:'3:07 AM'}),path);
+ assert.equal((await res.json()).id,id);
+ assert.equal(JSON.parse(e.row.metadata).title,'3:07 AM | DIRT2GLOSS');
+});
 test('custom DIRT2GLOSS cover is scoped to the reel and never changes the MiiTown template',async()=>{
  const e=mock(); await reelDashboard(e,input(m),path);
  const original=Uint8Array.of(1,2,3);

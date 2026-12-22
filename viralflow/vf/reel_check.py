@@ -30,7 +30,7 @@ def check_delivery(file, sha, size, limit=MAX):
     require(len(streams) == 2)
     v, a = sorted(streams, key=lambda s: s['codec_type'], reverse=True)
     require((v['codec_name'], v['codec_tag_string'], v['width'], v['height'], v['pix_fmt']) == ('h264','avc1',1080,1920,'yuv420p'))
-    profile = {('24/1', '1440'): (60, 1440), ('60/1', '3660'): (61, 3660), ('30/1', '450'): (15, 450)}.get(
+    profile = {('24/1', '1440'): (60, 1440), ('60/1', '3660'): (61, 3660), ('30/1', '420'): (14, 420), ('30/1', '450'): (15, 450)}.get(
         (v['avg_frame_rate'], v['nb_frames']))
     require(profile is not None)
     duration, frames = profile
